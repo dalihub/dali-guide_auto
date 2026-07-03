@@ -6,200 +6,166 @@ category: input-interaction
 
 # Focus Manager
 
-`Dali::Ui::FocusManager` controls keyboard focus for `Dali::Ui::View` objects in a dali-ui application.
+`Dali::Ui::FocusManager` controls which `Dali::Ui::View` has keyboard focus, how focus moves, and how focus changes are observed in a dali-ui application.
 
 ## Table of Contents
 
-- [Getting the Application Focus Manager](#getting-the-application-focus-manager)
-- [Requesting Focus for Views and Containers](#requesting-focus-for-views-and-containers)
-- [Moving Focus](#moving-focus)
-- [Using Focus Groups](#using-focus-groups)
-- [Customizing the Focus Indicator](#customizing-the-focus-indicator)
+- [Getting the Focus Manager](#getting-the-focus-manager)
+- [Requesting and Clearing Focus](#requesting-and-clearing-focus)
+- [Moving Focus Through a View Tree](#moving-focus-through-a-view-tree)
+- [Containing Focus with Focus Groups](#containing-focus-with-focus-groups)
+- [Managing Focus Indication](#managing-focus-indication)
 - [Reacting to Focus Changes](#reacting-to-focus-changes)
-- [Clearing and Preserving Focus](#clearing-and-preserving-focus)
-- [Inspecting the Last Focus Change Device](#inspecting-the-last-focus-change-device)
 
-## Getting the Application Focus Manager
+## Getting the Focus Manager
 
-Use the singleton `Dali::Ui::FocusManager::Get()` when application code needs to request, move, inspect, or clear focus. Store the returned `Dali::Ui::FocusManager` handle where your controller configures focus behavior.
+Use the singleton returned by `Dali::Ui::FocusManager::Get()` whenever application code needs to read or change focus state. The returned `Dali::Ui::FocusManager` handle exposes the app-facing focus operations; keep focus targets as `Dali::Ui::View` objects.
+
+The target views used below are assumed to be initialized, focusable, enabled, visible, and already added to the scene.
 
 ```cpp
-void ConfigureFocus(Dali::Ui::View initialView)
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+bool ConfigureApplicationFocus()
 {
   Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
 
-  const bool focused = focusManager.RequestFocus(initialView);
-  if(focused)
+  focusManager.SetDefaultFocusIndicatorEnabled(true);
+  focusManager.SetClearFocusOnWindowFocusLost(true);
+  focusManager.SetClearFocusIndicationOnTouch(true);
+  focusManager.SetClearFocusIndicationOnHover(true);
+
+  return focusManager.IsDefaultFocusIndicatorEnabled() &&
+         focusManager.GetClearFocusOnWindowFocusLost() &&
+         focusManager.IsClearFocusIndicationOnTouchEnabled() &&
+         focusManager.IsClearFocusIndicationOnHoverEnabled();
+}
+```
+
+`Dali::Ui::FocusManager::SetClearFocusOnWindowFocusLost()` controls whether focus is cleared when the window loses focus, and this behavior is enabled by default. `Dali::Ui::FocusManager::SetDefaultFocusIndicatorEnabled()` controls only the default focus indicator managed by `Dali::Ui::FocusManager`; it does not change focus state or the `FOCUS_INDICATED` state.
+
+## Requesting and Clearing Focus
+
+Use `Dali::Ui::FocusManager::RequestFocus()` for normal application focus requests. For container views such as a `Dali::Ui::Layout`, it tries eligible descendants first and falls back to the container itself if the container can receive focus. Use `Dali::Ui::FocusManager::SetCurrentFocusView()` when the exact `Dali::Ui::View` must receive focus directly without child delegation.
+
+```cpp
+bool FocusPreferredView(Dali::Ui::View preferredView, Dali::Ui::View fallbackView)
+{
+  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
+
+  if(focusManager.RequestFocus(preferredView))
   {
-    Dali::Ui::View currentFocus = focusManager.GetCurrentFocusView();
+    return true;
   }
+
+  return focusManager.SetCurrentFocusView(fallbackView);
+}
+
+Dali::Ui::View GetFocusedView()
+{
+  return Dali::Ui::FocusManager::Get().GetCurrentFocusView();
+}
+
+void ClearApplicationFocus()
+{
+  Dali::Ui::FocusManager::Get().ClearFocus();
 }
 ```
 
-`Dali::Ui::FocusManager` is the app-facing focus controller. The focused object exposed by the manager is a `Dali::Ui::View`, so application focus code should keep working with view handles rather than raw scene actors.
+`Dali::Ui::FocusManager::GetCurrentFocusView()` returns the currently focused `Dali::Ui::View`, or an empty handle when no view is focused. `Dali::Ui::FocusManager::ClearFocus()` removes focus from the current view and emits the focus changed signal with no new focused view.
 
-## Requesting Focus for Views and Containers
+## Moving Focus Through a View Tree
 
-Use `Dali::Ui::FocusManager::RequestFocus()` for normal application focus requests. It accepts a `Dali::Ui::View` and returns `true` when focus was applied.
+`Dali::Ui::FocusManager::MoveFocus()` asks the focus system to move from the current view in the given traversal direction. `Dali::Ui::FocusManager::MoveFocusBackward()` returns to the previous focus entry tracked by the focus manager.
 
 ```cpp
-bool FocusPrimaryAction(Dali::Ui::View primaryAction)
+bool MoveFocusDown()
+{
+  return Dali::Ui::FocusManager::Get().MoveFocus(Dali::Ui::FocusDirection::DOWN);
+}
+
+bool MoveFocusInDirection(Dali::Ui::FocusDirection direction)
+{
+  return Dali::Ui::FocusManager::Get().MoveFocus(direction);
+}
+
+void RestorePreviousFocus()
+{
+  Dali::Ui::FocusManager::Get().MoveFocusBackward();
+}
+```
+
+`Dali::Ui::FocusDirection` values include `Dali::Ui::FocusDirection::LEFT`, `Dali::Ui::FocusDirection::RIGHT`, `Dali::Ui::FocusDirection::UP`, `Dali::Ui::FocusDirection::DOWN`, `Dali::Ui::FocusDirection::PAGE_UP`, `Dali::Ui::FocusDirection::PAGE_DOWN`, `Dali::Ui::FocusDirection::FORWARD`, `Dali::Ui::FocusDirection::BACKWARD`, `Dali::Ui::FocusDirection::CLOCKWISE`, and `Dali::Ui::FocusDirection::COUNTER_CLOCKWISE`.
+
+## Containing Focus with Focus Groups
+
+A focus group marks a `Dali::Ui::View` subtree as a boundary for focus navigation. Use `Dali::Ui::FocusManager::SetAsFocusGroup()` for panels, dialogs, or composite widgets where arrow-key or forward/backward navigation should stay inside the group.
+
+```cpp
+bool EnablePanelFocusGroup(Dali::Ui::View panel, Dali::Ui::View firstItem)
 {
   Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
 
-  if(focusManager.RequestFocus(primaryAction))
+  focusManager.SetAsFocusGroup(panel, true);
+
+  if(!focusManager.IsFocusGroup(panel))
   {
-    return focusManager.GetCurrentFocusView() == primaryAction;
+    return false;
   }
 
-  return false;
+  return focusManager.RequestFocus(firstItem);
+}
+
+Dali::Ui::View FindOwningFocusGroup(Dali::Ui::View view)
+{
+  return Dali::Ui::FocusManager::Get().GetFocusGroup(view);
+}
+
+void DisablePanelFocusGroup(Dali::Ui::View panel)
+{
+  Dali::Ui::FocusManager::Get().SetAsFocusGroup(panel, false);
 }
 ```
 
-`Dali::Ui::FocusManager::SetCurrentFocusView()` is stricter: it tries to set focus directly to the supplied `Dali::Ui::View` without child delegation. Use it when you intentionally want the exact view to become focused and that view is focusable and on the scene.
+`Dali::Ui::FocusManager::GetFocusGroup()` returns the closest ancestor focus group for a view, or an empty handle when the view is not inside one. Focus group containment applies to `Dali::Ui::FocusManager::MoveFocus()` traversal; when an application intentionally calls `Dali::Ui::FocusManager::RequestFocus()` on another eligible view, the request is still handled as a normal programmatic focus request.
+
+## Managing Focus Indication
+
+Focus state and focus indication are related but separate. `Dali::Ui::FocusManager::ClearFocusIndication()` clears indication from the current focus without clearing the actual focused `Dali::Ui::View`.
 
 ```cpp
-bool RestoreExactFocus(Dali::Ui::View previouslyFocusedView)
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.SetCurrentFocusView(previouslyFocusedView);
-}
-```
-
-For container-style UI, `Dali::Ui::FocusManager::RequestFocus()` is usually the better entry point because it can resolve focus through the view hierarchy. If you pass a container view, the request can land on an eligible focusable descendant; if no descendant accepts focus and the container itself can accept focus, the container view can become focused. The request is rejected when an ancestor blocks descendant focus.
-
-```cpp
-bool OpenPanelAndFocusFirstItem(Dali::Ui::View panel)
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-
-  const bool accepted = focusManager.RequestFocus(panel);
-  Dali::Ui::View focusedView = focusManager.GetCurrentFocusView();
-
-  return accepted && focusedView;
-}
-```
-
-## Moving Focus
-
-Use `Dali::Ui::FocusManager::MoveFocus()` when your application needs to trigger focus navigation in code. The method takes a `Dali::Ui::FocusDirection` and returns whether the move succeeded.
-
-```cpp
-bool MoveSelectionRight()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.MoveFocus(Dali::Ui::FocusDirection::RIGHT);
-}
-
-bool MoveSelectionDown()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.MoveFocus(Dali::Ui::FocusDirection::DOWN);
-}
-```
-
-Use `Dali::Ui::FocusManager::MoveFocusBackward()` when you want to return to the previously focused view recorded in the focus history.
-
-```cpp
-void ReturnToPreviousFocus()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  focusManager.MoveFocusBackward();
-}
-```
-
-Forward and backward traversal can be triggered explicitly with `Dali::Ui::FocusDirection::FORWARD` and `Dali::Ui::FocusDirection::BACKWARD`.
-
-```cpp
-bool MoveToNextFormField()
-{
-  return Dali::Ui::FocusManager::Get().MoveFocus(Dali::Ui::FocusDirection::FORWARD);
-}
-
-bool MoveToPreviousFormField()
-{
-  return Dali::Ui::FocusManager::Get().MoveFocus(Dali::Ui::FocusDirection::BACKWARD);
-}
-```
-
-## Using Focus Groups
-
-A focus group is a containment boundary for focus navigation. Mark a container `Dali::Ui::View` with `Dali::Ui::FocusManager::SetAsFocusGroup()` when `Dali::Ui::FocusManager::MoveFocus()` navigation should stay inside that view subtree, such as a dialog, drawer, or local component panel.
-
-```cpp
-void EnableDialogFocusGroup(Dali::Ui::View dialogRoot, Dali::Ui::View firstControl)
+bool UsePointerFriendlyFocusIndication()
 {
   Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
 
-  focusManager.SetAsFocusGroup(dialogRoot, true);
-  focusManager.RequestFocus(firstControl);
+  focusManager.SetClearFocusIndicationOnTouch(true);
+  focusManager.SetClearFocusIndicationOnHover(true);
+  focusManager.ClearFocusIndication();
+
+  return focusManager.IsClearFocusIndicationOnTouchEnabled() &&
+         focusManager.IsClearFocusIndicationOnHoverEnabled();
 }
-```
 
-Use `Dali::Ui::FocusManager::IsFocusGroup()` to inspect whether a view is currently marked as a focus group.
-
-```cpp
-bool IsContainedPanel(Dali::Ui::View panelRoot)
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.IsFocusGroup(panelRoot);
-}
-```
-
-Use `Dali::Ui::FocusManager::GetFocusGroup()` to find the nearest focus group that contains a view. It returns an empty `Dali::Ui::View` handle when the view does not belong to any focus group.
-
-```cpp
-bool IsInsideFocusGroup(Dali::Ui::View view)
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  Dali::Ui::View group = focusManager.GetFocusGroup(view);
-
-  return static_cast<bool>(group);
-}
-```
-
-Disable the boundary by calling `Dali::Ui::FocusManager::SetAsFocusGroup()` with `false`.
-
-```cpp
-void DisableDialogFocusGroup(Dali::Ui::View dialogRoot)
-{
-  Dali::Ui::FocusManager::Get().SetAsFocusGroup(dialogRoot, false);
-}
-```
-
-## Customizing the Focus Indicator
-
-`Dali::Ui::FocusManager` maintains the focus indicator used to highlight the currently focused view. Replace the indicator with `Dali::Ui::FocusManager::SetFocusIndicatorActor()`, passing a `Dali::Ui::View` that represents your indicator.
-
-```cpp
-void InstallFocusIndicator(Dali::Ui::View focusIndicator)
+bool DisableDefaultFocusIndicator()
 {
   Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
 
-  focusManager.SetFocusIndicatorActor(focusIndicator);
-
-  Dali::Ui::View activeIndicator = focusManager.GetFocusIndicatorView();
+  focusManager.SetDefaultFocusIndicatorEnabled(false);
+  return !focusManager.IsDefaultFocusIndicatorEnabled();
 }
 ```
 
-Use `Dali::Ui::FocusManager::GetFocusIndicatorView()` when you need to inspect the currently configured indicator view.
-
-```cpp
-Dali::Ui::View CurrentFocusIndicator()
-{
-  return Dali::Ui::FocusManager::Get().GetFocusIndicatorView();
-}
-```
+Use these APIs when the application wants keyboard focus to remain active while changing whether the visual focus cue is shown after touch interaction or hover outside the focused view.
 
 ## Reacting to Focus Changes
 
-Connect to `Dali::Ui::FocusManager::FocusChangedSignal()` to observe global focus transitions. The callback receives the previously focused `Dali::Ui::View` and the newly focused `Dali::Ui::View`.
+`Dali::Ui::FocusManager::FocusChangedSignal()` is emitted after the current focused view changes. The callback receives the previous focused `Dali::Ui::View` and the new focused `Dali::Ui::View`.
 
 ```cpp
 class FocusObserver : public Dali::ConnectionTracker
 {
 public:
-  void Start()
+  void Connect()
   {
     Dali::Ui::FocusManager::Get().FocusChangedSignal().Connect(
       this,
@@ -211,78 +177,17 @@ private:
   {
     mPreviousFocus = previousFocus;
     mCurrentFocus = currentFocus;
+
+    Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
+    mLastDevice = focusManager.GetLastFocusChangeDevice();
+    mLastDeviceName = focusManager.GetLastFocusChangeDeviceName();
   }
 
   Dali::Ui::View mPreviousFocus;
   Dali::Ui::View mCurrentFocus;
+  Dali::Ui::FocusDevice mLastDevice;
+  Dali::String mLastDeviceName;
 };
 ```
 
-`Dali::Ui::FocusManager::GetCurrentFocusView()` is useful inside or outside the signal callback when you need to query the current state directly.
-
-```cpp
-Dali::Ui::View QueryCurrentFocus()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.GetCurrentFocusView();
-}
-```
-
-## Clearing and Preserving Focus
-
-Call `Dali::Ui::FocusManager::ClearFocus()` when the current view should no longer own focus, such as when closing a focused panel.
-
-```cpp
-void CloseFocusedPanel()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  focusManager.ClearFocus();
-}
-```
-
-By default, focus is cleared when the window loses focus. Use `Dali::Ui::FocusManager::SetClearFocusOnWindowFocusLost()` to change that policy and `Dali::Ui::FocusManager::GetClearFocusOnWindowFocusLost()` to read it back.
-
-```cpp
-void PreserveFocusAcrossWindowFocusLoss()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-
-  focusManager.SetClearFocusOnWindowFocusLost(false);
-
-  const bool clearsOnWindowFocusLost =
-    focusManager.GetClearFocusOnWindowFocusLost();
-}
-```
-
-Re-enable the default behavior when your view state should reset after the application window loses focus.
-
-```cpp
-void RestoreDefaultWindowFocusPolicy()
-{
-  Dali::Ui::FocusManager::Get().SetClearFocusOnWindowFocusLost(true);
-}
-```
-
-## Inspecting the Last Focus Change Device
-
-Use `Dali::Ui::FocusManager::GetLastFocusChangeDevice()` to inspect what kind of input caused the most recent focus change. Use `Dali::Ui::FocusManager::GetLastFocusChangeDeviceName()` when you also need the device name.
-
-```cpp
-bool LastFocusChangeWasProgrammatic()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-
-  return focusManager.GetLastFocusChangeDevice() ==
-         Dali::Ui::FocusDevice::PROGRAMMATIC;
-}
-```
-
-```cpp
-const Dali::String& LastFocusChangeDeviceName()
-{
-  Dali::Ui::FocusManager focusManager = Dali::Ui::FocusManager::Get();
-  return focusManager.GetLastFocusChangeDeviceName();
-}
-```
-
-This can help application code distinguish between focus changes initiated by an API call and focus changes initiated by user input, while keeping the focus state itself managed through `Dali::Ui::FocusManager`.
+Use `Dali::Ui::FocusManager::GetLastFocusChangeDevice()` and `Dali::Ui::FocusManager::GetLastFocusChangeDeviceName()` inside focus-change handling when application behavior depends on whether focus was changed by keyboard, mouse, touch, pen, pointer, wheel, gamepad, programmatic code, or an unknown source.

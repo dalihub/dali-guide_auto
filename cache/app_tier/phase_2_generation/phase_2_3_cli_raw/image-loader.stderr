@@ -1,0 +1,2807 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f25b9-0747-7440-849e-200b03743240
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Image Loader (image-loader)
+- Category: images-visuals
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-ui": 17
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::AsyncImageLoader | scope=primary
+- Dali::Ui::ImageUrl | scope=primary
+- Dali::Ui::AsyncImageLoader::AsyncImageLoader | AsyncImageLoader(AsyncImageLoader &&rhs) noexcept | scope=primary_member
+- Dali::Ui::AsyncImageLoader::Cancel | bool Cancel(uint32_t loadingTaskId) | scope=primary_member
+- Dali::Ui::AsyncImageLoader::CancelAll | void CancelAll() | scope=primary_member
+- Dali::Ui::AsyncImageLoader::DownCast | AsyncImageLoader DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::AsyncImageLoader::ImageLoadedSignal | ImageLoadedSignalType & ImageLoadedSignal() | scope=primary_member
+- Dali::Ui::AsyncImageLoader::Load | uint32_t Load(const Dali::String &url, ImageDimensions dimensions) | scope=primary_member
+- Dali::Ui::AsyncImageLoader::New | AsyncImageLoader New() | scope=primary_member
+- Dali::Ui::AsyncImageLoader::operator= | AsyncImageLoader & operator=(AsyncImageLoader &&rhs) noexcept | scope=primary_member
+- Dali::Ui::AsyncImageLoader::~AsyncImageLoader | ~AsyncImageLoader() | scope=primary_member
+- Dali::Ui::ImageUrl::DownCast | ImageUrl DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::ImageUrl::GetUrl | const Dali::String & GetUrl() const | scope=primary_member
+- Dali::Ui::ImageUrl::ImageUrl | ImageUrl(ImageUrl &&rhs) noexcept | scope=primary_member
+- Dali::Ui::ImageUrl::New | ImageUrl New(const EncodedImageBuffer &encodedImageBuffer) | scope=primary_member
+- Dali::Ui::ImageUrl::operator= | ImageUrl & operator=(const ImageUrl &url) | scope=primary_member
+- Dali::Ui::ImageUrl::~ImageUrl | ~ImageUrl() | scope=primary_member
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "image-loader_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::AsyncImageLoader::New",
+      "Dali::Ui::ImageUrl::New"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  },
+  {
+    "avoid_symbols": [],
+    "confidence": 0.8,
+    "id": "image-loader_signals",
+    "intent": "React to user or resource events through public signals.",
+    "preferred_symbols": [
+      "Dali::Ui::AsyncImageLoader::ImageLoadedSignal"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Use signal connection APIs only with their owning trait or class."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiLocalizationManager.cpp:124 (utc, score=0.4)
+```cpp
+gLastAppliedString = localized;
+  gApplyCallCount++;
+
+  // Trigger a mutation from within the callback
+  if(gReentrantManager && target && !gReentrantTriggered)
+  {
+    gReentrantTriggered = true;
+    gReentrantManager->SetBindingResource(target, "Text", "IDS_REENTRANT",
+                                           LocalizedStringCallback::New(ReentrantApplyFunc));
+  }
+}
+
+void ReentrantClearFunc(BaseHandle target, const Dali::String& localized)
+{
+  gLastAppliedTarget = target;
+  gLastAppliedString = localized;
+  gApplyCallCount++;
+
+  // Clear binding from within the callback
+  if(gReentrantManager && target && !gReentrantTriggered)
+  {
+    gReentrantTriggered = true;
+    gReentrantManager->ClearBinding(target, "Text");
+  }
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "DownCast",
+      "ImageUrl",
+      "New"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiLocalizationManager.cpp",
+    "relevance": "weak",
+    "score": 0.4,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 203,
+    "snippet_start_line": 124
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc "rg --files | rg 'image.*loader|async.*image|ImageUrl|image-url|async-image'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 1 in 0ms:
+exec
+/bin/bash -lc 'rg -n "class AsyncImageLoader|AsyncImageLoader|class ImageUrl|ImageUrl" repos dali-ui .' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 2 in 0ms:
+rg: dali-ui: No such file or directory (os error 2)
+./docs/Result_Analysis_2_4_Full_Generation.md:217:- `AsyncImageLoader::New`, `Load`, `Cancel`, `CancelAll`, `ImageLoadedSignal`, `ImageUrl::New`, `GetUrl`, and `DownCast` are real public API concepts.
+repos/dali-ui/docs/devel-integration-history.md:157:| `PreMultiplyOnLoad` | `Dali::Ui::DevelAsyncImageLoader::PreMultiplyOnLoad` | `Dali::Ui::Integration::PreMultiplyOnLoad` |
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:205:   * @copydoc UiConfig::SetBrokenImageUrl
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:207:  void SetBrokenImageUrl(UiConfig::BrokenImageType brokenImageType, const Dali::String& brokenImageUrl);
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:210:   * @copydoc UiConfig::GetBrokenImageUrl
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:212:  const Dali::String& GetBrokenImageUrl(UiConfig::BrokenImageType brokenImageType) const;
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:219:  std::vector<Dali::String> GetBrokenImageUrlList() const;
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:95:  Dali::String mBrokenImageUrls[3]{}; ///< Broken image URLs for SMALL, NORMAL, LARGE
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:277:void UiConfigImpl::SetBrokenImageUrl(UiConfig::BrokenImageType brokenImageType, const Dali::String& brokenImageUrl)
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:288:  mImpl->mBrokenImageUrls[index] = brokenImageUrl;
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:291:const Dali::String& UiConfigImpl::GetBrokenImageUrl(UiConfig::BrokenImageType brokenImageType) const
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:297:    return mImpl->mBrokenImageUrls[0];
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:300:  return mImpl->mBrokenImageUrls[index];
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:303:std::vector<Dali::String> UiConfigImpl::GetBrokenImageUrlList() const
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:305:  return {mImpl->mBrokenImageUrls[0], mImpl->mBrokenImageUrls[1], mImpl->mBrokenImageUrls[2]};
+repos/dali-adaptor/dali/devel-api/adaptor-framework/web-engine/web-engine-context-menu-item.h:188:  virtual std::string GetImageUrl() const = 0;
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:350:   * @param[in] brokenImageUrl The URL of the broken image to use
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:352:  void SetBrokenImageUrl(BrokenImageType brokenImageType, const Dali::String& brokenImageUrl);
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:363:  const Dali::String& GetBrokenImageUrl(BrokenImageType brokenImageType) const;
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-localization-manager.h:270:   * @param[in] bindingId Caller-defined binding id, e.g. "Text", "ImageUrl"
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-localization-manager.h:295:   * @param[in] bindingId Caller-defined binding id, e.g. "Text", "ImageUrl"
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:309:void UiConfig::SetBrokenImageUrl(BrokenImageType brokenImageType, const Dali::String& brokenImageUrl)
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:311:  GetImpl(*this).SetBrokenImageUrl(brokenImageType, brokenImageUrl);
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:314:const Dali::String& UiConfig::GetBrokenImageUrl(BrokenImageType brokenImageType) const
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:316:  return GetImpl(*this).GetBrokenImageUrl(brokenImageType);
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:56:DALI_UI_API uint32_t LoadAnimatedImage(AsyncImageLoader           asyncImageLoader,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:74:DALI_UI_API uint32_t Load(AsyncImageLoader asyncImageLoader, const std::string& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:91:DALI_UI_API uint32_t ApplyMask(AsyncImageLoader asyncImageLoader, Devel::PixelBuffer pixelBuffer,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:99:DALI_UI_API PixelBufferLoadedSignalType& PixelBufferLoadedSignal(AsyncImageLoader asyncImageLoader);
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:26:uint32_t LoadAnimatedImage(AsyncImageLoader asyncImageLoader, Dali::AnimatedImageLoading animatedImageLoading,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:32:uint32_t Load(AsyncImageLoader asyncImageLoader, const std::string& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:41:uint32_t ApplyMask(AsyncImageLoader asyncImageLoader, Devel::PixelBuffer pixelBuffer,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:49:PixelBufferLoadedSignalType& PixelBufferLoadedSignal(AsyncImageLoader asyncImageLoader)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:27:ImageUrl::ImageUrl()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:31:ImageUrl::~ImageUrl()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:35:ImageUrl ImageUrl::New(Texture& texture, bool preMultiplied)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:37:  Ui::Internal::ImageUrlPtr internal = Ui::Internal::ImageUrl::New(texture, preMultiplied);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:38:  return ImageUrl(internal.Get());
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:41:ImageUrl ImageUrl::New(const EncodedImageBuffer& encodedImageBuffer)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:43:  Ui::Internal::ImageUrlPtr internal = Ui::Internal::ImageUrl::New(encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:44:  return ImageUrl(internal.Get());
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:47:ImageUrl ImageUrl::DownCast(BaseHandle handle)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:49:  return ImageUrl(dynamic_cast<Ui::Internal::ImageUrl*>(handle.GetObjectPtr()));
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:52:ImageUrl::ImageUrl(const ImageUrl& rhs) = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:54:ImageUrl& ImageUrl::operator=(const ImageUrl& url) = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:56:ImageUrl::ImageUrl(ImageUrl&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:58:ImageUrl& ImageUrl::operator=(ImageUrl&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:60:const Dali::String& ImageUrl::GetUrl() const
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp:65:ImageUrl::ImageUrl(Ui::Internal::ImageUrl* internal)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:33:AsyncImageLoader::AsyncImageLoader()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:37:AsyncImageLoader::~AsyncImageLoader()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:41:AsyncImageLoader::AsyncImageLoader(Internal::AsyncImageLoader* impl)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:46:AsyncImageLoader::AsyncImageLoader(const AsyncImageLoader& handle) = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:48:AsyncImageLoader::AsyncImageLoader(AsyncImageLoader&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:50:AsyncImageLoader& AsyncImageLoader::operator=(const AsyncImageLoader& handle) = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:52:AsyncImageLoader& AsyncImageLoader::operator=(AsyncImageLoader&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:54:AsyncImageLoader AsyncImageLoader::DownCast(BaseHandle handle)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:56:  return AsyncImageLoader(dynamic_cast<Dali::Ui::Internal::AsyncImageLoader*>(handle.GetObjectPtr()));
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:59:AsyncImageLoader AsyncImageLoader::New()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:61:  IntrusivePtr<Internal::AsyncImageLoader> internal = Internal::AsyncImageLoader::New();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:62:  return AsyncImageLoader(internal.Get());
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:65:uint32_t AsyncImageLoader::Load(const Dali::String& url)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:72:uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:79:uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:86:bool AsyncImageLoader::Cancel(uint32_t loadingTaskId)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:91:void AsyncImageLoader::CancelAll()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:96:AsyncImageLoader::ImageLoadedSignalType& AsyncImageLoader::ImageLoadedSignal()
+repos/dali-ui/wiki/Configuration.md:78:| Broken Image URL | `SetBrokenImageUrl(type, url)` | — | Fallback image shown on load failure (SMALL/NORMAL/LARGE) |
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiLocalizationManager.cpp:678:  manager.SetBindingResource(view, "ImageUrl", "IDS_IMAGE",
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiLocalizationManager.cpp:682:  DALI_TEST_CHECK(manager.HasBinding(view, "ImageUrl"));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiLocalizationManager.cpp:688:  DALI_TEST_CHECK(!manager.HasBinding(view, "ImageUrl"));
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:34:class ImageUrl;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:37: * @brief ImageUrl can be used to wrap an external buffer.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:39: * An instance of ImageUrl can be created from ImageUrlUtils::GenerateUrl().
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:40: * Application can get url from ImageUrl.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:41: * When application does not use this anymore, the destructor of the ImageUrl is called.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:45:class DALI_UI_API ImageUrl : public BaseHandle
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:52:  ImageUrl();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:57:  ~ImageUrl();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:60:   * @brief Create an initialized ImageUrl.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:66:  static ImageUrl New(Texture& texture, bool preMultiplied = false);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:69:   * @brief Create an initialized ImageUrl.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:74:  static ImageUrl New(const EncodedImageBuffer& encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:77:   * @brief Downcast an Object handle to ImageUrl handle.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:79:   * If handle points to a ImageUrl object the downcast produces valid
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:83:   * @return handle to a ImageUrl object or an uninitialized handle.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:85:  static ImageUrl DownCast(BaseHandle handle);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:91:  ImageUrl(const ImageUrl& url);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:97:  ImageUrl& operator=(const ImageUrl& url);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:103:  ImageUrl(ImageUrl&& rhs) noexcept;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:110:  ImageUrl& operator=(ImageUrl&& rhs) noexcept;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h:125:  explicit DALI_INTERNAL ImageUrl(Ui::Internal::ImageUrl* internal);
+repos/dali-ui/wiki/Localization-&-Multilingual-UI.md:322:  "ImageUrl",
+repos/dali-ui/wiki/Localization-&-Multilingual-UI.md:325:  LocalizedStringCallback::New(this, &MyApp::ApplyImageUrl));
+repos/dali-ui/wiki/Localization-&-Multilingual-UI.md:327:void MyApp::ApplyImageUrl(BaseHandle target, const Dali::String& fileName)
+repos/dali-ui/wiki/Localization-&-Multilingual-UI.md:371:  card.SetFlagImageUrl(Dali::String(RESOURCES_DIR) + manager.GetLocalizedString("IDS_FLAG_IMAGE_URL"));
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:39:namespace ImageUrlUtils
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:51: * @return the ImageUrl representing this frame buffer
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:53:DALI_UI_API Dali::Ui::ImageUrl GenerateUrl(const Dali::FrameBuffer frameBuffer, Pixel::Format pixelFormat,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:64: * @return the ImageUrl representing this frame buffer
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:66:DALI_UI_API Dali::Ui::ImageUrl GenerateUrl(const Dali::FrameBuffer frameBuffer, uint8_t index);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:75: * @return the ImageUrl representing this pixel data
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:77:DALI_UI_API Dali::Ui::ImageUrl GenerateUrl(const Dali::PixelData pixelData, bool preMultiplied = false);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:86: * @return the ImageUrl representing this native image interface
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:88:DALI_UI_API Dali::Ui::ImageUrl GenerateUrl(const Dali::NativeImageInterfacePtr nativeImageInterface,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:97: * @return the ImageUrl representing this encoded image buffer
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:99:DALI_UI_API Dali::Ui::ImageUrl GenerateUrl(const Dali::EncodedImageBuffer encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:107: * @return the ImageUrl representing this frame buffer
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:109:DALI_UI_API Dali::Ui::ImageUrl GenerateDepthUrl(const Dali::FrameBuffer frameBuffer);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.h:111:} //namespace ImageUrlUtils
+repos/dali-ui/wiki/Configuration-(kr).md:74:| Broken Image URL | `SetBrokenImageUrl(type, url)` | — | 이미지 로딩 실패 시 표시할 이미지 (SMALL/NORMAL/LARGE) |
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:32:namespace ImageUrlUtils
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:34:Dali::Ui::ImageUrl GenerateUrl(Dali::FrameBuffer frameBuffer, Pixel::Format pixelFormat, uint32_t width,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:40:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::New(texture, true);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:44:Dali::Ui::ImageUrl GenerateUrl(const Dali::FrameBuffer frameBuffer, uint8_t index)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:48:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::New(texture, true);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:52:Dali::Ui::ImageUrl GenerateUrl(const Dali::PixelData pixelData, bool preMultiplied)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:56:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::New(texture, preMultiplied);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:65:Dali::Ui::ImageUrl GenerateUrl(const Dali::NativeImageInterfacePtr nativeImageInterface, bool preMultiplied)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:68:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::New(texture, preMultiplied);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:72:Dali::Ui::ImageUrl GenerateUrl(const Dali::EncodedImageBuffer encodedImageBuffer)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:74:  return Dali::Ui::ImageUrl::New(encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:77:Dali::Ui::ImageUrl GenerateDepthUrl(const Dali::FrameBuffer frameBuffer)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:80:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::New(texture, false);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url-utils.cpp:84:} //namespace ImageUrlUtils
+repos/dali-ui/wiki/Localization-&-Multilingual-UI-(kr).md:320:  "ImageUrl",
+repos/dali-ui/wiki/Localization-&-Multilingual-UI-(kr).md:323:  LocalizedStringCallback::New(this, &MyApp::ApplyImageUrl));
+repos/dali-ui/wiki/Localization-&-Multilingual-UI-(kr).md:325:void MyApp::ApplyImageUrl(BaseHandle target, const Dali::String& fileName)
+repos/dali-ui/wiki/Localization-&-Multilingual-UI-(kr).md:369:  card.SetFlagImageUrl(Dali::String(RESOURCES_DIR) + manager.GetLocalizedString("IDS_FLAG_IMAGE_URL"));
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:37:class AsyncImageLoader;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:46: * @brief The AsyncImageLoader is used to load pixel data from a URL asynchronously.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:86: * AsyncImageLoader imageLoader = AsyncImageLoader::New();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:97:class DALI_UI_API AsyncImageLoader : public BaseHandle
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:104:   * @brief Constructor which creates an empty AsyncImageLoader handle.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:106:   * Use AsyncImageLoader::New() to create an initialised object.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:108:  AsyncImageLoader();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:115:  ~AsyncImageLoader();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:122:  AsyncImageLoader(const AsyncImageLoader& handle);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:129:  AsyncImageLoader(AsyncImageLoader&& rhs) noexcept;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:137:  AsyncImageLoader& operator=(const AsyncImageLoader& handle);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:144:  AsyncImageLoader& operator=(AsyncImageLoader&& rhs) noexcept;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:151:  static AsyncImageLoader New();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:154:   * @brief Downcasts a handle to AsyncImageLoader handle.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:156:   * If the handle points to an AsyncImageLoader object, the downcast produces a valid handle.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:160:   * @return A handle to a AsyncImageLoader object or an uninitialized handle
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:162:  static AsyncImageLoader DownCast(BaseHandle handle);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:231:   * @brief Allows the creation of a AsyncImageLoader handle from an internal pointer.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:236:  explicit DALI_INTERNAL AsyncImageLoader(Internal::AsyncImageLoader* impl);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:522:  Dali::Ui::ImageUrl nativeImageUrl = Dali::Ui::ImageUrlUtils::GenerateUrl(nativeImagePtr, /*useNativeImage=*/true);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:526:  imageVisualMap.Insert(Dali::Ui::ImageVisualPropertyIndex::URL, nativeImageUrl.GetUrl());
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:624:  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrlUtils::GenerateUrl(pixelData);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:35:class ImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:36:using ImageUrlPtr = IntrusivePtr<ImageUrl>;
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:38:class ImageUrl : public BaseObject
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:44:  ImageUrl(Texture& texture, bool preMultiplied);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:49:  ImageUrl(const EncodedImageBuffer& encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:52:   * @copydoc Dali::Ui::ImageUrl::New
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:54:  static ImageUrlPtr New(Texture& texture, bool preMultiplied);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:57:   * @copydoc Dali::Ui::ImageUrl::New
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:59:  static ImageUrlPtr New(const EncodedImageBuffer& encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:62:   * @copydoc Dali::Ui::ImageUrl::GetUrl
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:70:  virtual ~ImageUrl();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:74:  ImageUrl(const ImageUrl&);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:77:  ImageUrl& operator=(const ImageUrl& rhs);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:88:inline Ui::Internal::ImageUrl& GetImpl(Dali::Ui::ImageUrl& imageUrl)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:90:  DALI_ASSERT_ALWAYS(imageUrl && "ImageUrl handle is empty");
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:94:  return static_cast<Ui::Internal::ImageUrl&>(handle);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:97:inline const Ui::Internal::ImageUrl& GetImpl(const Dali::Ui::ImageUrl& imageUrl)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:99:  DALI_ASSERT_ALWAYS(imageUrl && "ImageUrl handle is empty");
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.h:103:  return static_cast<const Ui::Internal::ImageUrl&>(handle);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:37:ImageUrl::ImageUrl(Texture& texture, bool preMultiplied)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:42:ImageUrl::ImageUrl(const EncodedImageBuffer& encodedImageBuffer)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:53:ImageUrl::~ImageUrl()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:66:ImageUrlPtr ImageUrl::New(Texture& texture, bool preMultiplied)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:68:  ImageUrlPtr imageUrlPtr = new ImageUrl(texture, preMultiplied);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:72:ImageUrlPtr ImageUrl::New(const EncodedImageBuffer& encodedImageBuffer)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:74:  ImageUrlPtr imageUrlPtr = new ImageUrl(encodedImageBuffer);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/image-url-impl.cpp:78:const Dali::String& ImageUrl::GetUrl() const
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:31:AsyncImageLoader::AsyncImageLoader()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:37:AsyncImageLoader::~AsyncImageLoader()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:42:IntrusivePtr<AsyncImageLoader> AsyncImageLoader::New()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:44:  IntrusivePtr<AsyncImageLoader> internal = new AsyncImageLoader();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:48:uint32_t AsyncImageLoader::LoadAnimatedImage(Dali::AnimatedImageLoading animatedImageLoading, uint32_t frameIndex,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:52:                                               MakeCallback(this, &AsyncImageLoader::ProcessLoadedImage));
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:57:uint32_t AsyncImageLoader::LoadAnimatedImage(Dali::AnimatedImageLoading animatedImageLoading, uint32_t frameIndex,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:64:                    preMultiplyOnLoad, loadPlanes, MakeCallback(this, &AsyncImageLoader::ProcessLoadedImage));
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:69:uint32_t AsyncImageLoader::Load(const VisualUrl& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:75:                    preMultiplyOnLoad, loadPlanes, MakeCallback(this, &AsyncImageLoader::ProcessLoadedImage));
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:81:uint32_t AsyncImageLoader::LoadEncodedImageBuffer(const EncodedImageBuffer& encodedImageBuffer,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:88:                    preMultiplyOnLoad, MakeCallback(this, &AsyncImageLoader::ProcessLoadedImage));
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:94:uint32_t AsyncImageLoader::ApplyMask(Devel::PixelBuffer pixelBuffer, Devel::PixelBuffer maskPixelBuffer,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:100:                    MakeCallback(this, &AsyncImageLoader::ProcessLoadedImage));
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:106:Ui::AsyncImageLoader::ImageLoadedSignalType& AsyncImageLoader::ImageLoadedSignal()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:111:Ui::Integration::PixelBufferLoadedSignalType& AsyncImageLoader::PixelBufferLoadedSignal()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:116:bool AsyncImageLoader::Cancel(uint32_t loadingTaskId)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:132:void AsyncImageLoader::CancelAll()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:145:void AsyncImageLoader::ProcessLoadedImage(LoadingTaskPtr task)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:49:class AsyncImageLoader : public BaseObject, public ConnectionTracker
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:55:  AsyncImageLoader();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:58:   * @copydoc Ui::AsyncImageLoader::New()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:60:  static IntrusivePtr<AsyncImageLoader> New();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:63:   * @copydoc Ui::AsyncImageLoader::LoadAnimatedImage( Dali::AnimatedImageLoading animatedImageLoading, uint32_t
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:131:   * @copydoc Ui::AsyncImageLoader::ImageLoadedSignal
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:133:  Ui::AsyncImageLoader::ImageLoadedSignalType& ImageLoadedSignal();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:136:   * @copydoc Ui::AsyncImageLoader::PixelBufferLoadedSignal
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:141:   * @copydoc Ui::AsyncImageLoader::Cancel
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:146:   * @copydoc Ui::AsyncImageLoader::CancelAll
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:159:  ~AsyncImageLoader() override;
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:162:  Ui::AsyncImageLoader::ImageLoadedSignalType  mLoadedSignal;
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:170:inline const Internal::AsyncImageLoader& GetImplementation(const Ui::AsyncImageLoader& handle)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:172:  DALI_ASSERT_ALWAYS(handle && "AsyncImageLoader handle is empty");
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:176:  return static_cast<const Internal::AsyncImageLoader&>(object);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:179:inline Internal::AsyncImageLoader& GetImplementation(Ui::AsyncImageLoader& handle)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:181:  DALI_ASSERT_ALWAYS(handle && "AsyncImageLoader handle is empty");
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:185:  return static_cast<Internal::AsyncImageLoader&>(object);
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.h:268:  Dali::Ui::ImageUrl            mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.cpp:323:        // texture in a member-owned ImageUrl so the TextureManager entry stays alive
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.cpp:329:        mImageUrl = Dali::Ui::ImageUrl::New(rasterizedTexture, true);
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.cpp:333:        map.Insert(Ui::ImageVisualPropertyIndex::URL, mImageUrl.GetUrl());
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.h:358:  VisualUrl                          mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:186:  mImageUrl(imageUrl),
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:228:      mImageUrl.DecreaseExternalResourceReference(textureManager);
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:437:        if(mImageUrl.IsValid() && mImageUrl.GetProtocolType() == VisualUrl::TEXTURE)
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:533:    if(mImageUrl.IsValid() && mImageUrl.GetProtocolType() == VisualUrl::TEXTURE)
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:611:  else if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:613:    if(mImageUrl.GetProtocolType() == VisualUrl::LOCAL)
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:617:      ImageDimensions dimensions = Dali::GetClosestImageSize(mImageUrl.GetUrl(), ImageDimensions(0, 0),
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:657:    mImageUrl.IncreaseExternalResourceReference(mFactoryCache.GetTextureManager());
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:699:  if(synchronousLoading && mImageUrl.IsValid() && mImageUrl.GetProtocolType() == VisualUrl::REMOTE)
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:703:      mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:733:       (mImageUrl.GetProtocolType() == VisualUrl::LOCAL || mImageUrl.GetProtocolType() == VisualUrl::REMOTE) &&
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:742:        "FastTrack : Fail to load fast track. mUrl : [%s]%s%s%s%s%s%s%s%s\n", mImageUrl.GetEllipsedUrl().c_str(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:746:        (!(mImageUrl.GetProtocolType() == VisualUrl::LOCAL || mImageUrl.GetProtocolType() == VisualUrl::REMOTE))
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:763:      new FastTrackLoadingTask(mImageUrl, size, static_cast<Dali::SamplingMode::Type>(mSamplingMode), mOrientationCorrection,
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:796:    textures = textureManager.LoadTexture(mImageUrl, size, static_cast<Dali::SamplingMode::Type>(mSamplingMode), mMaskingData,
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:903:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:962:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:966:    map.Insert(Ui::ImageVisualPropertyIndex::URL, ToPropertyValue(mImageUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:1013:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.h:169:  VisualUrl          mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.h:208:    mImageUrl = std::move(url);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.h:240:  VisualUrl mImageUrl{};
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:214:      mImageUrl(url),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:228:      mImageUrl(std::move(info.mImageUrl)),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:245:        mImageUrl = std::move(info.mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:270:    VisualUrl mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:296:      mImageUrl(std::move(imageUrl)),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:314:      mImageUrl(std::move(info.mImageUrl)),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:337:        mImageUrl = std::move(info.mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:367:    VisualUrl mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.h:214:  VisualUrl             mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:116:  mImageUrl(imageUrl),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:157:    if(mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:160:      textureManager.RemoveEncodedImageBuffer(mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:174:      IsSynchronousLoadingRequired() && (mImageUrl.IsLocalResource() || mImageUrl.IsBufferResource());
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:177:    mSvgLoadId = mSvgLoader.Load(mImageUrl, this, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:208:      IsSynchronousLoadingRequired() && (mImageUrl.IsLocalResource() || mImageUrl.IsBufferResource());
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:211:    mSvgLoadId = mSvgLoader.Load(mImageUrl, this, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:396:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:398:    map.Insert(Ui::ImageVisualPropertyIndex::URL, ToPropertyValue(mImageUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:462:    IsSynchronousLoadingRequired() && (mImageUrl.IsLocalResource() || mImageUrl.IsBufferResource());
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-async-loading-helper.h:34: * @brief Helper class to keep the relation between AsyncImageLoader and corresponding LoadingInfo container
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:510:    auto brokenImageUrl = imageDirPath + BROKEN_IMAGE_FILE_NAME;
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:512:    std::vector<Dali::String> customBrokenImageUrlList{};
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:515:      customBrokenImageUrlList = GetImpl(UiConfig::GetCurrent()).GetBrokenImageUrlList();
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:519:    mFactoryCache->SetBrokenImageUrl(brokenImageUrl, customBrokenImageUrlList);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:82:  Dali::Integration::TextureUploadWithContent(texture, rasterizedPixelData, ToDaliString(rasterizeInfo.mImageUrl.GetUrl()), Dali::Integration::TextureContextTypeHint::SVG_IMAGE);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:290:      imageUrl = mLoadCache[loadCacheIndex].mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:512:    if(mLoadCache[i].mImageUrl.GetUrl() == imageUrl.GetUrl())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:550:                  loadInfo.mImageUrl.GetUrl().c_str(), cacheIndex, loadId,
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:563:        if(loadInfo.mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:569:            textureManager.RemoveEncodedImageBuffer(loadInfo.mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:662:  if(loadInfo.mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:668:      encodedImageBuffer   = textureManager.GetEncodedImageBuffer(loadInfo.mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:673:    new SvgLoadingTask(loadInfo.mVectorImageRenderer, loadInfo.mId, loadInfo.mImageUrl, encodedImageBuffer,
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:685:  if(loadInfo.mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:691:      encodedImageBuffer   = textureManager.GetEncodedImageBuffer(loadInfo.mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:696:  SvgTaskPtr loadingTask = new SvgLoadingTask(loadInfo.mVectorImageRenderer, loadInfo.mId, loadInfo.mImageUrl,
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:848:                  info->mImageUrl.GetUrl().c_str(), GET_LOAD_STATE_STRING(info->mLoadState));
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:912:    rasterizingTask->SetUrl(mLoadCache[loadCacheIndex].mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:942:    rasterizingTask->SetUrl(mLoadCache[loadCacheIndex].mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:1155:                  loadInfo.mImageUrl.GetUrl().c_str(), cacheIndex, GET_LOAD_STATE_STRING(loadInfo.mLoadState));
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:87:  mImageUrl(url),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:117:    oss << "[u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:133:  else if(mImageUrl.IsLocalResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:135:    if(!Dali::FileLoader::ReadFile(mImageUrl.GetUrl(), buffer))
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:137:      DALI_LOG_ERROR("Failed to read file! [%s]\n", mImageUrl.GetUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:143:    if(!Dali::FileLoader::DownloadFileSynchronously(mImageUrl.GetUrl(), buffer))
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:145:      DALI_LOG_ERROR("Failed to download file! [%s]\n", mImageUrl.GetUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:157:      DALI_LOG_ERROR("Failed to load data! [%s]\n", mImageUrl.GetUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:175:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:235:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:251:      oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:272:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:319:   * @param[in] brokenImageUrlList The broken image url list
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:321:  void SetBrokenImageUrl(std::string& defaultBrokenUrl, const std::vector<Dali::String>& brokenImageUrlList);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:489:  std::string                             mDefaultBrokenImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.h:123:  std::vector<UrlStore>&                 mImageUrls;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:42:    oss << "Size:" << mImageUrls.size() << " / Batch: " << mReadyFlags.size() << " [ ";      \
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:43:    for(std::size_t _i = 0; _i < mImageUrls.size(); ++_i)                                    \
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:46:          << " tex:" << mImageUrls[_i].mTextureId                                            \
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:68:  mImageUrls(urlList),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:71:  mReadyFlags.reserve(mImageUrls.size());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:82:  if(frameIndex >= mImageUrls.size())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:100:  if(!batchRequested && mReadyFlags.size() < mImageUrls.size())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:132:  return mImageUrls.size();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:144:  for(unsigned int i = 0; i < mBatchSize && mReadyFlags.size() < mImageUrls.size(); ++i)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:147:    VisualUrl& url        = mImageUrls[frameIndex].mUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:167:    mImageUrls[frameIndex].mTextureId = loadTextureId;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:176:  TextureSet textureSet = mTextureManager.GetTextureSet(mImageUrls[frameIndex].mTextureId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:192:    for(std::size_t i = 0u; i < mImageUrls.size(); ++i)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:194:      mTextureManager.RequestRemove(mImageUrls[i].mTextureId, this);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:195:      mImageUrls[i].mTextureId = TextureManager::INVALID_TEXTURE_ID;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:218:      for(std::size_t i = 0; i < mImageUrls.size(); ++i)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:220:        if(mImageUrls[i].mTextureId == textureInformation.textureId)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/fixed-image-cache.cpp:233:      mImageUrls[i].mTextureId = textureInformation.textureId;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:39:      oss << _i << "={ tex:" << mImageUrls[mQueue[_i].mUrlIndex].mTextureId << " urlId:" << mQueue[_i].mUrlIndex \
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:69:  mImageUrls(urlList),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:96:      batchFrameIndex = (mQueue.Back().mUrlIndex + 1) % static_cast<uint32_t>(mImageUrls.size());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:132:  return mImageUrls.size();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:149:    VisualUrl& url       = mImageUrls[frameIndex].mUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:171:    mImageUrls[imageFrame.mUrlIndex].mTextureId = loadTextureId;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:176:    frameIndex %= mImageUrls.size();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:195:  return mImageUrls[mQueue[index].mUrlIndex].mTextureId;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:202:  mTextureManager.RequestRemove(mImageUrls[imageFrame.mUrlIndex].mTextureId, this);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.cpp:203:  mImageUrls[imageFrame.mUrlIndex].mTextureId = TextureManager::INVALID_TEXTURE_ID;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-animated-image-cache.cpp:76:  mImageUrl(animatedImageLoading.GetUrl()),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-animated-image-cache.cpp:218:    mImageUrl, mAnimatedImageLoading, frameIndex, loadTextureId, mMaskingData, mDesiredSize,
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.h:332:  VisualUrl                  mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.h:338:  ImageCache::UrlList* mImageUrls;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-image-cache.h:144:  std::vector<UrlStore>&    mImageUrls;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/rolling-animated-image-cache.h:193:  VisualUrl                  mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:246:  visual->mImageUrls = new ImageCache::UrlList();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:247:  visual->mImageUrls->reserve(imageUrls.Count());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:261:    visual->mImageUrls->push_back(std::move(urlStore));
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:287:  mImageUrl             = imageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:293:    mImageUrls = new ImageCache::UrlList();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:294:    mImageUrls->reserve(SINGLE_IMAGE_COUNT);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:308:      mImageUrls->push_back(std::move(urlStore));
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:327:  else if(mImageUrls)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:331:    uint16_t numUrls   = mImageUrls->size();
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:338:        new RollingImageCache(textureManager, mDesiredSize, static_cast<Dali::SamplingMode::Type>(mSamplingMode), *mImageUrls, mMaskingData,
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:343:      mImageCache = new FixedImageCache(textureManager, mDesiredSize, static_cast<Dali::SamplingMode::Type>(mSamplingMode), *mImageUrls,
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:368:  mImageUrl(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:372:  mImageUrls(nullptr),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:429:    if(mImageUrls != nullptr && !mImageUrls->empty())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:431:      for(const auto& urlStore : *mImageUrls)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:443:  delete mImageUrls;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:514:    if(mImageUrl.IsValid() && mAnimatedImageLoading)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:518:    else if(mImageUrls && mImageUrls->size() > 0)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:520:      mImageSize = Dali::GetClosestImageSize((*mImageUrls)[0].mUrl.GetUrl());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:537:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:539:    map.Insert(Ui::ImageVisualPropertyIndex::URL, ToPropertyValue(mImageUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:541:  if(mImageUrls != nullptr && !mImageUrls->empty())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:544:    for(unsigned int i = 0; i < mImageUrls->size(); ++i)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:546:      urls.Add(ToPropertyValue((*mImageUrls)[i].mUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:964:        else if(mImageUrls != nullptr && !mImageUrls->empty())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:966:          for(const auto& urlStore : *mImageUrls)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:1586:    // So it should be added at mImageUrls.
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:1587:    if(mImageUrls != nullptr && !mImageUrls->empty())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/animated-image-visual.cpp:1589:      for(const auto& urlStore : *mImageUrls)
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.h:221:  VisualUrl                    mImageUrl;                ///< The url to the N patch to load
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:62:  nPatchVisual->mImageUrl = imageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:72:  nPatchVisual->mImageUrl = imageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:85:    mId                    = mLoader.Load(textureManager, this, mImageUrl, mBorder, preMultiplyOnLoad, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:144:    if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:146:      ImageDimensions dimensions = Dali::GetOriginalImageSize(mImageUrl.GetUrl());
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:331:  map.Insert(Ui::ImageVisualPropertyIndex::URL, ToPropertyValue(mImageUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:376:  mImageUrl(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:623:    DALI_LOG_ERROR("The N patch image '%s' is not a valid N patch image\n", mImageUrl.GetUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:154:  mDefaultBrokenImageUrl(""),
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:403:void VisualFactoryCache::SetBrokenImageUrl(std::string&                     defaultBrokenUrl,
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:404:                                           const std::vector<Dali::String>& brokenImageUrlList)
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:410:  for(auto&& iter : brokenImageUrlList)
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:418:  mDefaultBrokenImageUrl = defaultBrokenUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:582:    mBrokenImageInfoContainer[defaultBrokenIndex].url = mDefaultBrokenImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:81:  mImageUrl(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:191:    oss << "[u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:204:  else if(mImageUrl.IsLocalResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:206:    if(!mVectorRenderer.Load(mImageUrl.GetUrl()))
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:214:    if(!Dali::FileLoader::DownloadFileSynchronously(mImageUrl.GetUrl(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:224:    DALI_LOG_ERROR("VectorAnimationTask::Load: Load failed [%s]\n", mImageUrl.GetUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:242:      oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:265:                "VectorAnimationTask::Load: file = %s [%d frames, %f fps] [%p]\n", mImageUrl.GetUrl().c_str(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:276:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:292:  mImageUrl           = url;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:506:                  mStartFrame, mEndFrame, mImageUrl.GetUrl().c_str(), this);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:651:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:794:    oss << "u:" << mImageUrl.GetEllipsedUrl() << "]";
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.h:404:  VisualUrl                        mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.h:243:  VisualUrl                          mImageUrl;
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:152:  mImageUrl(imageUrl),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:195:    if(mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:198:      textureManager.RemoveEncodedImageBuffer(mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:263:  if(mImageUrl.IsValid())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:265:    map.Insert(Ui::ImageVisualPropertyIndex::URL, ToPropertyValue(mImageUrl.GetUrl()));
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:578:  if(mImageUrl.IsBufferResource())
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:584:    textureManager.UseExternalResource(mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:586:    encodedImageBuffer = textureManager.GetEncodedImageBuffer(mImageUrl);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:590:  mVectorAnimationTask->RequestLoad(mImageUrl, encodedImageBuffer, IsSynchronousLoadingRequired());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:649:      DALI_LOG_DEBUG_INFO("[%p] Reuse cached texture (url:%s)\n", this, mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:763:      DALI_LOG_DEBUG_INFO("[%p] Play request (url:%s)\n", this, mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:774:      DALI_LOG_DEBUG_INFO("[%p] Pause request (url:%s)\n", this, mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:785:      DALI_LOG_DEBUG_INFO("[%p] Stop request (url:%s)\n", this, mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:797:                            mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:805:        DALI_LOG_DEBUG_INFO("[%p] Flush request (url:%s)\n", this, mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:835:                      mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:869:              Dali::Integration::TextureUploadWithContent(texture, GetDummyRGBAPixelData(), ToDaliString(mImageUrl.GetUrl()), Dali::Integration::TextureContextTypeHint::NATIVE_LOTTIE_IMAGE, true);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:910:                      mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:953:                          mImageUrl.GetEllipsedUrl().c_str());
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:209:  void SetFlagImageUrl(const Dali::String& url)
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:367:    const Dali::String flagImageUrl = manager.GetLocalizedString("IDS_FLAG_IMAGE_URL", TEXT_DOMAIN_DEFAULT);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:368:    const Dali::String path = RESOURCES_DIR + flagImageUrl;
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:369:    card.SetFlagImageUrl(path);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:401:    const Dali::String flagImageUrl = manager.GetLocalizedString("IDS_ALT_FLAG_IMAGE_URL", TEXT_DOMAIN_ALT);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:402:    const Dali::String path = RESOURCES_DIR + flagImageUrl;
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:403:    card.SetFlagImageUrl(path);
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_UI_ASYNC_IMAGE_LOADER_H
+#define DALI_UI_ASYNC_IMAGE_LOADER_H
+
+/*
+ * Copyright (c) 2020 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/adaptor-framework/image-options.h>
+#include <dali/public-api/object/base-handle.h>
+#include <dali/public-api/rendering/texture.h>
+#include <dali/public-api/signals/dali-signal.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+class PixelData;
+
+namespace Ui
+{
+namespace Internal DALI_INTERNAL
+{
+class AsyncImageLoader;
+}
+
+/**
+ * @addtogroup dali_ui_image_loader
+ * @{
+ */
+
+/**
+ * @brief The AsyncImageLoader is used to load pixel data from a URL asynchronously.
+ *
+ * The images are loaded in a worker thread to avoid blocking the main event thread.
+ *
+ * To keep track of the loading images, each load call is assigned an ID (which is returned by the Load() call).
+ * To know when the Load has completed, connect to the ImageLoadedSignal.
+ * This signal should be connected before Load is called (in case the signal is emitted immediately).
+ *
+ * Load errors can be detected by checking the PixelData object is valid from within the signal handler.
+
+ * Note: The PixelData object will automatically be destroyed when it leaves its scope.
+ *
+ * Example:
+ *
+ * @code
+ * class MyClass : public ConnectionTracker
+ * {
+ *   public:
+ *
+ *   MyCallback( uint32_t loadedTaskId, PixelData pixelData )
+ *   {
+ *     // First check if the image loaded correctly.
+ *     if( pixelData )
+ *     {
+ *       if( loadedTaskId == mId1 )
+ *       {
+ *         // use the loaded pixel data from the first image
+ *       }
+ *       else if( loadedTaskId == mId2 )
+ *       {
+ *         // use the loaded pixel data from the second image
+ *       }
+ *     }
+ *   }
+ *
+ *   uint32_t mId1;
+ *   uint32_t mId2;
+ * };
+ *
+ * MyClass myObject;
+ * AsyncImageLoader imageLoader = AsyncImageLoader::New();
+ *
+ * // Connect the signal here.
+ * imageLoader.ImageLoadedSignal().Connect( &myObject, &MyClass::MyCallback );
+ *
+ * // Invoke the load calls (must do this after connecting the signal to guarantee callbacks occur).
+ * myObject.mId1 = imageLoader.Load( "first_image_url.jpg" );
+ * myObject.mId2 = imageLoader.Load( "second_image_url.jpg" );
+ *
+ * @endcode
+ */
+class DALI_UI_API AsyncImageLoader : public BaseHandle
+{
+public:
+  typedef Signal<void(uint32_t, PixelData)> ImageLoadedSignalType; ///< Image loaded signal type
+
+public:
+  /**
+   * @brief Constructor which creates an empty AsyncImageLoader handle.
+   *
+   * Use AsyncImageLoader::New() to create an initialised object.
+   */
+  AsyncImageLoader();
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   */
+  ~AsyncImageLoader();
+
+  /**
+   * @brief This copy constructor is required for (smart) pointer semantics.
+   *
+   * @param[in] handle A reference to the copied handle
+   */
+  AsyncImageLoader(const AsyncImageLoader& handle);
+
+  /**
+   * @brief Move constructor
+   *
+   * @param[in] rhs A reference to the moved handle
+   */
+  AsyncImageLoader(AsyncImageLoader&& rhs) noexcept;
+
+  /**
+   * @brief This assignment operator is required for (smart) pointer semantics.
+   *
+   * @param[in] handle  A reference to the copied handle
+   * @return A reference to this
+   */
+  AsyncImageLoader& operator=(const AsyncImageLoader& handle);
+
+  /**
+   * @brief Move assignment
+   *
+   * @param[in] rhs A reference to the moved handle
+   */
+  AsyncImageLoader& operator=(AsyncImageLoader&& rhs) noexcept;
+
+  /**
+   * @brief Creates a new loader to load the image asynchronously in a worker thread.
+   *
+   * @return The image loader
+   */
+  static AsyncImageLoader New();
+
+  /**
+   * @brief Downcasts a handle to AsyncImageLoader handle.
+   *
+   * If the handle points to an AsyncImageLoader object, the downcast produces a valid handle.
+   * If not, the returned handle is left uninitialized.
+   *
+   * @param[in] handle A handle to an object
+   * @return A handle to a AsyncImageLoader object or an uninitialized handle
+   */
+  static AsyncImageLoader DownCast(BaseHandle handle);
+
+  /**
+   * @brief Starts an image loading task.
+   * Note: When using this method, the following defaults will be used:
+   * samplingMode = SamplingMode::BOX_THEN_LINEAR
+   * orientationCorrection = true
+   *
+   * @REMARK_INTERNET
+   * @REMARK_STORAGE
+   * @param[in] url The URL of the image file to load
+   * @return The loading task id
+   */
+  uint32_t Load(const Dali::String& url);
+
+  /**
+   * @brief Starts an image loading task.
+   * Note: When using this method, the following defaults will be used:
+   * samplingMode = SamplingMode::BOX_THEN_LINEAR
+   * orientationCorrection = true
+   *
+   * @REMARK_INTERNET
+   * @REMARK_STORAGE
+   * @param[in] url The URL of the image file to load
+   * @param[in] dimensions The width and height to fit the loaded image to
+   * @return The loading task id
+   */
+  uint32_t Load(const Dali::String& url, ImageDimensions dimensions);
+
+  /**
+   * @brief Starts an image loading task.
+   * @REMARK_INTERNET
+   * @REMARK_STORAGE
+   * @param[in] url The URL of the image file to load
+   * @param[in] dimensions The width and height to fit the loaded image to
+   * @param[in] samplingMode The filtering method used when sampling pixels from the input image while fitting it to desired size
+   * @param[in] orientationCorrection Reorient the image to respect any orientation metadata in its header
+   * @return The loading task id
+   */
+  uint32_t Load(const Dali::String& url, ImageDimensions dimensions,
+                SamplingMode::Type samplingMode, bool orientationCorrection);
+
+  /**
+   * @brief Cancels an image loading task if it is still queueing in the work thread.
+   *
+   * @param[in] loadingTaskId The task id returned when invoking the load call.
+   * @return If true, the loading task is removed from the queue, otherwise the loading is already implemented and unable to cancel anymore
+   */
+  bool Cancel(uint32_t loadingTaskId);
+
+  /**
+   * @brief Cancels all the loading tasks in the queue.
+   */
+  void CancelAll();
+
+  /**
+   * @brief Signal emitted for connected callback functions to get access to the loaded pixel data.
+   *
+   * A callback of the following type may be connected:
+
+exec
+/bin/bash -lc "sed -n '1,180p' repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_UI_IMAGE_URL_H
+#define DALI_UI_IMAGE_URL_H
+
+/*
+ * Copyright (c) 2025 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/adaptor-framework/encoded-image-buffer.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/rendering/texture.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Internal DALI_INTERNAL
+{
+class ImageUrl;
+}
+/**
+ * @brief ImageUrl can be used to wrap an external buffer.
+ *
+ * An instance of ImageUrl can be created from ImageUrlUtils::GenerateUrl().
+ * Application can get url from ImageUrl.
+ * When application does not use this anymore, the destructor of the ImageUrl is called.
+ * At this time, the buffer is deleted from the texture manager.
+ * @note Visual also have reference of the buffer. In this case, buffer will be deleted after visual is deleted.
+ */
+class DALI_UI_API ImageUrl : public BaseHandle
+{
+public:
+  /**
+   * Default Constructor.
+   * Resulting URL is not valid
+   */
+  ImageUrl();
+
+  /**
+   * Destructor
+   */
+  ~ImageUrl();
+
+  /**
+   * @brief Create an initialized ImageUrl.
+   *
+   * @param[in] texture The texture url is got from external buffer.
+   * @param[in] preMultiplied Whether this external texture preMultiplied or not. Default as false.
+   * @return A handle to a newly allocated Dali resource.
+   */
+  static ImageUrl New(Texture& texture, bool preMultiplied = false);
+
+  /**
+   * @brief Create an initialized ImageUrl.
+   *
+   * @param[in] encodedImageBuffer The encoded image buffer url is got from external buffer.
+   * @return A handle to a newly allocated Dali resource.
+   */
+  static ImageUrl New(const EncodedImageBuffer& encodedImageBuffer);
+
+  /**
+   * @brief Downcast an Object handle to ImageUrl handle.
+   *
+   * If handle points to a ImageUrl object the downcast produces valid
+   * handle. If not the returned handle is left uninitialized.
+   *
+   * @param[in] handle to An object.
+   * @return handle to a ImageUrl object or an uninitialized handle.
+   */
+  static ImageUrl DownCast(BaseHandle handle);
+
+  /**
+   * Copy constructor
+   * @param[in] url The url to copy
+   */
+  ImageUrl(const ImageUrl& url);
+
+  /**
+   * Assignment operator
+   * @param[in] url The url to copy
+   */
+  ImageUrl& operator=(const ImageUrl& url);
+
+  /**
+   * @brief Move constructor.
+   * @param[in] rhs A reference to the moved handle
+   */
+  ImageUrl(ImageUrl&& rhs) noexcept;
+
+  /**
+   * @brief Move assignment operator.
+   * @param[in] rhs A reference to the moved handle
+   * @return A reference to this handle
+   */
+  ImageUrl& operator=(ImageUrl&& rhs) noexcept;
+
+  /**
+   * Get the url
+   * @return Returns url's string
+   */
+  const Dali::String& GetUrl() const;
+
+public: // Not intended for application developers
+  /// @cond internal
+  /**
+   * @brief This constructor is used by New() methods.
+   *
+   * @param[in] internal A pointer to a newly allocated Dali resource.
+   */
+  explicit DALI_INTERNAL ImageUrl(Ui::Internal::ImageUrl* internal);
+  /// @endcond
+};
+
+} // namespace Ui
+
+} // namespace Dali
+
+#endif /* DALI_UI_IMAGE_URL_H */
+
+exec
+/bin/bash -lc "rg -n \"ImageLoadedSignal|AsyncImageLoader::Load\\(|Cancel\\(|CancelAll|Load\\(\" repos/dali-ui/automated-tests repos/dali-ui/samples repos/dali-ui/dali-ui-foundation -g '*.cpp' -g '*.h'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:74:DALI_UI_API uint32_t Load(AsyncImageLoader asyncImageLoader, const std::string& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:97: * @note Connecting to this signal prevents the emission of the ImageLoadedSignal.
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:32:uint32_t Load(AsyncImageLoader asyncImageLoader, const std::string& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.cpp:37:    .Load(Ui::Internal::VisualUrl(url), dimensions, samplingMode, orientationCorrection,
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.h:158:  void SetPreMultiplyOnLoad(bool preMultiply);
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.h:165:  bool GetPreMultiplyOnLoad() const;
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.cpp:122:void VisualFactory::SetPreMultiplyOnLoad(bool preMultiply)
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.cpp:124:  GetImplementation(*this).SetPreMultiplyOnLoad(preMultiply);
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.cpp:127:bool VisualFactory::GetPreMultiplyOnLoad() const
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-factory.cpp:129:  return GetImplementation(*this).GetPreMultiplyOnLoad();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.h:45: * PixelData pixelData = Ui::SyncImageLoader::Load( "image_url.jpg" );
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.h:67:DALI_UI_API PixelData Load(const Dali::String& url);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.h:81:DALI_UI_API PixelData Load(const Dali::String& url, ImageDimensions dimensions);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.h:93:DALI_UI_API PixelData Load(const Dali::String& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:50: * To keep track of the loading images, each load call is assigned an ID (which is returned by the Load() call).
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:51: * To know when the Load has completed, connect to the ImageLoadedSignal.
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:89: * imageLoader.ImageLoadedSignal().Connect( &myObject, &MyClass::MyCallback );
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:92: * myObject.mId1 = imageLoader.Load( "first_image_url.jpg" );
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:93: * myObject.mId2 = imageLoader.Load( "second_image_url.jpg" );
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:100:  typedef Signal<void(uint32_t, PixelData)> ImageLoadedSignalType; ///< Image loaded signal type
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:175:  uint32_t Load(const Dali::String& url);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:189:  uint32_t Load(const Dali::String& url, ImageDimensions dimensions);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:201:  uint32_t Load(const Dali::String& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:210:  bool Cancel(uint32_t loadingTaskId);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:215:  void CancelAll();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:226:  ImageLoadedSignalType& ImageLoadedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:65:uint32_t AsyncImageLoader::Load(const Dali::String& url)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:67:  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), ImageDimensions(),
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:72:uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:74:  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), dimensions,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:79:uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:82:  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), dimensions, samplingMode,
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:86:bool AsyncImageLoader::Cancel(uint32_t loadingTaskId)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:88:  return GetImplementation(*this).Cancel(loadingTaskId);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:91:void AsyncImageLoader::CancelAll()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:93:  GetImplementation(*this).CancelAll();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:96:AsyncImageLoader::ImageLoadedSignalType& AsyncImageLoader::ImageLoadedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp:98:  return GetImplementation(*this).ImageLoadedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.cpp:28:PixelData Load(const Dali::String& url)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.cpp:30:  return Load(url, ImageDimensions(), SamplingMode::BOX_THEN_LINEAR, true);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.cpp:33:PixelData Load(const Dali::String& url, ImageDimensions dimensions)
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.cpp:35:  return Load(url, dimensions, SamplingMode::BOX_THEN_LINEAR, true);
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/sync-image-loader.cpp:38:PixelData Load(const Dali::String& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:48:  void Cancel(InteractiveTraitImpl& trait);
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:132:void PendingPressManager::Cancel(Internal::InteractiveTraitImpl& trait)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:66:  preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:89:  preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:113:  preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:135:  preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:157:  preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:196:    Load();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.cpp:228:void LoadingTask::Load()
+repos/dali-ui/dali-ui-foundation/internal/visuals/image/image-visual.cpp:211:  EnablePreMultipliedAlpha(mFactoryCache.GetPreMultiplyOnLoad());
+repos/dali-ui/dali-ui-foundation/internal/image-loader/loading-task.h:161:  void Load();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/fast-track-loading-task.h:91:  void Load();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:39:  CancelAll();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:69:uint32_t AsyncImageLoader::Load(const VisualUrl& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:106:Ui::AsyncImageLoader::ImageLoadedSignalType& AsyncImageLoader::ImageLoadedSignal()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:116:bool AsyncImageLoader::Cancel(uint32_t loadingTaskId)
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.cpp:132:void AsyncImageLoader::CancelAll()
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:98:  uint32_t Load(const VisualUrl& url, ImageDimensions dimensions,
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:131:   * @copydoc Ui::AsyncImageLoader::ImageLoadedSignal
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:133:  Ui::AsyncImageLoader::ImageLoadedSignalType& ImageLoadedSignal();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:143:  bool Cancel(uint32_t loadingTaskId);
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:146:   * @copydoc Ui::AsyncImageLoader::CancelAll
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:148:  void CancelAll();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/async-image-loader-impl.h:162:  Ui::AsyncImageLoader::ImageLoadedSignalType  mLoadedSignal;
+repos/dali-ui/dali-ui-foundation/internal/image-loader/fast-track-loading-task.cpp:101:  mPreMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/image-loader/fast-track-loading-task.cpp:183:  Load();
+repos/dali-ui/dali-ui-foundation/internal/image-loader/fast-track-loading-task.cpp:187:void FastTrackLoadingTask::Load()
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:110:  SvgLoadId Load(const VisualUrl& url, SvgLoaderObserver* svgObserver, bool synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.h:193:  void RemoveLoad(SvgLoadId loadId);
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-async-loading-helper.cpp:58:void TextureAsyncLoadingHelper::Load(const TextureManager::TextureId textureId, const VisualUrl& url,
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:171:    Internal::PendingPressManager::Get().Cancel(*this);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:186:  Internal::PendingPressManager::Get().Cancel(*this);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:281:  Internal::PendingPressManager::Get().Cancel(*this);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:287:  Internal::PendingPressManager::Get().Cancel(*this);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:339:      Internal::PendingPressManager::Get().Cancel(*this);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:177:    mSvgLoadId = mSvgLoader.Load(mImageUrl, this, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-visual.cpp:211:    mSvgLoadId = mSvgLoader.Load(mImageUrl, this, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.h:87:   * @copydoc Ui::Integration::VisualFactory::SetPreMultiplyOnLoad()
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.h:89:  void SetPreMultiplyOnLoad(bool preMultiply);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.h:92:   * @copydoc Ui::Integration::VisualFactory::GetPreMultiplyOnLoad()
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.h:94:  bool GetPreMultiplyOnLoad() const;
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:148:    maskInfo->mAlphaMaskId = RequestMaskLoad(
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:353:    maskInfo->mAlphaMaskId = RequestMaskLoad(
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:366:    RequestLoad(url, alphaMaskId, textureId, contentScaleFactor, desiredSize, samplingMode, cropToMask,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:391:TextureManager::TextureId TextureManager::RequestLoad(const VisualUrl& url, const ImageDimensions& desiredSize,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:403:TextureManager::TextureId TextureManager::RequestLoad(
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:416:TextureManager::TextureId TextureManager::RequestMaskLoad(const VisualUrl&                  maskUrl,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:479:      "TextureManager::RequestLoad( url=%s size=%hux%hu observer=%p ) Using cached texture id@%d, textureId=%d, "
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:498:                  "TextureManager::RequestLoad( url=%s size=%hux%hu observer=%p ) New texture, cacheIndex:%d, "
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:534:                  "TextureManager::RequestLoad( url=%s size=%hux%hu observer=%p ) ForcedReload cacheIndex:%d, "
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:914:      mAsyncLoader->Load(textureInfo.textureId, textureInfo.url, textureInfo.desiredSize,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:1006:      PostLoad(textureInfo, pixelBuffers);
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.cpp:1015:void TextureManager::PostLoad(TextureManager::TextureInfo& textureInfo, std::vector<Devel::PixelBuffer>& pixelBuffers)
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:159:SvgLoader::SvgLoadId SvgLoader::Load(const VisualUrl& url, SvgLoaderObserver* svgObserver,
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:182:                  "SvgLoader::Load( url=%s observer=%p ) New cached index:%d loadId@%d\n", url.GetUrl().c_str(),
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:191:                  "SvgLoader::Load( url=%s observer=%p ) Using cached index:%d loadId@%d\n",
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:468:    RemoveLoad(iter);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:538:void SvgLoader::RemoveLoad(SvgLoader::SvgLoadId loadId)
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:549:                  "SvgLoader::RemoveLoad( url=%s ) cached index:%d loadId@%d, state:%s, refCount=%d\n",
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:609:      RemoveLoad(rasterizeInfo.mLoadId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader.cpp:1165:      RemoveLoad(loadId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-task.cpp:155:    if(!mVectorRenderer.Load(buffer))
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.h:301:  TextureId RequestLoad(const VisualUrl& url, const ImageDimensions& desiredSize,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.h:339:  TextureId RequestLoad(const VisualUrl& url, const TextureManager::TextureId maskTextureId,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.h:356:  TextureId RequestMaskLoad(const VisualUrl& maskUrl, const TextureManager::StorageType storageType,
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-impl.h:517:  void PostLoad(TextureManager::TextureInfo& textureInfo, std::vector<Devel::PixelBuffer>& pixelBuffers);
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-manager-type.h:244:    preMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-async-loading-helper.h:77:  void Load(const TextureManager::TextureId textureId, const VisualUrl& url, const Dali::ImageDimensions& desiredSize,
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:440:    Text::AsyncTextManager::Get().RequestCancel(mTextLoadingTaskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1511:        Text::AsyncTextManager::Get().RequestCancel(mNaturalSizeTaskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1516:      mNaturalSizeTaskId                 = Text::AsyncTextManager::Get().RequestLoad(parameters, textLoadObserver);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1523:        Text::AsyncTextManager::Get().RequestCancel(mHeightForWidthTaskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1528:      mHeightForWidthTaskId              = Text::AsyncTextManager::Get().RequestLoad(parameters, textLoadObserver);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1554:      Text::AsyncTextManager::Get().RequestCancel(mTextLoadingTaskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1606:    Text::AsyncTextManager::Get().RequestCancel(mTextLoadingTaskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/text/text-visual.cpp:1618:  mTextLoadingTaskId                 = Text::AsyncTextManager::Get().RequestLoad(parameters, textLoadObserver);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:180:bool VectorAnimationTask::Load(bool synchronousLoading)
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:196:    if(!mVectorRenderer.Load(mEncodedImageBuffer.GetRawBuffer()))
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:206:    if(!mVectorRenderer.Load(mImageUrl.GetUrl()))
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:216:       !mVectorRenderer.Load(remoteData))                          // or download data is not valid vector animation file.
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:289:void VectorAnimationTask::RequestLoad(const VisualUrl& url, EncodedImageBuffer encodedImageBuffer,
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:303:    Load(true);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.cpp:634:    return Load(false);
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.cpp:48:uint32_t AsyncTextManager::RequestLoad(AsyncTextParameters& parameters, TextLoadObserver* observer)
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.cpp:50:  return GetImplementation(*this).RequestLoad(parameters, observer);
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.cpp:53:void AsyncTextManager::RequestCancel(uint32_t taskId)
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.cpp:55:  GetImplementation(*this).RequestCancel(taskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/image-cache.cpp:38:  mRequestingLoad(false),
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-image/image-cache.cpp:39:  mPreMultiplyOnLoad(preMultiplyOnLoad)
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.h:83:  uint32_t RequestLoad(AsyncTextParameters& parameters, TextLoadObserver* observer);
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager.h:93:  void RequestCancel(uint32_t taskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.h:170:  void RequestLoad(const VisualUrl& url, EncodedImageBuffer encodedImageBuffer, bool synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.h:311:  bool Load(bool synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:99:  mPreMultiplyOnLoad(true),
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:405:void VisualFactory::SetPreMultiplyOnLoad(bool preMultiply)
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:409:    GetFactoryCache().SetPreMultiplyOnLoad(preMultiply);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-impl.cpp:414:bool VisualFactory::GetPreMultiplyOnLoad() const
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/text-loading-task.h:95:  void Load();
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:308:   * @copydoc Ui::Integration::VisualFactory::SetPreMultiplyOnLoad()
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:310:  void SetPreMultiplyOnLoad(bool preMultiply);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:313:   * @copydoc Ui::Integration::VisualFactory::GetPreMultiplyOnLoad()
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.h:315:  bool GetPreMultiplyOnLoad() const;
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/text-loading-task.cpp:90:    Load();
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/text-loading-task.cpp:101:void TextLoadingTask::Load()
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.cpp:244:uint32_t AsyncTextManager::RequestLoad(AsyncTextParameters& parameters, TextLoadObserver* observer)
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.cpp:305:void AsyncTextManager::RequestCancel(uint32_t taskId)
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-data.h:223:  void SetPreMultiplyOnLoad(bool preMultiplyOnLoad);
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.h:77:   * @copydoc Dali::AsyncTextManager::RequestLoad()
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.h:79:  uint32_t RequestLoad(AsyncTextParameters& parameters, TextLoadObserver* observer);
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.h:82:   * @copydoc Dali::AsyncTextManager::RequestCancel()
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/async-text-manager-impl.h:84:  void RequestCancel(uint32_t taskId);
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:152:  mPreMultiplyOnLoad(preMultiplyOnLoad),
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:388:void VisualFactoryCache::SetPreMultiplyOnLoad(bool preMultiply)
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:393:bool VisualFactoryCache::GetPreMultiplyOnLoad() const
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-factory-cache.cpp:544:          mBrokenImageInfoContainer[index].npatchId = mNPatchLoader.Load(
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-loader.h:74:  NPatchData::NPatchDataId Load(TextureManager& textureManager, TextureUploadObserver* textureObserver,
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/animated-vector-image-visual.cpp:590:  mVectorAnimationTask->RequestLoad(mImageUrl, encodedImageBuffer, IsSynchronousLoadingRequired());
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-data.cpp:48:  mPreMultiplyOnLoad(false),
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-data.cpp:192:void NPatchData::SetPreMultiplyOnLoad(bool preMultiplyOnLoad)
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:85:    mId                    = mLoader.Load(textureManager, this, mImageUrl, mBorder, preMultiplyOnLoad, synchronousLoading);
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-visual.cpp:389:  EnablePreMultipliedAlpha(mFactoryCache.GetPreMultiplyOnLoad());
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-loader.cpp:68:NPatchData::NPatchDataId NPatchLoader::Load(TextureManager& textureManager, TextureUploadObserver* textureObserver,
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-loader.cpp:263:    info.mData->SetPreMultiplyOnLoad(preMultiplyOnLoad);
+repos/dali-ui/dali-ui-foundation/internal/visuals/npatch/npatch-loader.cpp:292:    info.mData->SetPreMultiplyOnLoad(infoPtr->mData->IsPreMultiplied());
+
+exec
+/bin/bash -lc "sed -n '55,115p' repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+{
+  return AsyncImageLoader(dynamic_cast<Dali::Ui::Internal::AsyncImageLoader*>(handle.GetObjectPtr()));
+}
+
+AsyncImageLoader AsyncImageLoader::New()
+{
+  IntrusivePtr<Internal::AsyncImageLoader> internal = Internal::AsyncImageLoader::New();
+  return AsyncImageLoader(internal.Get());
+}
+
+uint32_t AsyncImageLoader::Load(const Dali::String& url)
+{
+  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), ImageDimensions(),
+                                       SamplingMode::BOX_THEN_LINEAR, true,
+                                       Dali::Ui::Integration::PreMultiplyOnLoad::OFF, false);
+}
+
+uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions)
+{
+  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), dimensions,
+                                       SamplingMode::BOX_THEN_LINEAR, true,
+                                       Dali::Ui::Integration::PreMultiplyOnLoad::OFF, false);
+}
+
+uint32_t AsyncImageLoader::Load(const Dali::String& url, ImageDimensions dimensions,
+                                SamplingMode::Type samplingMode, bool orientationCorrection)
+{
+  return GetImplementation(*this).Load(Ui::Internal::VisualUrl(ToStdString(url)), dimensions, samplingMode,
+                                       orientationCorrection, Dali::Ui::Integration::PreMultiplyOnLoad::OFF, false);
+}
+
+bool AsyncImageLoader::Cancel(uint32_t loadingTaskId)
+{
+  return GetImplementation(*this).Cancel(loadingTaskId);
+}
+
+void AsyncImageLoader::CancelAll()
+{
+  GetImplementation(*this).CancelAll();
+}
+
+AsyncImageLoader::ImageLoadedSignalType& AsyncImageLoader::ImageLoadedSignal()
+{
+  return GetImplementation(*this).ImageLoadedSignal();
+}
+} // namespace Ui
+
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '220,260p' repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * A callback of the following type may be connected:
+   * @code
+   *   void YourCallbackName( uint32_t id, PixelData pixelData );
+   * @endcode
+   * @return A reference to a signal object to Connect() with
+   */
+  ImageLoadedSignalType& ImageLoadedSignal();
+
+public: // Not intended for developer use
+  /// @cond internal
+  /**
+   * @brief Allows the creation of a AsyncImageLoader handle from an internal pointer.
+   *
+   * @note Not intended for application developers
+   * @param[in] impl A pointer to the object
+   */
+  explicit DALI_INTERNAL AsyncImageLoader(Internal::AsyncImageLoader* impl);
+  /// @endcond
+};
+
+/**
+ * @}
+ */
+} // namespace Ui
+
+} // namespace Dali
+
+#endif // DALI_UI_ASYNC_IMAGE_LOADER_H
+
+exec
+/bin/bash -lc "sed -n '35,70p' repos/dali-ui/dali-ui-foundation/public-api/image-loader/image-url.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+ImageUrl ImageUrl::New(Texture& texture, bool preMultiplied)
+{
+  Ui::Internal::ImageUrlPtr internal = Ui::Internal::ImageUrl::New(texture, preMultiplied);
+  return ImageUrl(internal.Get());
+}
+
+ImageUrl ImageUrl::New(const EncodedImageBuffer& encodedImageBuffer)
+{
+  Ui::Internal::ImageUrlPtr internal = Ui::Internal::ImageUrl::New(encodedImageBuffer);
+  return ImageUrl(internal.Get());
+}
+
+ImageUrl ImageUrl::DownCast(BaseHandle handle)
+{
+  return ImageUrl(dynamic_cast<Ui::Internal::ImageUrl*>(handle.GetObjectPtr()));
+}
+
+ImageUrl::ImageUrl(const ImageUrl& rhs) = default;
+
+ImageUrl& ImageUrl::operator=(const ImageUrl& url) = default;
+
+ImageUrl::ImageUrl(ImageUrl&& rhs) noexcept = default;
+
+ImageUrl& ImageUrl::operator=(ImageUrl&& rhs) noexcept = default;
+
+const Dali::String& ImageUrl::GetUrl() const
+{
+  return GetImpl(*this).GetUrl();
+}
+
+ImageUrl::ImageUrl(Ui::Internal::ImageUrl* internal)
+: BaseHandle(internal)
+{
+}
+
+} // namespace Ui
+
+exec
+/bin/bash -lc "rg -n \"class View|View::New|Dali::Ui::View\" repos/dali-ui/dali-ui-foundation/public-api repos/dali-ui/samples -g '*.h' -g '*.cpp' | head -120" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-example.cpp:27:using Dali::Ui::View;
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-example.cpp:111:      View circle = View::New();
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-group-name-example.cpp:27:using Dali::Ui::View;
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-group-name-example.cpp:114:        View circle = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-example.cpp:93:    View child1 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-example.cpp:98:    View child2 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-example.cpp:103:    View child3 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp:101:    View child1 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp:106:    View child2 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp:111:    View child3 = View::New();
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp:122:    InteractiveView toggleBtn = InteractiveView::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:129:    View panel = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:182:    mExtTopBtn = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:200:    mExtBotBtn = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:228:    View topArea = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:241:    View gap = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:262:      View item = View::New();
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp:281:    mScrollView = ScrollView::New();
+repos/dali-ui/samples/text/text-render-scale-example.cpp:166:    mScaleIndicator = View::New();
+repos/dali-ui/samples/text/text-render-scale-example.cpp:275:    View colorBlock = View::New();
+repos/dali-ui/samples/scrollview/scrollview-layout-test.cpp:46:    View content = View::New();
+repos/dali-ui/samples/scrollview/scrollview-layout-test.cpp:52:    ScrollView scrollView = ScrollView::New()
+repos/dali-ui/samples/scrollview/scrollview-layout-test.cpp:64:    View matchParentContent = View::New();
+repos/dali-ui/samples/scrollview/scrollview-layout-test.cpp:69:    ScrollView scrollView2 = ScrollView::New()
+repos/dali-ui/dali-ui-foundation/public-api/traits/trait-object.h:30:class View;
+repos/dali-ui/dali-ui-foundation/public-api/traits/trait-object.h:31:class ViewImpl;
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp:89:    mStatusBar = View::New();
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp:129:    mScrollView = ScrollView::New();
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp:158:    View item = View::New();
+repos/dali-ui/samples/text/text-example.cpp:262:    View separator = View::New();
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:37:class View;
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:134:    View panel = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:160:      mObserverChips[i] = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:227:    View panel = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:291:    View panel = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:312:    mScrollOnFocusChip = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:327:    mFocusLastChip = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:360:      mModeChips[i] = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:406:    mKeyScrollChip = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:595:        View gap = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:605:      View item = View::New();
+repos/dali-ui/samples/scrollview/scrollview-example.cpp:645:    mScrollView = ScrollView::New();
+repos/dali-ui/dali-ui-foundation/public-api/traits/selectable-trait.h:36:class View;
+repos/dali-ui/samples/scrollview/scrollbar-example.cpp:55:      View view = View::New();
+repos/dali-ui/samples/scrollview/scrollbar-example.cpp:63:    ScrollView scrollView = ScrollView::New();
+repos/dali-ui/samples/text/text-gradient-perf-example.cpp:643:    View gradientView = View::New();
+repos/dali-ui/samples/scrollview/scrollview-nofocus-keyscroll.cpp:100:    View panel = View::New();
+repos/dali-ui/samples/scrollview/scrollview-nofocus-keyscroll.cpp:115:    mKeyScrollChip = View::New();
+repos/dali-ui/samples/scrollview/scrollview-nofocus-keyscroll.cpp:173:      View item = View::New();
+repos/dali-ui/samples/scrollview/scrollview-nofocus-keyscroll.cpp:190:    mScrollView = ScrollView::New();
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp:98:    View topSpacer = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp:110:    View midSpacer = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp:154:    mScrollView = ScrollView::New();
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp:192:    ImageView icon = ImageView::New(Dali::String(RESOURCES_DIR) + name + ".svg");
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp:474:    mDragProxy = View::New();
+repos/dali-ui/samples/hello-world/hello-world-example.cpp:20:using Dali::Ui::View;
+repos/dali-ui/samples/hello-world/hello-world-example.cpp:48:    InteractiveView redChild = InteractiveView::New();
+repos/dali-ui/samples/hello-world/hello-world-example.cpp:57:    mSecondChild = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-reorder-example.cpp:135:    mScrollView = ScrollView::New();
+repos/dali-ui/samples/layout-transition/layout-transition-reorder-example.cpp:174:    View child = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-reorder-example.cpp:461:    mDragProxy = View::New();
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:38:class View;
+repos/dali-ui/samples/page-scroller/page-scroll-view-example.cpp:102:    View panel = View::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-example.cpp:165:      View page = View::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-example.cpp:194:    mPageScrollView = PageScrollView::New();
+repos/dali-ui/samples/layout-transition/layout-transition-spec-example.cpp:153:    View child = View::New();
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-scale-manager.h:32:class View;
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:342:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:389:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:444:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:589:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:650:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:678:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:763:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:852:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:931:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:971:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1050:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1114:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1161:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1212:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1260:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1302:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1379:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1448:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1527:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1612:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1672:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1741:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1886:    mChart = ChartView::New(ChartView::Type::PIE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1912:    mChart = ChartView::New(ChartView::Type::PIE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1947:    mChart = ChartView::New(ChartView::Type::GAUGE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp:116:    View panel = View::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp:172:    mPageScrollView = PageScrollView::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp:192:    View btn = View::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp:210:    View panel = View::New();
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp:260:    View page = View::New();
+repos/dali-ui/samples/dialog/dialog-example.cpp:41:using Dali::Ui::View;
+repos/dali-ui/samples/dialog/dialog-example.cpp:152:    InteractiveView button = InteractiveView::New();
+repos/dali-ui/samples/layout-transition/layout-transition-subtree-example.cpp:79:    mSpacer = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-subtree-example.cpp:95:      View item = View::New();
+repos/dali-ui/samples/layout-transition/layout-transition-subtree-example.cpp:207:      View item = View::New();
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:152:    ImageView flagImage = ImageView::New();
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:322:    View separator = View::New();
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:316:    auto c = ChartView::New(ChartView::Type::AREA, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:468:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:496:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:524:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:552:    auto c = ChartView::New(ChartView::Type::PIE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:570:    auto c = ChartView::New(ChartView::Type::GAUGE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:588:    auto c = ChartView::New(ChartView::Type::LINE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:713:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:875:    auto c = ChartView::New(ChartView::Type::PIE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:891:    auto c = ChartView::New(ChartView::Type::LINE, Vector2(w, h));
+repos/dali-ui/samples/layout-transition/layout-transition-animator-example.cpp:180:    View child = View::New();
+repos/dali-ui/samples/text/text-localization-example.cpp:241:    View separator = View::New();
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:545:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:584:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:653:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:719:    ChartView chart = ChartView::New(ChartView::Type::PIE,
+
+exec
+/bin/bash -lc "rg -n \"struct ImageDimensions|class ImageDimensions|typedef.*ImageDimensions|ImageDimensions\\(\" repos/dali-core repos/dali-adaptor -g '*.h' | head -80" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-adaptor/automated-tests/src/dali-platform-abstraction/utc-image-loading-common.h:71:typedef std::pair<ImageDimensions, std::pair<SamplingMode::Type, bool> > ImageParameters;
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:44:  ImageDimensions    size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:63:  ImageDimensions                  size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:81:  ImageDimensions              size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:101:  ImageDimensions    size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:121:  ImageDimensions    size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loading.h:147:  ImageDimensions    size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/image-loader-input.h:38:  ScalingParameters(ImageDimensions dimensions = ImageDimensions(), SamplingMode::Type samplingMode = SamplingMode::DEFAULT)
+repos/dali-adaptor/dali/devel-api/adaptor-framework/animated-image-loading.h:35:typedef Dali::Uint16Pair ImageDimensions;
+repos/dali-adaptor/dali/devel-api/adaptor-framework/animated-image-loading.h:130:                                     ImageDimensions          size         = ImageDimensions(),
+repos/dali-adaptor/dali/devel-api/adaptor-framework/animated-image-loading.h:142:  bool LoadFramePlanes(uint32_t frameIndex, std::vector<Dali::Devel::PixelBuffer>& pixelBuffers, ImageDimensions size = ImageDimensions());
+repos/dali-adaptor/dali/internal/imaging/common/resource-types.h:47:  BitmapResourceType(ImageDimensions    size                  = ImageDimensions(0, 0),
+repos/dali-adaptor/dali/internal/imaging/common/webp-loading.h:34:typedef Dali::Uint16Pair ImageDimensions;
+repos/dali-adaptor/dali/internal/imaging/common/animated-image-loading-impl.h:35:typedef Dali::Uint16Pair ImageDimensions;
+repos/dali-adaptor/dali/internal/imaging/common/animated-image-loading-impl.h:135:  virtual Dali::Devel::PixelBuffer LoadFrame(uint32_t frameIndex, ImageDimensions size = ImageDimensions()) = 0;
+repos/dali-adaptor/dali/internal/imaging/common/image-operations.h:52:typedef Uint16Pair ImageDimensions;
+
+exec
+/bin/bash -lc "rg -n \"ImageLoadedSignal\\(\\).*Connect|void .*\\(uint32_t.*PixelData|PixelData pixelData\" repos/dali-ui/automated-tests repos/dali-ui/samples -g '*.cpp' -g '*.h'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/test-actor-utils.cpp:133:  PixelData pixelData  = PixelData::New(buffer, bufferSize, width, height, format, PixelData::FREE);
+
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-adaptor/dali/public-api/adaptor-framework/image-options.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_IMAGE_OPTIONS_H
+#define DALI_IMAGE_OPTIONS_H
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/math/int-pair.h>
+
+namespace Dali
+{
+/**
+ * @addtogroup dali_adaptor_framework
+ * @{
+ */
+
+/**
+ * @brief The integer dimensions of an image or a region of an image packed into
+ *        16 bits per component.
+ *
+ * This can only be used for images of up to 65535 x 65535 pixels.
+ * @SINCE_2_5.14
+ */
+using ImageDimensions = Dali::Uint16Pair;
+
+/**
+ * @brief Filtering options, used when resizing images to sample original pixels.
+ *
+ * A SamplingMode controls how pixels in an input image are sampled and
+ * combined to generate each pixel of a destination image during a scaling.
+ *
+ * NoFilter and Box modes do not guarantee that the output pixel array
+ * exactly matches the rectangle specified by the desired dimensions,
+ * but all other filter modes do if the desired dimensions are
+ * `<=` the raw dimensions of the input image file.
+ * @SINCE_2_5.14
+ */
+namespace SamplingMode
+{
+/**
+ * @brief Enumeration for SamplingMode type.
+ * @SINCE_2_5.14
+ */
+enum Type
+{
+  BOX,              ///< Iteratively box filter to generate an image of 1/2, 1/4,
+                    ///  1/8, etc width and height and approximately the desired
+                    ///  size. This is the default.
+                    ///  @SINCE_2_5.14
+  NEAREST,          ///< For each output pixel, read one input pixel.
+                    ///  @SINCE_2_5.14
+  LINEAR,           ///< For each output pixel, read a quad of four input pixels
+                    ///  and write a weighted average of them.
+                    ///  @SINCE_2_5.14
+  BOX_THEN_NEAREST, ///< Iteratively box filter to generate an image of 1/2, 1/4,
+                    ///  1/8 etc width and height and approximately the desired
+                    ///  size, then for each output pixel, read one pixel from the
+                    ///  last level of box filtering.
+                    ///  @SINCE_2_5.14
+  BOX_THEN_LINEAR,  ///< Iteratively box filter to almost the right size, then for
+                    ///  each output pixel, read four pixels from the last level of
+                    ///  box filtering and write their weighted average.
+                    ///  @SINCE_2_5.14
+  NO_FILTER,        ///< No filtering is performed. If the SCALE_TO_FILL scaling mode
+                    ///  is enabled, the borders of the image may be trimmed to
+                    ///  match the aspect ratio of the desired dimensions.
+                    ///  @SINCE_2_5.14
+  DONT_CARE,        ///< For caching algorithms where a client strongly prefers a
+                    ///  cache-hit to reuse a cached image.
+                    ///  @SINCE_2_5.14
+  LANCZOS,          ///< Use filter with Lanczos resample algorithm.
+                    ///  @SINCE_2_3.43
+  BOX_THEN_LANCZOS, ///< Iteratively box filter to generate an image of 1/2, 1/4,
+                    ///  1/8 etc width and height and approximately the desired
+                    ///  size, then apply Lanczos resample algorithm.
+                    ///  @SINCE_2_3.43
+};
+const Type DEFAULT = BOX;
+} // namespace SamplingMode
+
+/**
+ * @}
+ */
+} // namespace Dali
+
+#endif // DALI_IMAGE_OPTIONS_H
+
+exec
+/bin/bash -lc "rg -n \"class BaseHandle|bool operator|IsValid\\(\" repos/dali-core/dali/public-api/object/base-handle.h repos/dali-core/dali/public-api/object/handle.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-core/dali/public-api/object/base-handle.h:286:  bool operator==(const BaseHandle& rhs) const;
+repos/dali-core/dali/public-api/object/base-handle.h:295:  bool operator!=(const BaseHandle& rhs) const;
+repos/dali-core/dali/public-api/object/base-handle.h:343:inline bool operator==(const BaseHandle& lhs, const T& rhs)
+repos/dali-core/dali/public-api/object/base-handle.h:356:inline bool operator!=(const BaseHandle& lhs, const T& rhs)
+repos/dali-core/dali/public-api/object/base-handle.h:368:inline bool operator<(const BaseHandle& lhs, const BaseHandle& rhs)
+
+exec
+/bin/bash -lc "rg -n \"class EncodedImageBuffer|EncodedImageBuffer::New|EncodedImageBuffer\\(\" repos/dali-adaptor repos/dali-core -g '*.h' -g '*.cpp' | head -80" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:57:  buffer = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:71:  buffer = EncodedImageBuffer::New(tinybuffer(), Dali::EncodedImageBuffer::ImageType::VECTOR_IMAGE);
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:85:  buffer = EncodedImageBuffer::New(tinybuffer(), Dali::EncodedImageBuffer::ImageType::ANIMATED_VECTOR_IMAGE);
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:93:  EncodedImageBuffer buffer = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:102:  EncodedImageBuffer buffer = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:115:  EncodedImageBuffer buffer      = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:125:  EncodedImageBuffer buffer = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:142:  EncodedImageBuffer buffer = EncodedImageBuffer::New(originBuffer);
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:161:  EncodedImageBuffer buffer1 = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:162:  EncodedImageBuffer buffer2 = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:163:  EncodedImageBuffer buffer3 = EncodedImageBuffer::New(EncodedImageBuffer::RawBufferType()); //< EmptyBuffer
+repos/dali-adaptor/automated-tests/src/dali-adaptor/utc-Dali-EncodedImageBuffer.cpp:178:  EncodedImageBuffer buffer1 = EncodedImageBuffer::New(tinybuffer());
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:28:EncodedImageBuffer::EncodedImageBuffer(const RawBufferType& buffer, ImageType type)
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:35:EncodedImageBuffer::EncodedImageBuffer(RawBufferType&& buffer, ImageType type)
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:42:EncodedImageBuffer::~EncodedImageBuffer()
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:46:IntrusivePtr<EncodedImageBuffer> EncodedImageBuffer::New(const RawBufferType& buffer, ImageType type)
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:48:  IntrusivePtr<EncodedImageBuffer> internal = new EncodedImageBuffer(buffer, type);
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:53:IntrusivePtr<EncodedImageBuffer> EncodedImageBuffer::New(RawBufferType&& buffer, ImageType type)
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.cpp:55:  IntrusivePtr<EncodedImageBuffer> internal = new EncodedImageBuffer(std::move(buffer), type);
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:33:class EncodedImageBuffer : public BaseObject
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:40:   * @copydoc Dali::EncodedImageBuffer::New
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:45:   * @copydoc Dali::EncodedImageBuffer::New
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:75:  EncodedImageBuffer(const RawBufferType& buffer, ImageType type);
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:82:  EncodedImageBuffer(RawBufferType&& buffer, ImageType type);
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:87:  ~EncodedImageBuffer();
+repos/dali-adaptor/dali/internal/imaging/common/encoded-image-buffer-impl.h:91:  EncodedImageBuffer(const EncodedImageBuffer& imageBuffer);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:31:class EncodedImageBuffer;
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:104:  EncodedImageBuffer();
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:112:  ~EncodedImageBuffer();
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:120:  EncodedImageBuffer(const EncodedImageBuffer& handle);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:137:  EncodedImageBuffer(EncodedImageBuffer&& handle) noexcept;
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h:182:  explicit DALI_INTERNAL EncodedImageBuffer(Internal::EncodedImageBuffer* impl);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:26:EncodedImageBuffer::EncodedImageBuffer()
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:30:EncodedImageBuffer::~EncodedImageBuffer()
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:34:EncodedImageBuffer::EncodedImageBuffer(Internal::EncodedImageBuffer* internal)
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:39:EncodedImageBuffer::EncodedImageBuffer(const EncodedImageBuffer& handle) = default;
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:43:EncodedImageBuffer::EncodedImageBuffer(EncodedImageBuffer&& handle) noexcept = default;
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:67:EncodedImageBuffer EncodedImageBuffer::New(const RawBufferType& buffer)
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:69:  return EncodedImageBuffer::New(buffer, ImageType::DEFAULT);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:72:EncodedImageBuffer EncodedImageBuffer::New(RawBufferType&& buffer)
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:74:  return EncodedImageBuffer::New(std::move(buffer), ImageType::DEFAULT);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:77:EncodedImageBuffer EncodedImageBuffer::New(const RawBufferType& buffer, ImageType type)
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:79:  IntrusivePtr<Internal::EncodedImageBuffer> internal = Internal::EncodedImageBuffer::New(buffer, type);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:80:  return EncodedImageBuffer(internal.Get());
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:83:EncodedImageBuffer EncodedImageBuffer::New(RawBufferType&& buffer, ImageType type)
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:85:  IntrusivePtr<Internal::EncodedImageBuffer> internal = Internal::EncodedImageBuffer::New(std::move(buffer), type);
+repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.cpp:86:  return EncodedImageBuffer(internal.Get());
+
+exec
+/bin/bash -lc "sed -n '220,320p' repos/dali-core/dali/public-api/object/base-handle.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-adaptor/dali/public-api/adaptor-framework/encoded-image-buffer.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * Will return an empty string if the typename does not exist. This will happen for types that
+   * have not registered with type-registry.
+   *
+   * @SINCE_1_0.0
+   * @return The type name. Empty string if the typename does not exist
+   */
+  Dali::String GetTypeName() const;
+
+  /**
+   * @brief Returns the type info for the Handle.
+   *
+   * @SINCE_1_0.0
+   * @param[out] info The type information
+   * @return true if the type info exists
+   */
+  bool GetTypeInfo(Dali::TypeInfo& info) const;
+
+public:
+  // BaseHandle accessors
+
+  /**
+   * @brief Retrieves the internal Dali resource.
+   *
+   * This is useful for checking the reference count of the internal resource.
+   * This method will not check the validity of the handle so the caller is expected to check it by using if (handle).
+   * @SINCE_1_0.0
+   * @return The BaseObject which is referenced by the BaseHandle
+   */
+  BaseObject& GetBaseObject();
+
+  /**
+   * @brief Retrieves the internal Dali resource.
+   *
+   * This is useful for checking the reference count of the internal resource.
+   * This method will not check the validity of the handle so the caller is expected to check it by using if (handle).
+   * @SINCE_1_0.0
+   * @return The BaseObject which is referenced by the BaseHandle
+   */
+  const BaseObject& GetBaseObject() const;
+
+  /**
+   * @brief Resets the handle.
+   *
+   * If no other handle copies exist, the internal Dali resource will be deleted.
+   * Calling this is not required i.e. it will happen automatically when a Dali::BaseHandle is destroyed.
+   * @SINCE_1_0.0
+   */
+  void Reset();
+
+  // BaseHandle comparisons
+
+  /**
+   * @brief Converts an handle to a bool.
+   *
+   * This is useful for checking whether the handle is empty.
+   * @SINCE_1_0.0
+   */
+  explicit operator bool() const;
+
+  /**
+   * @brief Equality operator overload.
+   *
+   * @SINCE_1_0.0
+   * @param[in] rhs A reference to the compared handle
+   * @return True if the handle handles point to the same Dali resource, or if both are NULL
+   */
+  bool operator==(const BaseHandle& rhs) const;
+
+  /**
+   * @brief Inequality operator overload.
+   *
+   * @SINCE_1_0.0
+   * @param[in] rhs A reference to the compared handle
+   * @return True if the handle handles point to the different Dali resources
+   */
+  bool operator!=(const BaseHandle& rhs) const;
+
+  /**
+   * @brief Gets the reference counted object pointer.
+   *
+   * @SINCE_1_0.0
+   * @return A pointer to the reference counted object
+   */
+  Dali::RefObject* GetObjectPtr() const;
+
+private:
+  /**
+   * @brief Not intended for application developers.
+   *
+   * @SINCE_1_0.0
+   * @param[in] connectionTracker A connection tracker which can be used to disconnect
+   * @param[in] signalName Name of the signal to connect to
+   * @param[in] functorDelegate A newly allocated functor delegate (takes ownership)
+   * @return True if the signal was available
+   */
+  bool DoConnectSignal(ConnectionTrackerInterface* connectionTracker, const Dali::StringView& signalName, FunctorDelegate* functorDelegate);
+
+private:
+  IntrusivePtr<Dali::RefObject> mObjectHandle; ///< Object this handle points at.
+};
+
+
+ succeeded in 0ms:
+#ifndef DALI_ENCODED_IMAGE_BUFFER_H
+#define DALI_ENCODED_IMAGE_BUFFER_H
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-vector.h>
+#include <dali/public-api/object/base-handle.h>
+
+// INTERNAL INCLUDES
+#include <dali/public-api/dali-adaptor-common.h>
+
+namespace Dali
+{
+namespace Internal DALI_INTERNAL
+{
+class EncodedImageBuffer;
+}
+
+/**
+ * @brief EncodedImageBuffer contains the large encoded raw buffer informations.
+ *
+ * @SINCE_2_0.34
+ * @note Object will copy raw buffer data.
+ */
+class DALI_ADAPTOR_API EncodedImageBuffer : public BaseHandle
+{
+public:
+  using RawBufferType = Dali::Vector<uint8_t>;
+
+  /**
+   * @brief The list of type of encoded image buffer.
+   *
+   * @SINCE_2_2.51
+   */
+  enum class ImageType
+  {
+    REGULAR_IMAGE,
+    VECTOR_IMAGE,          ///< svg format.
+    ANIMATED_VECTOR_IMAGE, ///< lottie format.
+
+    DEFAULT = REGULAR_IMAGE,
+  };
+
+public:
+  /**
+   * @brief Create a new EncodedImageBuffer. ImageType will be setted as DEFAULT.
+   *
+   * @SINCE_2_0.34
+   * @param [in] buffer The encoded raw buffer
+   * @return A handle to a new EncodedImageBuffer.
+   */
+  static EncodedImageBuffer New(const RawBufferType& buffer);
+
+  /**
+   * @brief Create a new EncodedImageBuffer. ImageType will be setted as DEFAULT.
+   *
+   * @SINCE_2_0.34
+   * @param [in] buffer The encoded raw buffer as moved
+   * @return A handle to a new EncodedImageBuffer.
+   */
+  static EncodedImageBuffer New(RawBufferType&& buffer);
+
+  /**
+   * @brief Create a new EncodedImageBuffer with ImageType.
+   *
+   * @SINCE_2_2.51
+   * @param [in] buffer The encoded raw buffer
+   * @param [in] type The type hint of encoded raw buffer
+   * @return A handle to a new EncodedImageBuffer.
+   */
+  static EncodedImageBuffer New(const RawBufferType& buffer, ImageType type);
+
+  /**
+   * @brief Create a new EncodedImageBuffer with ImageType.
+   *
+   * @SINCE_2_2.51
+   * @param [in] buffer The encoded raw buffer as moved
+   * @param [in] type The type hint of encoded raw buffer
+   * @return A handle to a new EncodedImageBuffer.
+   */
+  static EncodedImageBuffer New(RawBufferType&& buffer, ImageType type);
+
+  /**
+   * @brief Create an empty handle.
+   *
+   * @SINCE_2_0.34
+   * Calling member functions of an empty handle is not allowed.
+   */
+  EncodedImageBuffer();
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   * @SINCE_2_0.34
+   */
+  ~EncodedImageBuffer();
+
+  /**
+   * @brief This copy constructor is required for (smart) pointer semantics.
+   *
+   * @SINCE_2_0.34
+   * @param [in] handle A reference to the copied handle
+   */
+  EncodedImageBuffer(const EncodedImageBuffer& handle);
+
+exec
+/bin/bash -lc "sed -n '1,80p' repos/dali-ui/samples/hello-world/hello-world-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,140p' repos/dali-ui/dali-ui-foundation/public-api/views/view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/* Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+using Dali::Ui::View;
+
+// This example shows how to create and display Hello World! using a simple TextActor
+class HelloWorldController : public ConnectionTracker
+{
+public:
+
+  HelloWorldController(Application& application)
+    : mApplication(application)
+  {
+    // Connect to the Application's Init signal
+    mApplication.InitSignal().Connect(this, &HelloWorldController::Create);
+  }
+
+  ~HelloWorldController() = default; // Nothing to do in destructor
+
+  // The Init signal is received once (only) during the Application lifetime
+  void Create(Application application)
+  {
+    // Get a handle to the window
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    Layout parent = Layout::New();
+    parent.SetBackgroundColor(UiColor(0xFFFF00));
+    parent.SetRequestedWidth(200_spx);
+    parent.SetRequestedHeight(200_spx);
+
+    InteractiveView redChild = InteractiveView::New();
+    redChild.SetBackgroundColor(UiColor(0xFF0000));
+    redChild.SetRequestedWidth(100_spx);
+    redChild.SetRequestedHeight(100_spx);
+    redChild.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+      mSecondChild.SetBackgroundColor(UiColor(0x00FF00));
+      return true;
+    });
+
+    mSecondChild = View::New();
+    mSecondChild.SetBackgroundColor(UiColor(0x0000FF));
+    mSecondChild.SetRequestedWidth(100_spx);
+    mSecondChild.SetRequestedHeight(100_spx);
+//    mSecondChild.SetRequestedPositionX(100_spx);
+//    mSecondChild.SetRequestedPositionY(100_spx);
+
+    parent.Add(mSecondChild);
+    parent.Add(redChild);
+    redChild.Raise();
+    mSecondChild.Raise();
+//    parent.Insert(0, redChild);
+//    parent.AddChildren({redChild, mSecondChild});
+    window.Add(parent);
+  }
+
+private:
+  Application& mApplication;
+  View mSecondChild;
+};
+
+int DALI_EXPORT_API main(int argc, char** argv)
+{
+  Application application = Application::New(&argc, &argv);
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/actors/custom-actor.h>
+#include <dali/public-api/animation/animation.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/common/unique-ptr.h>
+#include <dali/public-api/object/base-handle.h>
+#include <functional>
+#include <initializer_list>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/configuration/ui-scale-policy.h>
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/layouts/layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali-ui-foundation/public-api/traits/attachment-id.h>
+#include <dali-ui-foundation/public-api/traits/group-selectable-trait.h>
+#include <dali-ui-foundation/public-api/traits/interactive-trait.h>
+#include <dali-ui-foundation/public-api/traits/selectable-trait.h>
+#include <dali-ui-foundation/public-api/traits/trait-object.h>
+#include <dali-ui-foundation/public-api/types/callback.h>
+#include <dali-ui-foundation/public-api/types/shadow.h>
+#include <dali-ui-foundation/public-api/types/ui-property-index-ranges.h>
+#include <dali-ui-foundation/public-api/types/unique-any.h>
+#include <dali-ui-foundation/public-api/types/view-state.h>
+#include <dali-ui-foundation/public-api/views/effects/shadow-stack.h>
+#include <dali-ui-foundation/public-api/views/effects/state-effect.h>
+#include <dali-ui-foundation/public-api/views/state-event.h>
+#include <dali-ui-foundation/public-api/views/view-focus-enums.h>
+#include <dali-ui-foundation/public-api/views/view-types.h>
+#include <dali-ui-foundation/public-api/views/view-with.h>
+#include <dali-ui-foundation/public-api/visuals/visual-base.h>
+#include <dali-ui-foundation/public-api/visuals/visual-properties.h>
+#include <dali/public-api/actors/custom-actor.h>
+#include <dali/public-api/animation/animation.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/object/base-handle.h>
+#include <functional>
+#include <initializer_list>
+
+namespace Dali
+{
+namespace Ui
+{
+
+// Forward declarations
+class LayoutManager;
+class LayoutTransition;
+class RenderEffect;
+class UiColor;
+class ViewAnimationBridge;
+class ViewAnimationSpec;
+
+class ViewImpl;
+
+/**
+ * @brief Move-only callback for custom focus navigation.
+ *
+ * @code
+ * // Member function:
+ * view.SetFocusNavigationCallback(FocusNavigationCallback::New(this, &MyClass::OnFocusNavigation));
+ *
+ * // Static function:
+ * view.SetFocusNavigationCallback(FocusNavigationCallback::New(&MyFocusNavigationFunc));
+ * @endcode
+ *
+ * @note Signature: View(View currentFocusedView, FocusDirection direction)
+ */
+using FocusNavigationCallback = Callback<View(View, FocusDirection)>;
+
+// @ANIMATION_CONFIG(View)
+/**
+ * @brief View is a base UI component class that extends CustomActor.
+ *
+ * View provides basic UI functionality and can be used as a foundation
+ * for creating custom UI components. It inherits all the capabilities
+ *
+ * View implements the layout system with Measure/Arrange passes.
+ */
+class DALI_UI_API View : public CustomActor
+{
+public:
+public: // Creation & Destruction
+  /**
+   * @brief Creates an uninitialized View handle.
+   *
+   * Only derived versions can be instantiated. Calling member
+   * functions with an uninitialized Dali::Object is not allowed.
+   */
+  View();
+
+  /**
+   * @brief Creates an initialized View.
+   *
+   * @return A handle to a newly allocated Dali resource
+   */
+  static View New();
+
+  /**
+   * @brief Copy constructor.
+   *
+   * Creates another handle that points to the same real object.
+   * @param[in] view Handle to copy
+   */
+  View(const View& view);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @param[in] rhs Handle to move
+   */
+  View(View&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   */
+  ~View();
+
+public: // Operators
+  /**
+
+exec
+/bin/bash -lc "rg --files repos/dali-ui/dali-ui-foundation/public-api | rg 'views/view\\.h"'$|view'"\\.h"'$'"'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/group-selectable-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/page-scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-core/dali/public-api/signals/dali-signal.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "rg -n \"class Signal|void Connect|Connect\\(\" repos/dali-core/dali/public-api/signals/dali-signal.h | head -120" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_SIGNAL_H
+#define DALI_SIGNAL_H
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+/**
+ * @brief The class should implement Dali::ConnectionTrackerInterface, or inherit from Dali::ConnectionTracker.
+ *
+ * This enforces automatic disconnection when an object is destroyed, so you don't have
+ * to manually disconnect from signals.
+ *
+ * Alternatively, you can use a Dali::SlotDelegate if you don't want to inherit.
+ *
+ * E.g:
+ * @code
+ * class MyClass : public ConnectionTracker
+ * {
+ *
+ *   void Callback( Actor actor, const TouchEvent& event )
+ *   {
+ *     ...
+ *   }
+ *
+ *   void Init()
+ *   {
+ *     Actor actor = Actor::New();
+ *
+ *     actor.TouchEventSignal().Connect( this, &MyClass::Callback );
+ *   }
+ *
+ *   ~MyClass()
+ *   {
+ *     // ConnectionTracker base class automatically disconnects
+ *   }
+ * }
+ * @endcode
+ * @SINCE_1_0.0
+ */
+
+// EXTERNAL INCLUDES
+#include <cstdint> // for uint32_t
+
+// INTERNAL INCLUDES
+#include <dali/public-api/common/dali-common.h>
+#include <dali/public-api/common/unique-ptr.h>
+#include <dali/public-api/signals/base-signal.h>
+#include <dali/public-api/signals/callback.h>
+#include <dali/public-api/signals/signal-slot-connections.h>
+#include <dali/public-api/signals/slot-delegate.h>
+
+namespace Dali
+{
+/**
+ * @addtogroup dali_core_signals
+ * @{
+ */
+
+/**
+ * @brief Base Template class to provide signals.
+ *
+ * To create a signal for this class, you first have to define a typedef within your handle's scope:
+ * @code
+ * class MyHandle : public Handle
+ * {
+ * public:
+ *
+ *   // Typedefs
+ *
+ *   typedef Signal< void ()> VoidSignalType;         ///< For signals that require no parameters and no return value
+ *   typedef Signal< bool ()> BoolSignalType;         ///< For signals that do not need parameters but require a boolean return
+ *   typedef Signal< void ( float )> ParamSignalType; ///< For signals that need a float as a parameter but no return value
+ *
+ *   ...
+ *
+ * public:
+ *
+ *   // Signals
+ *
+ *   VoidSignalType&  VoidSignal();
+ *   BoolSignalType&  BoolSignal();
+ *   ParamSignalType& ParamSignal();
+ *
+ *   ...
+ * };
+ * @endcode
+ * The methods are required in the handle class so that the application writer can retrieve the Signal in order to connect/disconnect.
+ *
+ * In the implementation class, the members should be defined and the methods should be provided to retrieve the signal itself.
+ * These will be called by the equivalent methods in the MyHandle class.
+ * @code
+ * class MyObject : public Object
+ * {
+ *   ...
+ *
+ * public:
+ *
+ *   MyHandle::VoidSignalType&  VoidSignal()
+ *   {
+ *     return mVoidSignal;
+ *   }
+ *
+ *   MyHandle::BoolSignalType&  BoolSignal()
+ *   {
+ *     return mBoolSignal;
+ *   }
+ *
+ *   MyHandle::ParamSignalType& ParamSignal()
+ *   {
+ *     return mParamSignal;
+ *   }
+ *
+ * private:
+ *
+ *   // Signals
+ *   MyHandle::VoidSignalType   mVoidSignal;
+ *   MyHandle::BoolSignalType   mBoolSignal;
+ *   MyHandle::ParamSignalType  mParamSignal;
+ *
+ *   ...
+ * };
+ * @endcode
+ * @SINCE_1_0.0
+ */
+template<typename _Signature>
+class Signal
+{
+};
+
+class SignalMixin
+{
+public:
+  /**
+   * @brief Queries whether there are any connected slots.
+   *
+   * @SINCE_1_0.0
+   * @return True if there are any slots connected to the signal
+   */
+  bool Empty() const
+  {
+    return mImpl ? mImpl->Empty() : true;
+  }
+
+  /**
+   * @brief Queries the number of slots.
+   *
+   * @SINCE_1_0.0
+   * @return The number of slots connected to this signal
+   */
+  uint32_t GetConnectionCount() const
+  {
+    return mImpl ? mImpl->GetConnectionCount() : 0;
+  }
+
+public:
+  SignalMixin()
+  : mImpl(nullptr)
+  {
+  }
+
+  ~SignalMixin()
+  {
+    delete mImpl;
+  }
+
+protected:
+  BaseSignal& Impl()
+  {
+    if(!mImpl)
+    {
+      mImpl = new BaseSignal();
+    }
+    return *mImpl;
+  }
+
+private:
+  BaseSignal* mImpl;
+};
+
+/**
+ * @brief A template for Signals with no parameters or return value.
+ * @SINCE_1_0.0
+ */
+template<>
+class Signal<void()> : public SignalMixin
+{
+public:
+  /**
+   * @brief Connects a function.
+   *
+   * @SINCE_1_0.0
+   * @param[in] func The function to connect
+   */
+  void Connect(void (*func)())
+  {
+    Impl().OnConnect(MakeCallback(func));
+  }
+
+  /**
+   * @brief Disconnects a function.
+   *
+   * @SINCE_1_0.0
+   * @param[in] func The function to disconnect
+   */
+  void Disconnect(void (*func)())
+  {
+
+ succeeded in 0ms:
+43: *     actor.TouchEventSignal().Connect( this, &MyClass::Callback );
+140:class Signal
+144:class SignalMixin
+199:class Signal<void()> : public SignalMixin
+208:  void Connect(void (*func)())
+210:    Impl().OnConnect(MakeCallback(func));
+232:  void Connect(X* obj, void (X::*func)())
+234:    Impl().OnConnect(obj, MakeCallback(obj, func));
+258:  void Connect(SlotDelegate<X>& delegate, void (X::*func)())
+260:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+284:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+286:    Impl().OnConnect(connectionTracker, new CallbackFunctor0<X>(func));
+296:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+298:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegate0(delegate));
+316:class Signal<Ret()> : public SignalMixin
+325:  void Connect(Ret (*func)())
+327:    Impl().OnConnect(MakeCallback(func));
+349:  void Connect(X* obj, Ret (X::*func)())
+351:    Impl().OnConnect(obj, MakeCallback(obj, func));
+375:  void Connect(SlotDelegate<X>& delegate, Ret (X::*func)())
+377:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+401:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+403:    Impl().OnConnect(connectionTracker, new CallbackFunctorReturn0<X, Ret>(func));
+413:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+415:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegateReturn0<Ret>(delegate));
+435:class Signal<void(Arg0)> : public SignalMixin
+444:  void Connect(void (*func)(Arg0 arg0))
+446:    Impl().OnConnect(MakeCallback(func));
+468:  void Connect(X* obj, void (X::*func)(Arg0 arg0))
+470:    Impl().OnConnect(obj, MakeCallback(obj, func));
+494:  void Connect(SlotDelegate<X>& delegate, void (X::*func)(Arg0 arg0))
+496:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+520:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+522:    Impl().OnConnect(connectionTracker, new CallbackFunctor1<X, Arg0>(func));
+532:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+534:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegate1<Arg0>(delegate));
+554:class Signal<Ret(Arg0)> : public SignalMixin
+563:  void Connect(Ret (*func)(Arg0 arg0))
+565:    Impl().OnConnect(MakeCallback(func));
+587:  void Connect(X* obj, Ret (X::*func)(Arg0 arg0))
+589:    Impl().OnConnect(obj, MakeCallback(obj, func));
+613:  void Connect(SlotDelegate<X>& delegate, Ret (X::*func)(Arg0 arg0))
+615:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+639:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+641:    Impl().OnConnect(connectionTracker, new CallbackFunctorReturn1<X, Arg0, Ret>(func));
+651:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+653:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegateReturn1<Arg0, Ret>(delegate));
+675:class Signal<void(Arg0, Arg1)> : public SignalMixin
+684:  void Connect(void (*func)(Arg0 arg0, Arg1 arg1))
+686:    Impl().OnConnect(MakeCallback(func));
+708:  void Connect(X* obj, void (X::*func)(Arg0 arg0, Arg1 arg1))
+710:    Impl().OnConnect(obj, MakeCallback(obj, func));
+734:  void Connect(SlotDelegate<X>& delegate, void (X::*func)(Arg0 arg0, Arg1 arg1))
+736:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+760:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+762:    Impl().OnConnect(connectionTracker, new CallbackFunctor2<X, Arg0, Arg1>(func));
+772:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+774:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegate2<Arg0, Arg1>(delegate));
+795:class Signal<Ret(Arg0, Arg1)> : public SignalMixin
+803:  void Connect(Ret (*func)(Arg0 arg0, Arg1 arg1))
+805:    Impl().OnConnect(MakeCallback(func));
+827:  void Connect(X* obj, Ret (X::*func)(Arg0 arg0, Arg1 arg1))
+829:    Impl().OnConnect(obj, MakeCallback(obj, func));
+853:  void Connect(SlotDelegate<X>& delegate, Ret (X::*func)(Arg0 arg0, Arg1 arg1))
+855:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+879:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+881:    Impl().OnConnect(connectionTracker, new CallbackFunctorReturn2<X, Arg0, Arg1, Ret>(func));
+891:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+893:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegateReturn2<Arg0, Arg1, Ret>(delegate));
+929:class Signal<void(Arg0, Arg1, Arg2)> : public SignalMixin
+938:  void Connect(void (*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+940:    Impl().OnConnect(MakeCallback(func));
+962:  void Connect(X* obj, void (X::*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+964:    Impl().OnConnect(obj, MakeCallback(obj, func));
+988:  void Connect(SlotDelegate<X>& delegate, void (X::*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+990:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+1014:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+1016:    Impl().OnConnect(connectionTracker, new CallbackFunctor3<X, Arg0, Arg1, Arg2>(func));
+1026:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+1028:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegate3<Arg0, Arg1, Arg2>(delegate));
+1050:class Signal<Ret(Arg0, Arg1, Arg2)> : public SignalMixin
+1059:  void Connect(Ret (*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+1061:    Impl().OnConnect(MakeCallback(func));
+1083:  void Connect(X* obj, Ret (X::*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+1085:    Impl().OnConnect(obj, MakeCallback(obj, func));
+1109:  void Connect(SlotDelegate<X>& delegate, Ret (X::*func)(Arg0 arg0, Arg1 arg1, Arg2 arg2))
+1111:    Impl().OnConnect(delegate.GetConnectionTracker(), MakeCallback(delegate.GetSlot(), func));
+1135:  void Connect(ConnectionTrackerInterface* connectionTracker, const X& func)
+1137:    Impl().OnConnect(connectionTracker, new CallbackFunctorReturn3<X, Arg0, Arg1, Arg2, Ret>(func));
+1147:  void Connect(ConnectionTrackerInterface* connectionTracker, FunctorDelegate* delegate)
+1149:    Impl().OnConnect(connectionTracker, new CallbackFunctorDelegateReturn3<Arg0, Arg1, Arg2, Ret>(delegate));
+
+exec
+/bin/bash -lc "rg -n \"using String|typedef.*String|class String\" repos/dali-core/dali/public-api/common/dali-string.h repos/dali-core/dali/public-api/common -g '*.h'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-core/dali/public-api/common/dali-string.h:33:class StringView;
+repos/dali-core/dali/public-api/common/dali-string-view.h:33:class String;
+repos/dali-core/dali/public-api/common/dali-string.h:33:class StringView;
+
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-core/dali/public-api/common/dali-string.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// EXTERNAL INCLUDES
+#include <cstddef>
+#include <cstdint>
+
+// INTERNAL INCLUDES
+#include <dali/public-api/common/dali-common.h>
+
+namespace Dali
+{
+/**
+ * @addtogroup dali_core_common
+ * @{
+ */
+
+class StringView;
+
+/**
+ * A wrapper around the standard string object, to ensure future
+ * binary compatibility.
+ *
+ * The string data is stored in opaque inline storage, avoiding
+ * heap allocation for the wrapper itself. If the underlying
+ * std::string implementation changes size in a future toolchain,
+ * the implementation can fall back to heap allocation without
+ * changing this header.
+ *
+ * Some basic operators are provided for simple use cases.
+ *
+ * @SINCE_2_5.15
+ */
+class DALI_CORE_API String
+{
+public:
+  /**
+   * @brief Constructor.
+   *
+   * @SINCE_2_5.15
+   * Creates an empty string.
+   */
+  String();
+
+  /**
+   * @brief Constructor.
+   *
+   * @SINCE_2_5.15
+   * @param[in] str A null-terminated string
+   */
+  String(const char* str);
+
+  /**
+   * @brief Constructor from a StringView.
+   *
+   * @SINCE_2_5.14
+   * @param[in] view The string view to copy from
+   */
+  String(const StringView& view);
+
+  /**
+   * @brief Destructor.
+   */
+  ~String();
+
+  /**
+   * @brief Copy constructor.
+   *
+   * @SINCE_2_5.15
+   * @param[in] other The string to copy
+   */
+  String(const String& other);
+
+  /**
+   * @brief Assignment operator.
+   *
+   * @SINCE_2_5.15
+   * @param[in] other The string to copy
+   * @return A reference to this string
+   */
+  String& operator=(const String& other);
+
+  /**
+   * @brief Assignment operator.
+   *
+   * @SINCE_2_5.14
+   * @param[in] other The string to copy
+   * @return A reference to this string
+   */
+  String& operator=(const char* other);
+
+  /**
+   * @brief Move constructor
+   *
+   * @SINCE_2_5.15
+   * @param[in] other The string to move
+   */
+  String(String&& other) noexcept;
+
+  /**
+   * @brief Assignment move operator.
+   *
+   * @SINCE_2_5.15
+   * @param[in] other The string to move
+   * @return A reference to this string
+
+codex
+---
+title: Image Loader
+sidebar_label: Image Loader
+category: images-visuals
+---
+
+# Image Loader
+
+`Dali::Ui::AsyncImageLoader` loads image pixel data asynchronously for `Dali::Ui::View`-based dali-ui applications, while `Dali::Ui::ImageUrl` wraps image data that is already held in an encoded buffer.
+
+## Table of Contents
+
+- [Loading Images Asynchronously](#loading-images-asynchronously)
+- [Connecting Completion Handling Before Loading](#connecting-completion-handling-before-loading)
+- [Tracking Requests for View State](#tracking-requests-for-view-state)
+- [Cancelling Obsolete Loads](#cancelling-obsolete-loads)
+- [Loading from Encoded Image Buffers](#loading-from-encoded-image-buffers)
+- [Moving and Downcasting Handles](#moving-and-downcasting-handles)
+
+## Loading Images Asynchronously
+
+Create one `Dali::Ui::AsyncImageLoader` for the part of your dali-ui app that owns image requests. `Dali::Ui::AsyncImageLoader::Load` starts an asynchronous load and returns a task id. Use the overload with `Dali::ImageDimensions` when the loaded pixel data should be fitted to a target size.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+class ThumbnailLoader
+{
+public:
+  ThumbnailLoader()
+  : mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+  }
+
+  uint32_t LoadThumbnail(const Dali::String& imageUrl)
+  {
+    const Dali::ImageDimensions thumbnailSize(128, 128);
+    return mLoader.Load(imageUrl, thumbnailSize);
+  }
+
+private:
+  Dali::Ui::AsyncImageLoader mLoader;
+};
+```
+
+`Dali::Ui::AsyncImageLoader::Load(const Dali::String&, Dali::ImageDimensions)` uses the loader's documented defaults for sampling and orientation correction. Keep the returned task id when you need to match a later completion callback to the view state that requested it.
+
+## Connecting Completion Handling Before Loading
+
+Connect `Dali::Ui::AsyncImageLoader::ImageLoadedSignal` before calling `Dali::Ui::AsyncImageLoader::Load`. The completion signal uses the task id and loaded `Dali::PixelData`; an invalid `Dali::PixelData` indicates that loading did not produce usable pixel data.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+
+class ImageLoadController
+{
+public:
+  ImageLoadController()
+  : mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+    mLoader.ImageLoadedSignal().Connect(this, &ImageLoadController::OnImageLoaded);
+  }
+
+  void RequestImage(const Dali::String& imageUrl)
+  {
+    mCurrentTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(320, 180));
+  }
+
+private:
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
+  {
+    if(loadedTaskId == mCurrentTaskId && pixelData)
+    {
+      mLastCompletedTaskId = loadedTaskId;
+    }
+  }
+
+  Dali::Ui::AsyncImageLoader mLoader;
+  uint32_t                   mCurrentTaskId{0u};
+  uint32_t                   mLastCompletedTaskId{0u};
+};
+```
+
+Use the task id rather than only the URL when a `Dali::Ui::View` can be rebound to a different image while an older request is still in flight.
+
+## Tracking Requests for View State
+
+In a dali-ui app, keep the image request state beside the `Dali::Ui::View` that will consume the result. This avoids applying stale image data to a view that has been reused for another item.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+class ViewImageState
+{
+public:
+  explicit ViewImageState(Dali::Ui::View view)
+  : mView(view),
+    mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+    mLoader.ImageLoadedSignal().Connect(this, &ViewImageState::OnImageLoaded);
+  }
+
+  void LoadForView(const Dali::String& imageUrl)
+  {
+    mPendingTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(240, 240));
+    mImageReady    = false;
+  }
+
+private:
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
+  {
+    if(loadedTaskId == mPendingTaskId && pixelData)
+    {
+      mImageReady = true;
+    }
+  }
+
+  Dali::Ui::View             mView;
+  Dali::Ui::AsyncImageLoader mLoader;
+  uint32_t                   mPendingTaskId{0u};
+  bool                       mImageReady{false};
+};
+```
+
+`Dali::Ui::AsyncImageLoader` only performs the load. The view-specific decision about how to use successful `Dali::PixelData` should stay in your view or view-model layer.
+
+## Cancelling Obsolete Loads
+
+Use `Dali::Ui::AsyncImageLoader::Cancel` when a known task is no longer needed. Use `Dali::Ui::AsyncImageLoader::CancelAll` when the owner is being cleared and every queued request from that loader is obsolete.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+
+class ReusableImageSlot
+{
+public:
+  ReusableImageSlot()
+  : mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+    mLoader.ImageLoadedSignal().Connect(this, &ReusableImageSlot::OnImageLoaded);
+  }
+
+  void SetImageUrl(const Dali::String& imageUrl)
+  {
+    if(mTaskId != 0u)
+    {
+      const bool removedFromQueue = mLoader.Cancel(mTaskId);
+      if(removedFromQueue)
+      {
+        mTaskId = 0u;
+      }
+    }
+
+    mTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(320, 180));
+  }
+
+  void Clear()
+  {
+    mLoader.CancelAll();
+    mTaskId = 0u;
+  }
+
+private:
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
+  {
+    if(loadedTaskId == mTaskId && pixelData)
+    {
+      mCompletedTaskId = loadedTaskId;
+    }
+  }
+
+  Dali::Ui::AsyncImageLoader mLoader;
+  uint32_t                   mTaskId{0u};
+  uint32_t                   mCompletedTaskId{0u};
+};
+```
+
+`Dali::Ui::AsyncImageLoader::Cancel` returns whether the queued task was removed. A task that could not be cancelled may still emit `Dali::Ui::AsyncImageLoader::ImageLoadedSignal`, so keep the task-id check in the callback.
+
+## Loading from Encoded Image Buffers
+
+Use `Dali::Ui::ImageUrl::New` when your app already has a `Dali::EncodedImageBuffer`. `Dali::Ui::ImageUrl::GetUrl` returns the URL string that dali-ui image loading APIs can consume.
+
+Keep the `Dali::Ui::ImageUrl` handle alive while the external buffer-backed URL is still needed.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/image-loader/image-url.h>
+
+class EncodedImageLoader
+{
+public:
+  EncodedImageLoader()
+  : mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+    mLoader.ImageLoadedSignal().Connect(this, &EncodedImageLoader::OnImageLoaded);
+  }
+
+  void LoadEncodedImage(const Dali::EncodedImageBuffer& encodedImageBuffer)
+  {
+    mImageUrl = Dali::Ui::ImageUrl::New(encodedImageBuffer);
+    mTaskId   = mLoader.Load(mImageUrl.GetUrl(), Dali::ImageDimensions(256, 256));
+  }
+
+private:
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
+  {
+    if(loadedTaskId == mTaskId && pixelData)
+    {
+      mReadyTaskId = loadedTaskId;
+    }
+  }
+
+  Dali::Ui::AsyncImageLoader mLoader;
+  Dali::Ui::ImageUrl         mImageUrl;
+  uint32_t                   mTaskId{0u};
+  uint32_t                   mReadyTaskId{0u};
+};
+```
+
+`Dali::Ui::ImageUrl` is an owning dali-ui handle for an external image resource URL. When the handle and any visual references are no longer used, the underlying buffer can be released by the texture manager.
+
+## Moving and Downcasting Handles
+
+`Dali::Ui::AsyncImageLoader` and `Dali::Ui::ImageUrl` are handle types. You can move them when transferring ownership between small helper objects, and you can use `Dali::Ui::AsyncImageLoader::DownCast` or `Dali::Ui::ImageUrl::DownCast` when a generic `Dali::BaseHandle` is expected to refer to one of these resources.
+
+```cpp
+#include <utility>
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/image-loader/image-url.h>
+
+Dali::Ui::AsyncImageLoader AdoptLoader(Dali::Ui::AsyncImageLoader loader)
+{
+  Dali::Ui::AsyncImageLoader adopted = std::move(loader);
+  return adopted;
+}
+
+Dali::Ui::AsyncImageLoader AsAsyncImageLoader(Dali::BaseHandle handle)
+{
+  return Dali::Ui::AsyncImageLoader::DownCast(handle);
+}
+
+Dali::Ui::ImageUrl AsImageUrl(Dali::BaseHandle handle)
+{
+  return Dali::Ui::ImageUrl::DownCast(handle);
+}
+```
+
+A failed downcast returns an uninitialized handle. Check the returned handle before calling member functions such as `Dali::Ui::ImageUrl::GetUrl` or `Dali::Ui::AsyncImageLoader::Load`.
+tokens used
+60,518

@@ -2,106 +2,101 @@
 
 ## What DALi Is
 
-DALi is a UI toolkit built around a scene of visual objects that are created and controlled from application code. In the `dali-ui` layer, the main app-facing object is `Dali::Ui::View`: a handle used to build screens, attach child views, configure visual properties, receive interaction events, and start animations.
+DALi is a layered UI framework used to build application screens from scene objects, UI views, layout, rendering resources, input events, and application lifecycle services. In this guide set, the main app-facing layer is `dali-ui`, while `dali-adaptor` and `dali-core` provide the application and foundation layers that `dali-ui` builds on.
 
 A useful first mental model is:
 
-- the application starts through the adaptor framework;
-- the app builds a tree of `Dali::Ui::View` objects;
-- views are arranged by layouts, styled with colors and visuals, and updated through typed APIs;
-- input, focus, resource loading, and lifecycle changes are reported through signals and event objects.
+- Application code creates the app shell, owns screen state, and builds a `Dali::Ui::View` tree.
+- `dali-ui` provides app-facing views, controls, layouts, visuals, style values, traits, and UI configuration.
+- `dali-adaptor` provides the application shell, window access, main loop, and lifecycle integration.
+- `dali-core` provides the lower-level actor, animation, event, and rendering foundation.
 
-![DALi app-facing model](assets/dali-app-model.svg)
+![DALi layered architecture](assets/dali-app-model.svg)
 
-The detailed guides use this view-centered model throughout. For the base object, start with [View (Base UI Object)](guide/view.md). For application startup and lifecycle, see [Application Startup Lifecycle](guide/application-startup-lifecycle.md) ([Adaptor Framework](guide/adaptor-framework.md)).
+The detailed guides generally describe DALi from the app layer downward: start with the public `dali-ui` object when one exists, and refer to adaptor or core concepts when they explain lifecycle, windowing, animation playback, events, or inherited behavior.
 
 ## How DALi Is Organized
 
-The guide set is organized around the main areas an application touches:
+The guide set is organized around documented DALi features, not around a single tutorial path. The main categories are views and components, animation and motion, layout and sizing, input and interaction, images and visuals, text, application framework, styling and configuration, and utilities.
 
-- Application setup and platform integration: [Application Startup Lifecycle](guide/application-startup-lifecycle.md) ([Adaptor Framework](guide/adaptor-framework.md)), [Addon Manager](guide/addon-manager.md).
-- View composition and components: [View (Base UI Object)](guide/view.md), [Layouts](guide/layouts.md), [Interactive View](guide/interactive-view.md), [Label](guide/label.md), [Input Field](guide/input-field.md), [Image View](guide/image-view.md), [Animated Image View](guide/animated-image-view.md), [Lottie Animation View](guide/lottie-animation-view.md), [Scroll View](guide/scroll-view.md), [Scroll Bar](guide/scroll-bar.md), [Web View](guide/web-view.md).
-- Input and state: [Input Event](guide/input-event.md), [State Event](guide/state-event.md), [View State](guide/view-state.md), [Focus Manager](guide/focus-manager.md), [Accessibility Highlight Overlay](guide/accessibility-highlight-overlay.md).
-- Presentation: [Visuals](guide/visuals.md), [Image](guide/image.md), [Image Loader](guide/image-loader.md), [Render Effects](guide/render-effects.md), [Text](guide/text.md), [Ui Color](guide/ui-color.md), [Ui Color Manager](guide/ui-color-manager.md), [Ui Theme Manager](guide/ui-theme-manager.md), [Ui Scale Manager](guide/ui-scale-manager.md).
-- Configuration and utilities: [Ui Config](guide/ui-config.md), [Ui Component Config](guide/ui-component-config.md), [Signals](guide/signals.md), [Attachment Id](guide/attachment-id.md), [Trait Id](guide/trait-id.md), [Unique Any](guide/unique-any.md), [I Scroll Bar](guide/i-scroll-bar.md).
+Most pages focus on one app-facing API family. For example, [View (Base UI Object)](guide/view.md) explains the base `Dali::Ui::View` model, [Layouts](guide/layouts.md) explains how views are measured and arranged, and [Application Startup and Lifecycle](guide/application-startup-lifecycle.md) explains how a DALi application is initialized before the first view tree is built.
 
 ## The App-Facing Model
 
-Most application code works with DALi through handle types. A handle represents an underlying object and can usually be copied through application code while still referring to the same DALi object. The guides call out when a default-constructed handle is uninitialized and when a factory or singleton accessor should be used instead.
+For application UI, the central object is usually `Dali::Ui::View`. A view can be placed in a hierarchy, styled, sized, focused, animated, and extended with interaction behavior. Component pages such as [ImageView](guide/image-view.md), [Text Controls](guide/text-controls.md), [WebView](guide/web-view.md), [CanvasView](guide/canvas-view.md), and [Dialog](guide/dialog.md) describe specific view-based objects.
 
-`Dali::Ui::View` is the common unit of composition. Component types such as `Label`, `ImageView`, `InputField`, `ScrollView`, and `WebView` are still views, so they can be placed in the same view tree and configured through component-specific APIs. Layout containers are also view objects; they arrange child views using typed layout objects and per-child layout parameters. See [Layouts](guide/layouts.md) for flex, absolute, grid, and stack layout behavior.
-
-DALi also uses explicit event and state objects. [Input Event](guide/input-event.md) describes the input cause delivered through interactive callbacks. [View State](guide/view-state.md) represents states such as focused, pressed, disabled, and selected. [State Event](guide/state-event.md) describes a transition between view states.
+Layout is handled by layout containers and child layout parameters. Visual presentation can come from view properties, attached [Visuals](guide/visuals.md), image resources, gradients, render effects, state effects, and text styling values. Global UI policy, theme colors, unit conversion, and default behavior are covered in [Configuration](guide/configuration.md) and [Styles](guide/styles.md).
 
 ## Interaction, Motion, and Presentation
 
-Interaction is usually handled through view callbacks and signals. [Interactive View](guide/interactive-view.md) covers clickable and pressable surfaces, while [Signals](guide/signals.md) explains how application code connects to view, input, resource, and lifecycle events and keeps connection lifetime explicit. Keyboard focus is coordinated through [Focus Manager](guide/focus-manager.md), with accessibility focus presentation covered by [Accessibility Highlight Overlay](guide/accessibility-highlight-overlay.md).
+Input and state changes are described through focused app-facing concepts. [Input](guide/input.md) covers the event object passed to interaction handlers. [Focus Manager](guide/focus-manager.md) covers keyboard focus ownership and movement. [Traits](guide/traits.md) covers interaction and selection behavior that can be attached to a view.
 
-Motion is expressed through typed animation APIs that operate on views. [Animation](guide/animation.md) covers direct view animation, reusable motion specifications, timing, easing, looping, reversing, pausing, and end behavior.
-
-Presentation is split across several concepts. [Visuals](guide/visuals.md) covers lightweight drawing objects attached to views for images, colors, animated images, and Lottie content. [Image View](guide/image-view.md), [Animated Image View](guide/animated-image-view.md), and [Lottie Animation View](guide/lottie-animation-view.md) cover component views for those resources. [Render Effects](guide/render-effects.md) covers blur and mask effects. [Ui Color](guide/ui-color.md), [Ui Color Manager](guide/ui-color-manager.md), and [Ui Theme Manager](guide/ui-theme-manager.md) cover direct colors, theme color tokens, and theme-change handling.
+Motion is usually expressed from the view layer and played through DALi animation objects. [Animation](guide/animation.md) covers view-first animation APIs, timing, easing, and playback control. Presentation-oriented pages cover images, gradients, visual objects, text fitting, font variation, render effects, view state effects, and scrollable content.
 
 ## Where To Go Next
 
-If you are reading the guide set for the first time, a practical order is:
+If you are starting from application structure, read [Application Startup and Lifecycle](guide/application-startup-lifecycle.md), then [Configuration](guide/configuration.md), [View (Base UI Object)](guide/view.md), and [Layouts](guide/layouts.md).
 
-1. [Application Startup Lifecycle](guide/application-startup-lifecycle.md) ([Adaptor Framework](guide/adaptor-framework.md)) for startup, lifecycle, and the main window.
-2. [View (Base UI Object)](guide/view.md) for the basic object model.
-3. [Layouts](guide/layouts.md) for arranging views.
-4. [Signals](guide/signals.md), [Input Event](guide/input-event.md), and [Focus Manager](guide/focus-manager.md) for interaction.
-5. [Visuals](guide/visuals.md), [Image View](guide/image-view.md), [Text](guide/text.md), and [Ui Color](guide/ui-color.md) for presentation.
-6. [Animation](guide/animation.md) and [Render Effects](guide/render-effects.md) for motion and view-level effects.
-7. [Ui Config](guide/ui-config.md), [Ui Scale Manager](guide/ui-scale-manager.md), and [Ui Theme Manager](guide/ui-theme-manager.md) for application-wide defaults and runtime environment settings.
+If you are building a screen, start from the component or content type you need: [ImageView](guide/image-view.md), [Text Controls](guide/text-controls.md), [Text Button](guide/text-button.md), [Scroll Views](guide/scroll-views.md), [Navigator](guide/navigator.md), or [Dialog](guide/dialog.md).
 
-The links are navigation aids. Each detailed guide is intended to stand on its own when you need that topic.
+If you are refining behavior or presentation, use the interaction, animation, visual, text, style, and utility guides as navigation points rather than prerequisites.
 
 ## Guide Index
 
-### Application Setup and Platform Integration
+### Views & Components
 
-- [Application Startup Lifecycle](guide/application-startup-lifecycle.md) ([Adaptor Framework](guide/adaptor-framework.md))
-- [Addon Manager](guide/addon-manager.md)
+- [CanvasView](guide/canvas-view.md)
+- [ImageView](guide/image-view.md)
+- [Text Controls](guide/text-controls.md)
+- [View (Base UI Object)](guide/view.md)
+- [WebView](guide/web-view.md)
 
-### View Composition and Components
+### Animation & Motion
 
-- [View](guide/view.md)
+- [Animation](guide/animation.md)
+
+### Layout & Sizing
+
 - [Layouts](guide/layouts.md)
-- [Interactive View](guide/interactive-view.md)
-- [Label](guide/label.md)
-- [Input Field](guide/input-field.md)
-- [Image View](guide/image-view.md)
-- [Animated Image View](guide/animated-image-view.md)
-- [Lottie Animation View](guide/lottie-animation-view.md)
-- [Scroll View](guide/scroll-view.md)
-- [Scroll Bar](guide/scroll-bar.md)
-- [Web View](guide/web-view.md)
 
-### Input, State, and Accessibility
+### Input & Interaction
 
-- [Input Event](guide/input-event.md)
-- [State Event](guide/state-event.md)
-- [View State](guide/view-state.md)
+- [Chart](guide/chart.md)
 - [Focus Manager](guide/focus-manager.md)
-- [Accessibility Highlight Overlay](guide/accessibility-highlight-overlay.md)
+- [Input](guide/input.md)
+- [Scroll Views](guide/scroll-views.md)
 
-### Presentation
+### Images & Visuals
 
-- [Visuals](guide/visuals.md)
-- [Image](guide/image.md)
+- [Gradient](guide/gradient.md)
 - [Image Loader](guide/image-loader.md)
 - [Render Effects](guide/render-effects.md)
+- [View Effects](guide/view-effects.md)
+- [Visuals](guide/visuals.md)
+
+### Text
+
 - [Text](guide/text.md)
-- [Ui Color](guide/ui-color.md)
-- [Ui Color Manager](guide/ui-color-manager.md)
-- [Ui Theme Manager](guide/ui-theme-manager.md)
-- [Ui Scale Manager](guide/ui-scale-manager.md)
+- [Text Button](guide/text-button.md)
+- [Text Fit](guide/text-fit.md)
+- [Text Font Variation](guide/text-font-variation.md)
 
-### Configuration and Utilities
+### Application Framework
 
-- [Ui Config](guide/ui-config.md)
-- [Ui Component Config](guide/ui-component-config.md)
-- [Signals](guide/signals.md)
-- [Attachment Id](guide/attachment-id.md)
-- [Trait Id](guide/trait-id.md)
-- [Unique Any](guide/unique-any.md)
-- [I Scroll Bar](guide/i-scroll-bar.md)
+- [Application Startup and Lifecycle](guide/application-startup-lifecycle.md)
+
+### Styling, Theme & Configuration
+
+- [Configuration](guide/configuration.md)
+- [Styles](guide/styles.md)
+- [Text Style](guide/text-style.md)
+
+### Utilities
+
+- [Traits](guide/traits.md)
+- [Types](guide/types.md)
+
+### Uncategorized
+
+- [Dialog](guide/dialog.md)
+- [Navigator](guide/navigator.md)

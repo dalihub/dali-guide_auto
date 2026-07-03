@@ -1,0 +1,2332 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f25cc-75de-76a2-98e4-f897d1c07d61
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Navigator (navigator)
+- Category: uncategorized
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-adaptor": 2,
+    "dali-ui": 45
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::Navigator | scope=primary
+- Dali::Ui::NavigatorPropertyIndex | scope=primary
+- Dali::Ui::Navigator::Clear | void Clear() | scope=primary_member
+- Dali::Ui::Navigator::DownCast | Navigator DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::Navigator::GetCurrentView | View GetCurrentView() const | scope=primary_member
+- Dali::Ui::Navigator::GetModalStackCount | uint32_t GetModalStackCount() const | scope=primary_member
+- Dali::Ui::Navigator::GetModalStackItem | View GetModalStackItem(uint32_t index) const | scope=primary_member
+- Dali::Ui::Navigator::GetNavigationStackCount | uint32_t GetNavigationStackCount() const | scope=primary_member
+- Dali::Ui::Navigator::GetNavigationStackItem | View GetNavigationStackItem(uint32_t index) const | scope=primary_member
+- Dali::Ui::Navigator::InsertBefore | void InsertBefore(View page, View before) | scope=primary_member
+- Dali::Ui::Navigator::NavigateBack | bool NavigateBack() | scope=primary_member
+- Dali::Ui::Navigator::Navigator | Navigator(const Navigator &navigator) | scope=primary_member
+- Dali::Ui::Navigator::New | Navigator New() | scope=primary_member
+- Dali::Ui::Navigator::PageDidAppearSignal | PageEventSignalType & PageDidAppearSignal() | scope=primary_member
+- Dali::Ui::Navigator::PageDidDisappearSignal | PageEventSignalType & PageDidDisappearSignal() | scope=primary_member
+- Dali::Ui::Navigator::PageWillAppearSignal | PageEventSignalType & PageWillAppearSignal() | scope=primary_member
+- Dali::Ui::Navigator::PageWillDisappearSignal | PageEventSignalType & PageWillDisappearSignal() | scope=primary_member
+- Dali::Ui::Navigator::Pop | View Pop(bool animated=true) | scope=primary_member
+- Dali::Ui::Navigator::PopModal | View PopModal(bool animated=true) | scope=primary_member
+- Dali::Ui::Navigator::Push | void Push(View page, bool animated=true) | scope=primary_member
+- Dali::Ui::Navigator::PushModal | void PushModal(View modal, bool animated=true) | scope=primary_member
+- Dali::Ui::Navigator::Remove | void Remove(View page) | scope=primary_member
+- Dali::Ui::Navigator::SetBackHandler | void SetBackHandler(View page, std::function< bool()> handler) | scope=primary_member
+- Dali::Ui::Navigator::TransitionFinishedSignal | TransitionFinishedSignalType & TransitionFinishedSignal() | scope=primary_member
+- Dali::Ui::Navigator::operator= | Navigator & operator=(const Navigator &handle) | scope=primary_member
+- Dali::Ui::Navigator::~Navigator | ~Navigator() | scope=primary_member
+- Dali::Ui::NavigatorPropertyIndex::PropertyRange | scope=primary_member
+- Dali::Application | scope=context_lookup
+- Dali::Application::Application | Application(Application &&rhs) noexcept | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutParams | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutParams::AbsoluteLayoutParams | AbsoluteLayoutParams(const AbsoluteLayoutParams &handle) | scope=context_lookup
+- Dali::Ui::Align | scope=context_lookup
+- Dali::Ui::Align::Type | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_BEGIN | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_CENTER | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_END | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER_BEGIN | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER_END | scope=context_lookup
+- Dali::Ui::Align::Type::TOP_BEGIN | scope=context_lookup
+- Dali::Ui::Align::Type::TOP_CENTER | scope=context_lookup
+- Dali::Ui::Align::Type::TOP_END | scope=context_lookup
+- Dali::Ui::Callback | scope=context_lookup
+- Dali::Ui::InputEvent | scope=context_lookup
+- Dali::Ui::InputEvent::InputEvent | InputEvent(Internal::InputEventImpl *impl) | scope=context_lookup
+- Dali::Ui::LayoutRect | scope=context_lookup
+- Dali::Ui::View | scope=context_lookup
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "navigator_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::Navigator::New",
+      "Dali::Ui::Navigator::SetBackHandler"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  },
+  {
+    "avoid_symbols": [],
+    "confidence": 0.8,
+    "id": "navigator_signals",
+    "intent": "React to user or resource events through public signals.",
+    "preferred_symbols": [
+      "Dali::Ui::Navigator::PageDidAppearSignal",
+      "Dali::Ui::Navigator::PageDidDisappearSignal",
+      "Dali::Ui::Navigator::PageWillAppearSignal",
+      "Dali::Ui::Navigator::PageWillDisappearSignal",
+      "Dali::Ui::Navigator::TransitionFinishedSignal"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Use signal connection APIs only with their owning trait or class."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/navigator/navigator-example.cpp:9 (sample, score=1.0)
+```cpp
+*
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Interactive sample for Ui::Navigator (+ DialogContainer + AlertDialog).
+//
+//   - Push Page / Pop Page : Navigator::Push / Navigator::Pop (fade transition)
+//   - Show Dialog          : Navigator::PushModal of a DialogContainer holding an
+//                            AlertDialog. Tap an action button OR tap the scrim
+//                            (outside the card) to dismiss it.
+//   - Back / Escape        : Navigator::NavigateBack (dismisses modal, else pops;
+//                            quits when nothing is left to go back to)
+
+#include <dali-ui-components/public-api/dialog/alert-dialog.h>
+#include <dali-ui-components/public-api/dialog/dialog-container.h>
+#include <dali-ui-components/public-api/navigator/navigator.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/interactive-view.h>
+#include <dali-ui-foundation/public-api/views/text-controls/label.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout-params.h>
+```
+
+- repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:33 (utc, score=0.75)
+```cpp
+void utc_dali_navigator_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+int UtcDaliNavigatorConstructorP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator;
+  DALI_TEST_CHECK(!navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorNewP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  DALI_TEST_CHECK(navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorCopyConstructorP(void)
+{
+  UiTestApplication application;
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayoutParams",
+      "Application",
+      "GetModalStackCount",
+      "GetNavigationStackCount",
+      "InputEvent",
+      "LayoutRect",
+      "NavigateBack",
+      "Navigator",
+      "New",
+      "Pop",
+      "PopModal",
+      "Push",
+      "PushModal",
+      "TransitionFinishedSignal",
+      "View"
+    ],
+    "path": "repos/dali-ui/samples/navigator/navigator-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 88,
+    "snippet_start_line": 9
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Clear",
+      "DownCast",
+      "GetCurrentView",
+      "GetModalStackCount",
+      "GetNavigationStackCount",
+      "GetNavigationStackItem",
+      "InsertBefore",
+      "NavigateBack",
+      "Navigator",
+      "New",
+      "Pop",
+      "PopModal",
+      "Push",
+      "PushModal",
+      "SetBackHandler",
+      "View"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 112,
+    "snippet_start_line": 33
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/samples/navigator/navigator-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/public-api/navigator/navigator-properties.h>
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/signals/dali-signal.h>
+#include <cstdint>
+#include <functional>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Integration DALI_INTERNAL
+{
+class NavigatorImpl;
+}
+
+/**
+ * @brief Navigator is a page-stack based navigation container.
+ *
+ * It manages a navigation stack and a modal stack. Pages are pushed and popped
+ * with optional fade transitions; modal content (e.g. a DialogContainer) is
+ * shown above the navigation stack and dismissed via NavigateBack or by tapping
+ * a DialogContainer's scrim.
+ */
+class DALI_UI_API Navigator : public View
+{
+public:
+  Navigator();
+  static Navigator New();
+  Navigator(const Navigator& navigator);
+  Navigator(Navigator&& rhs) noexcept;
+  ~Navigator();
+  Navigator& operator=(const Navigator& handle);
+  Navigator& operator=(Navigator&& rhs) noexcept;
+
+  DALI_UI_VIEW_WITH(Navigator)
+
+  static Navigator DownCast(BaseHandle handle);
+
+public: // Navigation stack
+  /**
+   * @brief Pushes a page onto the navigation stack.
+   * @param[in] page     The page view to show
+   * @param[in] animated Whether to fade the transition (default true)
+   */
+  void Push(View page, bool animated = true);
+
+  /**
+   * @brief Pops the top page off the navigation stack.
+   *
+   * The last page may be popped, leaving the navigation stack empty.
+   * (NavigateBack(), by contrast, never pops the last page and returns false.)
+   * @param[in] animated Whether to fade the transition (default true)
+   * @return The popped page, or an empty handle if the stack was already empty
+   */
+  View Pop(bool animated = true);
+
+  /**
+   * @brief Inserts a page below the top of the navigation stack (no transition).
+   * @param[in] page   The page to insert
+   * @param[in] before An existing page; @p page is inserted before it
+   */
+  void InsertBefore(View page, View before);
+
+  /**
+   * @brief Removes a page from either stack. Removing the top page pops it.
+   * @param[in] page The page to remove
+   */
+  void Remove(View page);
+
+  /**
+   * @brief Removes all pages from both stacks.
+   */
+  void Clear();
+
+public: // Modal stack
+  /**
+   * @brief Pushes modal content (shown above the navigation stack).
+   * @param[in] modal    The modal content (e.g. a DialogContainer)
+   * @param[in] animated Whether to fade the transition (default true)
+   */
+  void PushModal(View modal, bool animated = true);
+
+  /**
+   * @brief Pops the top modal content.
+   * @param[in] animated Whether to fade the transition (default true)
+   * @return The popped modal content, or an empty handle if the modal stack is empty
+   */
+  View PopModal(bool animated = true);
+
+public: // Queries
+  /**
+   * @brief Gets the current top-most view (modal top if any, else navigation top).
+   * @return The current view, or an empty handle if both stacks are empty
+   */
+  View GetCurrentView() const;
+
+  /// @brief Returns the number of pages in the navigation stack.
+  uint32_t GetNavigationStackCount() const;
+  /// @brief Returns the number of items in the modal stack.
+  uint32_t GetModalStackCount() const;
+  /// @brief Returns the navigation-stack page at @p index (bottom = 0), or an empty handle.
+  View GetNavigationStackItem(uint32_t index) const;
+  /// @brief Returns the modal-stack item at @p index (bottom = 0), or an empty handle.
+  View GetModalStackItem(uint32_t index) const;
+
+public: // Back navigation
+  /**
+   * @brief Navigates back: dismisses the top modal, else pops the navigation stack.
+   *
+   * A page's registered back handler (see SetBackHandler) may consume the event.
+   * @return True if the back navigation was handled, false if there was nothing to go back to
+   */
+  bool NavigateBack();
+
+  /**
+   * @brief Registers a back handler for a page.
+   * @param[in] page    The page
+   * @param[in] handler Returns true to consume Back (Navigator does not pop), false to let Navigator pop
+   */
+  void SetBackHandler(View page, std::function<bool()> handler);
+
+public: // Signals
+  using PageEventSignalType          = Signal<void(Navigator, View, bool /*byPop*/)>;
+  using TransitionFinishedSignalType = Signal<void(Navigator)>;
+
+  PageEventSignalType&          PageWillAppearSignal();
+  PageEventSignalType&          PageDidAppearSignal();
+  PageEventSignalType&          PageWillDisappearSignal();
+  PageEventSignalType&          PageDidDisappearSignal();
+  TransitionFinishedSignalType& TransitionFinishedSignal();
+
+public: // Not intended for application developers
+  /// @cond internal
+  DALI_INTERNAL          Navigator(Integration::NavigatorImpl& implementation);
+  explicit DALI_INTERNAL Navigator(Dali::Internal::CustomActor* internal);
+  /// @endcond
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Interactive sample for Ui::Navigator (+ DialogContainer + AlertDialog).
+//
+//   - Push Page / Pop Page : Navigator::Push / Navigator::Pop (fade transition)
+//   - Show Dialog          : Navigator::PushModal of a DialogContainer holding an
+//                            AlertDialog. Tap an action button OR tap the scrim
+//                            (outside the card) to dismiss it.
+//   - Back / Escape        : Navigator::NavigateBack (dismisses modal, else pops;
+//                            quits when nothing is left to go back to)
+
+#include <dali-ui-components/public-api/dialog/alert-dialog.h>
+#include <dali-ui-components/public-api/dialog/dialog-container.h>
+#include <dali-ui-components/public-api/navigator/navigator.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/interactive-view.h>
+#include <dali-ui-foundation/public-api/views/text-controls/label.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali-ui-foundation/public-api/layouts/stack-layout.h>
+
+#include <functional>
+#include <string>
+
+using namespace Dali;
+using namespace Dali::Ui;
+using Dali::Ui::View;
+
+namespace
+{
+const UiColor PAGE_COLORS[] = {UiColor(0x1565C0u), UiColor(0x2E7D32u), UiColor(0x6A1B9Au), UiColor(0xEF6C00u), UiColor(0xC62828u)};
+constexpr int PAGE_COLOR_COUNT = 5;
+} // namespace
+
+class NavigatorExample : public ConnectionTracker
+{
+public:
+  explicit NavigatorExample(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &NavigatorExample::Create);
+  }
+
+  ~NavigatorExample() = default;
+
+  void Create(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    const auto windowSize = window.GetPositionSize();
+    mWindowW              = static_cast<float>(windowSize.width);
+    mWindowH              = static_cast<float>(windowSize.height);
+
+    StackLayout root = StackLayout::New(StackOrientation::VERTICAL);
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.SetSpacing(12.0f);
+    root.SetPadding(Extents(24, 24, 24, 24));
+
+    root.Add(MakeText("Navigator Sample", 24.0f, 48.0f));
+
+    mNavigator = Navigator::New();
+    mNavigator.SetLayoutParams(StackLayoutParams::New().SetWeight(1.0f).SetAlignment(LayoutAlignment::FILL));
+    mNavigator.TransitionFinishedSignal().Connect(this, &NavigatorExample::OnTransitionFinished);
+    root.Add(mNavigator);
+
+    mStatus = MakeText("", 18.0f, 36.0f);
+    root.Add(mStatus);
+
+    StackLayout buttons = StackLayout::New(StackOrientation::HORIZONTAL);
+    buttons.SetRequestedWidth(MATCH_PARENT);
+    buttons.SetRequestedHeight(80.0f);
+    buttons.SetSpacing(8.0f);
+    buttons.SetLayoutParams(StackLayoutParams::New().SetAlignment(LayoutAlignment::FILL));
+    buttons.Add(MakeButton("Push Page", UiColor(0x3367D6u), [this]() { PushPage(); }));
+    buttons.Add(MakeButton("Pop Page", UiColor(0x5F6368u), [this]() { mNavigator.Pop(); UpdateStatus(); }));
+    buttons.Add(MakeButton("Show Dialog", UiColor(0x00897Bu), [this]() { ShowDialog(); }));
+    root.Add(buttons);
+
+    window.Add(root);
+    window.KeyEventSignal().Connect(this, &NavigatorExample::OnKeyEvent);
+
+    PushPage(); // start with one page
+  }
+
+private:
+  void PushPage()
+  {
+    View page = View::New();
+    page.SetBackgroundColor(PAGE_COLORS[(mNextPageNumber - 1) % PAGE_COLOR_COUNT]);
+
+    Label label = Label::New(("Page " + std::to_string(mNextPageNumber)).c_str());
+    label.SetFontSize(28.0f);
+    label.SetTextColor(UiColor(0xFFFFFFu));
+    label.SetRequestedPositionX(24.0f);
+    label.SetRequestedPositionY(24.0f);
+    page.AddChildren({label});
+
+    ++mNextPageNumber;
+    mNavigator.Push(page); // Navigator sizes the page to fill itself
+    UpdateStatus();
+  }
+
+  void ShowDialog()
+  {
+    AlertDialog alert = AlertDialog::New();
+    alert.SetBackgroundColor(UiColor(0xFFFFFFu));
+    alert.SetSpacing(8.0f);
+    alert.SetTitle("Delete item?");
+    alert.SetMessage("This action cannot be undone.");
+    alert.SetActionButtons({{"Cancel", [this]() { mNavigator.PopModal(); }},
+                            {"Delete", [this]() { mNavigator.PopModal(); }}});
+
+    // Center the card over the scrim.
+    const float dialogWidth  = 600.0f;
+    const float dialogHeight = 340.0f;
+    alert.SetLayoutParams(AbsoluteLayoutParams::New()
+                            .SetBounds(LayoutRect(0.5f, 0.5f, dialogWidth, dialogHeight))
+                            .SetFlags(AbsoluteLayoutFlags::POSITION_PROPORTIONAL));
+
+    DialogContainer container = DialogContainer::New();
+    container.SetModalContent(alert);
+
+    mNavigator.PushModal(container);
+    UpdateStatus();
+  }
+
+  void OnTransitionFinished(Navigator /*navigator*/)
+  {
+    UpdateStatus();
+  }
+
+  void UpdateStatus()
+  {
+    const std::string text = "nav pages: " + std::to_string(mNavigator.GetNavigationStackCount()) +
+                             "   modals: " + std::to_string(mNavigator.GetModalStackCount());
+    mStatus.SetText(text.c_str());
+  }
+
+  Label MakeText(const char* text, float fontSize, float height)
+  {
+    Label label = Label::New(text);
+    label.SetRequestedWidth(MATCH_PARENT);
+    label.SetRequestedHeight(height);
+    label.SetFontSize(fontSize);
+    label.SetTextColor(UiColor(0x202124u));
+    label.SetLayoutParams(StackLayoutParams::New().SetAlignment(LayoutAlignment::FILL));
+    return label;
+  }
+
+  InteractiveView MakeButton(const char* text, const UiColor& color, std::function<void()> onClicked)
+  {
+    InteractiveView button = InteractiveView::New();
+    button.SetBackgroundColor(color);
+    button.SetLayoutParams(StackLayoutParams::New().SetWeight(1.0f).SetAlignment(LayoutAlignment::FILL));
+
+    Label label = Label::New(text);
+    label.SetFontSize(16.0f);
+    label.SetTextColor(UiColor(0xFFFFFFu));
+    label.SetRequestedPositionX(16.0f);
+    label.SetRequestedPositionY(28.0f);
+    button.AddChildren({label});
+
+    button.ConnectClickedSignal(this, [onClicked](View, InputEvent) { onClicked(); });
+    return button;
+  }
+
+  void OnKeyEvent(Window window, KeyEvent event)
+  {
+    if(event.GetState() == KeyEvent::DOWN)
+    {
+      if(IsKey(event, Dali::DALI_KEY_ESCAPE) || IsKey(event, Dali::DALI_KEY_BACK))
+      {
+        if(!mNavigator.NavigateBack())
+        {
+          mApplication.Quit();
+        }
+      }
+    }
+  }
+
+  Application& mApplication;
+  Navigator    mNavigator;
+  Label        mStatus;
+  int          mNextPageNumber{1};
+  float        mWindowW{0.0f};
+  float        mWindowH{0.0f};
+};
+
+int DALI_EXPORT_API main(int argc, char** argv)
+{
+  Application application = Application::New(&argc, &argv);
+  UiConfig::New().Apply();
+  NavigatorExample test(application);
+  application.MainLoop();
+  return 0;
+}
+
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <stdlib.h>
+#include <iostream>
+#include <dali.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-components/public-api/navigator/navigator.h>
+#include <dali-ui-test-suite-utils.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+void utc_dali_navigator_startup(void)
+{
+  test_return_value = TET_UNDEF;
+}
+
+void utc_dali_navigator_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+int UtcDaliNavigatorConstructorP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator;
+  DALI_TEST_CHECK(!navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorNewP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  DALI_TEST_CHECK(navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorCopyConstructorP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  Navigator         copy(navigator);
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(navigator == copy);
+  END_TEST;
+}
+
+int UtcDaliNavigatorMoveConstructor(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  DALI_TEST_EQUALS(1, navigator.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+
+  Navigator moved = std::move(navigator);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(1, moved.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(!navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorAssignmentOperatorP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  Navigator         copy;
+  copy = navigator;
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(navigator == copy);
+  END_TEST;
+}
+
+int UtcDaliNavigatorMoveAssignment(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  DALI_TEST_EQUALS(1, navigator.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+
+  Navigator moved;
+  moved = std::move(navigator);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(1, moved.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(!navigator);
+  END_TEST;
+}
+
+int UtcDaliNavigatorDownCastP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+  BaseHandle        object(navigator);
+  Navigator         navigator2 = Navigator::DownCast(object);
+  Navigator         navigator3 = DownCast<Navigator>(object);
+  DALI_TEST_CHECK(navigator2);
+  DALI_TEST_CHECK(navigator3);
+  END_TEST;
+}
+
+int UtcDaliNavigatorDownCastN(void)
+{
+  UiTestApplication application;
+  BaseHandle        unInitializedObject;
+  Navigator         navigator2 = Navigator::DownCast(unInitializedObject);
+  Navigator         navigator3 = DownCast<Navigator>(unInitializedObject);
+  DALI_TEST_CHECK(!navigator2);
+  DALI_TEST_CHECK(!navigator3);
+  END_TEST;
+}
+
+int UtcDaliNavigatorPushPopP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  navigator.Push(p1, false);
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(navigator.GetCurrentView() == p1);
+
+  View p2 = View::New();
+  navigator.Push(p2, false);
+  DALI_TEST_EQUALS(2u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(navigator.GetCurrentView() == p2);
+
+  View popped = navigator.Pop(false);
+  DALI_TEST_CHECK(popped == p2);
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(navigator.GetCurrentView() == p1);
+  END_TEST;
+}
+
+// The last page can be popped, leaving the stack empty; only an already-empty
+// stack returns an empty handle.
+int UtcDaliNavigatorPopLastP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  navigator.Push(p1, false);
+
+  View popped = navigator.Pop(false);
+  DALI_TEST_CHECK(popped == p1);
+  DALI_TEST_EQUALS(0u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+
+  // Popping an already-empty stack returns an empty handle.
+  View none = navigator.Pop(false);
+  DALI_TEST_CHECK(!none);
+  END_TEST;
+}
+
+// Pushing the same page twice is ignored.
+int UtcDaliNavigatorDuplicatePushP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  navigator.Push(p1, false);
+  navigator.Push(p1, false);
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliNavigatorStackItemP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  View p2 = View::New();
+  navigator.Push(p1, false);
+  navigator.Push(p2, false);
+
+  DALI_TEST_CHECK(navigator.GetNavigationStackItem(0) == p1);
+  DALI_TEST_CHECK(navigator.GetNavigationStackItem(1) == p2);
+  DALI_TEST_CHECK(!navigator.GetNavigationStackItem(2)); // out of range
+  END_TEST;
+}
+
+int UtcDaliNavigatorInsertBeforeP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  View p3 = View::New();
+  navigator.Push(p1, false);
+  navigator.Push(p3, false);
+
+  View p2 = View::New();
+  navigator.InsertBefore(p2, p3);
+
+  DALI_TEST_EQUALS(3u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(navigator.GetNavigationStackItem(0) == p1);
+  DALI_TEST_CHECK(navigator.GetNavigationStackItem(1) == p2);
+  DALI_TEST_CHECK(navigator.GetNavigationStackItem(2) == p3);
+  END_TEST;
+}
+
+int UtcDaliNavigatorModalP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View page = View::New();
+  navigator.Push(page, false);
+
+  View modal = View::New();
+  navigator.PushModal(modal, false);
+  DALI_TEST_EQUALS(1u, navigator.GetModalStackCount(), TEST_LOCATION);
+  // Current view prioritises the modal stack.
+  DALI_TEST_CHECK(navigator.GetCurrentView() == modal);
+
+  View popped = navigator.PopModal(false);
+  DALI_TEST_CHECK(popped == modal);
+  DALI_TEST_EQUALS(0u, navigator.GetModalStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(navigator.GetCurrentView() == page);
+  END_TEST;
+}
+
+int UtcDaliNavigatorNavigateBackP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  navigator.Push(p1, false);
+  // Nothing to go back to with a single page.
+  DALI_TEST_CHECK(navigator.NavigateBack() == false);
+
+  View p2 = View::New();
+  navigator.Push(p2, false);
+  DALI_TEST_CHECK(navigator.NavigateBack() == true);
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+
+  View modal = View::New();
+  navigator.PushModal(modal, false);
+  DALI_TEST_CHECK(navigator.NavigateBack() == true);
+  DALI_TEST_EQUALS(0u, navigator.GetModalStackCount(), TEST_LOCATION);
+  END_TEST;
+}
+
+// A page's back handler can consume Back so the page is not popped.
+int UtcDaliNavigatorBackHandlerP(void)
+
+exec
+/bin/bash -lc 'rg -n "class Navigator|PageEventSignalType|TransitionFinishedSignalType|SetBackHandler|GetCurrentView|InsertBefore|NavigateBack|PushModal|PopModal|GetNavigationStackItem|GetModalStackItem" repos/dali-ui -S' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:93:void Navigator::InsertBefore(View page, View before)
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:95:  GetImpl(*this).InsertBefore(page, before);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:108:void Navigator::PushModal(View modal, bool animated)
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:110:  GetImpl(*this).PushModal(modal, animated);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:113:View Navigator::PopModal(bool animated)
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:115:  return GetImpl(*this).PopModal(animated);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:118:View Navigator::GetCurrentView() const
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:120:  return GetImpl(*this).GetCurrentView();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:133:View Navigator::GetNavigationStackItem(uint32_t index) const
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:135:  return GetImpl(*this).GetNavigationStackItem(index);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:138:View Navigator::GetModalStackItem(uint32_t index) const
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:140:  return GetImpl(*this).GetModalStackItem(index);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:143:bool Navigator::NavigateBack()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:145:  return GetImpl(*this).NavigateBack();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:148:void Navigator::SetBackHandler(View page, std::function<bool()> handler)
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:150:  GetImpl(*this).SetBackHandler(page, handler);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:153:Navigator::PageEventSignalType& Navigator::PageWillAppearSignal()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:158:Navigator::PageEventSignalType& Navigator::PageDidAppearSignal()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:163:Navigator::PageEventSignalType& Navigator::PageWillDisappearSignal()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:168:Navigator::PageEventSignalType& Navigator::PageDidDisappearSignal()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp:173:Navigator::TransitionFinishedSignalType& Navigator::TransitionFinishedSignal()
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:36:class NavigatorImpl;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:44: * shown above the navigation stack and dismissed via NavigateBack or by tapping
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:74:   * (NavigateBack(), by contrast, never pops the last page and returns false.)
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:85:  void InsertBefore(View page, View before);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:104:  void PushModal(View modal, bool animated = true);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:111:  View PopModal(bool animated = true);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:118:  View GetCurrentView() const;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:125:  View GetNavigationStackItem(uint32_t index) const;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:127:  View GetModalStackItem(uint32_t index) const;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:133:   * A page's registered back handler (see SetBackHandler) may consume the event.
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:136:  bool NavigateBack();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:143:  void SetBackHandler(View page, std::function<bool()> handler);
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:146:  using PageEventSignalType          = Signal<void(Navigator, View, bool /*byPop*/)>;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:147:  using TransitionFinishedSignalType = Signal<void(Navigator)>;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:149:  PageEventSignalType&          PageWillAppearSignal();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:150:  PageEventSignalType&          PageDidAppearSignal();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:151:  PageEventSignalType&          PageWillDisappearSignal();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:152:  PageEventSignalType&          PageDidDisappearSignal();
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:153:  TransitionFinishedSignalType& TransitionFinishedSignal();
+repos/dali-ui/dali-ui-components/public-api/dialog/dialog-container.h:46: * Navigator connects this to PopModal so the dialog is dismissed when the
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:49:  void     InsertBefore(Ui::View page, Ui::View before);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:54:  void     PushModal(Ui::View modal, bool animated);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:55:  Ui::View PopModal(bool animated);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:58:  Ui::View GetCurrentView() const;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:61:  Ui::View GetNavigationStackItem(uint32_t index) const;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:62:  Ui::View GetModalStackItem(uint32_t index) const;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:65:  bool NavigateBack();
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:66:  void SetBackHandler(Ui::View page, std::function<bool()> handler);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:69:  Ui::Navigator::PageEventSignalType& PageWillAppearSignal()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:73:  Ui::Navigator::PageEventSignalType& PageDidAppearSignal()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:77:  Ui::Navigator::PageEventSignalType& PageWillDisappearSignal()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:81:  Ui::Navigator::PageEventSignalType& PageDidDisappearSignal()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:85:  Ui::Navigator::TransitionFinishedSignalType& TransitionFinishedSignal()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:131:  Ui::Navigator::PageEventSignalType          mPageWillAppearSignal;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:132:  Ui::Navigator::PageEventSignalType          mPageDidAppearSignal;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:133:  Ui::Navigator::PageEventSignalType          mPageWillDisappearSignal;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:134:  Ui::Navigator::PageEventSignalType          mPageDidDisappearSignal;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.h:135:  Ui::Navigator::TransitionFinishedSignalType mTransitionFinishedSignal;
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:156:void NavigatorImpl::InsertBefore(Ui::View page, Ui::View before)
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:203:      PopModal(false);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:241:void NavigatorImpl::PushModal(Ui::View modal, bool animated)
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:284:Ui::View NavigatorImpl::PopModal(bool animated)
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:325:Ui::View NavigatorImpl::GetCurrentView() const
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:348:Ui::View NavigatorImpl::GetNavigationStackItem(uint32_t index) const
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:353:Ui::View NavigatorImpl::GetModalStackItem(uint32_t index) const
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:362:bool NavigatorImpl::NavigateBack()
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:370:    PopModal(true);
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:385:void NavigatorImpl::SetBackHandler(Ui::View page, std::function<bool()> handler)
+repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp:536:  PopModal(true);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:133:  DALI_TEST_CHECK(navigator.GetCurrentView() == p1);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:138:  DALI_TEST_CHECK(navigator.GetCurrentView() == p2);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:143:  DALI_TEST_CHECK(navigator.GetCurrentView() == p1);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:190:  DALI_TEST_CHECK(navigator.GetNavigationStackItem(0) == p1);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:191:  DALI_TEST_CHECK(navigator.GetNavigationStackItem(1) == p2);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:192:  DALI_TEST_CHECK(!navigator.GetNavigationStackItem(2)); // out of range
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:196:int UtcDaliNavigatorInsertBeforeP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:207:  navigator.InsertBefore(p2, p3);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:210:  DALI_TEST_CHECK(navigator.GetNavigationStackItem(0) == p1);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:211:  DALI_TEST_CHECK(navigator.GetNavigationStackItem(1) == p2);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:212:  DALI_TEST_CHECK(navigator.GetNavigationStackItem(2) == p3);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:225:  navigator.PushModal(modal, false);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:228:  DALI_TEST_CHECK(navigator.GetCurrentView() == modal);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:230:  View popped = navigator.PopModal(false);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:233:  DALI_TEST_CHECK(navigator.GetCurrentView() == page);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:237:int UtcDaliNavigatorNavigateBackP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:245:  DALI_TEST_CHECK(navigator.NavigateBack() == false);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:249:  DALI_TEST_CHECK(navigator.NavigateBack() == true);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:253:  navigator.PushModal(modal, false);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:254:  DALI_TEST_CHECK(navigator.NavigateBack() == true);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:271:  navigator.SetBackHandler(p2, [&consumed]() {
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:276:  bool handled = navigator.NavigateBack();
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:291:  navigator.PushModal(View::New(), false);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:296:  DALI_TEST_CHECK(!navigator.GetCurrentView());
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:308:  navigator.PushModal(shared, false); // must be rejected (already in nav stack)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp:313:  navigator.PushModal(modalOnly, false);
+repos/dali-ui/samples/navigator/navigator-example.cpp:20://   - Show Dialog          : Navigator::PushModal of a DialogContainer holding an
+repos/dali-ui/samples/navigator/navigator-example.cpp:23://   - Back / Escape        : Navigator::NavigateBack (dismisses modal, else pops;
+repos/dali-ui/samples/navigator/navigator-example.cpp:49:class NavigatorExample : public ConnectionTracker
+repos/dali-ui/samples/navigator/navigator-example.cpp:126:    alert.SetActionButtons({{"Cancel", [this]() { mNavigator.PopModal(); }},
+repos/dali-ui/samples/navigator/navigator-example.cpp:127:                            {"Delete", [this]() { mNavigator.PopModal(); }}});
+repos/dali-ui/samples/navigator/navigator-example.cpp:139:    mNavigator.PushModal(container);
+repos/dali-ui/samples/navigator/navigator-example.cpp:189:        if(!mNavigator.NavigateBack())
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/navigator/navigator.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-components/public-api/navigator/navigator.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/integration-api/navigator/navigator-impl.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+Navigator::Navigator()
+{
+}
+
+Navigator Navigator::New()
+{
+  return Integration::NavigatorImpl::New();
+}
+
+Navigator::Navigator(const Navigator& navigator)
+: View(navigator)
+{
+}
+
+Navigator::Navigator(Navigator&& rhs) noexcept
+: View(std::move(rhs))
+{
+}
+
+Navigator::~Navigator()
+{
+}
+
+Navigator& Navigator::operator=(const Navigator& handle)
+{
+  if(&handle != this)
+  {
+    Ui::View::operator=(handle);
+  }
+  return *this;
+}
+
+Navigator& Navigator::operator=(Navigator&& rhs) noexcept
+{
+  Ui::View::operator=(std::move(rhs));
+  return *this;
+}
+
+Navigator Navigator::DownCast(BaseHandle handle)
+{
+  Navigator result;
+  Ui::View  control = Ui::View::DownCast(handle);
+  if(control)
+  {
+    CustomActorImpl&            customImpl = control.GetImplementation();
+    Integration::NavigatorImpl* impl       = dynamic_cast<Integration::NavigatorImpl*>(&customImpl);
+    if(impl)
+    {
+      result = Navigator(customImpl.GetOwner());
+    }
+  }
+  return result;
+}
+
+void Navigator::Push(View page, bool animated)
+{
+  GetImpl(*this).Push(page, animated);
+}
+
+View Navigator::Pop(bool animated)
+{
+  return GetImpl(*this).Pop(animated);
+}
+
+void Navigator::InsertBefore(View page, View before)
+{
+  GetImpl(*this).InsertBefore(page, before);
+}
+
+void Navigator::Remove(View page)
+{
+  GetImpl(*this).Remove(page);
+}
+
+void Navigator::Clear()
+{
+  GetImpl(*this).Clear();
+}
+
+void Navigator::PushModal(View modal, bool animated)
+{
+  GetImpl(*this).PushModal(modal, animated);
+}
+
+View Navigator::PopModal(bool animated)
+{
+  return GetImpl(*this).PopModal(animated);
+}
+
+View Navigator::GetCurrentView() const
+{
+  return GetImpl(*this).GetCurrentView();
+}
+
+uint32_t Navigator::GetNavigationStackCount() const
+{
+  return GetImpl(*this).GetNavigationStackCount();
+}
+
+uint32_t Navigator::GetModalStackCount() const
+{
+  return GetImpl(*this).GetModalStackCount();
+}
+
+View Navigator::GetNavigationStackItem(uint32_t index) const
+{
+  return GetImpl(*this).GetNavigationStackItem(index);
+}
+
+View Navigator::GetModalStackItem(uint32_t index) const
+{
+  return GetImpl(*this).GetModalStackItem(index);
+}
+
+bool Navigator::NavigateBack()
+{
+  return GetImpl(*this).NavigateBack();
+}
+
+void Navigator::SetBackHandler(View page, std::function<bool()> handler)
+{
+  GetImpl(*this).SetBackHandler(page, handler);
+}
+
+Navigator::PageEventSignalType& Navigator::PageWillAppearSignal()
+{
+  return GetImpl(*this).PageWillAppearSignal();
+}
+
+Navigator::PageEventSignalType& Navigator::PageDidAppearSignal()
+{
+  return GetImpl(*this).PageDidAppearSignal();
+}
+
+Navigator::PageEventSignalType& Navigator::PageWillDisappearSignal()
+{
+  return GetImpl(*this).PageWillDisappearSignal();
+}
+
+Navigator::PageEventSignalType& Navigator::PageDidDisappearSignal()
+{
+  return GetImpl(*this).PageDidDisappearSignal();
+}
+
+Navigator::TransitionFinishedSignalType& Navigator::TransitionFinishedSignal()
+{
+  return GetImpl(*this).TransitionFinishedSignal();
+}
+
+Navigator::Navigator(Integration::NavigatorImpl& implementation)
+: View(implementation)
+{
+}
+
+Navigator::Navigator(Dali::Internal::CustomActor* internal)
+: View(internal)
+{
+  VerifyCustomActorPointer<Integration::NavigatorImpl>(internal);
+}
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '260,560p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Navigator.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+int UtcDaliNavigatorBackHandlerP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View p1 = View::New();
+  View p2 = View::New();
+  navigator.Push(p1, false);
+  navigator.Push(p2, false);
+
+  bool consumed = false;
+  navigator.SetBackHandler(p2, [&consumed]() {
+    consumed = true;
+    return true; // consume
+  });
+
+  bool handled = navigator.NavigateBack();
+  DALI_TEST_CHECK(handled);
+  DALI_TEST_CHECK(consumed);
+  // Consumed -> page must NOT be popped.
+  DALI_TEST_EQUALS(2u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliNavigatorClearP(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  navigator.Push(View::New(), false);
+  navigator.Push(View::New(), false);
+  navigator.PushModal(View::New(), false);
+
+  navigator.Clear();
+  DALI_TEST_EQUALS(0u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_EQUALS(0u, navigator.GetModalStackCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(!navigator.GetCurrentView());
+  END_TEST;
+}
+
+// A view already in one stack must not be accepted into the other stack.
+int UtcDaliNavigatorCrossStackRejectN(void)
+{
+  UiTestApplication application;
+  Navigator         navigator = Navigator::New();
+
+  View shared = View::New();
+  navigator.Push(shared, false);
+  navigator.PushModal(shared, false); // must be rejected (already in nav stack)
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_EQUALS(0u, navigator.GetModalStackCount(), TEST_LOCATION);
+
+  View modalOnly = View::New();
+  navigator.PushModal(modalOnly, false);
+  navigator.Push(modalOnly, false); // must be rejected (already in modal stack)
+  DALI_TEST_EQUALS(1u, navigator.GetNavigationStackCount(), TEST_LOCATION);
+  DALI_TEST_EQUALS(1u, navigator.GetModalStackCount(), TEST_LOCATION);
+  END_TEST;
+}
+
+exec
+/bin/bash -lc "sed -n '260,620p' repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+    dialogContainer.ScrimClickedSignal().Connect(this, &NavigatorImpl::OnScrimClicked);
+  }
+
+  UpdateVisibility();
+
+  // The view being covered is the previous modal, or (for the first modal) the
+  // current navigation-stack top.
+  Ui::View disappearing = prevModal ? prevModal : NavTop();
+  if(disappearing && handle)
+  {
+    mPageWillDisappearSignal.Emit(handle, disappearing, false);
+  }
+  if(handle)
+  {
+    mPageWillAppearSignal.Emit(handle, modal, false);
+  }
+
+  mTxIncoming       = modal;
+  mTxOutgoing       = disappearing;
+  mTxByPop          = false;
+  mTxRemoveOutgoing = false;
+  RunTransition(animated, true);
+}
+
+Ui::View NavigatorImpl::PopModal(bool animated)
+{
+  if(mModalStack.empty())
+  {
+    return Ui::View();
+  }
+  SettlePendingTransition();
+
+  Ui::Navigator handle = GetHandle();
+  Ui::View      top    = mModalStack.back();
+  mModalStack.pop_back();
+  Ui::View newModalTop = ModalTop();
+
+  UpdateVisibility();
+  RestackModals();
+
+  // The view revealed is the new modal top, or (when the modal stack is now
+  // empty) the navigation-stack top.
+  Ui::View appearing = newModalTop ? newModalTop : NavTop();
+
+  if(handle)
+  {
+    mPageWillDisappearSignal.Emit(handle, top, true);
+  }
+  if(appearing && handle)
+  {
+    mPageWillAppearSignal.Emit(handle, appearing, true);
+  }
+
+  mTxIncoming       = appearing;
+  mTxOutgoing       = top;
+  mTxByPop          = true;
+  mTxRemoveOutgoing = true;
+  RunTransition(animated, false);
+  return top;
+}
+
+// =============================================================================
+// Queries
+// =============================================================================
+
+Ui::View NavigatorImpl::GetCurrentView() const
+{
+  if(!mModalStack.empty())
+  {
+    return mModalStack.back();
+  }
+  if(!mNavStack.empty())
+  {
+    return mNavStack.back();
+  }
+  return Ui::View();
+}
+
+uint32_t NavigatorImpl::GetNavigationStackCount() const
+{
+  return static_cast<uint32_t>(mNavStack.size());
+}
+
+uint32_t NavigatorImpl::GetModalStackCount() const
+{
+  return static_cast<uint32_t>(mModalStack.size());
+}
+
+Ui::View NavigatorImpl::GetNavigationStackItem(uint32_t index) const
+{
+  return (index < mNavStack.size()) ? mNavStack[index] : Ui::View();
+}
+
+Ui::View NavigatorImpl::GetModalStackItem(uint32_t index) const
+{
+  return (index < mModalStack.size()) ? mModalStack[index] : Ui::View();
+}
+
+// =============================================================================
+// Back navigation
+// =============================================================================
+
+bool NavigatorImpl::NavigateBack()
+{
+  if(!mModalStack.empty())
+  {
+    if(InvokeBackHandler(mModalStack.back()))
+    {
+      return true;
+    }
+    PopModal(true);
+    return true;
+  }
+  if(mNavStack.size() > 1)
+  {
+    if(InvokeBackHandler(mNavStack.back()))
+    {
+      return true;
+    }
+    Pop(true);
+    return true;
+  }
+  return false;
+}
+
+void NavigatorImpl::SetBackHandler(Ui::View page, std::function<bool()> handler)
+{
+  for(auto& entry : mBackHandlers)
+  {
+    if(entry.first == page)
+    {
+      entry.second = handler;
+      return;
+    }
+  }
+  mBackHandlers.emplace_back(page, handler);
+}
+
+// =============================================================================
+// Helpers
+// =============================================================================
+
+Ui::Navigator NavigatorImpl::GetHandle()
+{
+  return Ui::Navigator::DownCast(Self());
+}
+
+Ui::View NavigatorImpl::NavTop() const
+{
+  return mNavStack.empty() ? Ui::View() : mNavStack.back();
+}
+
+Ui::View NavigatorImpl::ModalTop() const
+{
+  return mModalStack.empty() ? Ui::View() : mModalStack.back();
+}
+
+void NavigatorImpl::AddChildFill(Ui::View view)
+{
+  view.SetRequestedWidth(MATCH_PARENT);
+  view.SetRequestedHeight(MATCH_PARENT);
+  Self().Add(view);
+}
+
+void NavigatorImpl::UpdateVisibility()
+{
+  for(std::size_t i = 0; i < mNavStack.size(); ++i)
+  {
+    mNavStack[i].SetProperty(Dali::Actor::Property::VISIBLE, (i + 1 == mNavStack.size()));
+  }
+  for(std::size_t i = 0; i < mModalStack.size(); ++i)
+  {
+    mModalStack[i].SetProperty(Dali::Actor::Property::VISIBLE, (i + 1 == mModalStack.size()));
+  }
+}
+
+void NavigatorImpl::RestackModals()
+{
+  // Keep modal content above the navigation stack (later children are higher).
+  for(auto& modal : mModalStack)
+  {
+    modal.RaiseToTop();
+  }
+}
+
+void NavigatorImpl::RunTransition(bool animated, bool fadeIncoming)
+{
+  AbortTransition();
+
+  Ui::View target = fadeIncoming ? mTxIncoming : mTxOutgoing;
+  if(animated && target)
+  {
+    const float from = fadeIncoming ? 0.0f : 1.0f;
+    const float to   = fadeIncoming ? 1.0f : 0.0f;
+    target.SetProperty(Dali::Actor::Property::OPACITY, from);
+
+    mTransition = Dali::Animation::New(TRANSITION_DURATION);
+    mTransition.AnimateTo(Dali::Property(target, Dali::Actor::Property::OPACITY), to);
+    mTransition.FinishedSignal().Connect(this, &NavigatorImpl::OnTransitionFinished);
+    mTransition.Play();
+  }
+  else
+  {
+    FinishTransition();
+  }
+}
+
+void NavigatorImpl::OnTransitionFinished(Dali::Animation /*animation*/)
+{
+  FinishTransition();
+}
+
+void NavigatorImpl::FinishTransition()
+{
+  Ui::Navigator handle = GetHandle();
+
+  if(mTxIncoming)
+  {
+    mTxIncoming.SetProperty(Dali::Actor::Property::OPACITY, 1.0f);
+  }
+  if(mTxRemoveOutgoing && mTxOutgoing)
+  {
+    if(mTxOutgoing.GetParent() == Self())
+    {
+      Self().Remove(mTxOutgoing);
+    }
+    RemoveBackHandler(mTxOutgoing);
+  }
+
+  Ui::View   incoming = mTxIncoming;
+  Ui::View   outgoing = mTxOutgoing;
+  const bool byPop    = mTxByPop;
+  mTxIncoming.Reset();
+  mTxOutgoing.Reset();
+  mTxByPop          = false;
+  mTxRemoveOutgoing = false;
+  // Drop the finished animation handle so a subsequent SettlePendingTransition()
+  // does not treat this (already completed) transition as still pending and emit
+  // TransitionFinishedSignal a second time.
+  mTransition.Reset();
+
+  if(handle)
+  {
+    if(outgoing)
+    {
+      mPageDidDisappearSignal.Emit(handle, outgoing, byPop);
+    }
+    if(incoming)
+    {
+      mPageDidAppearSignal.Emit(handle, incoming, byPop);
+    }
+    mTransitionFinishedSignal.Emit(handle);
+  }
+}
+
+void NavigatorImpl::AbortTransition()
+{
+  if(mTransition)
+  {
+    mTransition.Stop();
+    mTransition.Clear();
+    mTransition.Reset();
+  }
+}
+
+void NavigatorImpl::SettlePendingTransition()
+{
+  if(mTransition || mTxIncoming || mTxOutgoing)
+  {
+    AbortTransition();
+    FinishTransition();
+  }
+}
+
+void NavigatorImpl::OnScrimClicked(Ui::DialogContainer /*container*/)
+{
+  PopModal(true);
+}
+
+bool NavigatorImpl::InvokeBackHandler(Ui::View page)
+{
+  for(auto& entry : mBackHandlers)
+  {
+    if(entry.first == page)
+    {
+      return entry.second ? entry.second() : false;
+    }
+  }
+  return false;
+}
+
+void NavigatorImpl::RemoveBackHandler(Ui::View page)
+{
+  for(auto it = mBackHandlers.begin(); it != mBackHandlers.end(); ++it)
+  {
+    if(it->first == page)
+    {
+      mBackHandlers.erase(it);
+      return;
+    }
+  }
+}
+
+bool NavigatorImpl::InStack(const std::vector<Ui::View>& stack, Ui::View view)
+{
+  return std::find(stack.begin(), stack.end(), view) != stack.end();
+}
+
+bool NavigatorImpl::InAnyStack(Ui::View view) const
+{
+  return InStack(mNavStack, view) || InStack(mModalStack, view);
+}
+
+} // namespace Integration
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-components/integration-api/navigator/navigator-impl.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-components/integration-api/navigator/navigator-impl.h>
+
+// EXTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/layouts/absolute-layout-manager.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali/devel-api/object/type-registry-helper.h>
+#include <dali/devel-api/object/type-registry.h>
+#include <dali/public-api/actors/actor.h>
+#include <dali/public-api/common/unique-ptr.h>
+#include <dali/public-api/object/property.h>
+#include <algorithm>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Integration
+{
+namespace
+{
+constexpr float TRANSITION_DURATION = 0.25f; // seconds
+
+// Register the type with ViewImpl as the base so instances inherit View's
+// (animatable) properties such as viewEffectiveScale, which ViewImpl::Measure
+// reads for every view. Without this, measuring a Navigator throws.
+BaseHandle Create()
+{
+  return BaseHandle();
+}
+
+DALI_TYPE_REGISTRATION_BEGIN(NavigatorImpl, ViewImpl, Create)
+DALI_TYPE_REGISTRATION_END()
+} // anonymous namespace
+
+Ui::Navigator NavigatorImpl::New()
+{
+  IntrusivePtr<NavigatorImpl> impl = new NavigatorImpl();
+
+  Ui::Navigator handle = Ui::Navigator(*impl);
+
+  impl->Initialize();
+
+  return handle;
+}
+
+NavigatorImpl::NavigatorImpl()
+: ViewImpl()
+{
+}
+
+NavigatorImpl::~NavigatorImpl()
+{
+  if(mTransition)
+  {
+    mTransition.Stop();
+  }
+}
+
+void NavigatorImpl::OnInitialize()
+{
+  ViewImpl::OnInitialize();
+
+  // Absolute layout so pushed pages (MATCH_PARENT) fill the navigator.
+  AttachLayoutManager(Dali::MakeUnique<AbsoluteLayoutManager>());
+}
+
+// =============================================================================
+// Navigation stack
+// =============================================================================
+
+void NavigatorImpl::Push(Ui::View page, bool animated)
+{
+  if(!page || InAnyStack(page))
+  {
+    return;
+  }
+  SettlePendingTransition();
+
+  Ui::Navigator handle = GetHandle();
+  Ui::View      prev   = NavTop();
+
+  mNavStack.push_back(page);
+  AddChildFill(page);
+  RestackModals();
+  UpdateVisibility();
+
+  if(prev && handle)
+  {
+    mPageWillDisappearSignal.Emit(handle, prev, false);
+  }
+  if(handle)
+  {
+    mPageWillAppearSignal.Emit(handle, page, false);
+  }
+
+  mTxIncoming       = page;
+  mTxOutgoing       = prev;
+  mTxByPop          = false;
+  mTxRemoveOutgoing = false;
+  RunTransition(animated, true);
+}
+
+Ui::View NavigatorImpl::Pop(bool animated)
+{
+  // The last page may be popped, leaving the stack empty; only an already-empty
+  // stack returns an empty handle.
+  if(mNavStack.empty())
+  {
+    return Ui::View();
+  }
+  SettlePendingTransition();
+
+  Ui::Navigator handle = GetHandle();
+  Ui::View      top    = mNavStack.back();
+  mNavStack.pop_back();
+  Ui::View newTop = NavTop();
+
+  UpdateVisibility();
+  RestackModals();
+
+  if(handle)
+  {
+    mPageWillDisappearSignal.Emit(handle, top, true);
+  }
+  if(newTop && handle)
+  {
+    mPageWillAppearSignal.Emit(handle, newTop, true);
+  }
+
+  mTxIncoming       = newTop;
+  mTxOutgoing       = top;
+  mTxByPop          = true;
+  mTxRemoveOutgoing = true;
+  RunTransition(animated, false);
+  return top;
+}
+
+void NavigatorImpl::InsertBefore(Ui::View page, Ui::View before)
+{
+  if(!page || InAnyStack(page))
+  {
+    return;
+  }
+  auto it = std::find(mNavStack.begin(), mNavStack.end(), before);
+  if(it == mNavStack.end())
+  {
+    return;
+  }
+  mNavStack.insert(it, page);
+  AddChildFill(page);
+  RestackModals();
+  UpdateVisibility(); // inserted below the top -> hidden
+}
+
+void NavigatorImpl::Remove(Ui::View page)
+{
+  if(!page)
+  {
+    return;
+  }
+
+  auto it = std::find(mNavStack.begin(), mNavStack.end(), page);
+  if(it != mNavStack.end())
+  {
+    if(page == NavTop())
+    {
+      Pop(false);
+      return;
+    }
+    mNavStack.erase(it);
+    if(page.GetParent() == Self())
+    {
+      Self().Remove(page);
+    }
+    RemoveBackHandler(page);
+    UpdateVisibility();
+    return;
+  }
+
+  auto mit = std::find(mModalStack.begin(), mModalStack.end(), page);
+  if(mit != mModalStack.end())
+  {
+    if(page == ModalTop())
+    {
+      PopModal(false);
+      return;
+    }
+    mModalStack.erase(mit);
+    if(page.GetParent() == Self())
+    {
+      Self().Remove(page);
+    }
+    UpdateVisibility();
+  }
+}
+
+void NavigatorImpl::Clear()
+{
+  SettlePendingTransition();
+  for(auto& v : mModalStack)
+  {
+    if(v.GetParent() == Self())
+    {
+      Self().Remove(v);
+    }
+  }
+  for(auto& v : mNavStack)
+  {
+    if(v.GetParent() == Self())
+    {
+      Self().Remove(v);
+    }
+  }
+  mModalStack.clear();
+  mNavStack.clear();
+  mBackHandlers.clear();
+}
+
+// =============================================================================
+// Modal stack
+// =============================================================================
+
+void NavigatorImpl::PushModal(Ui::View modal, bool animated)
+{
+  if(!modal || InAnyStack(modal))
+  {
+    return;
+  }
+  SettlePendingTransition();
+
+  Ui::Navigator handle    = GetHandle();
+  Ui::View      prevModal = ModalTop();
+
+  mModalStack.push_back(modal);
+  AddChildFill(modal);
+  RestackModals();
+
+  // Wire tap-to-dismiss when the modal is a DialogContainer.
+  Ui::DialogContainer dialogContainer = Ui::DialogContainer::DownCast(modal);
+  if(dialogContainer)
+  {
+    dialogContainer.ScrimClickedSignal().Connect(this, &NavigatorImpl::OnScrimClicked);
+
+codex
+---
+title: Navigator
+sidebar_label: Navigator
+category: uncategorized
+---
+
+# Navigator
+
+`Dali::Ui::Navigator` manages page navigation and modal presentation in a dali-ui application using `Dali::Ui::View` objects.
+
+## Table of Contents
+
+- [Create a Navigator](#create-a-navigator)
+- [Push and Pop Pages](#push-and-pop-pages)
+- [Handle Back Navigation](#handle-back-navigation)
+- [Present Modal Views](#present-modal-views)
+- [Inspect and Reorder the Stacks](#inspect-and-reorder-the-stacks)
+- [Observe Page Lifecycle Signals](#observe-page-lifecycle-signals)
+- [Remove or Clear Navigation State](#remove-or-clear-navigation-state)
+
+## Create a Navigator
+
+Create the navigation container with `Dali::Ui::Navigator::New`. A `Dali::Ui::Navigator` is a dali-ui `Dali::Ui::View`, so application pages should also be modeled as `Dali::Ui::View` objects.
+
+```cpp
+#include <dali-ui-components/public-api/navigator/navigator.h>
+
+class MainNavigation
+{
+public:
+  MainNavigation()
+  : mNavigator(Dali::Ui::Navigator::New())
+  {
+  }
+
+  Dali::Ui::Navigator GetNavigator() const
+  {
+    return mNavigator;
+  }
+
+private:
+  Dali::Ui::Navigator mNavigator;
+};
+```
+
+A default-constructed `Dali::Ui::Navigator` is only a handle. Use `Dali::Ui::Navigator::New` before calling navigation methods.
+
+```cpp
+Dali::Ui::Navigator navigator = Dali::Ui::Navigator::New();
+
+Dali::Ui::Navigator copiedNavigator(navigator);
+
+Dali::Ui::Navigator assignedNavigator;
+assignedNavigator = navigator;
+```
+
+## Push and Pop Pages
+
+Use `Dali::Ui::Navigator::Push` to show a page and add it to the navigation stack. Use `Dali::Ui::Navigator::Pop` to remove the top page. Both methods accept an optional `animated` argument; when omitted, the default is animated.
+
+```cpp
+class PageFlow
+{
+public:
+  explicit PageFlow(Dali::Ui::Navigator navigator)
+  : mNavigator(navigator)
+  {
+  }
+
+  void ShowHome(Dali::Ui::View homePage)
+  {
+    mNavigator.Push(homePage, false);
+  }
+
+  void ShowDetails(Dali::Ui::View detailsPage)
+  {
+    mNavigator.Push(detailsPage);
+  }
+
+  Dali::Ui::View CloseDetails()
+  {
+    return mNavigator.Pop();
+  }
+
+private:
+  Dali::Ui::Navigator mNavigator;
+};
+```
+
+`Dali::Ui::Navigator::GetCurrentView` returns the top-most visible view. When only the navigation stack is active, that is the top navigation page.
+
+```cpp
+Dali::Ui::View ReplaceCurrentPage(Dali::Ui::Navigator navigator, Dali::Ui::View nextPage)
+{
+  Dali::Ui::View previousPage = navigator.Pop(false);
+  navigator.Push(nextPage, false);
+
+  return previousPage;
+}
+```
+
+`Dali::Ui::Navigator::Pop` may remove the last page and leave the navigation stack empty. If the stack is already empty, it returns an empty `Dali::Ui::View` handle.
+
+## Handle Back Navigation
+
+Use `Dali::Ui::Navigator::NavigateBack` for system Back, Escape, or app-level back commands. It first dismisses the top modal when a modal is present. Otherwise, it pops the navigation stack only when there is more than one page.
+
+```cpp
+class BackController
+{
+public:
+  explicit BackController(Dali::Ui::Navigator navigator)
+  : mNavigator(navigator)
+  {
+  }
+
+  bool OnBackRequested()
+  {
+    return mNavigator.NavigateBack();
+  }
+
+private:
+  Dali::Ui::Navigator mNavigator;
+};
+```
+
+Register a page-specific handler with `Dali::Ui::Navigator::SetBackHandler`. Return `true` to consume Back and keep the page on the stack. Return `false` to let `Dali::Ui::Navigator` perform its normal back behavior.
+
+```cpp
+class EditPageBackPolicy
+{
+public:
+  EditPageBackPolicy(Dali::Ui::Navigator navigator, Dali::Ui::View editPage)
+  : mNavigator(navigator),
+    mEditPage(editPage)
+  {
+    mNavigator.SetBackHandler(mEditPage, [this]() {
+      return OnEditPageBack();
+    });
+  }
+
+  void SetHasUnsavedChanges(bool value)
+  {
+    mHasUnsavedChanges = value;
+  }
+
+private:
+  bool OnEditPageBack()
+  {
+    if(mHasUnsavedChanges)
+    {
+      mPromptShouldBeShown = true;
+      return true;
+    }
+
+    return false;
+  }
+
+  Dali::Ui::Navigator mNavigator;
+  Dali::Ui::View      mEditPage;
+  bool                mHasUnsavedChanges{false};
+  bool                mPromptShouldBeShown{false};
+};
+```
+
+## Present Modal Views
+
+Use `Dali::Ui::Navigator::PushModal` for modal content that should appear above the navigation stack. Use `Dali::Ui::Navigator::PopModal` to dismiss the top modal.
+
+```cpp
+class ModalFlow
+{
+public:
+  explicit ModalFlow(Dali::Ui::Navigator navigator)
+  : mNavigator(navigator)
+  {
+  }
+
+  void ShowModal(Dali::Ui::View modalView)
+  {
+    mNavigator.PushModal(modalView);
+  }
+
+  Dali::Ui::View DismissModal()
+  {
+    return mNavigator.PopModal();
+  }
+
+private:
+  Dali::Ui::Navigator mNavigator;
+};
+```
+
+When a modal is present, `Dali::Ui::Navigator::GetCurrentView` returns the top modal. After the modal stack becomes empty, `Dali::Ui::Navigator::GetCurrentView` returns the top navigation page.
+
+```cpp
+Dali::Ui::View ShowTemporaryModal(
+  Dali::Ui::Navigator navigator,
+  Dali::Ui::View page,
+  Dali::Ui::View modal)
+{
+  navigator.Push(page, false);
+  navigator.PushModal(modal, false);
+
+  Dali::Ui::View currentModal = navigator.GetCurrentView();
+
+  navigator.PopModal(false);
+
+  return currentModal;
+}
+```
+
+`Dali::Ui::Navigator::NavigateBack` also dismisses the top modal before it attempts page-stack back navigation.
+
+## Inspect and Reorder the Stacks
+
+Use `Dali::Ui::Navigator::GetNavigationStackCount` and `Dali::Ui::Navigator::GetModalStackCount` when application logic needs to reflect navigation depth.
+
+```cpp
+class NavigationStatus
+{
+public:
+  void Update(Dali::Ui::Navigator navigator)
+  {
+    mPageCount  = navigator.GetNavigationStackCount();
+    mModalCount = navigator.GetModalStackCount();
+    mCurrent    = navigator.GetCurrentView();
+  }
+
+private:
+  uint32_t       mPageCount{0u};
+  uint32_t       mModalCount{0u};
+  Dali::Ui::View mCurrent;
+};
+```
+
+Stack item lookup is bottom-indexed. `Dali::Ui::Navigator::GetNavigationStackItem(0)` returns the bottom page, and `Dali::Ui::Navigator::GetModalStackItem(0)` returns the bottom modal. Out-of-range lookup returns an empty `Dali::Ui::View` handle.
+
+```cpp
+class StackSnapshot
+{
+public:
+  void Capture(Dali::Ui::Navigator navigator)
+  {
+    mRootPage = navigator.GetNavigationStackItem(0u);
+
+    uint32_t pageCount = navigator.GetNavigationStackCount();
+    if(pageCount > 1u)
+    {
+      mSecondPage = navigator.GetNavigationStackItem(1u);
+    }
+
+    mFirstModal = navigator.GetModalStackItem(0u);
+  }
+
+private:
+  Dali::Ui::View mRootPage;
+  Dali::Ui::View mSecondPage;
+  Dali::Ui::View mFirstModal;
+};
+```
+
+Use `Dali::Ui::Navigator::InsertBefore` to insert a page before an existing page in the navigation stack. This is useful when you need to prepare a page below the current top page without presenting it immediately.
+
+```cpp
+void InsertReviewBeforeCheckout(
+  Dali::Ui::Navigator navigator,
+  Dali::Ui::View cartPage,
+  Dali::Ui::View reviewPage,
+  Dali::Ui::View checkoutPage)
+{
+  navigator.Push(cartPage, false);
+  navigator.Push(checkoutPage, false);
+
+  navigator.InsertBefore(reviewPage, checkoutPage);
+}
+```
+
+## Observe Page Lifecycle Signals
+
+`Dali::Ui::Navigator` emits page lifecycle signals around push, pop, and modal transitions. The page event signals use the callback shape `void(Dali::Ui::Navigator, Dali::Ui::View, bool)`, where the `bool` value is `true` when the transition is caused by pop-style navigation.
+
+```cpp
+class PageLifecycleObserver
+{
+public:
+  void Connect(Dali::Ui::Navigator navigator)
+  {
+    navigator.PageWillAppearSignal().Connect(this, &PageLifecycleObserver::OnPageWillAppear);
+    navigator.PageDidAppearSignal().Connect(this, &PageLifecycleObserver::OnPageDidAppear);
+    navigator.PageWillDisappearSignal().Connect(this, &PageLifecycleObserver::OnPageWillDisappear);
+    navigator.PageDidDisappearSignal().Connect(this, &PageLifecycleObserver::OnPageDidDisappear);
+  }
+
+private:
+  void OnPageWillAppear(Dali::Ui::Navigator, Dali::Ui::View page, bool byPop)
+  {
+    mNextVisiblePage = page;
+    mAppearingByPop  = byPop;
+  }
+
+  void OnPageDidAppear(Dali::Ui::Navigator, Dali::Ui::View page, bool byPop)
+  {
+    mVisiblePage = page;
+    mAppearedByPop = byPop;
+  }
+
+  void OnPageWillDisappear(Dali::Ui::Navigator, Dali::Ui::View page, bool byPop)
+  {
+    mLeavingPage = page;
+    mLeavingByPop = byPop;
+  }
+
+  void OnPageDidDisappear(Dali::Ui::Navigator, Dali::Ui::View page, bool byPop)
+  {
+    mHiddenPage = page;
+    mHiddenByPop = byPop;
+  }
+
+  Dali::Ui::View mNextVisiblePage;
+  Dali::Ui::View mVisiblePage;
+  Dali::Ui::View mLeavingPage;
+  Dali::Ui::View mHiddenPage;
+  bool           mAppearingByPop{false};
+  bool           mAppearedByPop{false};
+  bool           mLeavingByPop{false};
+  bool           mHiddenByPop{false};
+};
+```
+
+Use `Dali::Ui::Navigator::TransitionFinishedSignal` when work should happen after the navigation transition completes.
+
+```cpp
+class TransitionObserver
+{
+public:
+  void Connect(Dali::Ui::Navigator navigator)
+  {
+    navigator.TransitionFinishedSignal().Connect(this, &TransitionObserver::OnTransitionFinished);
+  }
+
+private:
+  void OnTransitionFinished(Dali::Ui::Navigator navigator)
+  {
+    mCurrentAfterTransition = navigator.GetCurrentView();
+    mNavigationDepth        = navigator.GetNavigationStackCount();
+    mModalDepth             = navigator.GetModalStackCount();
+  }
+
+  Dali::Ui::View mCurrentAfterTransition;
+  uint32_t       mNavigationDepth{0u};
+  uint32_t       mModalDepth{0u};
+};
+```
+
+## Remove or Clear Navigation State
+
+Use `Dali::Ui::Navigator::Remove` to remove a specific `Dali::Ui::View` from either the navigation stack or the modal stack.
+
+```cpp
+class NavigationCleanup
+{
+public:
+  explicit NavigationCleanup(Dali::Ui::Navigator navigator)
+  : mNavigator(navigator)
+  {
+  }
+
+  void RemoveCachedPage(Dali::Ui::View cachedPage)
+  {
+    mNavigator.Remove(cachedPage);
+  }
+
+  void RemoveCachedModal(Dali::Ui::View cachedModal)
+  {
+    mNavigator.Remove(cachedModal);
+  }
+
+private:
+  Dali::Ui::Navigator mNavigator;
+};
+```
+
+Use `Dali::Ui::Navigator::Clear` to remove all pages and modals from the navigator.
+
+```cpp
+void ResetNavigation(Dali::Ui::Navigator navigator, Dali::Ui::View startPage)
+{
+  navigator.Clear();
+  navigator.Push(startPage, false);
+}
+```
+
+After `Dali::Ui::Navigator::Clear`, `Dali::Ui::Navigator::GetNavigationStackCount` and `Dali::Ui::Navigator::GetModalStackCount` return `0`, and `Dali::Ui::Navigator::GetCurrentView` returns an empty `Dali::Ui::View` handle.
+tokens used
+41,404

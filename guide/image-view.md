@@ -1,291 +1,249 @@
 ---
-title: Image View
-sidebar_label: Image View
+title: ImageView
+sidebar_label: ImageView
 category: views-components
 ---
 
-# Image View
+# ImageView
 
-`Dali::Ui::ImageView` displays image resources in a dali-ui app. Image loading is asynchronous by default, and the view provides app-facing controls for loading, fitting, sampling, masking, coloring, and N-patch rendering.
+`Dali::Ui::ImageView` displays an image resource as a static image in a dali-ui view tree. It supports common static formats such as PNG, JPEG, BMP, and SVG; if an animated image URL is used, `ImageView` stays on the static image path and decodes the first frame.
 
 ## Table of Contents
 
-- [Create and Update an Image](#create-and-update-an-image)
-- [Fit, Crop, and Sample the Image](#fit-crop-and-sample-the-image)
-- [Use Placeholders and Loading Signals](#use-placeholders-and-loading-signals)
-- [Control Loading and Resource Lifetime](#control-loading-and-resource-lifetime)
-- [Apply Color, Alpha, and Masks](#apply-color-alpha-and-masks)
-- [Use N-Patch Images](#use-n-patch-images)
-- [Property Constants](#property-constants)
+- [Creating an ImageView](#creating-an-imageview)
+- [Fitting, Sampling, and Decode Size](#fitting-sampling-and-decode-size)
+- [Placeholders, Loading, and Reloading](#placeholders-loading-and-reloading)
+- [Alpha Masks](#alpha-masks)
+- [Pixel Area, Tint, and Alpha](#pixel-area-tint-and-alpha)
+- [Load and Release Policy](#load-and-release-policy)
+- [N-Patch Borders](#n-patch-borders)
 
-## Create and Update an Image
+## Creating an ImageView
 
-Create an image view with `Dali::Ui::ImageView::New()`, then set the image URL with `SetResourceUrl()`. The fluent setters return `Dali::Ui::ImageView&`, so related image options can be configured in one expression.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-ImageView thumbnail = ImageView::New()
-  .SetResourceUrl("images/profile.png")
-  .SetFittingMode(Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO)
-  .SetDesiredWidth(256)
-  .SetDesiredHeight(256);
-```
-
-Use `GetResourceUrl()` when you need to inspect the current image source, and `Reload()` when the current URL should be loaded again after changing loader-time options.
+Create `Dali::Ui::ImageView` with `Dali::Ui::ImageView::New()`, then set the image source with `SetResourceUrl()`. In application code, you can return it as `Dali::Ui::View` so the rest of the UI can treat it as a normal dali-ui view.
 
 ```cpp
-void ReplaceThumbnail(ImageView imageView, const Dali::String& nextUrl)
+#include <dali-ui-foundation/public-api/views/image/image-view.h>
+
+Dali::Ui::View CreateProductImageView()
 {
-  if(imageView.GetResourceUrl() != nextUrl)
-  {
-    imageView.SetResourceUrl(nextUrl);
-  }
+  Dali::Ui::ImageView image = Dali::Ui::ImageView::New();
 
-  imageView.Reload();
+  image.SetResourceUrl("images/product-main.png");
+  image.SetPlaceholderUrl("images/product-placeholder.png");
+  image.SetFittingMode(Dali::Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO);
+
+  return image;
 }
 ```
 
-`Dali::Ui::ImageView::DownCast()` converts a generic handle back to an image view when the handle points to an image view; otherwise it returns an uninitialized handle.
+Use `GetResourceUrl()` when you need to read back the current image source.
 
 ```cpp
-ImageView imageView = ImageView::DownCast(handle);
-if(imageView)
+Dali::String CurrentImageUrl(const Dali::Ui::ImageView& image)
 {
-  imageView.SetResourceUrl("images/updated.png");
+  return image.GetResourceUrl();
 }
 ```
 
-## Fit, Crop, and Sample the Image
+## Fitting, Sampling, and Decode Size
 
-`SetFittingMode()` controls how the image is placed inside the view bounds. `Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO` scales the image to fit while preserving its aspect ratio. `Ui::Image::FittingMode::FILL` stretches to fill the bounds. `Ui::Image::FittingMode::OVER_FIT_KEEP_ASPECT_RATIO` preserves aspect ratio and crops overflow. `Ui::Image::FittingMode::CENTER` keeps the original image size.
+`SetFittingMode()` controls how the image fits inside the view bounds. Use `FIT_KEEP_ASPECT_RATIO` for uncropped proportional fitting, `OVER_FIT_KEEP_ASPECT_RATIO` for proportional cover-style cropping, `FILL` for stretching, and `CENTER` for original-size placement.
+
+`SetSamplingMode()` selects the scaling filter. `SetDesiredWidth()` and `SetDesiredHeight()` provide rasterization size hints to the image loader.
 
 ```cpp
-ImageView preview = ImageView::New()
-  .SetResourceUrl("images/banner.jpg")
-  .SetFittingMode(Ui::Image::FittingMode::OVER_FIT_KEEP_ASPECT_RATIO);
+void ConfigureGalleryTile(Dali::Ui::ImageView image)
+{
+  image.SetFittingMode(Dali::Ui::Image::FittingMode::OVER_FIT_KEEP_ASPECT_RATIO);
+  image.SetSamplingMode(Dali::Ui::Image::SamplingMode::BOX_THEN_LINEAR);
+  image.SetDesiredWidth(512);
+  image.SetDesiredHeight(512);
+}
 
-Ui::Image::FittingMode currentMode = preview.GetFittingMode();
+bool UsesRequestedDecodeSize(const Dali::Ui::ImageView& image)
+{
+  return image.GetDesiredWidth() > 0 || image.GetDesiredHeight() > 0;
+}
 ```
 
-Use `SetPixelArea()` to display a normalized sub-region of the image. The `Vector4` value is `(x, y, width, height)`, with each component in normalized image coordinates.
+For responsive images, `SetImageLoadWithViewSize(true)` uses the resolved view size as the image load size and reloads when that size changes. Do not combine it with layout that depends on the true natural image size for aspect-ratio calculation.
 
 ```cpp
-ImageView avatar = ImageView::New()
-  .SetResourceUrl("images/contact-sheet.png")
-  .SetFittingMode(Ui::Image::FittingMode::FILL)
-  .SetPixelArea(Vector4(0.25f, 0.0f, 0.25f, 0.5f));
+void ConfigureResponsivePhoto(Dali::Ui::ImageView image)
+{
+  image.SetImageLoadWithViewSize(true);
+  image.SetFittingMode(Dali::Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO);
+}
 
-Vector4 visibleRegion = avatar.GetPixelArea();
+bool LoadsWithViewSize(const Dali::Ui::ImageView& image)
+{
+  return image.IsImageLoadWithViewSizeEnabled();
+}
 ```
 
-Use `SetSamplingMode()` when scaled image quality matters. Desired width and height are loader hints in pixels; call `Reload()` after changing them for an already-loaded resource.
+## Placeholders, Loading, and Reloading
+
+Image loading is asynchronous by default. With the default `Dali::Ui::Image::LoadPolicy::ATTACHED` policy, the image is normally loaded after the view is attached to the scene. Set a temporary image with `SetPlaceholderUrl()`, connect to `ResourceReadySignal()` for application follow-up, and use `DownCast()` when the signal gives you a ready `Dali::Ui::View` and you need `ImageView` APIs.
 
 ```cpp
-ImageView icon = ImageView::New()
-  .SetResourceUrl("images/icon-large.png")
-  .SetDesiredWidth(64)
-  .SetDesiredHeight(64)
-  .SetSamplingMode(Ui::Image::SamplingMode::BOX_THEN_LINEAR);
-
-icon.SetDesiredWidth(128)
-    .SetDesiredHeight(128)
-    .Reload();
-
-int desiredWidth = icon.GetDesiredWidth();
-int desiredHeight = icon.GetDesiredHeight();
-```
-
-`SetImageLoadWithViewSize(true)` asks the loader to use the resolved view size as the image load size. Use it when the displayed size is the useful image size, and avoid combining it with aspect-ratio layout on the same `ImageView` because the view-size load path changes the natural-size value used for layout.
-
-```cpp
-ImageView cover = ImageView::New()
-  .SetResourceUrl("images/cover.jpg")
-  .SetFittingMode(Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO)
-  .SetImageLoadWithViewSize(true);
-
-bool loadsAtViewSize = cover.IsImageLoadWithViewSizeEnabled();
-```
-
-## Use Placeholders and Loading Signals
-
-`SetPlaceholderUrl()` sets an image shown while the main resource is loading. `ResourceReadySignal()` is emitted with a `Dali::Ui::View` when the image resource has finished loading and is ready to display.
-
-```cpp
-class Gallery
+class PhotoLoader
 {
 public:
-  ImageView CreatePhoto()
+  void Configure(Dali::Ui::ImageView image)
   {
-    ImageView image = ImageView::New()
-      .SetPlaceholderUrl("images/placeholder.png")
-      .SetResourceUrl("images/photo.jpg")
-      .SetFittingMode(Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO);
+    image.SetPlaceholderUrl("images/placeholder.png");
+    image.ResourceReadySignal().Connect(this, &PhotoLoader::OnImageReady);
+    image.SetResourceUrl("images/large-photo.jpg");
+  }
 
-    image.ResourceReadySignal().Connect(this, &Gallery::OnImageReady);
-    return image;
+  void Reload(Dali::Ui::ImageView image)
+  {
+    image.Reload();
   }
 
 private:
-  void OnImageReady(View view)
+  void OnImageReady(Dali::Ui::View view)
   {
-    ImageView image = ImageView::DownCast(view);
-    if(image)
-    {
-      Dali::String loadedUrl = image.GetResourceUrl();
-    }
+    Dali::Ui::ImageView image = Dali::Ui::ImageView::DownCast(view);
+    image.SetPlaceholderUrl("");
   }
 };
 ```
 
-`GetLoadingStatus()` returns the current `Ui::Visual::ResourceStatus` for the image visual. This is useful for status checks around placeholder and reload flows.
+`GetLoadingStatus()` returns the current `Dali::Ui::Visual::ResourceStatus` for the image visual. If the image resource may already be cached, check `IsResourceReady()` before relying only on a new `ResourceReadySignal()` connection.
 
 ```cpp
-void RefreshImage(ImageView image)
+Dali::Ui::Visual::ResourceStatus ReadLoadingStatus(const Dali::Ui::ImageView& image)
 {
-  image.Reload();
-
-  Ui::Visual::ResourceStatus status = image.GetLoadingStatus();
-  (void)status;
+  return image.GetLoadingStatus();
 }
 ```
 
-## Control Loading and Resource Lifetime
+## Alpha Masks
 
-`SetLoadPolicy()` controls when the image starts loading. `Ui::Image::LoadPolicy::IMMEDIATE` loads without waiting for scene attachment. `Ui::Image::LoadPolicy::ATTACHED` defers loading until the view is attached to the scene.
-
-```cpp
-ImageView image = ImageView::New()
-  .SetLoadPolicy(Ui::Image::LoadPolicy::ATTACHED)
-  .SetResourceUrl("images/deferred.jpg");
-
-Ui::Image::LoadPolicy loadPolicy = image.GetLoadPolicy();
-```
-
-`SetReleasePolicy()` controls when the image texture can be released from the cache. `Ui::Image::ReleasePolicy::DETACHED` releases when the visual is detached from the scene, `Ui::Image::ReleasePolicy::DESTROYED` releases when the visual is destroyed, and `Ui::Image::ReleasePolicy::NEVER` keeps it cached.
+Use `SetAlphaMaskUrl()` to apply the alpha channel of another image as a mask. `SetCropToMask(true)` crops the image to the mask bounds, while `SetMaskingMode()` selects whether masking is applied during rendering or loading.
 
 ```cpp
-ImageView reusable = ImageView::New()
-  .SetResourceUrl("images/tab-background.png")
-  .SetReleasePolicy(Ui::Image::ReleasePolicy::NEVER);
-
-Ui::Image::ReleasePolicy releasePolicy = reusable.GetReleasePolicy();
-```
-
-Use `SetSynchronousLoading()` only for cases where synchronous loading is acceptable for the app flow. `SetFastTrackUpload()` requests the fast-track loading path, which is used only when the image visual meets the implementation constraints such as attached loading, detached release, non-synchronous loading, and no alpha-mask URL. `SetOrientationCorrection()` applies EXIF orientation metadata automatically.
-
-```cpp
-ImageView detail = ImageView::New()
-  .SetResourceUrl("images/camera-photo.jpg")
-  .SetSynchronousLoading(false)
-  .SetFastTrackUpload(true)
-  .SetOrientationCorrection(true);
-
-bool sync = detail.IsSynchronousLoading();
-bool fastTrack = detail.IsFastTrackUploadEnabled();
-bool orientationCorrection = detail.IsOrientationCorrectionEnabled();
-```
-
-## Apply Color, Alpha, and Masks
-
-`SetImageColor()` applies a `UiColor` multiplier to the image. Use it for tinting or fading image content independently of the image URL.
-
-```cpp
-ImageView tinted = ImageView::New()
-  .SetResourceUrl("images/symbol.png")
-  .SetImageColor(UiColor(1.0f, 0.2f, 0.2f, 1.0f));
-
-UiColor tint = tinted.GetImageColor();
-```
-
-Use `SetPreMultipliedAlpha()` when the source image data uses pre-multiplied alpha.
-
-```cpp
-ImageView overlay = ImageView::New()
-  .SetResourceUrl("images/overlay.png")
-  .SetPreMultipliedAlpha(true);
-
-bool preMultiplied = overlay.IsPreMultipliedAlpha();
-```
-
-`SetAlphaMaskUrl()` applies the alpha channel of a mask image to the main image. `SetCropToMask(true)` crops to the mask bounds. `SetMaskingMode()` selects whether masking is applied during rendering or loading.
-
-```cpp
-ImageView masked = ImageView::New()
-  .SetResourceUrl("images/profile.jpg")
-  .SetAlphaMaskUrl("images/circle-mask.png")
-  .SetCropToMask(true)
-  .SetMaskingMode(Ui::Image::MaskingType::MASKING_ON_RENDERING)
-  .SetFittingMode(Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO);
-
-Dali::String maskUrl = masked.GetAlphaMaskUrl();
-bool cropToMask = masked.IsCropToMask();
-Ui::Image::MaskingType maskingMode = masked.GetMaskingMode();
-```
-
-When changing mask resources or loader-time masking behavior after the image has loaded, call `Reload()`.
-
-```cpp
-void ChangeMask(ImageView image, const Dali::String& maskUrl)
+void ConfigureMaskedAvatar(Dali::Ui::ImageView image)
 {
-  image.SetAlphaMaskUrl(maskUrl)
-       .SetMaskingMode(Ui::Image::MaskingType::MASKING_ON_LOADING);
+  image.SetResourceUrl("images/profile.png");
+  image.SetAlphaMaskUrl("images/avatar-mask.png");
+  image.SetCropToMask(true);
+  image.SetMaskingMode(Dali::Ui::Image::MaskingType::MASKING_ON_RENDERING);
+}
 
-  image.Reload();
+bool CropsToMaskBounds(const Dali::Ui::ImageView& image)
+{
+  return image.IsCropToMask();
 }
 ```
 
-## Use N-Patch Images
-
-`SetNPatchBorder()` configures N-patch border insets as `(left, top, right, bottom)` pixel values. A non-zero border activates N-patch rendering for scalable image backgrounds.
+Use the typed getters when restoring or inspecting mask configuration.
 
 ```cpp
-ImageView panel = ImageView::New()
-  .SetResourceUrl("images/panel.9.png")
-  .SetNPatchBorder(Vector4(12.0f, 12.0f, 12.0f, 12.0f));
+Dali::String CurrentMaskUrl(const Dali::Ui::ImageView& image)
+{
+  return image.GetAlphaMaskUrl();
+}
 
-Vector4 border = panel.GetNPatchBorder();
+Dali::Ui::Image::MaskingType CurrentMaskingMode(const Dali::Ui::ImageView& image)
+{
+  return image.GetMaskingMode();
+}
 ```
 
-Use `SetNPatchBorderOnly(true)` when only the border regions should be rendered and the center should be omitted.
+## Pixel Area, Tint, and Alpha
+
+`SetPixelArea()` displays a normalized sub-region of the image as `(x, y, width, height)`. `SetImageColor()` applies a color multiplier, and `SetPreMultipliedAlpha()` configures alpha handling for the image visual.
 
 ```cpp
-ImageView frame = ImageView::New()
-  .SetResourceUrl("images/frame.9.png")
-  .SetNPatchBorder(Vector4(16.0f, 16.0f, 16.0f, 16.0f))
-  .SetNPatchBorderOnly(true);
+void ConfigureSpriteCell(Dali::Ui::ImageView image)
+{
+  image.SetPixelArea(Dali::Vector4(0.25f, 0.0f, 0.25f, 0.5f));
+  image.SetImageColor(Dali::Ui::UiColor(1.0f, 1.0f, 1.0f, 0.85f));
+  image.SetPreMultipliedAlpha(true);
+}
 
-bool borderOnly = frame.IsNPatchBorderOnly();
+Dali::Vector4 CurrentPixelArea(const Dali::Ui::ImageView& image)
+{
+  return image.GetPixelArea();
+}
+
+bool UsesPreMultipliedAlpha(const Dali::Ui::ImageView& image)
+{
+  return image.IsPreMultipliedAlpha();
+}
 ```
 
-`SetDepthIndex()` changes the image visual depth order inside the same layer. Higher depth indices render on top of lower ones.
+## Load and Release Policy
+
+`SetLoadPolicy()` controls when the image begins loading. `Dali::Ui::Image::LoadPolicy::ATTACHED` defers loading until the view is attached to the scene, while `Dali::Ui::Image::LoadPolicy::IMMEDIATE` starts loading as soon as a URL is available.
+
+`SetReleasePolicy()` controls when cached image resources are released. Use `SetSynchronousLoading()` only when a blocking main-thread load is acceptable, and use `SetFastTrackUpload()` to enable the fast-track GPU upload path.
 
 ```cpp
-ImageView foreground = ImageView::New()
-  .SetResourceUrl("images/foreground.png")
-  .SetDepthIndex(10);
+void ConfigureFeedImage(Dali::Ui::ImageView image)
+{
+  image.SetLoadPolicy(Dali::Ui::Image::LoadPolicy::ATTACHED);
+  image.SetReleasePolicy(Dali::Ui::Image::ReleasePolicy::DETACHED);
+  image.SetSynchronousLoading(false);
+  image.SetFastTrackUpload(true);
+  image.SetOrientationCorrection(true);
+}
+
+bool LoadsSynchronously(const Dali::Ui::ImageView& image)
+{
+  return image.IsSynchronousLoading();
+}
 ```
 
-## Property Constants
-
-Prefer the typed setters such as `SetResourceUrl()`, `SetFittingMode()`, and `SetLoadPolicy()` in application code. The `Dali::Ui::ImageView::Property` constants expose image-view property indices for systems that need `Dali::Handle::GetProperty()` or `SetProperty()` access.
-
-`Dali::Ui::ImageViewPropertyIndex` is the backing index definition for the image view property range. `Dali::Ui::ImageView::Property::IMAGE` maps to `Dali::Ui::ImageViewPropertyIndex::IMAGE`, and the same relationship exists for the other image view properties.
+Typed getters let you preserve policy choices across rebuilt views.
 
 ```cpp
-int imageProperty = ImageView::Property::IMAGE;
-int fittingProperty = ImageView::Property::FITTING_MODE;
-int pixelAreaProperty = ImageView::Property::PIXEL_AREA;
+Dali::Ui::Image::LoadPolicy CurrentLoadPolicy(const Dali::Ui::ImageView& image)
+{
+  return image.GetLoadPolicy();
+}
 
-int imageIndex = ImageViewPropertyIndex::IMAGE;
-int pixelAreaIndex = ImageViewPropertyIndex::PIXEL_AREA;
+Dali::Ui::Image::ReleasePolicy CurrentReleasePolicy(const Dali::Ui::ImageView& image)
+{
+  return image.GetReleasePolicy();
+}
 
-(void)imageProperty;
-(void)fittingProperty;
-(void)pixelAreaProperty;
-(void)imageIndex;
-(void)pixelAreaIndex;
+bool UsesOrientationCorrection(const Dali::Ui::ImageView& image)
+{
+  return image.IsOrientationCorrectionEnabled();
+}
 ```
 
-The image view property surface includes `ImageView::Property::IMAGE`, `ImageView::Property::PLACEHOLDER_IMAGE`, `ImageView::Property::FITTING_MODE`, `ImageView::Property::SAMPLING_MODE`, `ImageView::Property::DESIRED_WIDTH`, `ImageView::Property::DESIRED_HEIGHT`, `ImageView::Property::IMAGE_COLOR`, `ImageView::Property::PIXEL_AREA`, `ImageView::Property::ALPHA_MASK_URL`, `ImageView::Property::CROP_TO_MASK`, `ImageView::Property::MASKING_MODE`, `ImageView::Property::LOAD_POLICY`, `ImageView::Property::RELEASE_POLICY`, `ImageView::Property::SYNCHRONOUS_LOADING`, `ImageView::Property::FAST_TRACK_UPLOADING`, `ImageView::Property::IMAGE_LOAD_WITH_VIEW_SIZE`, `ImageView::Property::ORIENTATION_CORRECTION`, `ImageView::Property::PRE_MULTIPLIED_ALPHA`, `ImageView::Property::N_PATCH_BORDER`, and `ImageView::Property::N_PATCH_BORDER_ONLY`.
+## N-Patch Borders
+
+Use `SetNPatchBorder()` for resizable image assets where edge regions should remain stable while the center stretches. The border values use the same order as `Dali::Extents`: `(left, right, top, bottom)`. `SetNPatchBorderOnly(true)` renders only the border regions and omits the center.
+
+```cpp
+Dali::Ui::ImageView CreateResizablePanelImage()
+{
+  Dali::Ui::ImageView image = Dali::Ui::ImageView::New();
+
+  image.SetResourceUrl("images/panel.9.png");
+  image.SetNPatchBorder(Dali::Vector4(12.0f, 12.0f, 12.0f, 12.0f));
+  image.SetNPatchBorderOnly(false);
+
+  return image;
+}
+```
+
+Read back the border configuration with the typed getters.
+
+```cpp
+Dali::Vector4 CurrentNPatchBorder(const Dali::Ui::ImageView& image)
+{
+  return image.GetNPatchBorder();
+}
+
+bool RendersOnlyNPatchBorder(const Dali::Ui::ImageView& image)
+{
+  return image.IsNPatchBorderOnly();
+}
+```

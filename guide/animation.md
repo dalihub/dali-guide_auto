@@ -6,286 +6,221 @@ category: animation-motion
 
 # Animation
 
-`Animation` lets a dali-ui app move, fade, scale, and sequence `Dali::Ui::View` changes with typed, fluent APIs.
+Animate `Dali::Ui::View` objects with dali-ui typed animation APIs, then control playback through `Dali::Animation`.
 
 ## Table of Contents
 
-- [Animate a View Directly](#animate-a-view-directly)
-- [Reuse Motion with ViewAnimationSpec](#reuse-motion-with-viewanimationspec)
-- [Control Timing, Easing, and Delays](#control-timing-easing-and-delays)
-- [Loop, Reverse, Pause, and Resume](#loop-reverse-pause-and-resume)
-- [End Behavior and Cleanup](#end-behavior-and-cleanup)
+- [View-First Animations](#view-first-animations)
+- [Reusable Animation Specs](#reusable-animation-specs)
+- [Timing, Delay, and Easing](#timing-delay-and-easing)
+- [Playback Control](#playback-control)
+- [Relative Motion and Visual Feedback](#relative-motion-and-visual-feedback)
 
-## Animate a View Directly
+## View-First Animations
 
-For application code, start from `Dali::Ui::View` and create a `Dali::Animation` as the timing handle. `Dali::Ui::View::Animate` returns a `Dali::Ui::ViewAnimationBridge`, which applies typed animation entries to that `View`.
+For application code, start from a `Dali::Ui::View` and call `Dali::Ui::View::Animate`. This returns a `Dali::Ui::ViewAnimationBridge`, a typed bridge that adds animation entries to a `Dali::Animation`.
+
+The bridge exposes app-facing methods for `Dali::Ui::View` values such as background color, opacity, position, scale, size, shadow blur/opacity, corner, and border values. Some of those methods map to inherited `Dali::Actor` properties internally, such as `Dali::Actor::Property::OPACITY`, `Dali::Actor::Property::POSITION_X`, `Dali::Actor::Property::POSITION_Y`, `Dali::Actor::Property::SCALE_X`, and `Dali::Actor::Property::SCALE_Y`, but application code should prefer the typed bridge methods.
 
 ```cpp
-#include <dali-ui-foundation/dali-ui-foundation.h>
-
-void FadeOut(Dali::Ui::View panel)
+void FadeOutAndMove(Dali::Ui::View panel)
 {
-  Dali::Animation animation = Dali::Animation::New();
+  Dali::Animation animation = Dali::Animation::New(0.0f);
 
   panel.Animate(animation)
-    .Opacity(0.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_OUT);
+    .Opacity(0.0f, Dali::Ui::Duration(0.20f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .PositionY(48.0f, Dali::Ui::Duration(0.30f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT));
 
   animation.Play();
 }
 ```
 
-The fluent calls on `Dali::Ui::ViewAnimationBridge` are view-oriented. Use `Opacity`, `PositionX`, `PositionY`, `ScaleX`, and `ScaleY` for common app motion instead of addressing raw `Dali::Actor` properties directly.
+Use `Dali::Animation::New()` or `Dali::Animation::New(0.0f)` when the typed entries define the effective duration. The bridge extends the animation duration when a chained entry needs more time.
 
 ```cpp
-void SlideAndFadeIn(Dali::Ui::View panel)
+void EmphasizeCard(Dali::Ui::View card)
 {
-  Dali::Animation animation = Dali::Animation::New();
+  Dali::Animation animation = Dali::Animation::New(0.0f);
 
-  panel.Animate(animation)
-    .PositionY(0.0f, Dali::Ui::Duration(0.35f), Dali::AlphaFunction::EASE_OUT)
-    .Opacity(1.0f, Dali::Ui::Duration(0.20f), Dali::AlphaFunction::EASE_IN);
+  card.Animate(animation)
+    .ScaleX(1.04f, Dali::Ui::Duration(0.12f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .ScaleY(1.04f, Dali::Ui::Duration(0.12f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .Opacity(0.92f, Dali::Ui::Duration(0.12f));
 
   animation.Play();
 }
 ```
 
-Use the `By` variants when the destination should be relative to the current view state.
+## Reusable Animation Specs
+
+Use `Dali::Ui::ViewAnimationSpec` when several views should receive the same animation recipe. Create it with `Dali::Ui::View::NewAnimationSpec`, add typed entries, then apply it to a `Dali::Animation` and target `Dali::Ui::View` with `Dali::Ui::ViewAnimationSpec::ApplyTo`.
 
 ```cpp
-void Nudge(Dali::Ui::View panel)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  panel.Animate(animation)
-    .PositionXBy(24.0f, Dali::Ui::Duration(0.15f), Dali::AlphaFunction::EASE_OUT)
-    .ScaleXBy(0.05f, Dali::Ui::Duration(0.15f))
-    .ScaleYBy(0.05f, Dali::Ui::Duration(0.15f));
-
-  animation.Play();
-}
-```
-
-## Reuse Motion with ViewAnimationSpec
-
-Use `Dali::Ui::ViewAnimationSpec` when the same motion recipe should be applied to multiple views or replayed later. Create a spec with `Dali::Ui::View::NewAnimationSpec`, add typed entries, then call `ApplyTo`.
-
-```cpp
-Dali::Ui::ViewAnimationSpec CreateEnterSpec()
+Dali::Ui::ViewAnimationSpec CreateFadeInSpec()
 {
   return Dali::Ui::View::NewAnimationSpec()
-    .Opacity(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_IN_OUT)
-    .PositionY(0.0f, Dali::Ui::Duration(0.35f), Dali::AlphaFunction::EASE_OUT);
+    .Opacity(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT))
+    .ScaleX(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT))
+    .ScaleY(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT));
 }
 
-void PlayEnter(Dali::Ui::View card, const Dali::Ui::ViewAnimationSpec& enterSpec)
+void PlayFadeIn(Dali::Ui::View view)
 {
-  Dali::Animation animation = Dali::Animation::New();
+  Dali::Ui::ViewAnimationSpec spec = CreateFadeInSpec();
+  Dali::Animation animation = Dali::Animation::New(0.0f);
 
-  enterSpec.ApplyTo(animation, card);
+  spec.ApplyTo(animation, view);
+  animation.Play();
+}
+```
+
+A spec is useful for state transitions because it separates "what should animate" from "which view is receiving it".
+
+```cpp
+void ApplyEnterTransition(Dali::Ui::View contentView)
+{
+  Dali::Ui::ViewAnimationSpec enterSpec = Dali::Ui::View::NewAnimationSpec()
+    .PositionY(0.0f, Dali::Ui::Duration(0.32f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .Opacity(1.0f, Dali::Ui::Duration(0.18f));
+
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+  enterSpec.ApplyTo(animation, contentView);
+  animation.Play();
+}
+```
+
+## Timing, Delay, and Easing
+
+`Dali::Ui::Duration` is the dali-ui duration type used by `Dali::Ui::ViewAnimationBridge` and `Dali::Ui::ViewAnimationSpec`. Pass it as seconds with `Dali::Ui::Duration(seconds)`. The optional delay argument lets a single animation coordinate multiple entries without creating separate timelines.
+
+```cpp
+void StaggerViewEntrance(Dali::Ui::View first, Dali::Ui::View second)
+{
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+
+  first.Animate(animation)
+    .Opacity(1.0f, Dali::Ui::Duration(0.18f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT))
+    .PositionY(0.0f, Dali::Ui::Duration(0.26f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT));
+
+  second.Animate(animation)
+    .Opacity(1.0f, Dali::Ui::Duration(0.18f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT), Dali::Ui::Duration(0.06f))
+    .PositionY(0.0f, Dali::Ui::Duration(0.26f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT), Dali::Ui::Duration(0.06f));
 
   animation.Play();
 }
 ```
 
-A spec stores the animation entries; the `Dali::Animation` still owns playback state such as duration, current progress, loop count, and whether it is playing or paused.
+For repeated easing behavior with typed `Dali::Ui::View` animation methods, pass the same `Dali::AlphaFunction` to each entry. `Dali::Animation::SetDefaultAlphaFunction` applies to core `Dali::Animation::AnimateTo` and `Dali::Animation::AnimateBy` overloads that omit an alpha function; typed view entries expose their own alpha argument and default to `Dali::AlphaFunction()`.
 
 ```cpp
-void ApplySharedPulse(Dali::Ui::View first, Dali::Ui::View second)
+void UseSharedEasing(Dali::Ui::View view)
 {
-  Dali::Ui::ViewAnimationSpec pulse = Dali::Ui::View::NewAnimationSpec()
-    .ScaleX(1.08f, Dali::Ui::Duration(0.18f), Dali::AlphaFunction::EASE_OUT)
-    .ScaleY(1.08f, Dali::Ui::Duration(0.18f), Dali::AlphaFunction::EASE_OUT)
-    .Opacity(0.85f, Dali::Ui::Duration(0.18f));
-
-  Dali::Animation firstAnimation = Dali::Animation::New();
-  Dali::Animation secondAnimation = Dali::Animation::New();
-
-  pulse.ApplyTo(firstAnimation, first);
-  pulse.ApplyTo(secondAnimation, second);
-
-  firstAnimation.Play();
-  secondAnimation.PlayAfter(0.08f);
-}
-```
-
-## Control Timing, Easing, and Delays
-
-`Dali::Ui::Duration` is passed to each typed view animation entry. `Dali::AlphaFunction` controls interpolation. If no alpha function is supplied to a typed entry, the entry uses `Dali::AlphaFunction()`, whose built-in function is `Dali::AlphaFunction::DEFAULT` and is linear.
-
-```cpp
-void StageEntrance(Dali::Ui::View title, Dali::Ui::View body)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  title.Animate(animation)
-    .Opacity(1.0f, Dali::Ui::Duration(0.20f), Dali::AlphaFunction::EASE_IN)
-    .PositionY(0.0f, Dali::Ui::Duration(0.30f), Dali::AlphaFunction::EASE_OUT);
-
-  body.Animate(animation)
-    .Opacity(1.0f, Dali::Ui::Duration(0.20f), Dali::AlphaFunction::EASE_IN, Dali::Ui::Duration(0.10f))
-    .PositionY(0.0f, Dali::Ui::Duration(0.30f), Dali::AlphaFunction::EASE_OUT, Dali::Ui::Duration(0.10f));
-
-  animation.Play();
-}
-```
-
-When using `Dali::Ui::ViewAnimationBridge`, pass the easing on each typed entry that should use it. `Dali::Animation::SetDefaultAlphaFunction` is available for lower-level `Dali::Animation` calls that do not pass an explicit `Dali::AlphaFunction`.
-
-```cpp
-void UseExplicitEasing(Dali::Ui::View panel)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  panel.Animate(animation)
-    .Opacity(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_IN_OUT)
-    .PositionX(0.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_IN_OUT);
-
-  animation.Play();
-}
-```
-
-`PlayAfter` delays the start of the whole `Dali::Animation`. Per-entry delay on `Dali::Ui::ViewAnimationBridge` offsets individual entries inside the same animation.
-
-```cpp
-void DelayedReveal(Dali::Ui::View panel)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  panel.Animate(animation)
-    .Opacity(1.0f, Dali::Ui::Duration(0.20f))
-    .ScaleX(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_OUT)
-    .ScaleY(1.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction::EASE_OUT);
-
-  animation.PlayAfter(0.15f);
-}
-```
-
-## Loop, Reverse, Pause, and Resume
-
-`Dali::Animation` controls playback. Use `SetLoopCount` for a fixed repeat count, or `SetLooping(true)` for continuous playback. Use `SetLoopingMode` with `Dali::Animation::AUTO_REVERSE` when the animation should run forward and backward across each loop.
-
-```cpp
-Dali::Animation StartBreathing(Dali::Ui::View view)
-{
-  Dali::Animation animation = Dali::Animation::New();
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+  Dali::AlphaFunction easing(Dali::AlphaFunction::EASE_IN_OUT);
 
   view.Animate(animation)
-    .ScaleX(1.04f, Dali::Ui::Duration(0.8f), Dali::AlphaFunction::EASE_IN_OUT)
-    .ScaleY(1.04f, Dali::Ui::Duration(0.8f), Dali::AlphaFunction::EASE_IN_OUT);
+    .Opacity(1.0f, Dali::Ui::Duration(0.20f), easing)
+    .ScaleX(1.0f, Dali::Ui::Duration(0.24f), easing)
+    .ScaleY(1.0f, Dali::Ui::Duration(0.24f), easing);
 
-  animation.SetLooping(true);
-  animation.SetLoopingMode(Dali::Animation::AUTO_REVERSE);
-  animation.Play();
-
-  return animation;
-}
-```
-
-For a finite loop, use `SetLoopCount`. A count of `0` is equivalent to continuous looping, so use a positive value for a fixed repeat count.
-
-```cpp
-void PulseThreeTimes(Dali::Ui::View view)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  view.Animate(animation)
-    .Opacity(0.6f, Dali::Ui::Duration(0.2f), Dali::AlphaFunction::EASE_IN_OUT);
-
-  animation.SetLoopCount(3);
-  animation.SetLoopingMode(Dali::Animation::AUTO_REVERSE);
   animation.Play();
 }
 ```
 
-Use `Pause`, `Play`, `PlayFrom`, and `SetCurrentProgress` for interactive playback control.
+## Playback Control
+
+`Dali::Animation` is the timeline handle. Keep it when a screen or component needs to pause, stop, play again, inspect state, change speed, or loop.
 
 ```cpp
-void TogglePaused(Dali::Animation animation)
-{
-  if(animation.GetState() == Dali::Animation::PLAYING)
-  {
-    animation.Pause();
-  }
-  else
-  {
-    animation.Play();
-  }
-}
-
-void ReplayFromMiddle(Dali::Animation animation)
-{
-  animation.PlayFrom(0.5f);
-}
-```
-
-`SetPlayRange` limits playback to a normalized segment. `SetSpeedFactor` changes playback speed; values below `1.0f` slow down, values above `1.0f` speed up, and negative values play in reverse.
-
-```cpp
-void PlaySecondHalfFast(Dali::Animation animation)
-{
-  animation.SetPlayRange(Dali::Vector2(0.5f, 1.0f));
-  animation.SetSpeedFactor(2.0f);
-  animation.PlayFrom(0.5f);
-}
-```
-
-## End Behavior and Cleanup
-
-`Dali::Animation::SetEndAction` defines what happens to animated values when playback ends or the animation is stopped. The default is `Dali::Animation::BAKE`, which keeps the animated values. Use `Dali::Animation::DISCARD` when the animated values should be forgotten, or `Dali::Animation::BAKE_FINAL` when stopping should save the final values as if playback completed.
-
-```cpp
-void FadeForPreview(Dali::Ui::View preview)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  preview.Animate(animation)
-    .Opacity(0.35f, Dali::Ui::Duration(0.2f));
-
-  animation.SetEndAction(Dali::Animation::DISCARD);
-  animation.Play();
-}
-```
-
-Use `SetDisconnectAction` to control what happens if an animated property owner is disconnected while the animation is playing. The default disconnect action is `Dali::Animation::BAKE_FINAL`.
-
-```cpp
-void AnimatePossiblyTemporaryView(Dali::Ui::View view)
-{
-  Dali::Animation animation = Dali::Animation::New();
-
-  view.Animate(animation)
-    .PositionY(80.0f, Dali::Ui::Duration(0.3f), Dali::AlphaFunction::EASE_OUT)
-    .Opacity(0.0f, Dali::Ui::Duration(0.3f));
-
-  animation.SetDisconnectAction(Dali::Animation::BAKE_FINAL);
-  animation.Play();
-}
-```
-
-Connect `FinishedSignal` when application state should update after the animation completes. The signal callback receives the finished `Dali::Animation`.
-
-```cpp
-class MotionController : public Dali::ConnectionTracker
+class PanelMotion
 {
 public:
-  void Collapse(Dali::Ui::View panel)
+  void Build(Dali::Ui::View panel)
   {
-    Dali::Animation animation = Dali::Animation::New();
+    mAnimation = Dali::Animation::New(0.0f);
+    mAnimation.SetEndAction(Dali::Animation::BAKE);
+    mAnimation.SetDisconnectAction(Dali::Animation::BAKE_FINAL);
 
-    panel.Animate(animation)
-      .Opacity(0.0f, Dali::Ui::Duration(0.2f), Dali::AlphaFunction::EASE_IN)
-      .PositionY(-32.0f, Dali::Ui::Duration(0.2f), Dali::AlphaFunction::EASE_IN);
+    panel.Animate(mAnimation)
+      .Opacity(1.0f, Dali::Ui::Duration(0.25f))
+      .PositionY(0.0f, Dali::Ui::Duration(0.25f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT));
+  }
 
-    animation.FinishedSignal().Connect(this, &MotionController::OnCollapseFinished);
-    animation.Play();
+  void Play()
+  {
+    mAnimation.Play();
+  }
+
+  void Pause()
+  {
+    if(mAnimation.GetState() == Dali::Animation::PLAYING)
+    {
+      mAnimation.Pause();
+    }
+  }
+
+  void Stop()
+  {
+    mAnimation.Stop();
   }
 
 private:
-  void OnCollapseFinished(Dali::Animation animation)
-  {
-    animation.Clear();
-  }
+  Dali::Animation mAnimation;
 };
 ```
 
-`Clear` disconnects animated objects from the `Dali::Animation`. Keep the `Dali::Animation` handle alive for as long as your app needs to query or control playback state with methods such as `GetState`, `GetCurrentProgress`, `GetLoopCount`, or `GetAnimationId`.
+Looping and speed are also controlled by the `Dali::Animation` handle.
+
+```cpp
+void PlayBreathingMotion(Dali::Ui::View view)
+{
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+  animation.SetLooping(true);
+  animation.SetLoopingMode(Dali::Animation::AUTO_REVERSE);
+  animation.SetSpeedFactor(0.75f);
+
+  view.Animate(animation)
+    .ScaleX(1.03f, Dali::Ui::Duration(0.9f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT))
+    .ScaleY(1.03f, Dali::Ui::Duration(0.9f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT));
+
+  animation.Play();
+}
+```
+
+## Relative Motion and Visual Feedback
+
+Use `By` methods such as `Dali::Ui::ViewAnimationBridge::PositionYBy`, `Dali::Ui::ViewAnimationBridge::OpacityBy`, `Dali::Ui::ViewAnimationBridge::ScaleXBy`, and `Dali::Ui::ViewAnimationBridge::ScaleYBy` for relative changes. Relative entries are useful for interaction feedback because the target can be expressed as a delta from the current property value.
+
+```cpp
+void NudgeDown(Dali::Ui::View view)
+{
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+
+  view.Animate(animation)
+    .PositionYBy(10.0f, Dali::Ui::Duration(0.14f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .OpacityBy(-0.08f, Dali::Ui::Duration(0.14f));
+
+  animation.Play();
+}
+```
+
+The same pattern works with reusable specs.
+
+```cpp
+Dali::Ui::ViewAnimationSpec CreatePressedSpec()
+{
+  return Dali::Ui::View::NewAnimationSpec()
+    .ScaleXBy(-0.02f, Dali::Ui::Duration(0.08f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .ScaleYBy(-0.02f, Dali::Ui::Duration(0.08f), Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT))
+    .OpacityBy(-0.10f, Dali::Ui::Duration(0.08f));
+}
+
+void PlayPressedFeedback(Dali::Ui::View pressedView)
+{
+  Dali::Animation animation = Dali::Animation::New(0.0f);
+  Dali::Ui::ViewAnimationSpec pressedSpec = CreatePressedSpec();
+
+  pressedSpec.ApplyTo(animation, pressedView);
+  animation.Play();
+}
+```

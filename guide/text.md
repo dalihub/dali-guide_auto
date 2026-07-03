@@ -6,290 +6,203 @@ category: text
 
 # Text
 
-Text in dali-ui is configured through typed `Dali::Ui::Text` value objects that can be used by text views in a `Dali::Ui::View` tree.
+Text in dali-ui is configured with typed value objects for fitting, styling, and font variation, then applied through typed text-control APIs such as `Dali::Ui::Label` in your `Dali::Ui::View` tree.
 
 ## Table of Contents
 
-- [Text Styling Values](#text-styling-values)
-- [Bevel Effects](#bevel-effects)
-- [Fitting Text to Available Space](#fitting-text-to-available-space)
-- [Variable Font Settings](#variable-font-settings)
-- [Input Filtering](#input-filtering)
-- [Input Field Property Indexes](#input-field-property-indexes)
+- [Fit Text into Bounded Views](#fit-text-into-bounded-views)
+- [Use Candidate-Based Text Fit](#use-candidate-based-text-fit)
+- [Inspect and Clear Text Fit](#inspect-and-clear-text-fit)
+- [Add Bevel Styling](#add-bevel-styling)
+- [Configure Font Variation Axes](#configure-font-variation-axes)
 
-## Text Styling Values
+## Fit Text into Bounded Views
 
-The `Dali::Ui::Text` namespace provides small value types for text configuration. In a dali-ui application, these values are normally prepared near the `Dali::Ui::View` construction code and then passed to the relevant text view API.
+Use `Dali::Ui::Text::Fit::Range` when a `Dali::Ui::Label` has a bounded layout area and text fit should select the largest font size that fits within a configured range. The range stores a minimum font size, maximum font size, and font size step in pixels; line height follows the current text style configuration.
 
-`Dali::Ui::Text::Bevel`, `Dali::Ui::Text::FitCandidate`, `Dali::Ui::Text::FitRange`, `Dali::Ui::Text::FontVariationAxis`, and `Dali::Ui::Text::InputFilter` are copyable configuration objects. Their setters return a reference to the same object, so they are convenient to build with fluent chaining.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::Bevel raisedText =
-  Text::Bevel()
-    .SetDirection(Vector2(-1.0f, -1.0f))
-    .SetIntensity(2.0f)
-    .SetLightColor(UiColor(0x808080))
-    .SetShadowColor(UiColor(0x0D0D0D));
-
-Text::FitCandidate compactCandidate =
-  Text::FitCandidate()
-    .SetFontSize(18.0f)
-    .SetLineHeight(22.0f);
-
-Text::FitRange scalableRange =
-  Text::FitRange()
-    .SetMinimumFontSize(14.0f)
-    .SetMaximumFontSize(28.0f)
-    .SetFontSizeStep(1.0f);
-```
-
-Use the corresponding getters when a view model or style layer needs to inspect an already-built text value.
+`Dali::Ui::Text::Fit::FromRange` wraps the range in a complete `Dali::Ui::Text::Fit` value. `Dali::Ui::Label::SetTextFit` can also accept a `Dali::Ui::Text::Fit::Range` directly.
 
 ```cpp
-const Vector2& direction = raisedText.GetDirection();
-float intensity = raisedText.GetIntensity();
-
-float fontSize = compactCandidate.GetFontSize();
-float lineHeight = compactCandidate.GetLineHeight();
-
-float minimumSize = scalableRange.GetMinimumFontSize();
-float maximumSize = scalableRange.GetMaximumFontSize();
-float step = scalableRange.GetFontSizeStep();
-```
-
-## Bevel Effects
-
-`Dali::Ui::Text::Bevel` describes a 3D-like text effect using a light side and a shadow side. `SetDirection()` controls the light direction, `SetIntensity()` controls the strength of the effect, `SetLightColor()` sets the highlighted side, and `SetShadowColor()` sets the shaded side.
-
-A common raised effect uses a top-left light direction and separates the light and shadow colors clearly.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::Bevel embossed =
-  Text::Bevel()
-    .SetDirection(Vector2(-1.0f, -1.0f))
-    .SetIntensity(2.0f)
-    .SetLightColor(UiColor(0x808080))
-    .SetShadowColor(UiColor(0x0D0D0D));
-```
-
-An engraved effect can be produced by reversing the visual relationship between the light and shadow colors while keeping the same direction.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::Bevel engraved =
-  Text::Bevel()
-    .SetDirection(Vector2(-1.0f, -1.0f))
-    .SetIntensity(2.0f)
-    .SetLightColor(UiColor(0x0D0D0D))
-    .SetShadowColor(UiColor(0x808080));
-```
-
-For subtle light text on a light background, a higher `SetIntensity()` can make the bevel more visible; keep the light and shadow colors close when you want to avoid a heavy outline.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::Bevel softHighlight =
-  Text::Bevel()
-    .SetDirection(Vector2(1.0f, -1.0f))
-    .SetIntensity(4.0f)
-    .SetLightColor(UiColor(0xFFFFFF))
-    .SetShadowColor(UiColor(0xD8E2E9));
-
-const UiColor& lightColor = softHighlight.GetLightColor();
-const UiColor& shadowColor = softHighlight.GetShadowColor();
-```
-
-## Fitting Text to Available Space
-
-`Dali::Ui::Text::FitRange` describes range-based fitting. It stores a minimum font size, maximum font size, and search step. Text fit searches the range using the configured step to find the largest size that fits in the available layout space.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::FitRange titleRange =
-  Text::FitRange(18.0f, 36.0f, 1.0f);
-
-titleRange
-  .SetMinimumFontSize(16.0f)
-  .SetMaximumFontSize(34.0f)
-  .SetFontSizeStep(0.5f);
-
-float smallest = titleRange.GetMinimumFontSize();
-float largest = titleRange.GetMaximumFontSize();
-float step = titleRange.GetFontSizeStep();
-```
-
-`Dali::Ui::Text::FitCandidate` describes candidate-based fitting. Each candidate stores a font size and an absolute line height. Candidate-based fitting is useful when the allowed typography choices are explicit font-size and line-height pairs rather than a continuous size range.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::FitCandidate headline =
-  Text::FitCandidate(30.0f, 36.0f);
-
-Text::FitCandidate body =
-  Text::FitCandidate()
-    .SetFontSize(18.0f)
-    .SetLineHeight(24.0f);
-
-float headlineSize = headline.GetFontSize();
-float bodyLineHeight = body.GetLineHeight();
-```
-
-Use `Dali::Ui::Text::FitRange` when the application can accept any size within a range. Use `Dali::Ui::Text::FitCandidate` when the application should only choose from known text styles.
-
-## Variable Font Settings
-
-`Dali::Ui::Text::FontVariationAxis` represents one OpenType variation axis. The axis has a four-character tag such as `wght`, `wdth`, `slnt`, or `opsz`, plus a numeric value.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::FontVariationAxis weight("wght", 700.0f);
-
-weight
-  .SetTag("wght")
-  .SetValue(650.0f);
-
-const Dali::String& tag = weight.GetTag();
-float value = weight.GetValue();
-```
-
-`Dali::Ui::Text::FontVariation` converts between axis lists and string settings. `FromString()` accepts supported variation setting formats and returns parsed axes, or an empty axis list if parsing fails. `ToString()` emits the canonical comma-separated format.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Dali::Vector<Text::FontVariationAxis> axes =
-  Text::FontVariation::FromString("wght=700,wdth=90");
-
-Dali::String settings = Text::FontVariation::ToString(axes);
-```
-
-You can also build axes explicitly before converting them to a settings string.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Dali::Vector<Text::FontVariationAxis> axes;
-axes.PushBack(Text::FontVariationAxis("wght", 600.0f));
-axes.PushBack(Text::FontVariationAxis("wdth", 95.0f));
-
-Dali::String settings = Text::FontVariation::ToString(axes);
-```
-
-## Input Filtering
-
-`Dali::Ui::Text::InputFilter` describes input validation rules for editable text. `SetAllowPattern()` defines input that may be inserted. If an allow pattern is set, text that does not match it is rejected.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::InputFilter digitsOnly =
-  Text::InputFilter()
-    .SetAllowPattern("[\\d]");
-
-const Dali::String& allowPattern = digitsOnly.GetAllowPattern();
-```
-
-`SetDenyPattern()` defines input that must be rejected. If both allow and deny patterns are set, input must match the allow pattern and must not match the deny pattern. The patterns use `std::regex` ECMAScript grammar.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-Text::InputFilter identifierInput =
-  Text::InputFilter()
-    .SetAllowPattern("[A-Za-z0-9_]")
-    .SetDenyPattern("[\\s]");
-
-const Dali::String& denied = identifierInput.GetDenyPattern();
-```
-
-When input is rejected, the reason is represented by `Dali::Ui::Text::InputFilter::RejectReason`. `Dali::Ui::Text::InputFilter::RejectReason::NOT_ALLOWED` means the input did not match the allow pattern. `Dali::Ui::Text::InputFilter::RejectReason::DENIED` means it matched the deny pattern.
-
-```cpp
-using namespace Dali;
-using namespace Dali::Ui;
-
-void HandleRejectedInput(Text::InputFilter::RejectReason reason)
+Dali::Ui::Text::Fit CreateRangeFit()
 {
-  if(reason == Text::InputFilter::RejectReason::NOT_ALLOWED)
-  {
-    return;
-  }
+  Dali::Ui::Text::Fit::Range range;
+  range.SetMinimumFontSize(16.0f);
+  range.SetMaximumFontSize(32.0f);
+  range.SetFontSizeStep(4.0f);
 
-  if(reason == Text::InputFilter::RejectReason::DENIED)
-  {
-    return;
-  }
+  return Dali::Ui::Text::Fit::FromRange(range);
 }
 ```
 
-## Input Field Property Indexes
-
-`Dali::Ui::Text::InputFieldPropertyIndex` contains property index constants for text input fields. In dali-ui application code, prefer typed `Dali::Ui::InputField` APIs when they are available. Use these constants only when integrating with code paths that require property indexes.
-
-Common editing and cursor indexes include `Dali::Ui::Text::InputFieldPropertyIndex::EDITABLE`, `Dali::Ui::Text::InputFieldPropertyIndex::CURSOR_POSITION`, `Dali::Ui::Text::InputFieldPropertyIndex::CURSOR_WIDTH`, `Dali::Ui::Text::InputFieldPropertyIndex::CURSOR_COLOR`, `Dali::Ui::Text::InputFieldPropertyIndex::CURSOR_BLINK_ENABLED`, and `Dali::Ui::Text::InputFieldPropertyIndex::CURSOR_BLINK_INTERVAL`.
+Use typed getters when you need to preserve or display the active range settings.
 
 ```cpp
-using namespace Dali;
-using namespace Dali::Ui;
+float GetRangeStep(const Dali::Ui::Text::Fit& fit)
+{
+  if(fit.GetType() == Dali::Ui::Text::Fit::Type::RANGE)
+  {
+    const Dali::Ui::Text::Fit::Range& range = fit.GetRange();
+    return range.GetFontSizeStep();
+  }
 
-Property::Index editableIndex =
-  Text::InputFieldPropertyIndex::EDITABLE;
-
-Property::Index cursorPositionIndex =
-  Text::InputFieldPropertyIndex::CURSOR_POSITION;
-
-Property::Index cursorColorIndex =
-  Text::InputFieldPropertyIndex::CURSOR_COLOR;
+  return 0.0f;
+}
 ```
 
-Font-related indexes include `Dali::Ui::Text::InputFieldPropertyIndex::FONT_FAMILY`, `Dali::Ui::Text::InputFieldPropertyIndex::FONT_SIZE`, `Dali::Ui::Text::InputFieldPropertyIndex::FONT_SIZE_SCALE`, `Dali::Ui::Text::InputFieldPropertyIndex::MAXIMUM_FONT_SIZE_SCALE`, `Dali::Ui::Text::InputFieldPropertyIndex::FONT_WEIGHT`, `Dali::Ui::Text::InputFieldPropertyIndex::FONT_WIDTH`, and `Dali::Ui::Text::InputFieldPropertyIndex::FONT_SLANT`.
+## Use Candidate-Based Text Fit
+
+Use `Dali::Ui::Text::Fit::Candidate` for `Dali::Ui::Label` text fit when you want explicit font-size and line-height pairs. Candidate-based fitting is useful when line height must change together with font size.
+
+Each `Dali::Ui::Text::Fit::Candidate` stores one font size and one absolute line height.
 
 ```cpp
-using namespace Dali;
-using namespace Dali::Ui;
+Dali::Ui::Text::Fit::Candidate CreateBodyCandidate()
+{
+  Dali::Ui::Text::Fit::Candidate candidate;
+  candidate.SetFontSize(20.0f);
+  candidate.SetLineHeight(40.0f);
 
-Property::Index fontFamilyIndex =
-  Text::InputFieldPropertyIndex::FONT_FAMILY;
-
-Property::Index fontSizeIndex =
-  Text::InputFieldPropertyIndex::FONT_SIZE;
-
-Property::Index fontWeightIndex =
-  Text::InputFieldPropertyIndex::FONT_WEIGHT;
+  return candidate;
+}
 ```
 
-Layout and markup indexes include `Dali::Ui::Text::InputFieldPropertyIndex::HORIZONTAL_ALIGNMENT`, `Dali::Ui::Text::InputFieldPropertyIndex::LAYOUT_DIRECTION_MODE`, and `Dali::Ui::Text::InputFieldPropertyIndex::MARKUP_ENABLED`.
+Build a candidate list and convert it with `Dali::Ui::Text::Fit::FromCandidates`. If the candidate list is empty, `Dali::Ui::Text::Fit::FromCandidates` returns `Dali::Ui::Text::Fit::None`.
 
 ```cpp
-using namespace Dali;
-using namespace Dali::Ui;
+Dali::Ui::Text::Fit CreateCandidateFit()
+{
+  Dali::Vector<Dali::Ui::Text::Fit::Candidate> candidates;
 
-Property::Index alignmentIndex =
-  Text::InputFieldPropertyIndex::HORIZONTAL_ALIGNMENT;
+  Dali::Ui::Text::Fit::Candidate small;
+  small.SetFontSize(16.0f);
+  small.SetLineHeight(32.0f);
+  candidates.PushBack(small);
 
-Property::Index layoutDirectionIndex =
-  Text::InputFieldPropertyIndex::LAYOUT_DIRECTION_MODE;
+  Dali::Ui::Text::Fit::Candidate medium;
+  medium.SetFontSize(24.0f);
+  medium.SetLineHeight(48.0f);
+  candidates.PushBack(medium);
 
-Property::Index markupIndex =
-  Text::InputFieldPropertyIndex::MARKUP_ENABLED;
+  Dali::Ui::Text::Fit::Candidate large;
+  large.SetFontSize(32.0f);
+  large.SetLineHeight(64.0f);
+  candidates.PushBack(large);
+
+  return Dali::Ui::Text::Fit::FromCandidates(candidates);
+}
+```
+
+## Inspect and Clear Text Fit
+
+`Dali::Ui::Text::Fit` can represent one of three states: `Dali::Ui::Text::Fit::Type::NONE`, `Dali::Ui::Text::Fit::Type::RANGE`, or `Dali::Ui::Text::Fit::Type::CANDIDATES`.
+
+Call `Dali::Ui::Text::Fit::GetType` before reading range or candidate data.
+
+```cpp
+float GetLargestConfiguredFontSize(const Dali::Ui::Text::Fit& fit)
+{
+  if(fit.GetType() == Dali::Ui::Text::Fit::Type::RANGE)
+  {
+    return fit.GetRange().GetMaximumFontSize();
+  }
+
+  if(fit.GetType() == Dali::Ui::Text::Fit::Type::CANDIDATES)
+  {
+    const Dali::Vector<Dali::Ui::Text::Fit::Candidate>& candidates = fit.GetCandidates();
+    float largestFontSize = 0.0f;
+
+    for(unsigned int index = 0u; index < candidates.Count(); ++index)
+    {
+      if(candidates[index].GetFontSize() > largestFontSize)
+      {
+        largestFontSize = candidates[index].GetFontSize();
+      }
+    }
+
+    return largestFontSize;
+  }
+
+  return 0.0f;
+}
+```
+
+Use `Dali::Ui::Text::Fit::None` to represent disabled text fitting. Pass it to `Dali::Ui::Label::SetTextFit` to clear text fit.
+
+```cpp
+Dali::Ui::Text::Fit CreateDisabledFit()
+{
+  return Dali::Ui::Text::Fit::None();
+}
+```
+
+## Add Bevel Styling
+
+`Dali::Ui::Text::Bevel` describes a bevel effect using direction, intensity, light color, and shadow color. Use it with `Dali::Ui::Label::SetTextBevel` when text needs a 3D-like embossed or engraved appearance.
+
+```cpp
+Dali::Ui::Text::Bevel CreateEmbossedBevel()
+{
+  Dali::Ui::Text::Bevel bevel;
+  bevel.SetDirection(Dali::Vector2(-1.0f, -1.0f));
+  bevel.SetIntensity(2.0f);
+  bevel.SetLightColor(Dali::Ui::UiColor(0x808080));
+  bevel.SetShadowColor(Dali::Ui::UiColor(0x0D0D0D));
+
+  return bevel;
+}
+```
+
+Use the typed getters to copy or compare bevel configuration.
+
+```cpp
+Dali::Ui::Text::Bevel CopyWithStrongerIntensity(const Dali::Ui::Text::Bevel& source)
+{
+  Dali::Ui::Text::Bevel bevel;
+  bevel.SetDirection(source.GetDirection());
+  bevel.SetLightColor(source.GetLightColor());
+  bevel.SetShadowColor(source.GetShadowColor());
+  bevel.SetIntensity(source.GetIntensity() + 1.0f);
+
+  return bevel;
+}
+```
+
+Use `Dali::Ui::Text::Bevel::None` when a label should have no bevel style.
+
+```cpp
+bool HasBevel(const Dali::Ui::Text::Bevel& bevel)
+{
+  return bevel != Dali::Ui::Text::Bevel::None();
+}
+```
+
+## Configure Font Variation Axes
+
+`Dali::Ui::Text::FontVariation::Axis` stores one OpenType variable-font axis. The tag identifies the axis, and the value selects the variation position.
+
+Use `Dali::Ui::Text::FontVariation::Axis::SetTag` and `Dali::Ui::Text::FontVariation::Axis::SetValue` to build axis values in application code. Pass axis vectors to `SetFontVariation` on supported text controls such as `Dali::Ui::Label`, `Dali::Ui::InputField`, and `Dali::Ui::InputEditor`.
+
+```cpp
+Dali::Ui::Text::FontVariation::Axis CreateVariationAxis(const Dali::String& tag, float value)
+{
+  Dali::Ui::Text::FontVariation::Axis axis;
+  axis.SetTag(tag);
+  axis.SetValue(value);
+
+  return axis;
+}
+```
+
+Use typed getters when copying or inspecting axis settings.
+
+```cpp
+float GetVariationAxisValue(const Dali::Ui::Text::FontVariation::Axis& axis)
+{
+  return axis.GetValue();
+}
+
+const Dali::String& GetVariationAxisTag(const Dali::Ui::Text::FontVariation::Axis& axis)
+{
+  return axis.GetTag();
+}
 ```

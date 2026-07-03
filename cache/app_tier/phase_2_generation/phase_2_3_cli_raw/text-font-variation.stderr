@@ -1,0 +1,1485 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f25f0-c150-7fa0-b7af-5e1f811fda4b
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Text Font Variation (text-font-variation)
+- Category: text
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-adaptor": 2,
+    "dali-core": 1,
+    "dali-ui": 11
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::Text::FontVariation::Axis | scope=primary
+- Dali::Ui::Text::FontVariation::Axis::Axis | Axis() | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::GetTag | const Dali::String & GetTag() const | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::GetValue | float GetValue() const | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::SetTag | void SetTag(const Dali::String &tag) | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::SetValue | void SetValue(float value) | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::operator= | Axis & operator=(const Axis &rhs) | scope=primary_member
+- Dali::Ui::Text::FontVariation::Axis::~Axis | ~Axis() | scope=primary_member
+- Dali::Application | scope=context_lookup
+- Dali::Application::Application | Application(Application &&rhs) noexcept | scope=context_lookup
+- Dali::Random::Axis | Vector4 Axis() | scope=context_lookup
+- Dali::Ui::InputField | scope=context_lookup
+- Dali::Ui::InputField::InputField | InputField(InputField &&rhs) noexcept | scope=context_lookup
+- Dali::Ui::Label | scope=context_lookup
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "text-font-variation_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::Text::FontVariation::Axis::SetTag",
+      "Dali::Ui::Text::FontVariation::Axis::SetValue"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/text/text-font-variation-example.cpp:20 (sample, score=0.7)
+```cpp
+namespace
+{
+constexpr float STACK_SPACING = 10.0f;
+constexpr float STACK_PADDING = 20.0f;
+const char* DEFAULT_FONT_FAMILY = "Ubuntu Mono";
+const char* VARIABLE_FONT_FAMILY = "Noto Sans Mono";
+const char* SAMPLE_TEXT = "The quick brown fox jumps over the lazy dog";
+
+Label CreateSectionLabel(const char* text)
+{
+  Label label = Label::New(text);
+  label.SetFontSize(16.0f);
+  label.SetBackgroundColor(UiColor(0xF0F0F0));
+  label.SetPadding(Extents(10, 10, 10, 10));
+  return label;
+}
+
+Label CreateVariationLabel(const char* variation)
+{
+  Label label = Label::New(SAMPLE_TEXT);
+  label.SetFontFamily(VARIABLE_FONT_FAMILY);
+  if(variation)
+  {
+    label.SetFontVariation(variation);
+```
+
+- repos/dali-ui/samples/chart-view/chart-gallery.cpp:16 (sample, score=0.65)
+```cpp
+/**
+ * @file  chart-gallery.cpp
+ * @brief 20 chart samples in a 7-column scrollable grid — dali-ui port.
+ *
+ * Layout (7 cols × 3 rows):
+ *   Line Smoothness | Basic Area     | Line Geometries | Animation      | Auto Updates  | Real Time      | Gaps / NaN
+ *   Basic Bars      | Stacked Bars   | Bar + Labels    | Pie / Donut    | Gauge         | Basic Scatter  | ZIndex
+ *   Zoom & Pan      | Dynamic Vis.   | Sections        | Mixed Line+Bar | Axis Labels   | Formatter      | (extra)
+ */
+
+#include <cmath>
+#include <cstdlib>
+#include <limits>
+#include <string>
+#include <vector>
+
+#include <dali-ui-components/dali-ui-components.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali/public-api/events/pan-gesture-detector.h>
+#include <dali/public-api/events/pan-gesture.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "Axis",
+      "InputField",
+      "Label"
+    ],
+    "path": "repos/dali-ui/samples/text/text-font-variation-example.cpp",
+    "relevance": "medium",
+    "score": 0.7,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 99,
+    "snippet_start_line": 20
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "Axis",
+      "Label"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-gallery.cpp",
+    "relevance": "medium",
+    "score": 0.65,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 95,
+    "snippet_start_line": 16
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "Label"
+    ],
+    "path": "repos/dali-ui/samples/text/text-gradient-simple-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 102,
+    "snippet_start_line": 23
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application"
+    ],
+    "path": "repos/dali-ui/samples/absolutelayout/absolutelayout-per-axis-proportional-example.cpp",
+    "relevance": "medium",
+    "score": 0.55,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 114,
+    "snippet_start_line": 35
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Label"
+    ],
+    "path": "repos/dali-ui/samples/attachment/label-button-impl.h",
+    "relevance": "medium",
+    "score": 0.55,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 59,
+    "snippet_start_line": 27
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Axis",
+      "GetTag",
+      "GetValue",
+      "SetTag",
+      "SetValue"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp",
+    "relevance": "medium",
+    "score": 0.5,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 1179,
+    "snippet_start_line": 1100
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [],
+    "path": "repos/dali-ui/samples/my-view/my-view-impl.cpp",
+    "relevance": "medium",
+    "score": 0.5,
+    "selection_reason": "path_candidate",
+    "snippet_end_line": 62,
+    "snippet_start_line": 1
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [],
+    "path": "repos/dali-ui/samples/my-view/my-view-impl.h",
+    "relevance": "medium",
+    "score": 0.5,
+    "selection_reason": "path_candidate",
+    "snippet_end_line": 29,
+    "snippet_start_line": 1
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/samples/text/text-font-variation-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/* Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+namespace
+{
+constexpr float STACK_SPACING = 10.0f;
+constexpr float STACK_PADDING = 20.0f;
+const char* DEFAULT_FONT_FAMILY = "Ubuntu Mono";
+const char* VARIABLE_FONT_FAMILY = "Noto Sans Mono";
+const char* SAMPLE_TEXT = "The quick brown fox jumps over the lazy dog";
+
+Label CreateSectionLabel(const char* text)
+{
+  Label label = Label::New(text);
+  label.SetFontSize(16.0f);
+  label.SetBackgroundColor(UiColor(0xF0F0F0));
+  label.SetPadding(Extents(10, 10, 10, 10));
+  return label;
+}
+
+Label CreateVariationLabel(const char* variation)
+{
+  Label label = Label::New(SAMPLE_TEXT);
+  label.SetFontFamily(VARIABLE_FONT_FAMILY);
+  if(variation)
+  {
+    label.SetFontVariation(variation);
+  }
+  label.SetFontSize(20.0f);
+  label.SetRequestedWidth(MATCH_PARENT);
+  label.SetBackgroundColor(UiColor(0xEFEFEF));
+  label.SetPadding(Extents(10, 10, 10, 10));
+  return label;
+}
+} // namespace
+
+class FontVariationController : public ConnectionTracker
+{
+public:
+  explicit FontVariationController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &FontVariationController::OnInit);
+  }
+
+private:
+  void OnInit(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(UiColor(0xFFFFFF));
+
+    StackLayout root = StackLayout::New(StackOrientation::VERTICAL);
+    root.SetSpacing(STACK_SPACING);
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.SetPadding(Extents(STACK_PADDING, STACK_PADDING, STACK_PADDING, STACK_PADDING));
+
+    Label titleLabel = Label::New("Font Variation Example");
+    titleLabel.SetFontSize(20.0f);
+    root.Add(titleLabel);
+
+    Label instructionLabel = Label::New("Press '1' to clear with None(), '2' to change variation, '3' to set via string");
+    instructionLabel.SetFontSize(14.0f);
+    instructionLabel.SetBackgroundColor(UiColor(0xE0E0E0));
+    instructionLabel.SetPadding(Extents(10, 10, 10, 10));
+    root.Add(instructionLabel);
+
+    root.Add(CreateSectionLabel("Weight 200 + Width 62.5"));
+    mLabel200 = CreateVariationLabel("wght=200,wdth=62.5");
+    root.Add(mLabel200);
+
+    root.Add(CreateSectionLabel("Weight 300 + Width 65"));
+    mLabel300 = CreateVariationLabel("wght=300,wdth=65");
+    root.Add(mLabel300);
+
+    root.Add(CreateSectionLabel("Weight 400 + Width 70"));
+    mLabel400 = CreateVariationLabel("wght=400,wdth=70");
+    root.Add(mLabel400);
+
+    root.Add(CreateSectionLabel("Weight 500 + Width 80"));
+    mLabel500 = CreateVariationLabel("wght=500,wdth=80");
+    root.Add(mLabel500);
+
+    root.Add(CreateSectionLabel("Weight 600 + Width 90"));
+    mLabel600 = CreateVariationLabel("wght=600,wdth=90");
+    root.Add(mLabel600);
+
+    root.Add(CreateSectionLabel("Weight 700 + Width 100"));
+    mLabel700 = CreateVariationLabel(nullptr);
+    root.Add(mLabel700);
+
+    mField = InputField::New();
+    mField.SetText(SAMPLE_TEXT);
+    mField.SetFontFamily(VARIABLE_FONT_FAMILY);
+    mField.SetFontSize(20.0f);
+    mField.SetRequestedWidth(MATCH_PARENT);
+    mField.SetBackgroundColor(UiColor(0xEFEFEF));
+    mField.SetPadding(Extents(10, 10, 10, 10));
+    root.Add(mField);
+
+    window.Add(root);
+
+    // Set font variation using FontVariation::Axis API
+    Dali::Vector<Text::FontVariation::Axis> axes;
+    axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+    axes.PushBack(Text::FontVariation::Axis("wdth", 100.0f));
+    mLabel700.SetFontVariation(axes);
+    mField.SetFontVariation(axes);
+
+    // Print initial font variation settings
+    PrintFontVariationInfo(mLabel200, "Weight 200 + Width 62.5");
+    PrintFontVariationInfo(mLabel300, "Weight 300 + Width 65");
+    PrintFontVariationInfo(mLabel400, "Weight 400 + Width 70");
+    PrintFontVariationInfo(mLabel500, "Weight 500 + Width 80");
+    PrintFontVariationInfo(mLabel600, "Weight 600 + Width 90");
+    PrintFontVariationInfo(mLabel700, "Weight 700 + Width 100");
+    PrintFontVariationInfo(mField, "Weight 700 + Width 100");
+
+    window.KeyEventSignal().Connect(this, &FontVariationController::OnKeyEvent);
+  }
+
+  void PrintFontVariationInfo(Label label, const char* title)
+  {
+  }
+
+  void PrintFontVariationInfo(InputField field, const char* title)
+  {
+  }
+
+  void SetFontFamily(Dali::String family)
+  {
+    mLabel200.SetFontFamily(family);
+    mLabel300.SetFontFamily(family);
+    mLabel400.SetFontFamily(family);
+    mLabel500.SetFontFamily(family);
+    mLabel600.SetFontFamily(family);
+    mLabel700.SetFontFamily(family);
+    mField.SetFontFamily(family);
+  }
+
+  void OnKeyEvent(Window window, KeyEvent event)
+  {
+    if(event.GetState() != KeyEvent::UP)
+    {
+      return;
+    }
+
+    if(IsKey(event, Dali::DALI_KEY_ESCAPE) || IsKey(event, Dali::DALI_KEY_BACK))
+    {
+      mApplication.Quit();
+      return;
+    }
+
+    if(event.GetKeyName() == "1")
+    {
+      // Clear font variation using FontVariation::None().
+      mLabel200.SetFontVariation(Text::FontVariation::None());
+      mLabel300.SetFontVariation(Text::FontVariation::None());
+      mLabel400.SetFontVariation(Text::FontVariation::None());
+      mLabel500.SetFontVariation(Text::FontVariation::None());
+      mLabel600.SetFontVariation(Text::FontVariation::None());
+      mLabel700.SetFontVariation(Text::FontVariation::None());
+      mField.SetFontVariation(Text::FontVariation::None());
+      SetFontFamily(DEFAULT_FONT_FAMILY);
+    }
+    else if(event.GetKeyName() == "2")
+    {
+      // Change font variation using FontVariation::Axis API
+      Dali::Vector<Text::FontVariation::Axis> axes;
+      axes.PushBack(Text::FontVariation::Axis("wght", 300.0f));
+      axes.PushBack(Text::FontVariation::Axis("wdth", 100.0f));
+
+      mLabel200.SetFontVariation(axes);
+      mLabel300.SetFontVariation(axes);
+      mLabel400.SetFontVariation(axes);
+      mLabel500.SetFontVariation(axes);
+      mLabel600.SetFontVariation(axes);
+      mLabel700.SetFontVariation(axes);
+      mField.SetFontVariation(axes);
+      SetFontFamily(VARIABLE_FONT_FAMILY);
+    }
+    else if(event.GetKeyName() == "3")
+    {
+      // Set font variation using string API
+      mLabel200.SetFontVariation("wght=200,wdth=62.5");
+      mLabel300.SetFontVariation("wght=300,wdth=65");
+      mLabel400.SetFontVariation("wght=400,wdth=70");
+      mLabel500.SetFontVariation("wght=500,wdth=80");
+      mLabel600.SetFontVariation("wght=600,wdth=90");
+      mLabel700.SetFontVariation("wght=700,wdth=100");
+      mField.SetFontVariation("wght=700,wdth=100");
+      SetFontFamily(VARIABLE_FONT_FAMILY);
+    }
+  }
+
+private:
+  Application& mApplication;
+  Label        mLabel200;
+  Label        mLabel300;
+  Label        mLabel400;
+  Label        mLabel500;
+  Label        mLabel600;
+  Label        mLabel700;
+  InputField   mField;
+
+exec
+/bin/bash -lc "sed -n '1080,1205p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  Text::Outline tokenOutlineB;
+  tokenOutlineB.SetColor(UiColor("Outline"));
+  Text::Outline tokenOutlineC;
+  tokenOutlineC.SetColor(UiColor("Primary"));
+  DALI_TEST_CHECK(tokenOutlineA == tokenOutlineB);
+  DALI_TEST_CHECK(tokenOutlineA != tokenOutlineC);
+
+  Text::LineThrough tokenLineThroughA;
+  tokenLineThroughA.SetColor(UiColor("Primary"));
+  Text::LineThrough tokenLineThroughB;
+  tokenLineThroughB.SetColor(UiColor("Primary"));
+  DALI_TEST_CHECK(tokenLineThroughA == tokenLineThroughB);
+
+  Text::Bevel tokenBevelA;
+  tokenBevelA.SetLightColor(UiColor("Primary"));
+  tokenBevelA.SetShadowColor(UiColor("Shadow").WithAlpha(0.5f));
+  Text::Bevel tokenBevelB;
+  tokenBevelB.SetLightColor(UiColor("Primary"));
+  tokenBevelB.SetShadowColor(UiColor("Shadow").WithAlpha(0.5f));
+  Text::Bevel tokenBevelC;
+  tokenBevelC.SetLightColor(UiColor("Primary"));
+  tokenBevelC.SetShadowColor(UiColor("Shadow").WithAlpha(0.7f));
+  DALI_TEST_CHECK(tokenBevelA == tokenBevelB);
+  DALI_TEST_CHECK(tokenBevelA != tokenBevelC);
+
+  END_TEST;
+}
+
+// FontVariation::Axis Tests
+
+int UtcDaliTextFontVariationNestedAxisTagP(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis axis;
+
+  axis.SetTag("wght");
+  DALI_TEST_EQUALS(axis.GetTag(), Dali::String("wght"), TEST_LOCATION);
+
+  axis.SetTag("wdth");
+  DALI_TEST_EQUALS(axis.GetTag(), Dali::String("wdth"), TEST_LOCATION);
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisValueP(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis axis;
+
+  axis.SetValue(700.0f);
+  DALI_TEST_EQUALS(axis.GetValue(), 700.0f, TEST_LOCATION);
+
+  axis.SetValue(400.0f);
+  DALI_TEST_EQUALS(axis.GetValue(), 400.0f, TEST_LOCATION);
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisCopyCtorP(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis original;
+  original.SetTag("wght");
+  original.SetValue(700.0f);
+
+  Text::FontVariation::Axis copy(original);
+
+  DALI_TEST_EQUALS(copy.GetTag(), Dali::String("wght"), TEST_LOCATION);
+  DALI_TEST_EQUALS(copy.GetValue(), 700.0f, TEST_LOCATION);
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisMoveCtorP(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis original;
+  original.SetTag("wdth");
+  original.SetValue(90.0f);
+
+  Text::FontVariation::Axis moved(std::move(original));
+
+  DALI_TEST_EQUALS(moved.GetTag(), Dali::String("wdth"), TEST_LOCATION);
+  DALI_TEST_EQUALS(moved.GetValue(), 90.0f, TEST_LOCATION);
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisMovedFromGetN(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis original;
+  Text::FontVariation::Axis moved(std::move(original));
+  (void)moved;
+
+  DALI_TEST_ASSERTION(original.GetTag(), "Cannot use a moved-from FontVariation::Axis object");
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisCopyFromMovedN(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis original;
+  Text::FontVariation::Axis moved(std::move(original));
+  (void)moved;
+
+  DALI_TEST_ASSERTION(Text::FontVariation::Axis copy(original), "Cannot use a moved-from FontVariation::Axis object");
+
+  END_TEST;
+}
+
+int UtcDaliTextFontVariationNestedAxisCopyAssignP(void)
+{
+  UiTestApplication application;
+
+  Text::FontVariation::Axis original;
+  original.SetTag("wght");
+  original.SetValue(600.0f);
+
+
+exec
+/bin/bash -lc 'rg -n "FontVariation|class Axis|struct Axis|SetFontVariation|GetFontVariation" repos/dali-ui -S' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1108:// FontVariation::Axis Tests
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1110:int UtcDaliTextFontVariationNestedAxisTagP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1114:  Text::FontVariation::Axis axis;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1125:int UtcDaliTextFontVariationNestedAxisValueP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1129:  Text::FontVariation::Axis axis;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1140:int UtcDaliTextFontVariationNestedAxisCopyCtorP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1144:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1148:  Text::FontVariation::Axis copy(original);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1156:int UtcDaliTextFontVariationNestedAxisMoveCtorP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1160:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1164:  Text::FontVariation::Axis moved(std::move(original));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1172:int UtcDaliTextFontVariationNestedAxisMovedFromGetN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1176:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1177:  Text::FontVariation::Axis moved(std::move(original));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1180:  DALI_TEST_ASSERTION(original.GetTag(), "Cannot use a moved-from FontVariation::Axis object");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1185:int UtcDaliTextFontVariationNestedAxisCopyFromMovedN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1189:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1190:  Text::FontVariation::Axis moved(std::move(original));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1193:  DALI_TEST_ASSERTION(Text::FontVariation::Axis copy(original), "Cannot use a moved-from FontVariation::Axis object");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1198:int UtcDaliTextFontVariationNestedAxisCopyAssignP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1202:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1206:  Text::FontVariation::Axis copy;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1218:int UtcDaliTextFontVariationNestedAxisMoveAssignP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1222:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1226:  Text::FontVariation::Axis moved;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1235:int UtcDaliTextFontVariationNestedAxisMovedFromSetN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1239:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1240:  Text::FontVariation::Axis moved(std::move(original));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1243:  DALI_TEST_ASSERTION(original.SetTag("wght"), "Cannot use a moved-from FontVariation::Axis object");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1248:int UtcDaliTextFontVariationNestedAxisCopyAssignFromMovedN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1252:  Text::FontVariation::Axis original;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1253:  Text::FontVariation::Axis moved(std::move(original));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1256:  Text::FontVariation::Axis copy;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp:1258:  DALI_TEST_ASSERTION(copy = original, "Cannot use a moved-from FontVariation::Axis object");
+repos/dali-ui/wiki/Label.md:155:| `SetFontVariation()` | Set variable font axis |
+repos/dali-ui/wiki/Label.md:166:label.SetFontVariation("wght=700,wdth=90");
+repos/dali-ui/wiki/Label.md:169:Set using `FontVariation::Axis`:
+repos/dali-ui/wiki/Label.md:172:Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/wiki/Label.md:173:axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/wiki/Label.md:174:axes.PushBack(Text::FontVariation::Axis("wdth", 90.0f));
+repos/dali-ui/wiki/Label.md:178:label.SetFontVariation(axes);
+repos/dali-ui/wiki/Label.md:181:Clear using `FontVariation::None()`:
+repos/dali-ui/wiki/Label.md:184:label.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/wiki/Label.md:189:> An empty font variation settings string is invalid and does not clear or change the current font variation. Use `SetFontVariation(Text::FontVariation::None())` to clear it.
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:587:   * @see Dali::Ui::InputField::SetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:589:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:592:   * @see Dali::Ui::InputField::SetFontVariation(const Dali::String&)
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:594:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:597:   * @copydoc Dali::Ui::InputField::GetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.h:599:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:27:Dali::Vector<FontVariation::Axis> MakeAxes(std::initializer_list<std::pair<const char*, float>> values)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:29:  Dali::Vector<FontVariation::Axis> axes;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:32:    axes.PushBack(FontVariation::Axis(value.first, value.second));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:37:bool CheckAxesEqual(const Dali::Vector<FontVariation::Axis>& lhs, const Dali::Vector<FontVariation::Axis>& rhs)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:60:void DALI_TEST_EQUALS_AXES(const Dali::Vector<FontVariation::Axis>& actual, const Dali::Vector<FontVariation::Axis>& expected, const char* location)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:76:int UtcDaliFontVariationFromStringUnquoted(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:78:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:83:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=700,wdth=90");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:89:int UtcDaliFontVariationFromStringDoubleQuoted(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:91:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:96:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("\"wght\" 700, \"wdth\" 90");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:102:int UtcDaliFontVariationFromStringSingleQuoted(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:104:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:109:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("'wght' 700, 'wdth' 90");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:115:int UtcDaliFontVariationFromStringWhitespace(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:117:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:123:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("  wght = 700 , wdth = 90 , slnt = -7.5  ");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:129:int UtcDaliFontVariationFromStringDuplicateLastWins(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:131:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:136:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=700,wdth=90,wght=600");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:142:int UtcDaliFontVariationFromStringQuotedTagWithTrailingSpaces(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:144:  const Dali::Vector<FontVariation::Axis> expected = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:149:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("'AX  ' 1.0, 'FB  ' 2.0");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:155:int UtcDaliFontVariationFromStringEmpty(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:157:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:160:  DALI_TEST_EQUALS(FontVariation::None().Count(), 0u, TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:161:  DALI_TEST_EQUALS(FontVariation::ToString(FontVariation::None()), Dali::String(""), TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:165:int UtcDaliFontVariationFromStringInvalidTagLengthShort(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:167:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("abc=1.0");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:173:int UtcDaliFontVariationFromStringInvalidTagLengthLong(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:175:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("abcde=1.0");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:181:int UtcDaliFontVariationFromStringInvalidQuotedFormat(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:183:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("\"wght\"=700");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:189:int UtcDaliFontVariationFromStringInvalidMissingSeparator(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:191:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=700 wdth=90");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:197:int UtcDaliFontVariationFromStringInvalidTrailingGarbage(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:199:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=700abc");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:205:int UtcDaliFontVariationFromStringInvalidTrailingComma(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:207:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=700,");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:213:int UtcDaliFontVariationFromStringInvalidNaN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:215:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=nan");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:221:int UtcDaliFontVariationFromStringInvalidInf(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:223:  const Dali::Vector<FontVariation::Axis> actual = FontVariation::FromString("wght=inf");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:229:int UtcDaliFontVariationToStringUnquoted(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:231:  const Dali::Vector<FontVariation::Axis> axes = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:237:  const Dali::String actual = FontVariation::ToString(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:243:int UtcDaliFontVariationToStringQuotedTagWithTrailingSpaces(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:245:  const Dali::Vector<FontVariation::Axis> axes = MakeAxes({
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:250:  const Dali::String actual = FontVariation::ToString(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:256:int UtcDaliFontVariationRoundTripUnquoted(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:260:  const Dali::Vector<FontVariation::Axis> axes       = FontVariation::FromString(input);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:261:  const Dali::String                    output     = FontVariation::ToString(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:262:  const Dali::Vector<FontVariation::Axis> reparsed   = FontVariation::FromString(output);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:269:int UtcDaliFontVariationRoundTripQuotedTagWithTrailingSpaces(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:273:  const Dali::Vector<FontVariation::Axis> axes     = FontVariation::FromString(input);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:274:  const Dali::String                    output   = FontVariation::ToString(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-FontVariation.cpp:275:  const Dali::Vector<FontVariation::Axis> reparsed = FontVariation::FromString(output);
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h:61: * @note FontVariation::None() is the typed clear value for SetFontVariation().
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h:62: *       Passing an empty string to SetFontVariation(const Dali::String&) is
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h:65:namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h:71: * This value can be passed to SetFontVariation() to clear font variation settings.
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h:102:} // namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.cpp:36:namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.cpp:359:} // namespace FontVariation
+repos/dali-ui/wiki/Label-(kr).md:155:| `SetFontVariation()` | variable font axis 설정 |
+repos/dali-ui/wiki/Label-(kr).md:166:label.SetFontVariation("wght=700,wdth=90");
+repos/dali-ui/wiki/Label-(kr).md:169:`FontVariation::Axis`로 설정:
+repos/dali-ui/wiki/Label-(kr).md:172:Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/wiki/Label-(kr).md:173:axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/wiki/Label-(kr).md:174:axes.PushBack(Text::FontVariation::Axis("wdth", 90.0f));
+repos/dali-ui/wiki/Label-(kr).md:178:label.SetFontVariation(axes);
+repos/dali-ui/wiki/Label-(kr).md:181:`FontVariation::None()`으로 clear:
+repos/dali-ui/wiki/Label-(kr).md:184:label.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/wiki/Label-(kr).md:189:> 빈 font variation settings 문자열은 invalid로 처리되며 현재 font variation을 clear하거나 변경하지 않습니다. clear가 필요한 경우 `SetFontVariation(Text::FontVariation::None())`을 사용합니다.
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.cpp:25:  DALI_ASSERT_ALWAYS((impl) && "Cannot use a moved-from FontVariation::Axis object")
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.cpp:33:namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.cpp:40:class Axis::Impl
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.cpp:140:} // namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.h:32:namespace FontVariation
+repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.h:126:} // namespace FontVariation
+repos/dali-ui/wiki/Text-Input-(kr).md:184:| `SetFontVariation()` | variable font axis |
+repos/dali-ui/wiki/Text-Input-(kr).md:191:field.SetFontVariation("wght=600,wdth=90");
+repos/dali-ui/wiki/Text-Input-(kr).md:192:field.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/wiki/Text-Input-(kr).md:195:font variation 설정을 clear하려면 `SetFontVariation(Text::FontVariation::None())`을 사용합니다. 빈 settings 문자열은 invalid로 처리되며 현재 font variation은 변경되지 않습니다.
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1155:void InputEditorImpl::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1162:void InputEditorImpl::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1168:      "Use SetFontVariation(Text::FontVariation::None()) instead.\n",
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1173:  auto axes = Text::FontVariation::FromString(settings);
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1181:  SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.cpp:1184:Dali::Vector<Text::FontVariation::Axis> InputEditorImpl::GetFontVariation() const
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1132:void InputFieldImpl::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1139:void InputFieldImpl::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1145:      "Use SetFontVariation(Text::FontVariation::None()) instead.\n",
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1150:  auto axes = Text::FontVariation::FromString(settings);
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1158:  SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/integration-api/input-field-impl.cpp:1161:Dali::Vector<Text::FontVariation::Axis> InputFieldImpl::GetFontVariation() const
+repos/dali-ui/wiki/Text-Input.md:186:| `SetFontVariation()` | Variable font axis |
+repos/dali-ui/wiki/Text-Input.md:193:field.SetFontVariation("wght=600,wdth=90");
+repos/dali-ui/wiki/Text-Input.md:194:field.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/wiki/Text-Input.md:197:Use `SetFontVariation(Text::FontVariation::None())` to clear font variation settings. An empty settings string is invalid and leaves the current font variation unchanged.
+repos/dali-ui/automated-tests/src/dali-ui-foundation/CMakeLists.txt:53:        utc-Dali-FontVariation.cpp
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:840:int UtcDaliLabelFontVariation(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:847:  Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:848:  axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:849:  axes.PushBack(Text::FontVariation::Axis("wdth", 90.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:851:  label.SetFontVariation(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:853:  Dali::Vector<Text::FontVariation::Axis> result = label.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:862:  label.SetFontVariation("wght=500,wdth=80");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:864:  result = label.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:873:  label.SetFontVariation("");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:875:  result = label.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:884:  label.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp:886:  result = label.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1001:int UtcDaliInputEditorFontVariation(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1008:  Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1009:  axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1010:  axes.PushBack(Text::FontVariation::Axis("wdth", 90.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1012:  inputEditor.SetFontVariation(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1014:  Dali::Vector<Text::FontVariation::Axis> result = inputEditor.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1023:  inputEditor.SetFontVariation("wght=500,wdth=80");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1025:  result = inputEditor.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1034:  inputEditor.SetFontVariation("");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1036:  result = inputEditor.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1045:  inputEditor.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputEditor.cpp:1047:  result = inputEditor.GetFontVariation();
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1129:void LabelImpl::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1136:void LabelImpl::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1142:      "Use SetFontVariation(Text::FontVariation::None()) instead.\n",
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1147:  auto axes = Text::FontVariation::FromString(settings);
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1155:  SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1158:Dali::Vector<Text::FontVariation::Axis> LabelImpl::GetFontVariation() const
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp:1164:Dali::Property::Index LabelImpl::RegisterFontVariationProperty(const Dali::String& tag)
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:597:   * @see Dali::Ui::InputEditor::SetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:599:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:602:   * @see Dali::Ui::InputEditor::SetFontVariation(const Dali::String&)
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:604:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:607:   * @copydoc Dali::Ui::InputEditor::GetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/input-editor-impl.h:609:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1025:int UtcDaliInputFieldFontVariation(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1032:  Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1033:  axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1034:  axes.PushBack(Text::FontVariation::Axis("wdth", 90.0f));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1036:  inputField.SetFontVariation(axes);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1038:  Dali::Vector<Text::FontVariation::Axis> result = inputField.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1047:  inputField.SetFontVariation("wght=500,wdth=80");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1049:  result = inputField.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1058:  inputField.SetFontVariation("");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1060:  result = inputField.GetFontVariation();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1069:  inputField.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InputField.cpp:1071:  result = inputField.GetFontVariation();
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:486:   * @see Dali::Ui::Label::SetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:488:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:491:   * @see Dali::Ui::Label::SetFontVariation(const Dali::String&)
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:493:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:496:   * @copydoc Dali::Ui::Label::GetFontVariation
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:498:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/dali-ui-foundation/integration-api/label-impl.h:510:  Dali::Property::Index RegisterFontVariationProperty(const Dali::String& tag);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:618:void InputEditor::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:620:  GetImpl(*this).SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:623:void InputEditor::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:625:  GetImpl(*this).SetFontVariation(settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:628:Dali::Vector<Text::FontVariation::Axis> InputEditor::GetFontVariation() const
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp:630:  return GetImpl(*this).GetFontVariation();
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h:1026:   * Text::FontVariation::None() or an empty axis vector clears the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h:1034:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h:1057:   * Use SetFontVariation(Text::FontVariation::None()) to clear the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h:1063:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h:1070:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:500:void Label::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:502:  GetImpl(*this).SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:505:void Label::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:507:  GetImpl(*this).SetFontVariation(settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:510:Dali::Vector<Text::FontVariation::Axis> Label::GetFontVariation() const
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp:512:  return GetImpl(*this).GetFontVariation();
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:871:   * Text::FontVariation::None() or an empty axis vector clears the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:879:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:902:   * Use SetFontVariation(Text::FontVariation::None()) to clear the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:908:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:915:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:608:void InputField::SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:610:  GetImpl(*this).SetFontVariation(axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:613:void InputField::SetFontVariation(const Dali::String& settings)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:615:  GetImpl(*this).SetFontVariation(settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:618:Dali::Vector<Text::FontVariation::Axis> InputField::GetFontVariation() const
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp:620:  return GetImpl(*this).GetFontVariation();
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:1061:   * Text::FontVariation::None() or an empty axis vector clears the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:1069:  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:1092:   * Use SetFontVariation(Text::FontVariation::None()) to clear the font variation.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:1098:  void SetFontVariation(const Dali::String& settings);
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:1105:  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+repos/dali-ui/samples/text/text-font-variation-example.cpp:43:    label.SetFontVariation(variation);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:53:class FontVariationController : public ConnectionTracker
+repos/dali-ui/samples/text/text-font-variation-example.cpp:56:  explicit FontVariationController(Application& application)
+repos/dali-ui/samples/text/text-font-variation-example.cpp:59:    mApplication.InitSignal().Connect(this, &FontVariationController::OnInit);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:119:    // Set font variation using FontVariation::Axis API
+repos/dali-ui/samples/text/text-font-variation-example.cpp:120:    Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/samples/text/text-font-variation-example.cpp:121:    axes.PushBack(Text::FontVariation::Axis("wght", 700.0f));
+repos/dali-ui/samples/text/text-font-variation-example.cpp:122:    axes.PushBack(Text::FontVariation::Axis("wdth", 100.0f));
+repos/dali-ui/samples/text/text-font-variation-example.cpp:123:    mLabel700.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:124:    mField.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:127:    PrintFontVariationInfo(mLabel200, "Weight 200 + Width 62.5");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:128:    PrintFontVariationInfo(mLabel300, "Weight 300 + Width 65");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:129:    PrintFontVariationInfo(mLabel400, "Weight 400 + Width 70");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:130:    PrintFontVariationInfo(mLabel500, "Weight 500 + Width 80");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:131:    PrintFontVariationInfo(mLabel600, "Weight 600 + Width 90");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:132:    PrintFontVariationInfo(mLabel700, "Weight 700 + Width 100");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:133:    PrintFontVariationInfo(mField, "Weight 700 + Width 100");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:135:    window.KeyEventSignal().Connect(this, &FontVariationController::OnKeyEvent);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:138:  void PrintFontVariationInfo(Label label, const char* title)
+repos/dali-ui/samples/text/text-font-variation-example.cpp:142:  void PrintFontVariationInfo(InputField field, const char* title)
+repos/dali-ui/samples/text/text-font-variation-example.cpp:172:      // Clear font variation using FontVariation::None().
+repos/dali-ui/samples/text/text-font-variation-example.cpp:173:      mLabel200.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:174:      mLabel300.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:175:      mLabel400.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:176:      mLabel500.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:177:      mLabel600.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:178:      mLabel700.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:179:      mField.SetFontVariation(Text::FontVariation::None());
+repos/dali-ui/samples/text/text-font-variation-example.cpp:184:      // Change font variation using FontVariation::Axis API
+repos/dali-ui/samples/text/text-font-variation-example.cpp:185:      Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/samples/text/text-font-variation-example.cpp:186:      axes.PushBack(Text::FontVariation::Axis("wght", 300.0f));
+repos/dali-ui/samples/text/text-font-variation-example.cpp:187:      axes.PushBack(Text::FontVariation::Axis("wdth", 100.0f));
+repos/dali-ui/samples/text/text-font-variation-example.cpp:189:      mLabel200.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:190:      mLabel300.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:191:      mLabel400.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:192:      mLabel500.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:193:      mLabel600.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:194:      mLabel700.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:195:      mField.SetFontVariation(axes);
+repos/dali-ui/samples/text/text-font-variation-example.cpp:201:      mLabel200.SetFontVariation("wght=200,wdth=62.5");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:202:      mLabel300.SetFontVariation("wght=300,wdth=65");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:203:      mLabel400.SetFontVariation("wght=400,wdth=70");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:204:      mLabel500.SetFontVariation("wght=500,wdth=80");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:205:      mLabel600.SetFontVariation("wght=600,wdth=90");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:206:      mLabel700.SetFontVariation("wght=700,wdth=100");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:207:      mField.SetFontVariation("wght=700,wdth=100");
+repos/dali-ui/samples/text/text-font-variation-example.cpp:228:  FontVariationController controller(application);
+repos/dali-ui/samples/text/text-colrv1-example.cpp:133:    nablaLabel.SetFontVariation("EDPT=100,EHLT=12");
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.h:2255:  Dali::Vector<Text::FontVariation::Axis> GetVariations() const;
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.h:2261:  void SetVariations(const Dali::Vector<Text::FontVariation::Axis>& axes);
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.cpp:383:Dali::Vector<Text::FontVariation::Axis> Controller::GetVariations() const
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.cpp:385:  Dali::Vector<Text::FontVariation::Axis> axes;
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.cpp:396:        axes.PushBack(Text::FontVariation::Axis(keyValue.first.stringKey, value));
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.cpp:404:void Controller::SetVariations(const Dali::Vector<Text::FontVariation::Axis>& axes)
+
+exec
+/bin/bash -lc "sed -n '1,180p' repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation-axis.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Text
+{
+namespace FontVariation
+{
+/**
+ * @brief Describes a single variable font axis.
+ *
+ * A font variation axis consists of a four-character OpenType axis tag
+ * and a numeric value. Examples of axis tags include "wght", "wdth",
+ * "slnt", and "opsz".
+ *
+ * This object is used to configure font variation settings explicitly.
+ */
+class DALI_UI_API Axis
+{
+public:
+  /**
+   * @brief Creates a font variation axis with default values.
+   */
+  Axis();
+
+  /**
+   * @brief Creates a font variation axis with the given parameters.
+   *
+   * @param[in] tag The OpenType axis tag.
+   * @param[in] value The axis value.
+   */
+  Axis(const Dali::String& tag, float value);
+
+  /**
+   * @brief Creates a font variation axis by copying another axis.
+   *
+   * @param[in] rhs The font variation axis to copy.
+   */
+  Axis(const Axis& rhs);
+
+  /**
+   * @brief Creates a font variation axis by moving another axis.
+   *
+   * @param[in] rhs The font variation axis to move.
+   */
+  Axis(Axis&& rhs) noexcept;
+
+  /**
+   * @brief Copies another font variation axis to this object.
+   *
+   * @param[in] rhs The font variation axis to copy.
+   */
+  Axis& operator=(const Axis& rhs);
+
+  /**
+   * @brief Moves another font variation axis to this object.
+   *
+   * @param[in] rhs The font variation axis to move.
+   */
+  Axis& operator=(Axis&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   */
+  ~Axis();
+
+public:
+  /**
+   * @brief Sets the axis tag.
+   *
+   * @param[in] tag The OpenType axis tag.
+   */
+  void SetTag(const Dali::String& tag);
+
+  /**
+   * @brief Returns the axis tag.
+   *
+   * @return The OpenType axis tag.
+   */
+  const Dali::String& GetTag() const;
+
+  /**
+   * @brief Sets the axis value.
+   *
+   * @param[in] value The axis value.
+   */
+  void SetValue(float value);
+
+  /**
+   * @brief Returns the axis value.
+   *
+   * @return The axis value.
+   */
+  float GetValue() const;
+
+private:
+  class Impl;
+  Impl* mImpl{nullptr};
+};
+
+} // namespace FontVariation
+} // namespace Text
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,140p' repos/dali-ui/dali-ui-foundation/public-api/text/font-variation/font-variation.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/common/dali-vector.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/text/font-variation/font-variation-axis.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Text
+{
+/**
+ * @brief Utility namespace for font variation settings.
+ *
+ * This namespace provides helper functions to convert between string-based
+ * font variation settings and axis-based representations.
+ *
+ * A font variation settings string consists of one or more pairs of
+ * axis tags and numeric values separated by commas.
+ *
+ * Supported formats include:
+ * - wght=700,wdth=90 (recommended)
+ * - "wght" 700, "wdth" 90
+ * - 'wght' 700, 'wdth' 90
+ *
+ * In quoted formats, the axis tag must be wrapped with single quotes
+ * (U+0027) or double quotes (U+0022).
+ *
+ * Each axis tag must contain exactly four printable ASCII characters
+ * in the range U+0020..U+007E.
+ *
+ * If duplicate axis tags are specified, the last value is used.
+ *
+ * Parsing is strict. If the input string does not conform to the expected
+ * format, an empty axis list is returned. An empty input string also returns
+ * an empty axis list.
+ *
+ * @note Unsupported axis tags may be ignored depending on the selected font.
+ * @note FontVariation::None() is the typed clear value for SetFontVariation().
+ *       Passing an empty string to SetFontVariation(const Dali::String&) is
+ *       invalid and leaves the current font variation unchanged.
+ */
+namespace FontVariation
+{
+
+/**
+ * @brief Returns an empty font variation axis list.
+ *
+ * This value can be passed to SetFontVariation() to clear font variation settings.
+ * It is equivalent to passing an empty axis vector.
+ *
+ * @return An empty font variation axis list.
+ */
+DALI_UI_API const Dali::Vector<Axis>& None();
+
+/**
+ * @brief Parses a font variation settings string.
+ *
+ * The input string must follow one of the supported formats described
+ * in this namespace documentation.
+ *
+ * @param[in] settings The font variation settings string.
+ * @return A vector of parsed font variation axes. Returns an empty
+ *         vector if @p settings is empty or parsing fails.
+ */
+DALI_UI_API Dali::Vector<Axis> FromString(const Dali::String& settings);
+
+/**
+ * @brief Converts font variation axes to string.
+ *
+ * The returned string uses the canonical format:
+ * - wght=700,wdth=90
+ *
+ * @param[in] axes The font variation axes.
+ * @return The font variation settings string. Returns an empty string if
+ *         @p axes is empty.
+ */
+DALI_UI_API Dali::String ToString(const Dali::Vector<Axis>& axes);
+
+} // namespace FontVariation
+} // namespace Text
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '850,925p' repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  /**
+   * @brief Sets whether the system font size scale is applied.
+   *
+   * When enabled, the system font size scale is combined with the current
+   * font size scale before applying the minimum and maximum constraints.
+   *
+   * @param[in] enabled True to apply the system font size scale, false otherwise.
+   */
+  void SetSystemFontSizeScaleEnabled(bool enabled);
+
+  /**
+   * @brief Gets whether the system font size scale is applied.
+   *
+   * @return True if the system font size scale is applied, otherwise false.
+   */
+  bool IsSystemFontSizeScaleEnabled() const;
+
+  /**
+   * @brief Sets the font variation axes.
+   *
+   * This replaces all previously set font variation axes. Passing
+   * Text::FontVariation::None() or an empty axis vector clears the font variation.
+   *
+   * If duplicate axis tags are provided, the last value is used.
+   *
+   * Unsupported axis tags may be ignored depending on the selected font.
+   *
+   * @param[in] axes The font variation axes.
+   */
+  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+
+  /**
+   * @brief Sets the font variation from a settings string.
+   *
+   * The settings string consists of one or more pairs of axis tags and
+   * numeric values separated by commas.
+   *
+   * Supported formats include:
+   * - wght=700,wdth=90 (recommended)
+   * - "wght" 700, "wdth" 90
+   * - 'wght' 700, 'wdth' 90
+   *
+   * In quoted formats, the axis tag must be wrapped with single quotes
+   * (U+0027) or double quotes (U+0022).
+   *
+   * Each axis tag must contain exactly four printable ASCII characters
+   * in the range U+0020..U+007E. Space is allowed only as trailing
+   * characters in the axis tag.
+   *
+   * If duplicate axis tags are specified, the last value is used.
+   *
+   * If the input string is empty or invalid, the font variation is not changed.
+   * Use SetFontVariation(Text::FontVariation::None()) to clear the font variation.
+   *
+   * Unsupported axis tags may be ignored depending on the selected font.
+   *
+   * @param[in] settings The font variation settings string.
+   */
+  void SetFontVariation(const Dali::String& settings);
+
+  /**
+   * @brief Returns the font variation axes.
+   *
+   * @return The font variation axes.
+   */
+  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+
+  /**
+   * @brief Sets whether the text is rendered as a cutout.
+   *
+   * When enabled, the glyph shapes are cut out from the rendered content
+   * instead of being filled with the text color.
+   *
+   * @param[in] enabled True to render the text as a cutout, false to render it normally.
+   */
+  void SetTextCutoutEnabled(bool enabled);
+
+exec
+/bin/bash -lc "sed -n '1010,1075p' repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * @param[in] slant The typing font slant.
+   * @return This input field.
+   */
+  void SetTypingFontSlant(Text::FontSlant slant);
+
+  /**
+   * @brief Gets the font slant used for typing.
+   *
+   * @return The typing font slant.
+   */
+  Text::FontSlant GetTypingFontSlant() const;
+
+  /**
+   * @brief Sets the font variation axes.
+   *
+   * This replaces all previously set font variation axes. Passing
+   * Text::FontVariation::None() or an empty axis vector clears the font variation.
+   *
+   * If duplicate axis tags are provided, the last value is used.
+   *
+   * Unsupported axis tags may be ignored depending on the selected font.
+   *
+   * @param[in] axes The font variation axes.
+   */
+  void SetFontVariation(const Dali::Vector<Text::FontVariation::Axis>& axes);
+
+  /**
+   * @brief Sets the font variation from a settings string.
+   *
+   * The settings string consists of one or more pairs of axis tags and
+   * numeric values separated by commas.
+   *
+   * Supported formats include:
+   * - wght=700,wdth=90 (recommended)
+   * - "wght" 700, "wdth" 90
+   * - 'wght' 700, 'wdth' 90
+   *
+   * In quoted formats, the axis tag must be wrapped with single quotes
+   * (U+0027) or double quotes (U+0022).
+   *
+   * Each axis tag must contain exactly four printable ASCII characters
+   * in the range U+0020..U+007E. Space is allowed only as trailing
+   * characters in the axis tag.
+   *
+   * If duplicate axis tags are specified, the last value is used.
+   *
+   * If the input string is empty or invalid, the font variation is not changed.
+   * Use SetFontVariation(Text::FontVariation::None()) to clear the font variation.
+   *
+   * Unsupported axis tags may be ignored depending on the selected font.
+   *
+   * @param[in] settings The font variation settings string.
+   */
+  void SetFontVariation(const Dali::String& settings);
+
+  /**
+   * @brief Returns the font variation axes.
+   *
+   * @return The font variation axes.
+   */
+  Dali::Vector<Text::FontVariation::Axis> GetFontVariation() const;
+
+  /**
+   * @brief Sets the translatable placeholder resource ID.
+   *
+   * Registers a localization binding that resolves the given resource ID
+
+codex
+---
+title: Text Font Variation
+sidebar_label: Text Font Variation
+category: text
+---
+
+# Text Font Variation
+
+Text font variation uses `Dali::Ui::Text::FontVariation::Axis` values to describe variable font axes such as weight and width.
+
+## Table of Contents
+
+- [Model a Variable Font Axis](#model-a-variable-font-axis)
+- [Build Reusable Axis Presets](#build-reusable-axis-presets)
+- [Inspect Axis Settings](#inspect-axis-settings)
+- [Copy Axis Values](#copy-axis-values)
+
+## Model a Variable Font Axis
+
+A `Dali::Ui::Text::FontVariation::Axis` stores one OpenType variation axis. The axis has a four-character tag, set with `SetTag`, and a numeric value, set with `SetValue`.
+
+```cpp
+Dali::Ui::Text::FontVariation::Axis weightAxis;
+weightAxis.SetTag("wght");
+weightAxis.SetValue(700.0f);
+
+Dali::Ui::Text::FontVariation::Axis widthAxis;
+widthAxis.SetTag("wdth");
+widthAxis.SetValue(90.0f);
+```
+
+Use common OpenType axis tags when the selected font supports them. Typical tags include `wght` for weight and `wdth` for width. Unsupported tags may not affect the rendered text, depending on the font.
+
+## Build Reusable Axis Presets
+
+For a dali-ui app, keep variation setup close to the view code that configures text controls such as `Dali::Ui::Label` or `Dali::Ui::InputField`. A small helper can create consistent `Dali::Ui::Text::FontVariation::Axis` values before they are applied by the text control.
+
+```cpp
+Dali::Ui::Text::FontVariation::Axis MakeFontAxis(const Dali::String& tag, float value)
+{
+  Dali::Ui::Text::FontVariation::Axis axis;
+  axis.SetTag(tag);
+  axis.SetValue(value);
+  return axis;
+}
+
+Dali::Ui::Text::FontVariation::Axis MakeBoldWeightAxis()
+{
+  return MakeFontAxis("wght", 700.0f);
+}
+
+Dali::Ui::Text::FontVariation::Axis MakeCondensedWidthAxis()
+{
+  return MakeFontAxis("wdth", 75.0f);
+}
+```
+
+This pattern keeps axis construction typed and avoids raw property access. The same preset values can be reused for display text and editable text when both controls use a variable font family.
+
+## Inspect Axis Settings
+
+Use `GetTag` and `GetValue` when you need to examine an axis object before applying it, storing it, or comparing it with another preset.
+
+```cpp
+bool IsWeightAxis(const Dali::Ui::Text::FontVariation::Axis& axis)
+{
+  return axis.GetTag() == Dali::String("wght");
+}
+
+float ReadAxisValue(const Dali::Ui::Text::FontVariation::Axis& axis)
+{
+  return axis.GetValue();
+}
+```
+
+`GetTag` returns the current tag as a `Dali::String`, and `GetValue` returns the current numeric axis value as `float`.
+
+## Copy Axis Values
+
+`Dali::Ui::Text::FontVariation::Axis` supports copy assignment with `operator=`, so preset values can be copied into local variables before changing them.
+
+```cpp
+Dali::Ui::Text::FontVariation::Axis regularWeight;
+regularWeight.SetTag("wght");
+regularWeight.SetValue(400.0f);
+
+Dali::Ui::Text::FontVariation::Axis emphasizedWeight;
+emphasizedWeight = regularWeight;
+emphasizedWeight.SetValue(650.0f);
+```
+
+Copying is useful when a view starts from a shared preset and adjusts one axis value for a specific state, such as regular text, emphasized text, or compact text.
+tokens used
+46,363

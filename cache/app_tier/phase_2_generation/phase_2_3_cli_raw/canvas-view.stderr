@@ -1,0 +1,2301 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f259b-35f6-7d63-aab4-17f1800f7fc2
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: CanvasView (canvas-view)
+- Category: views-components
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-adaptor": 2,
+    "dali-ui": 29
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::CanvasView | scope=primary
+- Dali::Ui::CanvasView::AddDrawable | bool AddDrawable(Dali::CanvasRenderer::Drawable &drawable) | scope=primary_member
+- Dali::Ui::CanvasView::CanvasView | CanvasView() | scope=primary_member
+- Dali::Ui::CanvasView::ClearDropShadow | void ClearDropShadow() | scope=primary_member
+- Dali::Ui::CanvasView::ClearGaussianBlur | void ClearGaussianBlur() | scope=primary_member
+- Dali::Ui::CanvasView::DownCast | CanvasView DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::CanvasView::GetViewBox | Vector2 GetViewBox() | scope=primary_member
+- Dali::Ui::CanvasView::HasDropShadow | bool HasDropShadow() const | scope=primary_member
+- Dali::Ui::CanvasView::HasGaussianBlur | bool HasGaussianBlur() const | scope=primary_member
+- Dali::Ui::CanvasView::IsEffectAutoPaddingEnabled | bool IsEffectAutoPaddingEnabled() const | scope=primary_member
+- Dali::Ui::CanvasView::IsRasterizationRequestManually | bool IsRasterizationRequestManually() const | scope=primary_member
+- Dali::Ui::CanvasView::IsSynchronousLoading | bool IsSynchronousLoading() const | scope=primary_member
+- Dali::Ui::CanvasView::New | CanvasView New() | scope=primary_member
+- Dali::Ui::CanvasView::RemoveAllDrawables | bool RemoveAllDrawables() | scope=primary_member
+- Dali::Ui::CanvasView::RemoveDrawable | bool RemoveDrawable(Dali::CanvasRenderer::Drawable &drawable) | scope=primary_member
+- Dali::Ui::CanvasView::RequestRasterization | void RequestRasterization() | scope=primary_member
+- Dali::Ui::CanvasView::SetDropShadow | void SetDropShadow(const Vector4 &color, float offsetX, float offsetY, float blurRadius) | scope=primary_member
+- Dali::Ui::CanvasView::SetEffectAutoPaddingEnabled | void SetEffectAutoPaddingEnabled(bool enable) | scope=primary_member
+- Dali::Ui::CanvasView::SetGaussianBlur | void SetGaussianBlur(float blurRadius) | scope=primary_member
+- Dali::Ui::CanvasView::SetRasterizationRequestManually | void SetRasterizationRequestManually(bool manually) | scope=primary_member
+- Dali::Ui::CanvasView::SetSynchronousLoading | void SetSynchronousLoading(bool synchronous) | scope=primary_member
+- Dali::Ui::CanvasView::SetViewBox | void SetViewBox(const Vector2 &viewBox) | scope=primary_member
+- Dali::Ui::CanvasView::operator= | CanvasView & operator=(const CanvasView &canvasView) | scope=primary_member
+- Dali::Ui::CanvasView::~CanvasView | ~CanvasView() | scope=primary_member
+- Dali::Application | scope=context_lookup
+- Dali::Application::Application | Application(Application &&rhs) noexcept | scope=context_lookup
+- Dali::Ui::AbsoluteLayout | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::AbsoluteLayout | AbsoluteLayout() | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutParams | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutParams::AbsoluteLayoutParams | AbsoluteLayoutParams(const AbsoluteLayoutParams &handle) | scope=context_lookup
+- Dali::Ui::StackLayoutParams | scope=context_lookup
+
+Property owner table:
+- Dali::Ui::AnimatedImageView::Property: ALPHA_MASK_URL, BATCH_SIZE, CACHE_SIZE, CROP_TO_MASK, DESIRED_HEIGHT, DESIRED_WIDTH, FITTING_MODE, FRAME_DELAY, FRAME_SPEED_FACTOR, IMAGE, IMAGE_COLOR, IMAGE_LOAD_WITH_VIEW_SIZE, IMAGE_URLS, LOAD_POLICY, LOOP_COUNT, MASKING_MODE, PIXEL_AREA, PLACEHOLDER_IMAGE, PRE_MULTIPLIED_ALPHA, RELEASE_POLICY, SAMPLING_MODE, STOP_BEHAVIOR, SYNCHRONOUS_LOADING
+- Dali::Ui::AnimatedImageVisual::Property: ALPHA_MASK_URL, BATCH_SIZE, CACHE_SIZE, CROP_TO_MASK, CURRENT_FRAME_NUMBER, DESIRED_HEIGHT, DESIRED_WIDTH, ENABLE_BROKEN_IMAGE, FITTING_MODE, FRAME_DELAY, FRAME_SPEED_FACTOR, LOAD_POLICY, LOOP_COUNT, MASKING_TYPE, MASK_CONTENT_SCALE, ORIENTATION_CORRECTION, PIXEL_AREA, PLAY_RANGE, PLAY_STATE, PRE_MULTIPLIED_ALPHA, RELEASE_POLICY, SAMPLING_MODE, STOP_BEHAVIOR, SYNCHRONOUS_LOADING, SYNCHRONOUS_SIZING, TOTAL_FRAME_NUMBER, URL, WRAP_MODE_U, WRAP_MODE_V
+- Dali::Ui::BorderVisual::Property: ANTI_ALIASING, BORDER_SIZE
+- Dali::Ui::CanvasView::Property: RASTERIZATION_REQUEST_MANUALLY, SYNCHRONOUS_LOADING, VIEW_BOX
+- Dali::Ui::ChartView::Property: ANIMATION_DURATION, AXIS_LABEL_SIZE, BACKGROUND_COLOR, GRID_COLOR, HOVER_ENABLED, LEGEND_POSITION, LINE_WIDTH, MARKER_RADIUS, SHOW_GRID, SHOW_LEGEND, SHOW_MARKERS, SHOW_TOOLTIP, TITLE_SIZE, TOUCH_ENABLED, Y_AXIS_AUTO_RANGE
+- Dali::Ui::ColorVisual::Property: BLUR_RADIUS, CUTOUT_POLICY
+- Dali::Ui::GradientVisual::Property: CENTER, END_POSITION, RADIUS, SPREAD_METHOD, START_ANGLE, START_OFFSET, START_POSITION, STOP_COLOR, STOP_OFFSET, UNITS
+- Dali::Ui::ImageView::Property: ALPHA_MASK_URL, CROP_TO_MASK, DESIRED_HEIGHT, DESIRED_WIDTH, FAST_TRACK_UPLOADING, FITTING_MODE, IMAGE, IMAGE_COLOR, IMAGE_LOAD_WITH_VIEW_SIZE, LOAD_POLICY, MASKING_MODE, N_PATCH_BORDER, N_PATCH_BORDER_ONLY, ORIENTATION_CORRECTION, PIXEL_AREA, PLACEHOLDER_IMAGE, PRE_MULTIPLIED_ALPHA, RELEASE_POLICY, SAMPLING_MODE, SYNCHRONOUS_LOADING
+- Dali::Ui::ImageVisual::Property: ALPHA_MASK_URL, AUXILIARY_IMAGE, AUXILIARY_IMAGE_ALPHA, BORDER, BORDER_ONLY, CROP_TO_MASK, DESIRED_HEIGHT, DESIRED_WIDTH, ENABLE_BROKEN_IMAGE, FAST_TRACK_UPLOADING, FITTING_MODE, LOAD_POLICY, MASKING_TYPE, MASK_CONTENT_SCALE, ORIENTATION_CORRECTION, PIXEL_AREA, PRE_MULTIPLIED_ALPHA, RELEASE_POLICY, SAMPLING_MODE, SYNCHRONOUS_LOADING, SYNCHRONOUS_SIZING, URL, WRAP_MODE_U, WRAP_MODE_V
+- Dali::Ui::InputEditor::Property: AUTO_GROW_ENABLED, CURSOR_BLINK_ENABLED, CURSOR_BLINK_INTERVAL, CURSOR_COLOR, CURSOR_HANDLE_IMAGE, CURSOR_HANDLE_PRESSED_IMAGE, CURSOR_POSITION, CURSOR_WIDTH, EDITABLE, FONT_FAMILY, FONT_SIZE, FONT_SLANT, FONT_WEIGHT, FONT_WIDTH, HORIZONTAL_ALIGNMENT, LAYOUT_DIRECTION_MODE, LINE_HEIGHT, LINE_HEIGHT_MODE, LINE_WRAP_MODE, MARKUP_ENABLED, MAXIMUM_FONT_SIZE_SCALE, MAXIMUM_LENGTH, MINIMUM_FONT_SIZE_SCALE, OVERFLOW_MODE, PLACEHOLDER, PLACEHOLDER_COLOR, SELECTED_TEXT, SELECTED_TEXT_END, SELECTED_TEXT_START, SELECTION_COLOR, SELECTION_ENABLED, SELECTION_HANDLE_IMAGE_LEFT, SELECTION_HANDLE_IMAGE_RIGHT, SELECTION_HANDLE_PRESSED_IMAGE_LEFT, SELECTION_HANDLE_PRESSED_IMAGE_RIGHT, SHOW_PLACEHOLDER_ON_FOCUS, SYSTEM_FONT_SIZE_SCALE_ENABLED, TEXT, TEXT_BACKGROUND_COLOR, TEXT_COLOR
+- Dali::Ui::InputField::Property: CURSOR_BLINK_ENABLED, CURSOR_BLINK_INTERVAL, CURSOR_COLOR, CURSOR_HANDLE_IMAGE, CURSOR_HANDLE_PRESSED_IMAGE, CURSOR_POSITION, CURSOR_WIDTH, EDITABLE, FONT_FAMILY, FONT_SIZE, FONT_SLANT, FONT_WEIGHT, FONT_WIDTH, HORIZONTAL_ALIGNMENT, LAYOUT_DIRECTION_MODE, MARKUP_ENABLED, MAXIMUM_FONT_SIZE_SCALE, MAXIMUM_LENGTH, MINIMUM_FONT_SIZE_SCALE, OVERFLOW_MODE, PASSWORD_MASK_CHARACTER, PASSWORD_MODE, PASSWORD_REVEAL_DURATION, PLACEHOLDER, PLACEHOLDER_COLOR, SELECTED_TEXT, SELECTED_TEXT_END, SELECTED_TEXT_START, SELECTION_COLOR, SELECTION_ENABLED, SELECTION_HANDLE_IMAGE_LEFT, SELECTION_HANDLE_IMAGE_RIGHT, SELECTION_HANDLE_PRESSED_IMAGE_LEFT, SELECTION_HANDLE_PRESSED_IMAGE_RIGHT, SHOW_PLACEHOLDER_ON_FOCUS, SYSTEM_FONT_SIZE_SCALE_ENABLED, TEXT, TEXT_BACKGROUND_COLOR, TEXT_COLOR, TEXT_HANDLE_COLOR
+- Dali::Ui::Label::Property: ANCHOR_CLICKED_COLOR, ANCHOR_COLOR, ASYNC_RENDERING, CUTOUT_ENABLED, FONT_FAMILY, FONT_SIZE, FONT_SLANT, FONT_WEIGHT, FONT_WIDTH, HORIZONTAL_ALIGNMENT, LAYOUT_DIRECTION_MODE, LINE_HEIGHT, LINE_HEIGHT_MODE, LINE_WRAP_MODE, MARKUP_ENABLED, MARQUEE_GAP, MARQUEE_LOOP_COUNT, MARQUEE_LOOP_DELAY, MARQUEE_ORIENTATION, MARQUEE_SPEED, MARQUEE_STOP_MODE, MARQUEE_TRIGGER_POLICY, MAXIMUM_FONT_SIZE_SCALE, MINIMUM_FONT_SIZE_SCALE, MULTI_LINE, OVERFLOW_MODE, PIXEL_SNAP_FACTOR, RENDER_SCALE, SYSTEM_FONT_SIZE_SCALE_ENABLED, TEXT, TEXT_BACKGROUND_COLOR, TEXT_COLOR, TEXT_COLOR_ALPHA, TEXT_COLOR_BLUE, TEXT_COLOR_GREEN, TEXT_COLOR_RED, VERTICAL_ALIGNMENT
+- Dali::Ui::LottieAnimationView::Property: DESIRED_HEIGHT, DESIRED_WIDTH, ENABLE_ASPECT_FIT, ENABLE_FRAME_CACHE, FRAME_SPEED_FACTOR, IMAGE, IMAGE_COLOR, LOOPING_MODE, LOOP_COUNT, NOTIFY_AFTER_RASTERIZATION, PIXEL_AREA, PLACEHOLDER_IMAGE, REDRAW_IN_SCALING_DOWN, REDRAW_IN_SCALING_UP, RELEASE_POLICY, RENDER_SCALE, STOP_BEHAVIOR, SYNCHRONOUS_LOADING
+- Dali::Ui::LottieAnimationVisual::Property: CONTENT_INFO, CURRENT_FRAME_NUMBER, DESIRED_HEIGHT, DESIRED_WIDTH, ENABLE_ASPECT_FIT, ENABLE_BROKEN_IMAGE, ENABLE_FRAME_CACHE, FRAME_SPEED_FACTOR, LOAD_POLICY, LOOPING_MODE, LOOP_COUNT, MARKER_INFO, NOTIFY_AFTER_RASTERIZATION, ORIENTATION_CORRECTION, PIXEL_AREA, PLAY_RANGE, PLAY_STATE, REDRAW_IN_SCALING_DOWN, REDRAW_IN_SCALING_UP, RELEASE_POLICY, RENDER_SCALE, SAMPLING_MODE, STOP_BEHAVIOR, SYNCHRONOUS_LOADING, SYNCHRONOUS_SIZING, TOTAL_FRAME_NUMBER, URL, WRAP_MODE_U, WRAP_MODE_V
+- Dali::Ui::TextVisual::Property: FONT_FAMILY, FONT_SIZE, FONT_SLANT, FONT_WEIGHT, FONT_WIDTH, HORIZONTAL_ALIGNMENT, LINE_HEIGHT, LINE_HEIGHT_MODE, LINE_WRAP_MODE, MARKUP_ENABLED, MULTI_LINE, OVERFLOW_MODE, TEXT, TEXT_COLOR, VERTICAL_ALIGNMENT
+- Dali::Ui::View::Property: ACCESSIBILITY_ATTRIBUTES, ACCESSIBILITY_DESCRIPTION, ACCESSIBILITY_HIDDEN, ACCESSIBILITY_HIGHLIGHTABLE, ACCESSIBILITY_IS_MODAL, ACCESSIBILITY_NAME, ACCESSIBILITY_ROLE, ACCESSIBILITY_SCROLLABLE, ACCESSIBILITY_STATES, ACCESSIBILITY_VALUE, AUTOMATION_ID, BACKGROUND, BACKWARD_FOCUSABLE_VIEW_ID, BORDERLINE, BORDERLINE_COLOR, BORDERLINE_OFFSET, BORDERLINE_WIDTH, CLOCKWISE_FOCUSABLE_VIEW_ID, CORNER_RADIUS, CORNER_RADIUS_POLICY, CORNER_SQUARENESS, COUNTER_CLOCKWISE_FOCUSABLE_VIEW_ID, DISPATCH_KEY_EVENTS, DOWN_FOCUSABLE_VIEW_ID, FOCUS_GROUP, FORWARD_FOCUSABLE_VIEW_ID, INNER_SHADOW, LAYOUT_MODE, LEFT_FOCUSABLE_VIEW_ID, MARGIN, MAXIMUM_HEIGHT, MAXIMUM_WIDTH, MINIMUM_HEIGHT, MINIMUM_WIDTH, OFFSCREEN_RENDERING, PADDING, REQUESTED_HEIGHT, REQUESTED_WIDTH, RIGHT_FOCUSABLE_VIEW_ID, SHADOW
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "canvas-view_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::CanvasView::New",
+      "Dali::Ui::CanvasView::SetDropShadow",
+      "Dali::Ui::CanvasView::SetEffectAutoPaddingEnabled",
+      "Dali::Ui::CanvasView::SetGaussianBlur",
+      "Dali::Ui::CanvasView::SetRasterizationRequestManually",
+      "Dali::Ui::CanvasView::SetSynchronousLoading",
+      "Dali::Ui::CanvasView::SetViewBox"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/canvas-view/canvas-view-example.cpp:10 (sample, score=1.0)
+```cpp
+* Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * CanvasView sample — demonstrates Dali::Ui::CanvasView with ThorVG drawables.
+ *
+ * Three scenes (Prev / Next buttons to navigate):
+ *   0. BasicShapes  — rounded rect, circle, arc, star, DrawableGroup
+ *   1. Gradients    — radial-gradient rect, linear-gradient star with gradient stroke
+ *   2. Animation    — 30 fps timer: rotating star, sweeping arc, morphing rect corners
+ *
+ * Extra keys:
+ *   S   — toggle synchronous / asynchronous rasterization
+ *   ESC — quit
+ *
+ * Design notes:
+ *   - Root: AbsoluteLayout (MATCH_PARENT). CanvasView is a proportional (1.0 x 1.0)
+ *     child, filling the entire window. The Prev/Next button bar is a second child
+ *     with absolute pixel bounds at (0, mH-64, mW, 64), overlaid on top of the canvas.
+ *     This keeps the canvas full-screen while the buttons remain visible.
+```
+
+- repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp:10 (sample, score=1.0)
+```cpp
+* Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * CanvasView scene-effect sample.
+ *
+ * Draws a speech-bubble shape (rounded rectangle + tail) in a single CanvasView and applies the
+ * ThorVG-backed scene effects exposed on CanvasView:
+ *   - SetDropShadow(color, offsetX, offsetY, blurRadius)
+ *   - SetGaussianBlur(blurRadius)
+ *   - SetEffectAutoPaddingEnabled(enable)
+ *
+ * Auto-padding (on by default) renders the effect into a larger buffer and scales it back into the
+ * view, so the shadow/blur is never clipped at the canvas edges without the app reserving margin.
+ *
+ * Keys:
+ *   D   — cycle the effect: drop shadow -> gaussian blur -> none
+ *   P   — toggle effect auto-padding (when off, the effect is clipped at the canvas edges)
+ *   ESC — quit
+ */
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "AddDrawable",
+      "Application",
+      "CanvasView",
+      "New",
+      "RemoveAllDrawables",
+      "RequestRasterization",
+      "SetSynchronousLoading",
+      "StackLayoutParams"
+    ],
+    "path": "repos/dali-ui/samples/canvas-view/canvas-view-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 89,
+    "snippet_start_line": 10
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "AddDrawable",
+      "Application",
+      "CanvasView",
+      "ClearDropShadow",
+      "ClearGaussianBlur",
+      "New",
+      "RequestRasterization",
+      "SetDropShadow",
+      "SetEffectAutoPaddingEnabled",
+      "SetGaussianBlur"
+    ],
+    "path": "repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 89,
+    "snippet_start_line": 10
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AddDrawable",
+      "CanvasView",
+      "ClearDropShadow",
+      "DownCast",
+      "GetViewBox",
+      "HasDropShadow",
+      "HasGaussianBlur",
+      "IsEffectAutoPaddingEnabled",
+      "IsRasterizationRequestManually",
+      "IsSynchronousLoading",
+      "New",
+      "RemoveAllDrawables",
+      "RemoveDrawable",
+      "RequestRasterization",
+      "SetDropShadow",
+      "SetEffectAutoPaddingEnabled",
+      "SetGaussianBlur",
+      "SetRasterizationRequestManually",
+      "SetSynchronousLoading",
+      "SetViewBox"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-CanvasView.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 115,
+    "snippet_start_line": 36
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "Application",
+      "CanvasView",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-memory-probe.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 201,
+    "snippet_start_line": 122
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "DownCast",
+      "New",
+      "StackLayoutParams"
+    ],
+    "path": "repos/dali-ui/samples/image-view/animated-image-view-example.cpp",
+    "relevance": "medium",
+    "score": 0.7,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 124,
+    "snippet_start_line": 45
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "DownCast",
+      "New",
+      "StackLayoutParams"
+    ],
+    "path": "repos/dali-ui/samples/image-view/image-color-example.cpp",
+    "relevance": "medium",
+    "score": 0.7,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 123,
+    "snippet_start_line": 44
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "DownCast",
+      "New",
+      "StackLayoutParams"
+    ],
+    "path": "repos/dali-ui/samples/image-view/image-loading-policy-example.cpp",
+    "relevance": "medium",
+    "score": 0.7,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 145,
+    "snippet_start_line": 66
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "DownCast",
+      "New",
+      "StackLayoutParams"
+    ],
+    "path": "repos/dali-ui/samples/image-view/image-pixel-area-example.cpp",
+    "relevance": "medium",
+    "score": 0.7,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 128,
+    "snippet_start_line": 49
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[]
+exec
+/bin/bash -lc "rg --files | rg 'canvas-view|CanvasView|canvas-view-example|tooltip-shadow-example|utc-Dali-CanvasView|canvas-view'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 1 in 0ms:
+exec
+/bin/bash -lc "find . -path '*CanvasView*' -o -path '*canvas-view*' | head -100" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+./cache/app_tier/phase_2_generation/phase_2_2_context_packs/canvas-view.json
+./cache/app_tier/phase_2_generation/phase_2_3_prompts/canvas-view.json
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/structDali_1_1Ui_1_1CanvasViewPropertyIndex.xml
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/canvas-view-properties_8h.xml
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/classDali_1_1Ui_1_1CanvasView.xml
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/structDali_1_1Ui_1_1CanvasView_1_1Property.xml
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/canvas-view_8cpp.xml
+./cache/app_tier/phase_1_preprocess/phase_1_0_doxygen_json/dali-ui/xml/canvas-view_8h.xml
+./cache/app_tier/phase_1_preprocess/phase_1_3_feature_spec/canvas-view.json
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.frag.gles2
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.frag.gles3
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.frag.gles2
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-100.frag
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-output.frag.gles3
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.vert.prefix
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.frag.gles3
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.vert.glsl-spirv
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-output.frag.glsl-spirv
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-legacy.frag.native
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.vert.gles3
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.vert
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.vert.gles2
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.frag
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-100.frag.native
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-300.frag.native
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.vert.gles2
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.vert
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.frag
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.frag.glsl-spirv
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-300.frag
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.frag.glsl-spirv
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.vert.gles3
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-output.frag
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view.frag.prefix
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-flat.vert.glsl-spirv
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-with-output.frag.gles2
+./repos/dali-adaptor/automated-tests/resources/shaders/canvas-view-legacy.frag
+./repos/dali-ui/samples/canvas-view
+./repos/dali-ui/samples/canvas-view/CMakeLists.txt
+./repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp
+./repos/dali-ui/samples/canvas-view/canvas-view-example.cpp
+./repos/dali-ui/dali-ui-foundation/internal/canvas-view
+./repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-rasterize-task.cpp
+./repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.cpp
+./repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.h
+./repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-rasterize-task.h
+./repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.cpp
+./repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view-properties.h
+./repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h
+./repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-CanvasView.cpp
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+#include <dali-ui-foundation/internal/canvas-view/canvas-view-impl.h>
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace
+{
+inline Internal::CanvasViewImpl& GetImpl(CanvasView& canvasView)
+{
+  DALI_ASSERT_ALWAYS(canvasView);
+  return static_cast<Internal::CanvasViewImpl&>(canvasView.GetImplementation());
+}
+
+inline const Internal::CanvasViewImpl& GetImpl(const CanvasView& canvasView)
+{
+  DALI_ASSERT_ALWAYS(canvasView);
+  return static_cast<const Internal::CanvasViewImpl&>(canvasView.GetImplementation());
+}
+} // namespace
+
+CanvasView::CanvasView()                                        = default;
+CanvasView::~CanvasView()                                       = default;
+CanvasView::CanvasView(const CanvasView& canvasView)            = default;
+CanvasView::CanvasView(CanvasView&& rhs) noexcept               = default;
+CanvasView& CanvasView::operator=(const CanvasView& canvasView) = default;
+CanvasView& CanvasView::operator=(CanvasView&& rhs) noexcept    = default;
+
+CanvasView CanvasView::New()
+{
+  Internal::CanvasViewImplPtr impl = Internal::CanvasViewImpl::New(Vector2::ZERO);
+  CanvasView                  view(*impl);
+  impl->Initialize();
+  return view;
+}
+
+CanvasView CanvasView::New(const Vector2& viewBox)
+{
+  Internal::CanvasViewImplPtr impl = Internal::CanvasViewImpl::New(viewBox);
+  CanvasView                  view(*impl);
+  impl->Initialize();
+  return view;
+}
+
+CanvasView CanvasView::DownCast(BaseHandle handle)
+{
+  return Ui::View::DownCast<CanvasView, Ui::Internal::CanvasViewImpl>(handle);
+}
+
+bool CanvasView::AddDrawable(Dali::CanvasRenderer::Drawable& drawable)
+{
+  return GetImpl(*this).AddDrawable(drawable);
+}
+
+bool CanvasView::RemoveDrawable(Dali::CanvasRenderer::Drawable& drawable)
+{
+  return GetImpl(*this).RemoveDrawable(drawable);
+}
+
+bool CanvasView::RemoveAllDrawables()
+{
+  return GetImpl(*this).RemoveAllDrawables();
+}
+
+void CanvasView::SetDropShadow(const Vector4& color, float offsetX, float offsetY, float blurRadius)
+{
+  GetImpl(*this).SetDropShadow(color, offsetX, offsetY, blurRadius);
+}
+
+void CanvasView::ClearDropShadow()
+{
+  GetImpl(*this).ClearDropShadow();
+}
+
+bool CanvasView::HasDropShadow() const
+{
+  return GetImpl(*this).HasDropShadow();
+}
+
+void CanvasView::SetGaussianBlur(float blurRadius)
+{
+  GetImpl(*this).SetGaussianBlur(blurRadius);
+}
+
+void CanvasView::ClearGaussianBlur()
+{
+  GetImpl(*this).ClearGaussianBlur();
+}
+
+bool CanvasView::HasGaussianBlur() const
+{
+  return GetImpl(*this).HasGaussianBlur();
+}
+
+void CanvasView::SetEffectAutoPaddingEnabled(bool enable)
+{
+  GetImpl(*this).SetEffectAutoPaddingEnabled(enable);
+}
+
+bool CanvasView::IsEffectAutoPaddingEnabled() const
+{
+  return GetImpl(*this).IsEffectAutoPaddingEnabled();
+}
+
+void CanvasView::SetViewBox(const Vector2& viewBox)
+{
+  GetImpl(*this).SetViewBox(viewBox);
+}
+
+Vector2 CanvasView::GetViewBox()
+{
+  return GetImpl(*this).GetViewBox();
+}
+
+void CanvasView::SetSynchronousLoading(bool synchronous)
+{
+  GetImpl(*this).SetSynchronousLoading(synchronous);
+}
+
+bool CanvasView::IsSynchronousLoading() const
+{
+  return GetImpl(*this).IsSynchronousLoading();
+}
+
+void CanvasView::SetRasterizationRequestManually(bool manually)
+{
+  GetImpl(*this).SetRasterizationRequestManually(manually);
+}
+
+bool CanvasView::IsRasterizationRequestManually() const
+{
+  return GetImpl(*this).IsRasterizationRequestManually();
+}
+
+void CanvasView::RequestRasterization()
+{
+  GetImpl(*this).RequestRasterization();
+}
+
+CanvasView::CanvasView(Internal::CanvasViewImpl& implementation)
+: View(implementation)
+{
+}
+
+CanvasView::CanvasView(Dali::Internal::CustomActor* internal)
+: View(internal)
+{
+  VerifyCustomActorPointer<Internal::CanvasViewImpl>(internal);
+}
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view-properties.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view-properties.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-drawable.h>
+#include <dali/public-api/math/vector2.h>
+#include <dali/public-api/math/vector4.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Internal DALI_INTERNAL
+{
+class CanvasViewImpl;
+}
+
+/**
+ * @brief CanvasView is a View for displaying vector primitives via ThorVG.
+ *
+ * Drawables (shapes, groups, pictures) are added with AddDrawable() and rendered
+ * asynchronously by default.  The viewbox defines the logical coordinate space;
+ * the view pixel size is controlled by the layout system.
+ *
+ * @code
+ * using namespace Dali::Ui;
+ *
+ * CanvasView canvasView = CanvasView::New(Vector2(200.f, 200.f));
+ *
+ * auto shape = Dali::CanvasRenderer::Shape::New();
+ * shape.AddRect(0, 0, 100, 100, 0, 0);
+ * shape.SetFillColor(Vector4(1.0f, 0.0f, 0.0f, 1.0f));
+ * canvasView.AddDrawable(shape);
+ * @endcode
+ */
+class DALI_UI_API CanvasView : public View
+{
+public:
+  /**
+   * @brief Property indices for CanvasView.
+   */
+  struct Property
+  {
+    enum
+    {
+      VIEW_BOX                       = CanvasViewPropertyIndex::VIEW_BOX,
+      SYNCHRONOUS_LOADING            = CanvasViewPropertyIndex::SYNCHRONOUS_LOADING,
+      RASTERIZATION_REQUEST_MANUALLY = CanvasViewPropertyIndex::RASTERIZATION_REQUEST_MANUALLY,
+    };
+  };
+
+public: // Creation & Destruction
+  /**
+   * @brief Creates an uninitialized CanvasView handle.
+   */
+  CanvasView();
+
+  /**
+   * @brief Creates an initialized CanvasView with a zero viewbox.
+   *
+   * @return A handle to a newly allocated CanvasView
+   */
+  static CanvasView New();
+
+  /**
+   * @brief Creates an initialized CanvasView with the given viewbox.
+   *
+   * @param[in] viewBox The logical width and height of the canvas coordinate space
+   * @return A handle to a newly allocated CanvasView
+   */
+  static CanvasView New(const Vector2& viewBox);
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   */
+  ~CanvasView();
+
+  /**
+   * @brief Copy constructor.
+   *
+   * @param[in] canvasView Handle to copy
+   */
+  CanvasView(const CanvasView& canvasView);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @param[in] rhs Handle to move
+   */
+  CanvasView(CanvasView&& rhs) noexcept;
+
+public: // Operators
+  /**
+   * @brief Copy assignment operator.
+   *
+   * @param[in] canvasView Object to assign this to
+   * @return Reference to this
+   */
+  CanvasView& operator=(const CanvasView& canvasView);
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @param[in] rhs Object to assign this to
+   * @return Reference to this
+   */
+  CanvasView& operator=(CanvasView&& rhs) noexcept;
+
+  DALI_UI_VIEW_WITH(CanvasView)
+
+public: // Static methods
+  /**
+   * @brief Downcasts a handle to CanvasView handle.
+   *
+   * If handle points to a CanvasView, the downcast produces a valid handle.
+   * If not, the returned handle is left uninitialized.
+   *
+   * @param[in] handle Handle to an object
+   * @return A handle to a CanvasView or an uninitialized handle
+   */
+  static CanvasView DownCast(BaseHandle handle);
+
+public: // Drawable management
+  /**
+   * @brief Adds a drawable object to the canvas.
+   *
+   * The drawable is rendered on the next rasterization pass.
+   *
+   * @param[in] drawable The drawable to add
+   * @return True if the drawable was successfully added, false otherwise
+   */
+  bool AddDrawable(Dali::CanvasRenderer::Drawable& drawable);
+
+  /**
+   * @brief Removes a drawable object from the canvas.
+   *
+   * @param[in] drawable The drawable to remove
+   * @return True if the drawable was found and removed, false otherwise
+   */
+  bool RemoveDrawable(Dali::CanvasRenderer::Drawable& drawable);
+
+  /**
+   * @brief Removes all drawable objects from the canvas.
+   *
+   * @return True if all drawables were successfully removed, false otherwise
+   */
+  bool RemoveAllDrawables();
+
+  /**
+   * @brief Applies a drop shadow to the whole canvas content.
+   *
+   * Backed by the ThorVG scene effect (tvg::SceneEffect::DropShadow).
+   *
+   * @param[in] color      Shadow color (RGBA, each channel 0.0 ~ 1.0)
+   * @param[in] offsetX    Shadow X offset in pixels (positive X is right)
+   * @param[in] offsetY    Shadow Y offset in pixels (positive Y is down)
+   * @param[in] blurRadius Blur radius in pixels (Gaussian sigma = blurRadius * 0.5)
+   *
+   * @note ThorVG supports isotropic blur only, so separate X/Y blur radii are not supported.
+   *       The shadow is clipped to the canvas buffer (the layout size) unless effect
+   *       auto-padding is enabled (see SetEffectAutoPaddingEnabled()).
+   */
+  void SetDropShadow(const Vector4& color, float offsetX, float offsetY, float blurRadius);
+
+  /**
+   * @brief Removes the drop shadow set by SetDropShadow().
+   */
+  void ClearDropShadow();
+
+  /**
+   * @brief Returns whether a drop shadow is currently set.
+   *
+   * @return True if a drop shadow is set, false otherwise
+   */
+  bool HasDropShadow() const;
+
+  /**
+   * @brief Applies a Gaussian blur to the whole canvas content.
+   *
+   * Scene effects are mutually exclusive: setting a Gaussian blur replaces a drop shadow and
+   * vice versa.
+   *
+   * @param[in] blurRadius Blur radius in pixels (internally converted to sigma = blurRadius * 0.5)
+   */
+  void SetGaussianBlur(float blurRadius);
+
+  /**
+   * @brief Removes the Gaussian blur set by SetGaussianBlur().
+   */
+  void ClearGaussianBlur();
+
+  /**
+   * @brief Returns whether a Gaussian blur is currently set.
+   *
+   * @return True if a Gaussian blur is set, false otherwise
+   */
+  bool HasGaussianBlur() const;
+
+  /**
+   * @brief Enables or disables automatic padding for scene effects (enabled by default).
+   *
+   * When enabled, the shadow/blur is not clipped at the canvas edges; the content is rendered into
+   * a larger buffer and scaled back into the view, so the content appears slightly smaller. When
+   * disabled, size the CanvasView larger than its content to leave room for the effect.
+   *
+   * @param[in] enable True to auto-pad, false otherwise
+   */
+  void SetEffectAutoPaddingEnabled(bool enable);
+
+  /**
+   * @brief Returns whether automatic effect padding is enabled.
+   *
+   * @return True if auto-padding is enabled, false otherwise
+   */
+  bool IsEffectAutoPaddingEnabled() const;
+
+public: // Rasterization control
+  /**
+   * @brief Sets the logical coordinate space (viewbox) of the canvas.
+   *
+   * @param[in] viewBox The new width and height of the viewbox
+   * @return Reference to this for fluent chaining
+   */
+  void SetViewBox(const Vector2& viewBox);
+
+  /**
+   * @brief Gets the current viewbox.
+   *
+   * @return The current viewbox size
+   */
+  Vector2 GetViewBox();
+
+  /**
+   * @brief Sets whether rasterization is performed synchronously on the main thread.
+   *
+   * @param[in] synchronous True to rasterize synchronously, false for background thread
+   * @return Reference to this for fluent chaining
+   */
+  void SetSynchronousLoading(bool synchronous);
+
+  /**
+   * @brief Gets whether synchronous rasterization is enabled.
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/property-index-ranges.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/types/ui-property-index-ranges.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief Property index definitions for CanvasView.
+ *
+ * This struct is the single source of truth for all property indices.
+ * It is shared between:
+ *   - CanvasView::Property  (public-api, for application code)
+ *   - CanvasViewImpl        (internal/canvas-view, for DALI_PROPERTY_REGISTRATION_EXTERNAL)
+ */
+struct CanvasViewPropertyIndex
+{
+  /**
+   * @brief Enumeration for the start and end property ranges for this control.
+   */
+  enum PropertyRange
+  {
+    PROPERTY_START_INDEX = Ui::VIEW_PROPERTY_END_INDEX + 1,
+    PROPERTY_END_INDEX   = PROPERTY_START_INDEX + 1000, ///< Reserve property indices.
+  };
+
+  /**
+   * @brief Enumeration for the instance of properties belonging to the CanvasView class.
+   */
+  enum
+  {
+    /**
+     * @brief The viewbox of the CanvasView (ThorVG logical canvas size).
+     * @details Name "viewBox", type Property::VECTOR2.
+     * @note See also: CanvasView::SetViewBox(), CanvasView::GetViewBox().
+     */
+    VIEW_BOX = PROPERTY_START_INDEX,
+
+    /**
+     * @brief Whether to rasterize the canvas synchronously on the main thread.
+     * @details Name "synchronousLoading", type Property::BOOLEAN.
+     * @note Default is true.
+     * @note See also: CanvasView::SetSynchronousLoading(), CanvasView::IsSynchronousLoading().
+     */
+    SYNCHRONOUS_LOADING,
+
+    /**
+     * @brief Whether to trigger rasterization manually via RequestRasterization().
+     * @details Name "rasterizationRequestManually", type Property::BOOLEAN.
+     * @note Default is false. When false, rasterization is triggered automatically
+     *       whenever the canvas changes.
+     * @note See also: CanvasView::SetRasterizationRequestManually(),
+     *                 CanvasView::IsRasterizationRequestManually(),
+     *                 CanvasView::RequestRasterization().
+     */
+    RASTERIZATION_REQUEST_MANUALLY,
+
+    /**
+     * @brief Internal visual slot for the rasterized canvas texture.
+     * @details Name "canvasContentVisual", type Property::MAP.
+     * @note Not intended for application use. Managed internally by CanvasViewImpl.
+     */
+    CANVAS_CONTENT_VISUAL,
+  };
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,240p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-CanvasView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view.h>
+#include <dali-ui-test-suite-utils.h>
+#include <dali.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-shape.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+void utc_dali_canvasview_startup(void)
+{
+  test_return_value = TET_UNDEF;
+}
+
+void utc_dali_canvasview_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+// =============================================================================
+// Construction
+// =============================================================================
+
+int UtcDaliCanvasViewConstructorP(void)
+{
+  UiTestApplication application;
+  CanvasView        view;
+  DALI_TEST_CHECK(!view);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewNewP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewNewWithoutViewboxP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewCopyConstructorP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  CanvasView        copy(view);
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(view == copy);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewMoveConstructorP(void)
+{
+  UiTestApplication application;
+  CanvasView        view  = CanvasView::New(Vector2(100, 100));
+  CanvasView        moved = std::move(view);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_CHECK(!view);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewAssignmentOperatorP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  CanvasView        copy;
+  copy = view;
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(view == copy);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewMoveAssignmentOperatorP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  CanvasView        moved;
+  moved = std::move(view);
+  DALI_TEST_CHECK(moved);
+  END_TEST;
+}
+
+// =============================================================================
+// DownCast
+// =============================================================================
+
+int UtcDaliCanvasViewDownCastP(void)
+{
+  UiTestApplication application;
+  CanvasView        view   = CanvasView::New(Vector2(100, 100));
+  View              base   = view;
+  CanvasView        result = CanvasView::DownCast(base);
+  DALI_TEST_CHECK(result);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewDownCastN(void)
+{
+  UiTestApplication application;
+  View              base   = View::New();
+  CanvasView        result = CanvasView::DownCast(base);
+  DALI_TEST_CHECK(!result);
+  END_TEST;
+}
+
+// =============================================================================
+// AddDrawable
+// =============================================================================
+
+int UtcDaliCanvasViewAddDrawableP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(10, 10, 50, 50), Vector2::ZERO);
+
+  bool result = view.AddDrawable(shape);
+  DALI_TEST_CHECK(result);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewAddDrawableN(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  // Adding an empty (uninitialized) drawable handle is a programming error and asserts.
+  Dali::CanvasRenderer::Shape emptyShape;
+  DALI_TEST_ASSERTION(view.AddDrawable(emptyShape), "Drawable handle is empty.");
+  END_TEST;
+}
+
+// =============================================================================
+// RemoveDrawable
+// =============================================================================
+
+int UtcDaliCanvasViewRemoveDrawableP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(10, 10, 50, 50), Vector2::ZERO);
+
+  view.AddDrawable(shape);
+  DALI_TEST_CHECK(view.RemoveDrawable(shape));
+  END_TEST;
+}
+
+int UtcDaliCanvasViewRemoveDrawableN(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  // shape was never added — expect false
+  DALI_TEST_CHECK(!view.RemoveDrawable(shape));
+  END_TEST;
+}
+
+// =============================================================================
+// RemoveAllDrawables
+// =============================================================================
+
+int UtcDaliCanvasViewRemoveAllDrawablesP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(10, 10, 50, 50), Vector2::ZERO);
+  view.AddDrawable(shape);
+
+  bool result = view.RemoveAllDrawables();
+  DALI_TEST_CHECK(result);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewRemoveAllDrawablesN(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  // Nothing added — still should not crash, result may be false
+  view.RemoveAllDrawables();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// =============================================================================
+// ViewBox property
+// =============================================================================
+
+int UtcDaliCanvasViewSetGetViewBoxP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  view.SetViewBox(Vector2(200, 200));
+  Vector2 viewBox = view.GetViewBox();
+  DALI_TEST_EQUALS(viewBox, Vector2(200, 200), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewPropertyViewBoxP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+exec
+/bin/bash -lc "sed -n '240,520p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-CanvasView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  DALI_TEST_CHECK(view);
+
+  view.SetProperty(CanvasView::Property::VIEW_BOX, Vector2(300, 300));
+  Vector2 viewBox = view.GetProperty(CanvasView::Property::VIEW_BOX).Get<Vector2>();
+  DALI_TEST_EQUALS(viewBox, Vector2(300, 300), TEST_LOCATION);
+  END_TEST;
+}
+
+// =============================================================================
+// SynchronousLoading property
+// =============================================================================
+
+int UtcDaliCanvasViewSetGetSynchronousLoadingP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  // Default should be true
+  DALI_TEST_EQUALS(view.IsSynchronousLoading(), true, TEST_LOCATION);
+
+  view.SetSynchronousLoading(false);
+  DALI_TEST_EQUALS(view.IsSynchronousLoading(), false, TEST_LOCATION);
+
+  view.SetSynchronousLoading(true);
+  DALI_TEST_EQUALS(view.IsSynchronousLoading(), true, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewPropertySynchronousLoadingP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  view.SetProperty(CanvasView::Property::SYNCHRONOUS_LOADING, false);
+  bool sync = view.GetProperty(CanvasView::Property::SYNCHRONOUS_LOADING).Get<bool>();
+  DALI_TEST_EQUALS(sync, false, TEST_LOCATION);
+  END_TEST;
+}
+
+// =============================================================================
+// RasterizationRequestManually property
+// =============================================================================
+
+int UtcDaliCanvasViewSetGetRasterizationRequestManuallyP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  // Default should be false
+  DALI_TEST_EQUALS(view.IsRasterizationRequestManually(), false, TEST_LOCATION);
+
+  view.SetRasterizationRequestManually(true);
+  DALI_TEST_EQUALS(view.IsRasterizationRequestManually(), true, TEST_LOCATION);
+
+  view.SetRasterizationRequestManually(false);
+  DALI_TEST_EQUALS(view.IsRasterizationRequestManually(), false, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewPropertyRasterizationRequestManuallyP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  view.SetProperty(CanvasView::Property::RASTERIZATION_REQUEST_MANUALLY, true);
+  bool manual = view.GetProperty(CanvasView::Property::RASTERIZATION_REQUEST_MANUALLY).Get<bool>();
+  DALI_TEST_EQUALS(manual, true, TEST_LOCATION);
+  END_TEST;
+}
+
+// =============================================================================
+// RequestRasterization
+// =============================================================================
+
+int UtcDaliCanvasViewRequestRasterizationP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  application.GetScene().Add(view);
+  application.SendNotification();
+  application.Render();
+
+  // Should not crash
+  view.RequestRasterization();
+
+  application.SendNotification();
+  application.Render();
+  END_TEST;
+}
+
+// =============================================================================
+// Synchronous rendering — add drawable and render
+// =============================================================================
+
+int UtcDaliCanvasViewAddDrawableAndRenderSyncP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(200, 200));
+  DALI_TEST_CHECK(view);
+
+  view.SetRequestedWidth(200.0f);
+  view.SetRequestedHeight(200.0f);
+  application.GetScene().Add(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(10, 10, 80, 80), Vector2::ZERO);
+  shape.SetFillColor(Color::RED);
+  view.AddDrawable(shape);
+
+  application.SendNotification();
+  application.Render();
+  application.SendNotification();
+  application.Render();
+
+  application.GetScene().Remove(view);
+  application.SendNotification();
+  application.Render();
+  END_TEST;
+}
+
+int UtcDaliCanvasViewAddDrawableAndRenderAsyncP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(200, 200));
+  DALI_TEST_CHECK(view);
+
+  view.SetSynchronousLoading(false);
+  view.SetRequestedWidth(200.0f);
+  view.SetRequestedHeight(200.0f);
+  application.GetScene().Add(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(10, 10, 80, 80), Vector2::ZERO);
+  shape.SetFillColor(Color::BLUE);
+  view.AddDrawable(shape);
+
+  application.SendNotification();
+  application.Render();
+
+  application.GetScene().Remove(view);
+  application.SendNotification();
+  application.Render();
+  END_TEST;
+}
+
+// =============================================================================
+// Scene effects (drop shadow / gaussian blur / auto-padding)
+//
+// These verify the dali-ui delegation and the effect state. Numeric conversion
+// (sigma/distance) and the auto-padding buffer sizing are covered at the adaptor
+// level in utc-Dali-CanvasRenderer.cpp.
+// =============================================================================
+
+int UtcDaliCanvasViewDropShadowP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  DALI_TEST_EQUALS(view.HasDropShadow(), false, TEST_LOCATION);
+
+  view.SetDropShadow(Vector4(0.0f, 0.0f, 0.0f, 0.5f), 0.0f, 5.0f, 8.0f);
+  DALI_TEST_EQUALS(view.HasDropShadow(), true, TEST_LOCATION);
+
+  view.ClearDropShadow();
+  DALI_TEST_EQUALS(view.HasDropShadow(), false, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewGaussianBlurP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  DALI_TEST_EQUALS(view.HasGaussianBlur(), false, TEST_LOCATION);
+
+  view.SetGaussianBlur(10.0f);
+  DALI_TEST_EQUALS(view.HasGaussianBlur(), true, TEST_LOCATION);
+
+  // Effects are mutually exclusive: a drop shadow replaces the blur.
+  view.SetDropShadow(Vector4(0.0f, 0.0f, 0.0f, 0.5f), 0.0f, 5.0f, 8.0f);
+  DALI_TEST_EQUALS(view.HasGaussianBlur(), false, TEST_LOCATION);
+  DALI_TEST_EQUALS(view.HasDropShadow(), true, TEST_LOCATION);
+
+  view.ClearDropShadow();
+  DALI_TEST_EQUALS(view.HasDropShadow(), false, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewEffectAutoPaddingP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(100, 100));
+  DALI_TEST_CHECK(view);
+
+  // Enabled by default; togglable.
+  DALI_TEST_EQUALS(view.IsEffectAutoPaddingEnabled(), true, TEST_LOCATION);
+  view.SetEffectAutoPaddingEnabled(false);
+  DALI_TEST_EQUALS(view.IsEffectAutoPaddingEnabled(), false, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliCanvasViewEffectRenderSyncP(void)
+{
+  UiTestApplication application;
+  CanvasView        view = CanvasView::New(Vector2(200, 200));
+  DALI_TEST_CHECK(view);
+
+  view.SetRequestedWidth(200.0f);
+  view.SetRequestedHeight(200.0f);
+  application.GetScene().Add(view);
+
+  Dali::CanvasRenderer::Shape shape = Dali::CanvasRenderer::Shape::New();
+  shape.AddRect(Bounds(40, 40, 120, 120), Vector2(16, 16));
+  shape.SetFillColor(Color::BLUE);
+  view.AddDrawable(shape);
+
+  // Drives the full commit/rasterize pipeline with an effect, then clears it.
+  view.SetDropShadow(Vector4(0.0f, 0.0f, 0.0f, 0.5f), 0.0f, 5.0f, 8.0f);
+  application.SendNotification();
+  application.Render();
+
+  view.ClearDropShadow();
+  application.SendNotification();
+  application.Render();
+  DALI_TEST_EQUALS(view.HasDropShadow(), false, TEST_LOCATION);
+
+  application.GetScene().Remove(view);
+  application.SendNotification();
+  application.Render();
+  END_TEST;
+}
+
+exec
+/bin/bash -lc "sed -n '1,240p' repos/dali-ui/samples/canvas-view/canvas-view-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * CanvasView sample — demonstrates Dali::Ui::CanvasView with ThorVG drawables.
+ *
+ * Three scenes (Prev / Next buttons to navigate):
+ *   0. BasicShapes  — rounded rect, circle, arc, star, DrawableGroup
+ *   1. Gradients    — radial-gradient rect, linear-gradient star with gradient stroke
+ *   2. Animation    — 30 fps timer: rotating star, sweeping arc, morphing rect corners
+ *
+ * Extra keys:
+ *   S   — toggle synchronous / asynchronous rasterization
+ *   ESC — quit
+ *
+ * Design notes:
+ *   - Root: AbsoluteLayout (MATCH_PARENT). CanvasView is a proportional (1.0 x 1.0)
+ *     child, filling the entire window. The Prev/Next button bar is a second child
+ *     with absolute pixel bounds at (0, mH-64, mW, 64), overlaid on top of the canvas.
+ *     This keeps the canvas full-screen while the buttons remain visible.
+ *   - For animation, RequestRasterization() is called explicitly each tick.
+ *     This resets mLastCommitRasterized so the next Process() cycle is guaranteed
+ *     to rasterize even if IsCanvasChanged() misses the change.
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view.h>
+#include <dali-ui-foundation/public-api/views/text-controls/label.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali-ui-foundation/public-api/layouts/stack-layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/stack-layout.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-drawable-group.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-gradient.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-linear-gradient.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-radial-gradient.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-shape.h>
+using namespace Dali;
+using namespace Dali::Ui;
+
+namespace
+{
+enum Scene
+{
+  SCENE_BASIC_SHAPES = 0,
+  SCENE_GRADIENTS,
+  SCENE_ANIMATION,
+  SCENE_COUNT
+};
+
+// Star path in local space (centred at origin, fits ≈ ±174 units).
+// Caller applies Scale + Translate to position in canvas space.
+Dali::CanvasRenderer::Shape MakeStar()
+{
+  Dali::CanvasRenderer::Shape s = Dali::CanvasRenderer::Shape::New();
+  s.AddMoveTo(Vector2(-1.0f, -165.0f));
+  s.AddLineTo(Vector2(53.0f, -56.0f));
+  s.AddLineTo(Vector2(174.0f, -39.0f));
+  s.AddLineTo(Vector2(87.0f, 45.0f));
+  s.AddLineTo(Vector2(107.0f, 166.0f));
+  s.AddLineTo(Vector2(-1.0f, 110.0f));
+  s.AddLineTo(Vector2(-103.0f, 166.0f));
+  s.AddLineTo(Vector2(-88.0f, 46.0f));
+  s.AddLineTo(Vector2(-174.0f, -38.0f));
+  s.AddLineTo(Vector2(-54.0f, -56.0f));
+  s.Close();
+  return s;
+}
+
+} // namespace
+
+class CanvasViewSample : public ConnectionTracker
+{
+public:
+  explicit CanvasViewSample(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &CanvasViewSample::OnInit);
+  }
+
+private:
+  // ---------------------------------------------------------------------------
+  // Initialisation
+  // ---------------------------------------------------------------------------
+
+  void OnInit(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::BLACK);
+    window.KeyEventSignal().Connect(this, &CanvasViewSample::OnKeyEvent);
+
+    auto posSize = window.GetPositionSize();
+    mW           = static_cast<float>(posSize.width);
+    mH           = static_cast<float>(posSize.height);
+
+    // Canvas fills the full window area; AbsoluteLayout overlay lets the
+    // button bar sit on top without shrinking the canvas.
+    mCanvasView = CanvasView::New();
+    mCanvasView.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetBounds(LayoutRect(0.f, 0.f, 1.f, 1.f))
+                                  .SetFlags(AbsoluteLayoutFlags::SIZE_PROPORTIONAL |
+                                            AbsoluteLayoutFlags::POSITION_PROPORTIONAL));
+
+    const float btnH = 64.0f;
+
+    Label prevLabel = Label::New("< Prev");
+    prevLabel.SetLayoutParams(AbsoluteLayoutParams::New().SetX(0.5f).SetY(0.5f).SetFlags(AbsoluteLayoutFlags::POSITION_PROPORTIONAL));
+    prevLabel.SetRequestedWidth(WRAP_CONTENT);
+    prevLabel.SetRequestedHeight(WRAP_CONTENT);
+    prevLabel.SetTextColor(UiColor(1.f, 1.f, 1.f, 1.f));
+    prevLabel.SetFontSize(26.f);
+    prevLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    prevLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+
+    AbsoluteLayout prevButton = AbsoluteLayout::New();
+    prevButton.SetRequestedWidth(WRAP_CONTENT);
+    prevButton.SetRequestedHeight(MATCH_PARENT);
+    prevButton.SetLayoutParams(StackLayoutParams::New().SetWeight(1.0f));
+    prevButton.SetBackgroundColor(UiColor(0x222222, 0.75f));
+    prevButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+    { OnPrevScene(); });
+    prevButton.AddChildren({prevLabel});
+
+    Label nextLabel = Label::New("Next >");
+    nextLabel.SetLayoutParams(AbsoluteLayoutParams::New().SetX(0.5f).SetY(0.5f).SetFlags(AbsoluteLayoutFlags::POSITION_PROPORTIONAL));
+    nextLabel.SetRequestedWidth(WRAP_CONTENT);
+    nextLabel.SetRequestedHeight(WRAP_CONTENT);
+    nextLabel.SetTextColor(UiColor(1.f, 1.f, 1.f, 1.f));
+    nextLabel.SetFontSize(26.f);
+    nextLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    nextLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+
+    AbsoluteLayout nextButton = AbsoluteLayout::New();
+    nextButton.SetRequestedWidth(WRAP_CONTENT);
+    nextButton.SetRequestedHeight(MATCH_PARENT);
+    nextButton.SetLayoutParams(StackLayoutParams::New().SetWeight(1.0f));
+    nextButton.SetBackgroundColor(UiColor(0x222222, 0.75f));
+    nextButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+    { OnNextScene(); });
+    nextButton.AddChildren({nextLabel});
+
+    StackLayout btnBar = StackLayout::New(StackOrientation::HORIZONTAL);
+    btnBar.SetSpacing(4.0f);
+    btnBar.SetLayoutParams(AbsoluteLayoutParams::New()
+                             .SetX(0.f)
+                             .SetY(mH - btnH)
+                             .SetWidth(mW)
+                             .SetHeight(btnH));
+    btnBar.AddChildren({prevButton, nextButton});
+
+    AbsoluteLayout root = AbsoluteLayout::New();
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.AddChildren({mCanvasView, btnBar});
+    window.Add(root);
+
+    mTimer = Timer::New(1000.0f / 30.0f); // 30 fps
+    mTimer.TickSignal().Connect(this, &CanvasViewSample::OnTick);
+
+    LoadScene(mCurrentScene);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Scene management
+  // ---------------------------------------------------------------------------
+
+  void LoadScene(int scene)
+  {
+    mTimer.Stop();
+    mCanvasView.RemoveAllDrawables();
+
+    mAnimStar = Dali::CanvasRenderer::Shape();
+    mAnimArc  = Dali::CanvasRenderer::Shape();
+    mAnimRect = Dali::CanvasRenderer::Shape();
+    mAnimTick = 0;
+
+    switch(scene)
+    {
+      case SCENE_BASIC_SHAPES:
+        CreateBasicShapes();
+        break;
+      case SCENE_GRADIENTS:
+        CreateGradients();
+        break;
+      case SCENE_ANIMATION:
+        CreateAnimation();
+        break;
+    }
+
+    // Explicitly request a rasterization pass after loading the new scene
+    // so the content appears even before any automatic canvas-change detection.
+    mCanvasView.RequestRasterization();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Scene 0: BasicShapes
+  // ---------------------------------------------------------------------------
+
+  void CreateBasicShapes()
+  {
+    const float W = mW;
+    const float H = mH;
+
+    // White background
+    Dali::CanvasRenderer::Shape bg = Dali::CanvasRenderer::Shape::New();
+    bg.AddRect(Bounds(0.f, 0.f, W, H), Vector2::ZERO);
+    bg.SetFillColor(Color::WHITE);
+    mCanvasView.AddDrawable(bg);
+
+    // Rounded rect: blue fill, dashed yellow stroke
+    Dali::CanvasRenderer::Shape roundRect = Dali::CanvasRenderer::Shape::New();
+    roundRect.AddRect(Bounds(W * 0.06f, H * 0.05f, W * 0.52f, H * 0.13f), Vector2(22.f, 22.f));
+    roundRect.SetFillColor(Vector4(0.18f, 0.54f, 0.92f, 0.9f));
+    roundRect.SetStrokeColor(Vector4(1.0f, 0.85f, 0.0f, 1.0f));
+    roundRect.SetStrokeWidth(6.f);
+    {
+      Dali::Vector<float> dash;
+      dash.PushBack(20.f);
+      dash.PushBack(10.f);
+      roundRect.SetStrokeDash(dash);
+    }
+    mCanvasView.AddDrawable(roundRect);
+
+    // Red circle: white outline
+    Dali::CanvasRenderer::Shape circle = Dali::CanvasRenderer::Shape::New();
+    circle.AddCircle(Vector2(W * 0.77f, H * 0.14f), Vector2(W * 0.15f, W * 0.15f));
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * CanvasView scene-effect sample.
+ *
+ * Draws a speech-bubble shape (rounded rectangle + tail) in a single CanvasView and applies the
+ * ThorVG-backed scene effects exposed on CanvasView:
+ *   - SetDropShadow(color, offsetX, offsetY, blurRadius)
+ *   - SetGaussianBlur(blurRadius)
+ *   - SetEffectAutoPaddingEnabled(enable)
+ *
+ * Auto-padding (on by default) renders the effect into a larger buffer and scales it back into the
+ * view, so the shadow/blur is never clipped at the canvas edges without the app reserving margin.
+ *
+ * Keys:
+ *   D   — cycle the effect: drop shadow -> gaussian blur -> none
+ *   P   — toggle effect auto-padding (when off, the effect is clipped at the canvas edges)
+ *   ESC — quit
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/absolute-layout.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali/devel-api/adaptor-framework/canvas-renderer/canvas-renderer-shape.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+namespace
+{
+// Overall scale applied to the bubble geometry.
+constexpr float kScale = 2.0f;
+
+// Bubble geometry, in unscaled local coordinates (origin at the rounded-rect top-left).
+constexpr float kBubbleWidth  = 200.0f;
+constexpr float kBubbleHeight = 90.0f;
+constexpr float kCornerRadius = 16.0f;
+
+// Tail: a small downward triangle joined to the bottom-left of the rounded rectangle.
+constexpr float kTailLeft  = 28.0f;
+constexpr float kTailRight = 52.0f;
+constexpr float kTailTipX  = 34.0f;
+constexpr float kTailDepth = 16.0f;
+
+const Vector4 kBubbleColor(0.0f, 0.6f, 1.0f, 1.0f);
+
+// Drop shadow parameters.
+const Vector4   kShadowColor(0.0f, 0.0f, 0.0f, 0.5f);
+constexpr float kShadowOffsetX = 0.0f;
+constexpr float kShadowOffsetY = 6.0f;
+constexpr float kShadowBlur    = 10.0f;
+
+// Blur radius for the standalone Gaussian-blur mode.
+constexpr float kBlurRadius = 8.0f;
+
+enum class EffectMode
+{
+  DropShadow,
+  GaussianBlur,
+  None
+};
+
+} // namespace
+
+class TooltipShadowSample : public ConnectionTracker
+{
+public:
+  explicit TooltipShadowSample(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &TooltipShadowSample::OnInit);
+  }
+
+private:
+  // Builds the speech bubble (rounded rect + tail) as a single filled shape, scaled by kScale.
+  static Dali::CanvasRenderer::Shape MakeBubble()
+  {
+    Dali::CanvasRenderer::Shape bubble = Dali::CanvasRenderer::Shape::New();
+
+    bubble.AddRect(Bounds(0.0f, 0.0f, kBubbleWidth * kScale, kBubbleHeight * kScale),
+                   Vector2(kCornerRadius * kScale, kCornerRadius * kScale));
+
+    bubble.AddMoveTo(Vector2(kTailLeft * kScale, kBubbleHeight * kScale));
+    bubble.AddLineTo(Vector2(kTailTipX * kScale, (kBubbleHeight + kTailDepth) * kScale));
+    bubble.AddLineTo(Vector2(kTailRight * kScale, kBubbleHeight * kScale));
+    bubble.Close();
+
+    bubble.SetFillColor(kBubbleColor);
+    return bubble;
+  }
+
+  void OnInit(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+    window.KeyEventSignal().Connect(this, &TooltipShadowSample::OnKeyEvent);
+
+    const PositionSize ws = window.GetPositionSize();
+
+    // The canvas is sized to the bubble bounds (tail included). Auto-padding makes room for the
+    // effect inside this buffer, so no manual margin is required here.
+    const float canvasW = kBubbleWidth * kScale;
+    const float canvasH = (kBubbleHeight + kTailDepth) * kScale;
+
+    mCanvasView = CanvasView::New();
+    mCanvasView.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetX((ws.width - canvasW) * 0.5f)
+                                  .SetY((ws.height - canvasH) * 0.5f)
+                                  .SetWidth(canvasW)
+                                  .SetHeight(canvasH));
+
+    Dali::CanvasRenderer::Shape bubble = MakeBubble();
+    mCanvasView.AddDrawable(bubble);
+    mCanvasView.SetEffectAutoPaddingEnabled(mAutoPadding);
+    ApplyEffect();
+
+    AbsoluteLayout root = AbsoluteLayout::New();
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.AddChildren({mCanvasView});
+    window.Add(root);
+  }
+
+  void ApplyEffect()
+  {
+    switch(mEffectMode)
+    {
+      case EffectMode::DropShadow:
+        mCanvasView.SetDropShadow(kShadowColor,
+                                  kShadowOffsetX * kScale,
+                                  kShadowOffsetY * kScale,
+                                  kShadowBlur * kScale);
+        break;
+      case EffectMode::GaussianBlur:
+        mCanvasView.SetGaussianBlur(kBlurRadius * kScale);
+        break;
+      case EffectMode::None:
+        mCanvasView.ClearDropShadow();
+        mCanvasView.ClearGaussianBlur();
+        break;
+    }
+    mCanvasView.RequestRasterization();
+  }
+
+  void OnKeyEvent(Window /*window*/, KeyEvent event)
+  {
+    if(event.GetState() != KeyEvent::DOWN)
+    {
+      return;
+    }
+
+    if(IsKey(event, Dali::DALI_KEY_ESCAPE) || IsKey(event, Dali::DALI_KEY_BACK))
+    {
+      mApplication.Quit();
+    }
+    else if(event.GetKeyName() == "d" || event.GetKeyName() == "D")
+    {
+      mEffectMode = static_cast<EffectMode>((static_cast<int>(mEffectMode) + 1) % 3);
+      ApplyEffect();
+    }
+    else if(event.GetKeyName() == "p" || event.GetKeyName() == "P")
+    {
+      mAutoPadding = !mAutoPadding;
+      mCanvasView.SetEffectAutoPaddingEnabled(mAutoPadding);
+      mCanvasView.RequestRasterization();
+    }
+  }
+
+private:
+  Application&         mApplication;
+  Dali::Ui::CanvasView mCanvasView;
+  EffectMode           mEffectMode{EffectMode::DropShadow};
+  bool                 mAutoPadding{true};
+};
+
+int DALI_EXPORT_API main(int argc, char** argv)
+{
+  Application application = Application::New(&argc, &argv);
+  UiConfig::New().Apply();
+  TooltipShadowSample sample(application);
+  application.MainLoop();
+  return 0;
+}
+
+exec
+/bin/bash -lc "sed -n '220,420p' repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * When enabled, the shadow/blur is not clipped at the canvas edges; the content is rendered into
+   * a larger buffer and scaled back into the view, so the content appears slightly smaller. When
+   * disabled, size the CanvasView larger than its content to leave room for the effect.
+   *
+   * @param[in] enable True to auto-pad, false otherwise
+   */
+  void SetEffectAutoPaddingEnabled(bool enable);
+
+  /**
+   * @brief Returns whether automatic effect padding is enabled.
+   *
+   * @return True if auto-padding is enabled, false otherwise
+   */
+  bool IsEffectAutoPaddingEnabled() const;
+
+public: // Rasterization control
+  /**
+   * @brief Sets the logical coordinate space (viewbox) of the canvas.
+   *
+   * @param[in] viewBox The new width and height of the viewbox
+   * @return Reference to this for fluent chaining
+   */
+  void SetViewBox(const Vector2& viewBox);
+
+  /**
+   * @brief Gets the current viewbox.
+   *
+   * @return The current viewbox size
+   */
+  Vector2 GetViewBox();
+
+  /**
+   * @brief Sets whether rasterization is performed synchronously on the main thread.
+   *
+   * @param[in] synchronous True to rasterize synchronously, false for background thread
+   * @return Reference to this for fluent chaining
+   */
+  void SetSynchronousLoading(bool synchronous);
+
+  /**
+   * @brief Gets whether synchronous rasterization is enabled.
+   *
+   * @return True if rasterization is synchronous
+   */
+  bool IsSynchronousLoading() const;
+
+  /**
+   * @brief Sets whether rasterization must be triggered manually.
+   *
+   * When true, rasterization only happens when RequestRasterization() is called.
+   * When false (default), rasterization is triggered automatically on canvas changes.
+   *
+   * @param[in] manually True to require explicit RequestRasterization() calls
+   * @return Reference to this for fluent chaining
+   */
+  void SetRasterizationRequestManually(bool manually);
+
+  /**
+   * @brief Gets whether manual rasterization mode is active.
+   *
+   * @return True if rasterization must be triggered manually
+   */
+  bool IsRasterizationRequestManually() const;
+
+  /**
+   * @brief Requests an immediate rasterization pass on the next processor cycle.
+   *
+   * In automatic mode (default), rasterization is already triggered whenever
+   * the canvas changes, so explicit calls are rarely needed.
+   * In manual mode (RASTERIZATION_REQUEST_MANUALLY = true), this is the
+   * only way to trigger a rasterize; call it after finishing all drawable updates.
+   */
+  void RequestRasterization();
+
+public: // Not intended for application developers
+  /// @cond internal
+  explicit DALI_UI_API CanvasView(Internal::CanvasViewImpl& implementation);
+  explicit DALI_UI_API CanvasView(Dali::Internal::CustomActor* internal);
+  /// @endcond
+
+public:
+};
+
+} // namespace Ui
+} // namespace Dali
+
+codex
+---
+title: CanvasView
+sidebar_label: CanvasView
+category: views-components
+---
+
+# CanvasView
+
+`Dali::Ui::CanvasView` displays vector drawables inside a dali-ui `Dali::Ui::View` and lets an app control the canvas view box, rasterization mode, and whole-canvas visual effects.
+
+## Table of Contents
+
+- [Create a CanvasView](#create-a-canvasview)
+- [Manage Drawables](#manage-drawables)
+- [Control Rasterization](#control-rasterization)
+- [Apply Canvas Effects](#apply-canvas-effects)
+- [Work with Existing Handles](#work-with-existing-handles)
+
+## Create a CanvasView
+
+Create a canvas with `Dali::Ui::CanvasView::New()`, then set its logical coordinate space with `Dali::Ui::CanvasView::SetViewBox()`. The view box is the canvas coordinate size used by the vector content; the actual on-screen size is still controlled by the dali-ui view hierarchy and layout.
+
+```cpp
+#include <dali-ui-foundation/public-api/views/canvas/canvas-view.h>
+
+Dali::Ui::CanvasView CreateIconCanvas()
+{
+  Dali::Ui::CanvasView canvas = Dali::Ui::CanvasView::New();
+
+  canvas.SetViewBox(Dali::Vector2(360.0f, 240.0f));
+  canvas.SetSynchronousLoading(true);
+  canvas.SetRasterizationRequestManually(false);
+
+  return canvas;
+}
+```
+
+Use `Dali::Ui::CanvasView::GetViewBox()` when app code needs to align drawable coordinates with the current canvas coordinate space.
+
+```cpp
+Dali::Vector2 UpdateCanvasViewBox(Dali::Ui::CanvasView canvas, float width, float height)
+{
+  canvas.SetViewBox(Dali::Vector2(width, height));
+  return canvas.GetViewBox();
+}
+```
+
+The typed APIs are the preferred app-facing surface. The matching property keys are `Dali::Ui::CanvasView::Property::VIEW_BOX`, `Dali::Ui::CanvasView::Property::SYNCHRONOUS_LOADING`, and `Dali::Ui::CanvasView::Property::RASTERIZATION_REQUEST_MANUALLY`, but normal dali-ui app code should use `Dali::Ui::CanvasView::SetViewBox()`, `Dali::Ui::CanvasView::SetSynchronousLoading()`, and `Dali::Ui::CanvasView::SetRasterizationRequestManually()`.
+
+## Manage Drawables
+
+A `Dali::Ui::CanvasView` renders `Dali::CanvasRenderer::Drawable` objects. Add them with `Dali::Ui::CanvasView::AddDrawable()`. The method returns `true` when the drawable was accepted.
+
+```cpp
+bool AddSceneDrawables(Dali::Ui::CanvasView canvas,
+                       Dali::CanvasRenderer::Drawable& background,
+                       Dali::CanvasRenderer::Drawable& foreground)
+{
+  const bool backgroundAdded = canvas.AddDrawable(background);
+  const bool foregroundAdded = canvas.AddDrawable(foreground);
+
+  if(backgroundAdded && foregroundAdded && canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+
+  return backgroundAdded && foregroundAdded;
+}
+```
+
+Use `Dali::Ui::CanvasView::RemoveDrawable()` when replacing a known drawable, and `Dali::Ui::CanvasView::RemoveAllDrawables()` when rebuilding the full canvas content.
+
+```cpp
+bool ReplaceDrawable(Dali::Ui::CanvasView canvas,
+                     Dali::CanvasRenderer::Drawable& oldDrawable,
+                     Dali::CanvasRenderer::Drawable& newDrawable)
+{
+  const bool removed = canvas.RemoveDrawable(oldDrawable);
+  const bool added   = canvas.AddDrawable(newDrawable);
+
+  if((removed || added) && canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+
+  return removed && added;
+}
+
+bool ClearCanvas(Dali::Ui::CanvasView canvas)
+{
+  const bool removed = canvas.RemoveAllDrawables();
+
+  if(removed && canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+
+  return removed;
+}
+```
+
+## Control Rasterization
+
+`Dali::Ui::CanvasView::SetSynchronousLoading()` selects whether rasterization runs synchronously on the main thread. `Dali::Ui::CanvasView::IsSynchronousLoading()` reports the current mode.
+
+```cpp
+void ConfigureLoadingMode(Dali::Ui::CanvasView canvas, bool useSynchronousLoading)
+{
+  canvas.SetSynchronousLoading(useSynchronousLoading);
+
+  const bool synchronous = canvas.IsSynchronousLoading();
+  if(synchronous)
+  {
+    canvas.SetRasterizationRequestManually(false);
+  }
+}
+```
+
+For frequently changing vector content, use manual rasterization with `Dali::Ui::CanvasView::SetRasterizationRequestManually(true)`, update all drawables, then call `Dali::Ui::CanvasView::RequestRasterization()` once. When manual mode is disabled, `Dali::Ui::CanvasView` requests rasterization automatically when the canvas changes.
+
+```cpp
+void BeginBatchedCanvasUpdate(Dali::Ui::CanvasView canvas)
+{
+  canvas.SetRasterizationRequestManually(true);
+}
+
+void FinishBatchedCanvasUpdate(Dali::Ui::CanvasView canvas)
+{
+  if(canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+}
+```
+
+## Apply Canvas Effects
+
+`Dali::Ui::CanvasView` can apply a whole-canvas drop shadow with `Dali::Ui::CanvasView::SetDropShadow()`. The color is RGBA, and the offsets and blur radius are in pixels.
+
+```cpp
+void ApplyTooltipShadow(Dali::Ui::CanvasView canvas)
+{
+  canvas.SetEffectAutoPaddingEnabled(true);
+  canvas.SetDropShadow(Dali::Vector4(0.0f, 0.0f, 0.0f, 0.5f),
+                       0.0f,
+                       6.0f,
+                       10.0f);
+
+  if(canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+}
+```
+
+Use `Dali::Ui::CanvasView::HasDropShadow()` and `Dali::Ui::CanvasView::ClearDropShadow()` to query and clear the shadow state.
+
+```cpp
+bool DisableTooltipShadow(Dali::Ui::CanvasView canvas)
+{
+  if(canvas.HasDropShadow())
+  {
+    canvas.ClearDropShadow();
+
+    if(canvas.IsRasterizationRequestManually())
+    {
+      canvas.RequestRasterization();
+    }
+  }
+
+  return canvas.HasDropShadow();
+}
+```
+
+A Gaussian blur is applied with `Dali::Ui::CanvasView::SetGaussianBlur()`. Drop shadow and Gaussian blur are mutually exclusive scene effects: setting one replaces the other.
+
+```cpp
+enum class CanvasEffect
+{
+  Shadow,
+  Blur,
+  None
+};
+
+void ApplyCanvasEffect(Dali::Ui::CanvasView canvas, CanvasEffect effect)
+{
+  switch(effect)
+  {
+    case CanvasEffect::Shadow:
+    {
+      canvas.SetDropShadow(Dali::Vector4(0.0f, 0.0f, 0.0f, 0.45f),
+                           0.0f,
+                           5.0f,
+                           8.0f);
+      break;
+    }
+
+    case CanvasEffect::Blur:
+    {
+      canvas.SetGaussianBlur(8.0f);
+      break;
+    }
+
+    case CanvasEffect::None:
+    {
+      canvas.ClearDropShadow();
+      canvas.ClearGaussianBlur();
+      break;
+    }
+  }
+
+  if(canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+}
+```
+
+`Dali::Ui::CanvasView::SetEffectAutoPaddingEnabled()` controls whether the canvas allocates extra effect space automatically. It is enabled by default, which avoids clipping shadows and blur at the canvas edges by rendering into a larger buffer and scaling the result back into the view. Use `Dali::Ui::CanvasView::IsEffectAutoPaddingEnabled()` to read the current setting.
+
+```cpp
+bool ToggleEffectAutoPadding(Dali::Ui::CanvasView canvas)
+{
+  const bool nextValue = !canvas.IsEffectAutoPaddingEnabled();
+  canvas.SetEffectAutoPaddingEnabled(nextValue);
+
+  if(canvas.IsRasterizationRequestManually())
+  {
+    canvas.RequestRasterization();
+  }
+
+  return canvas.IsEffectAutoPaddingEnabled();
+}
+```
+
+## Work with Existing Handles
+
+When app infrastructure stores a generic handle, recover the canvas-specific API with `Dali::Ui::CanvasView::DownCast()`. If the handle does not contain a `Dali::Ui::CanvasView`, the returned `Dali::Ui::CanvasView` is uninitialized.
+
+```cpp
+Dali::Ui::CanvasView AsCanvasView(Dali::BaseHandle handle)
+{
+  return Dali::Ui::CanvasView::DownCast(handle);
+}
+```
+
+Copying a `Dali::Ui::CanvasView` copies the handle to the same underlying view, which is useful when passing the canvas between app components.
+
+```cpp
+Dali::Ui::CanvasView ConfigureSharedCanvas(Dali::Ui::CanvasView source)
+{
+  Dali::Ui::CanvasView canvas;
+  canvas = source;
+
+  canvas.SetViewBox(Dali::Vector2(480.0f, 320.0f));
+  return canvas;
+}
+```
+tokens used
+47,632

@@ -6,324 +6,360 @@ category: images-visuals
 
 # Visuals
 
-Visuals are lightweight dali-ui drawing objects that you attach to `Dali::Ui::View` objects to render images, colors, animated image content, and Lottie animation content.
+Visuals are `dali-ui` renderable objects that you attach to a `Dali::Ui::View` for image resources, color fills, gradients, text, borders, animated images, and Lottie content.
 
 ## Table of Contents
 
-- [Choosing a Visual Type](#choosing-a-visual-type)
-- [Adding Visuals to a View](#adding-visuals-to-a-view)
+- [Attach Visuals to a View](#attach-visuals-to-a-view)
+- [Place and Order Visuals](#place-and-order-visuals)
+- [Color and Border Visuals](#color-and-border-visuals)
 - [Image Visuals](#image-visuals)
 - [Animated Image Visuals](#animated-image-visuals)
-- [Color Visuals](#color-visuals)
-- [Lottie Animation Visuals](#lottie-animation-visuals)
-- [Inspecting Visual State](#inspecting-visual-state)
+- [Gradient Visuals](#gradient-visuals)
+- [Text and Lottie Visuals](#text-and-lottie-visuals)
+- [Property Ownership Reference](#property-ownership-reference)
 
-## Choosing a Visual Type
+## Attach Visuals to a View
 
-Use `Dali::Ui::ImageVisual` for a single image resource, `Dali::Ui::AnimatedImageVisual` for GIF/WebP or image-sequence animation, `Dali::Ui::ColorVisual` for colored fills and decorative visual layers, and `Dali::Ui::LottieAnimationVisual` for Lottie animation content.
-
-`Dali::Ui::VisualBase` is the common visual handle type. In application code, keep visuals attached to a `Dali::Ui::View` rather than building a raw actor tree.
+Create visuals with their typed `New()` factory, configure them with typed setters, then attach them to a `Dali::Ui::View` with `Dali::Ui::View::AddVisual`. A `Dali::Ui::VisualBase` can belong to one view and one `Dali::Ui::Visual::ContainerRangeType` at a time. Adding the same visual to another `Dali::Ui::View` or container range detaches it from the previous owner.
 
 ```cpp
-#include <dali-ui-foundation/dali-ui-foundation.h>
-
-using namespace Dali;
-using namespace Dali::Ui;
-
-namespace
+bool AddCardBackground(Dali::Ui::View card)
 {
-constexpr const char* IMAGE_URL = "/opt/usr/apps/example/res/card.png";
-constexpr const char* GIF_URL   = "/opt/usr/apps/example/res/loading.gif";
-} // namespace
+  Dali::Ui::ColorVisual background = Dali::Ui::ColorVisual::New();
+  background.SetName("CardBackground");
+  background.SetColor(Dali::Ui::UiColor(0xF4F6FA));
+  background.SetCornerRadius(18.0f);
 
-void BuildVisualHandles()
-{
-  ImageVisual image = ImageVisual::New()
-                        .SetResourceUrl(IMAGE_URL);
-
-  AnimatedImageVisual spinner = AnimatedImageVisual::New()
-                                  .SetResourceUrl(GIF_URL)
-                                  .SetLoopCount(0)
-                                  .SetCacheSize(4)
-                                  .SetBatchSize(2);
-
-  ColorVisual tint = ColorVisual::New();
-
-  VisualBase asBase = spinner;
+  return card.AddVisual(
+    background,
+    Dali::Ui::Visual::ContainerRangeType::BETWEEN_BACKGROUND_EFFECT_AND_BACKGROUND);
 }
 ```
 
-The property namespaces are type-specific. Use `Dali::Ui::ImageVisual::Property` for image properties, `Dali::Ui::AnimatedImageVisual::Property` for animated image properties, `Dali::Ui::ColorVisual::Property` for color visual properties, and `Dali::Ui::LottieAnimationVisual::Property` for Lottie animation properties.
-
-## Adding Visuals to a View
-
-A visual becomes part of the scene when it is added to a `Dali::Ui::View`. dali-ui samples attach visuals to views with `Dali::Ui::View::AddVisual` or the fluent `Dali::Ui::View::Visuals` helper, then add the view to the window or another layout.
+Use `Dali::Ui::View::AddVisuals` when you want declarative insertion and are comfortable with assertion-based failure handling. Use `Dali::Ui::View::AddVisual` when application code needs the returned `bool`.
 
 ```cpp
-class VisualExample : public ConnectionTracker
+void AddLayeredDecoration(Dali::Ui::View view)
 {
-public:
-  explicit VisualExample(Application& application)
-  : mApplication(application)
-  {
-    mApplication.InitSignal().Connect(this, &VisualExample::OnInit);
-  }
+  Dali::Ui::ColorVisual fill = Dali::Ui::ColorVisual::New();
+  fill.SetName("Fill");
+  fill.SetColor(Dali::Ui::UiColor(0xFFFFFF));
 
-private:
-  void OnInit(Application application)
-  {
-    Window window = application.GetWindow();
-    window.SetBackgroundColor(UiColor(0xFFFFFF));
+  Dali::Ui::BorderVisual outline = Dali::Ui::BorderVisual::New();
+  outline.SetName("Outline");
+  outline.SetBorderSize(2.0f);
+  outline.SetAntiAliasingEnabled(true);
 
-    mContent = Label::New("Visual content")
-                 .SetRequestedWidth(MATCH_PARENT)
-                 .SetRequestedHeight(MATCH_PARENT);
-
-    mContent.AddVisual(
-      AnimatedImageVisual::New()
-        .SetResourceUrl("/opt/usr/apps/example/res/loading.gif")
-        .SetLoopCount(0)
-        .SetCacheSize(3)
-        .Play(),
-      Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT);
-
-    window.Add(mContent);
-  }
-
-  Application& mApplication;
-  View         mContent;
-};
+  view.AddVisuals(
+    Dali::Ui::Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT,
+    {fill, outline});
+}
 ```
 
-Use view-facing APIs such as `Dali::Ui::View::AddVisual`, `Dali::Ui::View::RemoveVisual`, `Dali::Ui::View::GetVisualAt`, and `Dali::Ui::View::GetVisualCount` when your UI needs to manage a dynamic set of visuals. `AddVisual` returns `false` if the visual cannot be added, and moving an already attached visual to another view detaches it from its previous owner.
+Avoid creating or changing `Dali::Ui::VisualBase` properties during layout calculation. Configure visuals before layout work or in normal application event handling.
+
+## Place and Order Visuals
+
+`Dali::Ui::VisualBase` provides transform-style placement APIs for visuals attached to a view. `SetOrigin` chooses the reference point in the view, `SetPivot` chooses the reference point in the visual, and `SetWidth`, `SetHeight`, `SetOffsetX`, and `SetOffsetY` set the size and offset from those points. Use `SetProportionFlags` to choose which offset or size axes are proportional to the attached view size.
 
 ```cpp
-void RemoveLastContentVisual(View content)
+Dali::Ui::ColorVisual CreateBadgePlate()
 {
-  const auto range = Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT;
-  uint32_t count = content.GetVisualCount(range);
+  Dali::Ui::ColorVisual badge = Dali::Ui::ColorVisual::New();
+  badge.SetName("BadgePlate");
+  badge.SetColor(Dali::Ui::UiColor(0x1B1F24));
+  badge.SetOrigin(Dali::Ui::Align::TOP_END);
+  badge.SetPivot(Dali::Ui::Align::TOP_END);
+  badge.SetProportionFlags(Dali::Ui::Visual::Transform::ProportionFlags::NONE);
+  badge.SetWidth(96.0f);
+  badge.SetHeight(32.0f);
+  badge.SetOffsetX(-12.0f);
+  badge.SetOffsetY(12.0f);
+  badge.SetCornerRadius(16.0f);
+  return badge;
+}
+```
 
-  if(count > 0u)
+Sibling order is local to the selected `Dali::Ui::Visual::ContainerRangeType`. Use `RaiseToTop`, `LowerToBottom`, `RaiseAbove`, `LowerBelow`, or `SetSiblingOrder` to adjust visuals in the same container.
+
+```cpp
+void PutOutlineAboveFill(Dali::Ui::View view)
+{
+  Dali::Ui::VisualBase fill = view.GetVisualAt(
+    Dali::Ui::Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT,
+    0u);
+
+  Dali::Ui::VisualBase outline = view.GetVisualAt(
+    Dali::Ui::Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT,
+    1u);
+
+  if(fill && outline)
   {
-    VisualBase visual = content.GetVisualAt(range, count - 1u);
-    content.RemoveVisual(visual);
+    outline.RaiseAbove(fill);
   }
+}
+```
+
+Call `Dali::Ui::VisualBase::Detach` or `Dali::Ui::View::RemoveVisual` when a decoration is no longer needed.
+
+```cpp
+void RemoveFirstContentVisual(Dali::Ui::View view)
+{
+  Dali::Ui::VisualBase visual = view.GetVisualAt(
+    Dali::Ui::Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT,
+    0u);
+
+  if(visual)
+  {
+    visual.Detach();
+  }
+}
+```
+
+## Color and Border Visuals
+
+Use `Dali::Ui::ColorVisual` for solid fills, shadows, overlays, and cutout effects. It supports the shared `Dali::Ui::VisualBase` decoration APIs such as `SetCornerRadius`, `SetCornerSquareness`, and `SetBorderlineWidth`.
+
+```cpp
+Dali::Ui::ColorVisual CreateSoftShadow()
+{
+  using Dali::Ui::CutoutPolicy;
+
+  Dali::Ui::ColorVisual shadow = Dali::Ui::ColorVisual::New();
+  shadow.SetName("SoftShadow");
+  shadow.SetColor(Dali::Ui::UiColor(0x000000));
+  shadow.SetBlurRadius(18.0f);
+  shadow.SetCutoutPolicy(CutoutPolicy::CUTOUT_VIEW_WITH_CORNER_RADIUS);
+  shadow.SetOrigin(Dali::Ui::Align::CENTER);
+  shadow.SetPivot(Dali::Ui::Align::CENTER);
+  shadow.SetWidth(1.0f);
+  shadow.SetHeight(1.0f);
+  shadow.SetProportionFlags(Dali::Ui::Visual::Transform::ProportionFlags::SIZE_PROPORTIONAL);
+  shadow.SetExtraWidth(24.0f);
+  shadow.SetExtraHeight(24.0f);
+  return shadow;
+}
+```
+
+Use `Dali::Ui::BorderVisual` when the visual itself is the border rectangle. Configure color with `SetColor`, thickness with `SetBorderSize`, and edge smoothing with `SetAntiAliasingEnabled`.
+
+```cpp
+Dali::Ui::BorderVisual CreateFocusRing()
+{
+  Dali::Ui::BorderVisual ring = Dali::Ui::BorderVisual::New();
+  ring.SetName("FocusRing");
+  ring.SetColor(Dali::Ui::UiColor(0x2B74FF));
+  ring.SetBorderSize(3.0f);
+  ring.SetAntiAliasingEnabled(true);
+  return ring;
 }
 ```
 
 ## Image Visuals
 
-`Dali::Ui::ImageVisual` renders a still image resource. Its property owner is `Dali::Ui::ImageVisual::Property`, which includes `URL`, `DESIRED_WIDTH`, `DESIRED_HEIGHT`, `FITTING_MODE`, `PIXEL_AREA`, `ALPHA_MASK_URL`, `MASKING_TYPE`, `CROP_TO_MASK`, `SYNCHRONOUS_LOADING`, `SYNCHRONOUS_SIZING`, `ENABLE_BROKEN_IMAGE`, `LOAD_POLICY`, `RELEASE_POLICY`, `SAMPLING_MODE`, `WRAP_MODE_U`, `WRAP_MODE_V`, `PRE_MULTIPLIED_ALPHA`, `FAST_TRACK_UPLOADING`, and n-patch properties such as `BORDER`, `BORDER_ONLY`, `AUXILIARY_IMAGE`, and `AUXILIARY_IMAGE_ALPHA`.
-
-Use image visuals for decorative imagery inside an existing view, especially when the image is one layer of a larger control.
+Use `Dali::Ui::ImageVisual` for a static image resource. Set the resource with `SetResourceUrl`, then choose fitting, loading, release, sizing, and fallback behavior with typed image APIs.
 
 ```cpp
-void AddThumbnail(View tile)
+Dali::Ui::ImageVisual CreateThumbnail(const Dali::String& url)
 {
-  ImageVisual thumbnail = ImageVisual::New()
-                            .SetResourceUrl("/opt/usr/apps/example/res/thumb.jpg")
-                            .SetDesiredWidth(256)
-                            .SetDesiredHeight(144)
-                            .SetEnableBrokenImage(true);
-
-  tile.AddVisual(thumbnail, Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT);
+  Dali::Ui::ImageVisual image = Dali::Ui::ImageVisual::New();
+  image.SetName("Thumbnail");
+  image.SetResourceUrl(url);
+  image.SetFittingMode(Dali::Ui::Image::FittingMode::FIT_KEEP_ASPECT_RATIO);
+  image.SetDesiredWidth(240);
+  image.SetDesiredHeight(160);
+  image.SetLoadPolicy(Dali::Ui::Image::LoadPolicy::ATTACHED);
+  image.SetReleasePolicy(Dali::Ui::Image::ReleasePolicy::DETACHED);
+  image.SetBrokenImageEnabled(true);
+  image.SetOrientationCorrection(true);
+  return image;
 }
 ```
 
-For partial image rendering, configure the source area through `Dali::Ui::ImageVisual::Property::PIXEL_AREA` or `Dali::Ui::ImageVisual::SetPixelArea`. The value is a normalized `Dali::Vector4` in `(x, y, width, height)` form, where the default `[0.0, 0.0, 1.0, 1.0]` uses the entire image.
+For masked images, use `SetAlphaMaskUrl`, `SetMaskContentScale`, `SetCropToMask`, and `SetMaskingType`. The same masking concepts are also available on `Dali::Ui::AnimatedImageVisual`.
 
 ```cpp
-void AddCroppedImage(View tile)
+Dali::Ui::ImageVisual CreateMaskedAvatar(const Dali::String& photoUrl, const Dali::String& maskUrl)
 {
-  ImageVisual cropped = ImageVisual::New()
-                          .SetResourceUrl("/opt/usr/apps/example/res/sprites.png")
-                          .SetPixelArea(Vector4(0.0f, 0.0f, 0.5f, 0.5f))
-                          .SetDesiredWidth(128)
-                          .SetDesiredHeight(128);
+  Dali::Ui::ImageVisual avatar = Dali::Ui::ImageVisual::New();
+  avatar.SetResourceUrl(photoUrl);
+  avatar.SetAlphaMaskUrl(maskUrl);
+  avatar.SetMaskContentScale(1.0f);
+  avatar.SetCropToMask(true);
+  avatar.SetMaskingType(Dali::Ui::Image::MaskingType::MASKING_ON_RENDERING);
+  avatar.SetFittingMode(Dali::Ui::Image::FittingMode::OVER_FIT_KEEP_ASPECT_RATIO);
+  avatar.SetDesiredWidth(128);
+  avatar.SetDesiredHeight(128);
+  return avatar;
+}
+```
 
-  tile.AddVisual(cropped, Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT);
+For N-patch resources, use `SetNPatchBorder`, `SetNPatchBorderOnly`, `SetNPatchAuxiliaryImage`, and `SetNPatchAuxiliaryImageAlpha`.
+
+```cpp
+Dali::Ui::ImageVisual CreateNinePatchPanel(const Dali::String& url)
+{
+  Dali::Ui::ImageVisual panel = Dali::Ui::ImageVisual::New();
+  panel.SetResourceUrl(url);
+  panel.SetNPatchBorder(Dali::Extents(18u, 18u, 18u, 18u));
+  panel.SetNPatchBorderOnly(false);
+  return panel;
 }
 ```
 
 ## Animated Image Visuals
 
-`Dali::Ui::AnimatedImageVisual` is the visual type for animated image content. It supports playback control through `Play`, `Pause`, `Stop`, `JumpTo`, and state queries such as `GetPlayState`, `GetCurrentFrameNumber`, and `GetTotalFrameNumber`.
-
-Use `Dali::Ui::AnimatedImageVisual::New` to create the visual, then configure playback and loading behavior with typed setters such as `SetResourceUrl`, `SetResourceUrlList`, `SetFrameSpeedFactor`, `SetLoopCount`, `SetCacheSize`, and `SetBatchSize`.
+Use `Dali::Ui::AnimatedImageVisual` for animated image resources or image sequences. For a sequence, pass multiple frame URLs with `SetResourceUrlList`. Use `SetFrameDelay`, `SetBatchSize`, and `SetCacheSize` to tune sequence playback and buffering.
 
 ```cpp
-AnimatedImageVisual CreateLoadingVisual()
+Dali::Ui::AnimatedImageVisual CreateFrameSequence()
 {
-  return AnimatedImageVisual::New()
-           .SetResourceUrl("/opt/usr/apps/example/res/loading.gif")
-           .SetDesiredWidth(96)
-           .SetDesiredHeight(96)
-           .SetFrameSpeedFactor(1.0f)
-           .SetLoopCount(0)
-           .SetCacheSize(4)
-           .SetBatchSize(2)
-           .SetEnableBrokenImage(true)
-           .Play();
+  Dali::Ui::AnimatedImageVisual visual = Dali::Ui::AnimatedImageVisual::New();
+  visual.SetName("LoadingSequence");
+  visual.SetResourceUrlList({
+    Dali::String("images/loading-001.png"),
+    Dali::String("images/loading-002.png"),
+    Dali::String("images/loading-003.png")
+  });
+  visual.SetDesiredWidth(96);
+  visual.SetDesiredHeight(96);
+  visual.SetFrameDelay(80);
+  visual.SetBatchSize(4);
+  visual.SetCacheSize(12);
+  visual.SetLoopCount(3);
+  visual.SetStopBehavior(Dali::Ui::AnimatedImage::StopBehavior::FIRST_FRAME);
+  return visual;
 }
 ```
 
-For an image sequence, use a URL list rather than a single animated image file. `SetFrameDelay` controls the delay between frames for the URL-list sequence.
+Control playback with `Play`, `Pause`, `Stop`, and `JumpTo`. `GetTotalFrameNumber` returns `-1` until image decoding is complete.
 
 ```cpp
-AnimatedImageVisual CreateSequenceVisual()
+void RestartIfReady(Dali::Ui::AnimatedImageVisual visual)
 {
-  return AnimatedImageVisual::New()
-           .SetResourceUrlList({
-             "/opt/usr/apps/example/res/frame-001.png",
-             "/opt/usr/apps/example/res/frame-002.png",
-             "/opt/usr/apps/example/res/frame-003.png",
-           })
-           .SetFrameDelay(120)
-           .SetLoopCount(3)
-           .Play();
-}
-```
-
-You can keep the visual handle after setup and control playback from input handlers.
-
-```cpp
-class AnimatedBadge
-{
-public:
-  void Build(View parent)
+  if(visual.GetTotalFrameNumber() > 0)
   {
-    mVisual = AnimatedImageVisual::New()
-                .SetResourceUrl("/opt/usr/apps/example/res/badge.webp")
-                .SetLoopCount(0)
-                .Play();
-
-    parent.AddVisual(mVisual, Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT);
+    visual.JumpTo(0);
+    visual.Play();
   }
+}
 
-  void Toggle()
+void PauseOnCurrentFrame(Dali::Ui::AnimatedImageVisual visual)
+{
+  if(visual.GetPlayState() == Dali::Ui::AnimatedImage::PlayState::PLAYING)
   {
-    if(mVisual.GetPlayState() == AnimatedImage::PlayState::PLAYING)
-    {
-      mVisual.Pause();
-    }
-    else
-    {
-      mVisual.Play();
-    }
+    visual.Pause();
   }
-
-  void ShowFirstFrame()
-  {
-    mVisual.JumpTo(0);
-  }
-
-private:
-  AnimatedImageVisual mVisual;
-};
-```
-
-The `Dali::Ui::AnimatedImageVisual::Property` namespace owns animation-specific properties such as `URL`, `PLAY_STATE`, `CURRENT_FRAME_NUMBER`, `TOTAL_FRAME_NUMBER`, `FRAME_DELAY`, `FRAME_SPEED_FACTOR`, `LOOP_COUNT`, `PLAY_RANGE`, `STOP_BEHAVIOR`, `CACHE_SIZE`, and `BATCH_SIZE`.
-
-## Color Visuals
-
-`Dali::Ui::ColorVisual` is useful for fill layers, overlays, shadows, and visual decoration on a `Dali::Ui::View`. Its property owner is `Dali::Ui::ColorVisual::Property`, which includes `BLUR_RADIUS` and `CUTOUT_POLICY`.
-
-A common use is to add a color visual behind content, then use the view's layout and visual container ordering to position it relative to the content.
-
-```cpp
-void AddColorLayer(View panel)
-{
-  ColorVisual layer = ColorVisual::New()
-                        .SetColor(UiColor(0x003070).WithAlpha(0.35f))
-                        .SetBlurRadius(12_spx)
-                        .SetCutoutPolicy(CutoutPolicy::CUTOUT_VIEW_WITH_CORNER_RADIUS);
-
-  panel.AddVisual(layer, Visual::ContainerRangeType::BETWEEN_BACKGROUND_EFFECT_AND_BACKGROUND);
 }
 ```
 
-Color visuals also work well as additional foreground or background effects when combined with the view's corner and border styling.
+Use `SetFrameSpeedFactor` to scale playback speed and `SetPlayRange` when an app should play only a subset of frames.
 
 ```cpp
-void AddPressedOverlay(View button)
+void ConfigurePlaybackRange(Dali::Ui::AnimatedImageVisual visual)
 {
-  ColorVisual overlay = ColorVisual::New()
-                          .SetColor(UiColor(0x000000).WithAlpha(0.12f))
-                          .SetCutoutPolicy(CutoutPolicy::CUTOUT_OUTSIDE_WITH_CORNER_RADIUS);
+  Dali::Property::Array range;
+  range.PushBack(4);
+  range.PushBack(20);
 
-  button.AddVisual(overlay, Visual::ContainerRangeType::BETWEEN_DECORATION_AND_FOREGROUND_EFFECT);
+  visual.SetPlayRange(range);
+  visual.SetFrameSpeedFactor(1.5f);
+  visual.Play();
 }
 ```
 
-## Lottie Animation Visuals
+## Gradient Visuals
 
-`Dali::Ui::LottieAnimationVisual` represents Lottie animation content. Its property namespace, `Dali::Ui::LottieAnimationVisual::Property`, includes `URL`, `PLAY_STATE`, `CURRENT_FRAME_NUMBER`, `TOTAL_FRAME_NUMBER`, `PLAY_RANGE`, `FRAME_SPEED_FACTOR`, `LOOP_COUNT`, `LOOPING_MODE`, `RENDER_SCALE`, `ENABLE_FRAME_CACHE`, `MARKER_INFO`, `CONTENT_INFO`, and rasterization-related properties such as `NOTIFY_AFTER_RASTERIZATION`, `REDRAW_IN_SCALING_UP`, and `REDRAW_IN_SCALING_DOWN`.
-
-Use Lottie visuals when the source is a Lottie JSON animation and you want it to live as a visual layer on a view.
+Use `Dali::Ui::GradientVisual` for linear, radial, or conic color transitions. A gradient needs at least two `Dali::Ui::Gradient::StopNode` values.
 
 ```cpp
-void AddLottieBadge(View parent)
+Dali::Ui::GradientVisual CreateLinearHeaderGradient()
 {
-  LottieAnimationVisual animation = LottieAnimationVisual::New()
-                                      .SetResourceUrl("/opt/usr/apps/example/res/success.json")
-                                      .SetDesiredWidth(160)
-                                      .SetDesiredHeight(160)
-                                      .SetFrameSpeedFactor(1.0f)
-                                      .SetLoopCount(1)
-                                      .Play();
-
-  parent.AddVisual(animation, Visual::ContainerRangeType::BETWEEN_BACKGROUND_AND_CONTENT);
+  Dali::Ui::GradientVisual gradient = Dali::Ui::GradientVisual::New();
+  gradient.SetName("HeaderGradient");
+  gradient.SetLinearGradient(Dali::Vector2(-0.5f, 0.0f), Dali::Vector2(0.5f, 0.0f));
+  gradient.SetUnits(Dali::Ui::Gradient::Units::OBJECT_BOUNDING_BOX);
+  gradient.SetSpreadMethod(Dali::Ui::Gradient::SpreadMethod::PAD);
+  gradient.SetStopNodes({
+    Dali::Ui::Gradient::StopNode(0.0f, Dali::Ui::UiColor(0x1E5EFF)),
+    Dali::Ui::Gradient::StopNode(1.0f, Dali::Ui::UiColor(0x00BFA5))
+  });
+  return gradient;
 }
 ```
 
-For a subrange animation, pass a `Dali::Property::Array` to `SetPlayRange`.
+Switch the gradient geometry with typed methods rather than editing generic properties.
 
 ```cpp
-LottieAnimationVisual CreateIntroSegment()
+void MakeRadialHighlight(Dali::Ui::GradientVisual gradient)
 {
-  Property::Array range;
-  range.PushBack(0);
-  range.PushBack(45);
+  gradient.SetRadialGradient(Dali::Vector2(0.0f, 0.0f), 0.55f);
+  gradient.SetStopNodes({
+    Dali::Ui::Gradient::StopNode(0.0f, Dali::Ui::UiColor(0xFFFFFF)),
+    Dali::Ui::Gradient::StopNode(1.0f, Dali::Ui::UiColor(0x3467FF))
+  });
+}
 
-  return LottieAnimationVisual::New()
-           .SetResourceUrl("/opt/usr/apps/example/res/intro.json")
-           .SetPlayRange(range)
-           .SetLoopCount(1)
-           .Play();
+void MakeConicAccent(Dali::Ui::GradientVisual gradient)
+{
+  gradient.SetConicGradient(Dali::Vector2(0.0f, 0.0f), Dali::Radian(0.0f));
 }
 ```
 
-## Inspecting Visual State
+## Text and Lottie Visuals
 
-Use typed getters when the visual class provides them. `Dali::Ui::AnimatedImageVisual` exposes image setup, loading, masking, sizing, and playback state through getters such as `GetResourceUrl`, `GetResourceUrlList`, `GetDesiredWidth`, `GetDesiredHeight`, `GetFrameDelay`, `GetFrameSpeedFactor`, `GetLoopCount`, `GetCurrentFrameNumber`, `GetTotalFrameNumber`, and `GetPlayState`.
+Use `Dali::Ui::TextVisual` when text is part of a custom visual layer rather than a text control. Configure text content, font, alignment, wrapping, overflow, and color with typed APIs.
 
 ```cpp
-void LogAnimatedImageState(const AnimatedImageVisual& visual)
+Dali::Ui::TextVisual CreateBadgeText()
 {
-  DALI_LOG_RELEASE_INFO(
-    "url=%s frame=%d/%d delay=%d loop=%d\n",
-    visual.GetResourceUrl().c_str(),
-    visual.GetCurrentFrameNumber(),
-    visual.GetTotalFrameNumber(),
-    visual.GetFrameDelay(),
-    visual.GetLoopCount());
+  Dali::Ui::TextVisual text = Dali::Ui::TextVisual::New();
+  text.SetName("BadgeText");
+  text.SetText("NEW");
+  text.SetFontFamily("Sans");
+  text.SetFontSize(18.0f);
+  text.SetFontWeight(Dali::Ui::Text::FontWeight::BOLD);
+  text.SetMultiLine(false);
+  text.SetHorizontalAlignment(Dali::Ui::Text::Alignment::CENTER);
+  text.SetVerticalAlignment(Dali::Ui::Text::Alignment::CENTER);
+  text.SetTextOverflowMode(Dali::Ui::Text::OverflowMode::ELLIPSIS);
+  text.SetTextColor(Dali::Ui::UiColor(0xFFFFFF));
+  return text;
 }
 ```
 
-Use boolean getters for optional behavior that affects rendering and loading, including `IsSynchronousLoading`, `IsSynchronousSizing`, `IsPreMultipliedAlpha`, `IsOrientationCorrection`, `IsBrokenImageEnabled`, and `IsCropToMask`.
+Use `Dali::Ui::LottieAnimationVisual` for animated vector resources. It shares image-style sizing and playback APIs with animated images, and adds Lottie-specific options such as `SetLoopingMode`, `SetRenderScale`, `SetFrameCacheEnabled`, and `SetAspectFitEnabled`.
 
 ```cpp
-bool UsesSynchronousImageWork(const AnimatedImageVisual& visual)
+Dali::Ui::LottieAnimationVisual CreateSuccessAnimation(const Dali::String& url)
 {
-  return visual.IsSynchronousLoading() || visual.IsSynchronousSizing();
+  Dali::Ui::LottieAnimationVisual lottie = Dali::Ui::LottieAnimationVisual::New();
+  lottie.SetName("SuccessAnimation");
+  lottie.SetResourceUrl(url);
+  lottie.SetDesiredWidth(220);
+  lottie.SetDesiredHeight(220);
+  lottie.SetLoopCount(2);
+  lottie.SetLoopingMode(Dali::Ui::LottieAnimation::LoopingMode::RESTART);
+  lottie.SetFrameSpeedFactor(1.0f);
+  lottie.SetAspectFitEnabled(true);
+  lottie.SetFrameCacheEnabled(true);
+  lottie.SetRenderScale(1.0f);
+  return lottie;
 }
 ```
 
-For layout-sensitive animation, query the configured pixel and sizing data before deciding how to place the visual on a `Dali::Ui::View`.
+## Property Ownership Reference
 
-```cpp
-Vector4 GetAnimatedSourceArea(const AnimatedImageVisual& visual)
-{
-  return visual.GetPixelArea();
-}
-```
+Prefer typed setters and getters in application code. Property constants are still useful when mapping style data, inspecting metadata, or sharing configuration tables.
+
+| Visual owner | Owned property constants |
+| --- | --- |
+| `Dali::Ui::VisualBase` | `Dali::Ui::VisualBasePropertyIndex::TRANSFORM`, `Dali::Ui::VisualBasePropertyIndex::SHADER`, `Dali::Ui::VisualBasePropertyIndex::MIX_COLOR`, `Dali::Ui::VisualBasePropertyIndex::OPACITY`, `Dali::Ui::VisualBasePropertyIndex::TYPE` |
+| `Dali::Ui::ColorVisual::Property` | `BLUR_RADIUS`, `CUTOUT_POLICY` |
+| `Dali::Ui::BorderVisual::Property` | `BORDER_SIZE`, `ANTI_ALIASING` |
+| `Dali::Ui::GradientVisual::Property` | `START_OFFSET`, `STOP_OFFSET`, `STOP_COLOR`, `UNITS`, `SPREAD_METHOD`, `START_POSITION`, `END_POSITION`, `CENTER`, `RADIUS`, `START_ANGLE` |
+| `Dali::Ui::ImageVisual::Property` | `URL`, `SYNCHRONOUS_LOADING`, `DESIRED_WIDTH`, `DESIRED_HEIGHT`, `SAMPLING_MODE`, `PIXEL_AREA`, `WRAP_MODE_U`, `WRAP_MODE_V`, `ENABLE_BROKEN_IMAGE`, `LOAD_POLICY`, `RELEASE_POLICY`, `FITTING_MODE`, `ORIENTATION_CORRECTION`, `SYNCHRONOUS_SIZING`, `FAST_TRACK_UPLOADING`, `BORDER`, `BORDER_ONLY`, `AUXILIARY_IMAGE`, `AUXILIARY_IMAGE_ALPHA`, `PRE_MULTIPLIED_ALPHA`, `ALPHA_MASK_URL`, `MASK_CONTENT_SCALE`, `CROP_TO_MASK`, `MASKING_TYPE` |
+| `Dali::Ui::AnimatedImageVisual::Property` | `URL`, `SYNCHRONOUS_LOADING`, `DESIRED_WIDTH`, `DESIRED_HEIGHT`, `SAMPLING_MODE`, `PIXEL_AREA`, `WRAP_MODE_U`, `WRAP_MODE_V`, `ENABLE_BROKEN_IMAGE`, `LOAD_POLICY`, `RELEASE_POLICY`, `FITTING_MODE`, `ORIENTATION_CORRECTION`, `SYNCHRONOUS_SIZING`, `PRE_MULTIPLIED_ALPHA`, `ALPHA_MASK_URL`, `MASK_CONTENT_SCALE`, `CROP_TO_MASK`, `MASKING_TYPE`, `LOOP_COUNT`, `PLAY_RANGE`, `STOP_BEHAVIOR`, `FRAME_SPEED_FACTOR`, `BATCH_SIZE`, `CACHE_SIZE`, `FRAME_DELAY`, `PLAY_STATE`, `CURRENT_FRAME_NUMBER`, `TOTAL_FRAME_NUMBER` |
+| `Dali::Ui::LottieAnimationVisual::Property` | `URL`, `SYNCHRONOUS_LOADING`, `DESIRED_WIDTH`, `DESIRED_HEIGHT`, `SAMPLING_MODE`, `PIXEL_AREA`, `WRAP_MODE_U`, `WRAP_MODE_V`, `ENABLE_BROKEN_IMAGE`, `LOAD_POLICY`, `RELEASE_POLICY`, `ORIENTATION_CORRECTION`, `SYNCHRONOUS_SIZING`, `LOOP_COUNT`, `PLAY_RANGE`, `STOP_BEHAVIOR`, `FRAME_SPEED_FACTOR`, `LOOPING_MODE`, `REDRAW_IN_SCALING_DOWN`, `REDRAW_IN_SCALING_UP`, `ENABLE_FRAME_CACHE`, `NOTIFY_AFTER_RASTERIZATION`, `RENDER_SCALE`, `ENABLE_ASPECT_FIT`, `PLAY_STATE`, `CURRENT_FRAME_NUMBER`, `TOTAL_FRAME_NUMBER`, `CONTENT_INFO`, `MARKER_INFO` |
+| `Dali::Ui::TextVisual::Property` | `TEXT`, `FONT_FAMILY`, `FONT_SIZE`, `FONT_WEIGHT`, `FONT_WIDTH`, `FONT_SLANT`, `MULTI_LINE`, `LINE_WRAP_MODE`, `HORIZONTAL_ALIGNMENT`, `VERTICAL_ALIGNMENT`, `OVERFLOW_MODE`, `LINE_HEIGHT`, `LINE_HEIGHT_MODE`, `TEXT_COLOR`, `MARKUP_ENABLED` |

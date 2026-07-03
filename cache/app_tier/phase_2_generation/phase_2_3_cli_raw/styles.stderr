@@ -1,0 +1,3621 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f25da-ad92-7730-9769-723ac2630ef2
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Styles (styles)
+- Category: styling-theme-config
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-ui": 75
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::Internal::UiStyleSheetImpl | scope=primary
+- Dali::Ui::TextButtonStyle | scope=primary
+- Dali::Ui::UiStyle | scope=primary
+- Dali::Ui::UiStyleKey | scope=primary
+- Dali::Ui::UiStyleSheet | scope=primary
+- Dali::Ui::Internal::UiStyleSheetImpl::Freeze | void Freeze() | scope=primary_member
+- Dali::Ui::Internal::UiStyleSheetImpl::GetStyle | UiStyle GetStyle(uint32_t keyValue, UiStyleValidator validator) const | scope=primary_member
+- Dali::Ui::Internal::UiStyleSheetImpl::IsFrozen | bool IsFrozen() const | scope=primary_member
+- Dali::Ui::Internal::UiStyleSheetImpl::SetStyle | void SetStyle(uint32_t keyValue, UiStyleCreator creator) | scope=primary_member
+- Dali::Ui::Internal::UiStyleSheetImpl::~UiStyleSheetImpl | ~UiStyleSheetImpl() override=default | scope=primary_member
+- Dali::Ui::TextButtonStyle::Build | TextButtonStyle Build() && | scope=primary_member
+- Dali::Ui::TextButtonStyle::Builder | Builder(const Builder &)=delete | scope=primary_member
+- Dali::Ui::TextButtonStyle::Configure | Builder Configure() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::Default | TextButtonStyle Default() | scope=primary_member
+- Dali::Ui::TextButtonStyle::DefaultKey | UiStyleKey< TextButtonStyle > DefaultKey() | scope=primary_member
+- Dali::Ui::TextButtonStyle::DefaultPreset | TextButtonStyle DefaultPreset() | scope=primary_member
+- Dali::Ui::TextButtonStyle::DownCast | TextButtonStyle DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetBackgroundColor | UiColor GetBackgroundColor() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetCornerRadius | Vector4 GetCornerRadius() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetCornerRadiusPolicy | CornerRadiusPolicy GetCornerRadiusPolicy() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetFontFamily | Dali::String GetFontFamily() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetFontSize | float GetFontSize() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetHorizontalAlignment | LayoutAlignment GetHorizontalAlignment() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetMaximumHeight | float GetMaximumHeight() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetMaximumWidth | float GetMaximumWidth() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetMinimumHeight | float GetMinimumHeight() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetMinimumWidth | float GetMinimumWidth() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetPadding | Extents GetPadding() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetStateEffect | StateEffect GetStateEffect() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetTextColor | UiColor GetTextColor() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetTextUnderline | Text::Underline GetTextUnderline() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::GetVerticalAlignment | LayoutAlignment GetVerticalAlignment() const | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetBackgroundColor | Builder & SetBackgroundColor(const UiColor &color) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetCornerRadius | Builder & SetCornerRadius(float radius) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetCornerRadiusPolicy | Builder & SetCornerRadiusPolicy(CornerRadiusPolicy policy) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetFontFamily | Builder & SetFontFamily(const Dali::String &fontFamily) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetFontSize | Builder & SetFontSize(float fontSize) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetHorizontalAlignment | Builder & SetHorizontalAlignment(LayoutAlignment alignment) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMaximumHeight | Builder && SetMaximumHeight(float height) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMaximumSize | Builder && SetMaximumSize(const Vector2 &size) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMaximumWidth | Builder && SetMaximumWidth(float width) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMinimumHeight | Builder & SetMinimumHeight(float height) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMinimumSize | Builder && SetMinimumSize(const Vector2 &size) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetMinimumWidth | Builder && SetMinimumWidth(float width) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetPadding | Builder & SetPadding(const Extents &padding) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetStateEffect | Builder && SetStateEffect(StateEffect effect) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetTextColor | Builder & SetTextColor(const UiColor &color) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetTextUnderline | Builder && SetTextUnderline(const Text::Underline &underline) && | scope=primary_member
+- Dali::Ui::TextButtonStyle::SetVerticalAlignment | Builder & SetVerticalAlignment(LayoutAlignment alignment) & | scope=primary_member
+- Dali::Ui::TextButtonStyle::StaticDownCast | TextButtonStyle StaticDownCast(UiStyle style) | scope=primary_member
+- Dali::Ui::TextButtonStyle::TextButtonStyle | TextButtonStyle()=default | scope=primary_member
+- Dali::Ui::TextButtonStyle::operator= | Builder & operator=(Builder &&rhs) noexcept | scope=primary_member
+- Dali::Ui::TextButtonStyle::~Builder | ~Builder() | scope=primary_member
+- Dali::Ui::UiStyle::DownCast | UiStyle DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::UiStyle::StaticDownCast | UiStyle StaticDownCast(UiStyle style) | scope=primary_member
+- Dali::Ui::UiStyle::UiStyle | UiStyle()=default | scope=primary_member
+- Dali::Ui::UiStyleKey::Alloc | UiStyleKey Alloc() | scope=primary_member
+- Dali::Ui::UiStyleKey::operator!= | bool operator!=(const UiStyleKey &other) const | scope=primary_member
+- Dali::Ui::UiStyleKey::operator== | bool operator==(const UiStyleKey &other) const | scope=primary_member
+- Dali::Ui::UiStyleKey::value | scope=primary_member
+- Dali::Ui::UiStyleSheet::Freeze | void Freeze() | scope=primary_member
+- Dali::Ui::UiStyleSheet::GetStyle | StyleType GetStyle(UiStyleKey< StyleType > key) const | scope=primary_member
+- Dali::Ui::UiStyleSheet::IsFrozen | bool IsFrozen() const | scope=primary_member
+- Dali::Ui::UiStyleSheet::New | UiStyleSheet New() | scope=primary_member
+- Dali::Ui::UiStyleSheet::SetStyle | UiStyleSheet & SetStyle(UiStyleKey< StyleType > key, UiStyleCreator creator) | scope=primary_member
+- Dali::Ui::UiStyleSheet::UiStyleSheet | UiStyleSheet()=default | scope=primary_member
+- Dali::Ui::AbsoluteLayout | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::AbsoluteLayout | AbsoluteLayout() | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::DownCast | AbsoluteLayout DownCast(BaseHandle handle) | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::New | AbsoluteLayout New() | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::operator= | AbsoluteLayout & operator=(const AbsoluteLayout &handle) | scope=context_lookup
+- Dali::Ui::AbsoluteLayout::~AbsoluteLayout | ~AbsoluteLayout() | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutFlags | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutFlags::ALL | scope=context_lookup
+- Dali::Ui::AbsoluteLayoutFlags::HEIGHT_PROPORTIONAL | scope=context_lookup
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "styles_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::AbsoluteLayout::New",
+      "Dali::Ui::UiStyleSheet::New",
+      "Dali::Ui::Internal::UiStyleSheetImpl::SetStyle",
+      "Dali::Ui::TextButtonStyle::SetBackgroundColor",
+      "Dali::Ui::TextButtonStyle::SetCornerRadius",
+      "Dali::Ui::TextButtonStyle::SetCornerRadiusPolicy",
+      "Dali::Ui::TextButtonStyle::SetFontFamily",
+      "Dali::Ui::TextButtonStyle::SetFontSize",
+      "Dali::Ui::TextButtonStyle::SetHorizontalAlignment",
+      "Dali::Ui::TextButtonStyle::SetMaximumHeight",
+      "Dali::Ui::TextButtonStyle::SetMaximumSize",
+      "Dali::Ui::TextButtonStyle::SetMaximumWidth",
+      "Dali::Ui::TextButtonStyle::SetMinimumHeight",
+      "Dali::Ui::TextButtonStyle::SetMinimumSize"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:39 (utc, score=0.75)
+```cpp
+END_TEST;
+}
+
+int UtcDaliTextButtonNewP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New();
+  DALI_TEST_CHECK(button);
+  DALI_TEST_CHECK(InteractiveView::DownCast(button));
+  DALI_TEST_EQUALS(button.GetHorizontalAlignment(), LayoutAlignment::CENTER, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetVerticalAlignment(), LayoutAlignment::CENTER, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonNewWithTextP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New("OK");
+  DALI_TEST_EQUALS(button.GetText(), std::string("OK"), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonNewWithStyleP(void)
+{
+```
+
+- repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:24 (utc, score=0.75)
+```cpp
+using namespace Dali::Ui;
+
+namespace
+{
+
+class TestStyleImpl : public Provider::UiStyleImpl
+{
+public:
+  explicit TestStyleImpl(int value)
+  : mValue(value)
+  {
+  }
+
+  int GetValue() const
+  {
+    return mValue;
+  }
+
+protected:
+  ~TestStyleImpl() override = default;
+
+private:
+  int mValue;
+};
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Build",
+      "Builder",
+      "Configure",
+      "Default",
+      "DefaultKey",
+      "DownCast",
+      "GetBackgroundColor",
+      "GetCornerRadius",
+      "GetCornerRadiusPolicy",
+      "GetFontFamily",
+      "GetFontSize",
+      "GetHorizontalAlignment",
+      "GetMaximumHeight",
+      "GetMaximumWidth",
+      "GetMinimumHeight",
+      "GetMinimumWidth",
+      "GetPadding",
+      "GetStateEffect",
+      "GetStyle",
+      "GetTextColor"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 118,
+    "snippet_start_line": 39
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Alloc",
+      "DownCast",
+      "GetStyle",
+      "IsFrozen",
+      "New",
+      "SetStyle",
+      "StaticDownCast",
+      "UiStyle",
+      "UiStyleKey",
+      "UiStyleSheet",
+      "value"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 103,
+    "snippet_start_line": 24
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Alloc",
+      "GetStyle",
+      "IsFrozen",
+      "New",
+      "UiStyleKey",
+      "UiStyleSheet"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Components.cpp",
+    "relevance": "medium",
+    "score": 0.55,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 46,
+    "snippet_start_line": 28
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc 'rg -n "class UiStyle|UiStyleSheet|TextButtonStyle|struct TextButtonStyle|using UiStyleCreator|enum class CornerRadiusPolicy|enum class LayoutAlignment|class View" -S repos/dali-ui dali-ui 2>/dev/null' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 2 in 0ms:
+repos/dali-ui/dali-ui-foundation/provider-api/styles/ui-style-impl.h:36:class UiStylePrivate;
+repos/dali-ui/dali-ui-foundation/provider-api/styles/ui-style-impl.cpp:30:class UiStylePrivate
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:513:  void ResetStyleSheet(UiStyleSheet styleSheet);
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.h:518:  UiStyleSheet StyleSheet() const;
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:98:  mutable UiStyleSheet      mStyleSheet;
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:153:    mImpl->mStyleSheet = UiStyleSheet::New();
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:569:void UiConfigImpl::ResetStyleSheet(UiStyleSheet styleSheet)
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:572:  DALI_ASSERT_ALWAYS(styleSheet && "UiStyleSheet must be initialized");
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:576:UiStyleSheet UiConfigImpl::StyleSheet() const
+repos/dali-ui/dali-ui-foundation/provider-api/ui-config-impl.cpp:580:    mImpl->mStyleSheet = UiStyleSheet::New();
+repos/dali-ui/dali-ui-foundation/public-api/traits/trait-object.h:30:class View;
+repos/dali-ui/dali-ui-foundation/public-api/traits/trait-object.h:31:class ViewImpl;
+repos/dali-ui/wiki/Create-New-Component-(kr).md:54:class TextButtonStyle : public UiStyle
+repos/dali-ui/wiki/Create-New-Component-(kr).md:59:  static UiStyleKey<TextButtonStyle> DefaultKey();
+repos/dali-ui/wiki/Create-New-Component-(kr).md:61:  static TextButtonStyle DefaultPreset();
+repos/dali-ui/wiki/Create-New-Component-(kr).md:62:  static TextButtonStyle Default();
+repos/dali-ui/wiki/Create-New-Component-(kr).md:63:  static TextButtonStyle DownCast(BaseHandle handle);
+repos/dali-ui/wiki/Create-New-Component-(kr).md:64:  static TextButtonStyle StaticDownCast(UiStyle style);
+repos/dali-ui/wiki/Create-New-Component-(kr).md:78:| `StaticDownCast()` | `UiStyleSheet`에서 이미 type check가 끝난 style을 반복 `dynamic_cast` 없이 concrete handle로 생성 |
+repos/dali-ui/wiki/Create-New-Component-(kr).md:85:UiStyleKey<TextButtonStyle> TextButtonStyle::DefaultKey()
+repos/dali-ui/wiki/Create-New-Component-(kr).md:87:  static UiStyleKey<TextButtonStyle> key = UiStyleKey<TextButtonStyle>::Alloc();
+repos/dali-ui/wiki/Create-New-Component-(kr).md:95:TextButtonStyle TextButtonStyle::DefaultPreset()
+repos/dali-ui/wiki/Create-New-Component-(kr).md:99:  static TextButtonStyle style = TextButtonStyle::Builder().Build();
+repos/dali-ui/wiki/Create-New-Component-(kr).md:107:TextButtonStyle TextButtonStyle::Default()
+repos/dali-ui/wiki/Create-New-Component-(kr).md:111:  TextButtonStyle style = UiConfig::GetCurrent().GetStyle(DefaultKey());
+repos/dali-ui/wiki/Create-New-Component-(kr).md:120:`DownCast()`와 `StaticDownCast()`는 style class를 `UiStyleSheet::GetStyle(UiStyleKey<T>)`와 함께 사용하기 위해 필요합니다. `DownCast()`는 최초 runtime type check에 사용합니다. `StaticDownCast()`는 `UiStyleSheet`에서 이미 type check가 끝난 뒤 사용하므로 cached style 조회에서 `dynamic_cast`를 반복하지 않습니다.
+repos/dali-ui/wiki/Create-New-Component-(kr).md:123:TextButtonStyle TextButtonStyle::DownCast(BaseHandle handle)
+repos/dali-ui/wiki/Create-New-Component-(kr).md:125:  return TextButtonStyle(dynamic_cast<Internal::TextButtonStyleImpl*>(handle.GetObjectPtr()));
+repos/dali-ui/wiki/Create-New-Component-(kr).md:128:TextButtonStyle TextButtonStyle::StaticDownCast(UiStyle style)
+repos/dali-ui/wiki/Create-New-Component-(kr).md:130:  return TextButtonStyle(static_cast<Internal::TextButtonStyleImpl*>(style.GetObjectPtr()));
+repos/dali-ui/wiki/Create-New-Component-(kr).md:151:auto style = TextButtonStyle::Builder()
+repos/dali-ui/wiki/Create-New-Component-(kr).md:175:TextButton TextButtonImpl::New(TextButtonStyle style)
+repos/dali-ui/wiki/Create-New-Component-(kr).md:177:  DALI_ASSERT_ALWAYS(style && "TextButtonStyle must be initialized");
+repos/dali-ui/wiki/Create-New-Component-(kr).md:186:void TextButtonImpl::ApplyInitialStyle(TextButtonStyle style)
+repos/dali-ui/wiki/Create-New-Component-(kr).md:222:  .SetStyle(TextButtonStyle::DefaultKey(), []() -> UiStyle
+repos/dali-ui/wiki/Create-New-Component-(kr).md:224:    return TextButtonStyle::Builder()
+repos/dali-ui/wiki/Create-New-Component-(kr).md:233:이후 `TextButton`은 config에 등록된 기본 스타일을 `TextButtonStyle::Default()`로 가져오고, 기본 `TextButton` 생성 시 이 `Default()` 스타일을 사용합니다.
+repos/dali-ui/wiki/Create-New-Component-(kr).md:241:> `UiStyleSheet`는 style 객체가 아니라 style creator를 저장합니다. Style creator는 `Default()` 객체를 생성하는 역할로 쓰입니다. 그렇기 때문에 style creator 안에서 해당 style의 `Default()`를 호출하면 recursion이 발생합니다. dali-ui는 style sheet 안에서 recursion을 감지하면 assert를 발생시킵니다.
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:37:class View;
+repos/dali-ui/dali-ui-foundation/public-api/traits/selectable-trait.h:36:class View;
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-bridge.autogen.h:360:  friend class View;
+repos/dali-ui/wiki/Configuration.md:83:| Style Sheet | `ResetStyleSheet(UiStyleSheet)`, `StyleSheet()`, `GetStyle(UiStyleKey<T>)` | Component style overrides | Component style creator lookup table and style resolver |
+repos/dali-ui/wiki/Configuration.md:89:`UiConfig` may carry a `UiStyleSheet`. `Components::UiConfig` provides the
+repos/dali-ui/wiki/Configuration.md:113:Do not call component style accessors such as `TextButtonStyle::Default()` or
+repos/dali-ui/wiki/Configuration.md:114:`TextButtonStyle::DefaultPreset()` before `Apply()`.
+repos/dali-ui/wiki/Configuration-(kr).md:79:| Style Sheet | `ResetStyleSheet(UiStyleSheet)`, `StyleSheet()`, `GetStyle(UiStyleKey<T>)` | 컴포넌트 style override | 컴포넌트 스타일 creator lookup table 및 style resolver |
+repos/dali-ui/wiki/Configuration-(kr).md:85:`UiConfig`는 `UiStyleSheet`를 가질 수 있습니다. `Components::UiConfig`는
+repos/dali-ui/wiki/Configuration-(kr).md:108:`TextButtonStyle::Default()`나 `TextButtonStyle::DefaultPreset()` 같은
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-spec.autogen.h:36:class View;
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-spec.autogen.h:40:class ViewAnimationSpecImpl;
+repos/dali-ui/wiki/Create-New-Component.md:56:class TextButtonStyle : public UiStyle
+repos/dali-ui/wiki/Create-New-Component.md:61:  static UiStyleKey<TextButtonStyle> DefaultKey();
+repos/dali-ui/wiki/Create-New-Component.md:63:  static TextButtonStyle DefaultPreset();
+repos/dali-ui/wiki/Create-New-Component.md:64:  static TextButtonStyle Default();
+repos/dali-ui/wiki/Create-New-Component.md:65:  static TextButtonStyle DownCast(BaseHandle handle);
+repos/dali-ui/wiki/Create-New-Component.md:66:  static TextButtonStyle StaticDownCast(UiStyle style);
+repos/dali-ui/wiki/Create-New-Component.md:80:| `StaticDownCast()` | Creates a concrete handle from a style already type-checked by `UiStyleSheet` without repeated `dynamic_cast` |
+repos/dali-ui/wiki/Create-New-Component.md:87:UiStyleKey<TextButtonStyle> TextButtonStyle::DefaultKey()
+repos/dali-ui/wiki/Create-New-Component.md:89:  static UiStyleKey<TextButtonStyle> key = UiStyleKey<TextButtonStyle>::Alloc();
+repos/dali-ui/wiki/Create-New-Component.md:97:TextButtonStyle TextButtonStyle::DefaultPreset()
+repos/dali-ui/wiki/Create-New-Component.md:101:  static TextButtonStyle style = TextButtonStyle::Builder().Build();
+repos/dali-ui/wiki/Create-New-Component.md:109:TextButtonStyle TextButtonStyle::Default()
+repos/dali-ui/wiki/Create-New-Component.md:113:  TextButtonStyle style = UiConfig::GetCurrent().GetStyle(DefaultKey());
+repos/dali-ui/wiki/Create-New-Component.md:122:`DownCast()` and `StaticDownCast()` are required when a style class is used with `UiStyleSheet::GetStyle(UiStyleKey<T>)`. `DownCast()` performs the first runtime type check. `StaticDownCast()` is used after `UiStyleSheet` has already verified the type, so cached style lookups do not repeat `dynamic_cast`.
+repos/dali-ui/wiki/Create-New-Component.md:125:TextButtonStyle TextButtonStyle::DownCast(BaseHandle handle)
+repos/dali-ui/wiki/Create-New-Component.md:127:  return TextButtonStyle(dynamic_cast<Internal::TextButtonStyleImpl*>(handle.GetObjectPtr()));
+repos/dali-ui/wiki/Create-New-Component.md:130:TextButtonStyle TextButtonStyle::StaticDownCast(UiStyle style)
+repos/dali-ui/wiki/Create-New-Component.md:132:  return TextButtonStyle(static_cast<Internal::TextButtonStyleImpl*>(style.GetObjectPtr()));
+repos/dali-ui/wiki/Create-New-Component.md:153:auto style = TextButtonStyle::Builder()
+repos/dali-ui/wiki/Create-New-Component.md:177:TextButton TextButtonImpl::New(TextButtonStyle style)
+repos/dali-ui/wiki/Create-New-Component.md:179:  DALI_ASSERT_ALWAYS(style && "TextButtonStyle must be initialized");
+repos/dali-ui/wiki/Create-New-Component.md:188:void TextButtonImpl::ApplyInitialStyle(TextButtonStyle style)
+repos/dali-ui/wiki/Create-New-Component.md:225:  .SetStyle(TextButtonStyle::DefaultKey(), []() -> UiStyle
+repos/dali-ui/wiki/Create-New-Component.md:227:    return TextButtonStyle::Builder()
+repos/dali-ui/wiki/Create-New-Component.md:236:After that, `TextButton` gets the default style registered in the config through `TextButtonStyle::Default()`, and uses this `Default()` style for default `TextButton` creation.
+repos/dali-ui/wiki/Create-New-Component.md:247:> `UiStyleSheet` stores style creators, not style objects. A style creator is used to create a `Default()` style object. Calling the same style's `Default()` from inside its style creator causes recursion. dali-ui asserts when it detects recursion inside a style sheet.
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:38:class View;
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:828:  void ResetStyleSheet(UiStyleSheet styleSheet);
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h:839:  UiStyleSheet StyleSheet() const;
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-scale-manager.h:32:class View;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:35:class View;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:40:enum class LayoutAlignment : uint8_t
+repos/dali-ui/samples/viewlayout/view-wrapcontent-example.cpp:33:class ViewWrapContentController : public ConnectionTracker
+repos/dali-ui/samples/viewlayout/view-matchparent-example.cpp:29:class ViewMatchParentController : public ConnectionTracker
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:559:void UiConfig::ResetStyleSheet(UiStyleSheet styleSheet)
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp:564:UiStyleSheet UiConfig::StyleSheet() const
+repos/dali-ui/samples/viewlayout/view-wrapcontent-matchparent-example.cpp:38:class ViewMatchParentWrapContentController : public ConnectionTracker
+repos/dali-ui/samples/viewlayout/view-padding-example.cpp:38:class ViewPaddingController : public ConnectionTracker
+repos/dali-ui/samples/viewlayout/view-margin-example.cpp:33:class ViewMarginController : public ConnectionTracker
+repos/dali-ui/samples/viewlayout/view-layout-direction-example.cpp:37:class ViewLayoutDirectionController : public ConnectionTracker
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-manager.h:30:class View;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-manager.h:31:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-transition.h:34:class View;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.h:34:class ViewImpl;
+repos/dali-ui/samples/layoutmodestandalone/view-standalone-example.cpp:33:class ViewStandaloneController : public ConnectionTracker
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:41:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/visuals/visual-base.h:46:class View;
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:169:    return "Checks alignment, dynamic text, wrap, fixed, and min/max sizing without TextButtonStyle";
+repos/dali-ui/dali-ui-foundation/integration-api/state-effect-impl.h:33:class ViewStateManager;
+repos/dali-ui/dali-ui-foundation/public-api/views/view-types.h:30:enum class CornerRadiusPolicy
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:106:UiStyleSheet gRecursiveStyleSheet;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:142:  gRecursiveStyleSheet     = UiStyleSheet();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:160:int UtcDaliUiStyleSheetSetStyleGetStyleP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:165:  UiStyleSheet styleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:186:int UtcDaliUiStyleSheetEmptyCreatorMaterializedP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:190:  UiStyleSheet styleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:203:int UtcDaliUiStyleSheetWrongTypeCachedAsEmptyP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:207:  UiStyleSheet styleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:219:int UtcDaliUiStyleSheetFreezeViaConfigP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:223:  UiStyleSheet styleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:231:  DALI_TEST_ASSERTION(styleSheet.SetStyle(key, CreateOverrideStyle), "UiStyleSheet is frozen");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:239:int UtcDaliUiStyleSheetRecursiveResolutionN(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:241:  gRecursiveStyleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:248:  DALI_TEST_ASSERTION(gRecursiveStyleSheet.GetStyle(gRecursiveKey), "UiStyleSheet detected recursive style resolution");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:256:  UiStyleSheet styleSheet = UiStyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:269:  DALI_TEST_ASSERTION(styleSheet.SetStyle(key, CreateOverrideStyle), "UiStyleSheet is frozen");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:279:  UiStyleSheet sheet1 = config.StyleSheet();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp:280:  UiStyleSheet sheet2 = config.StyleSheet();
+repos/dali-ui/scripts/autogen/gen-animation-spec.py:13:  python gen-animation-spec.py --class View --header public-api/views/view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/shadow-stack.h:33:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/shadow-stack.h:81:  friend class ViewImpl;
+repos/dali-ui/scripts/autogen/README.md:94:python3 gen-animation-spec.py --class View --header public-api/views/view.h
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:63:  enum class ViewType { IMAGE = 0, ANIMATED, LOTTIE, COUNT };
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:66:class ViewAccessible;
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:70:class ViewDataImpl;
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:78:class ViewImpl;
+repos/dali-ui/samples/image-view/image-placeholder-example.cpp:41:  enum class ViewType { IMAGE = 0, ANIMATED, LOTTIE, COUNT };
+repos/dali-ui/dali-ui-foundation/internal/animation/view-animation-spec-impl.autogen.h:39:class View;
+repos/dali-ui/dali-ui-foundation/internal/animation/view-animation-spec-impl.autogen.h:44:class ViewAnimationSpecImpl;
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h:39:class View;
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Components.cpp:36:  UiStyleSheet styleSheet      = Components::StyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-Components.cpp:37:  UiStyleSheet otherStyleSheet = Components::StyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:65:  TextButtonStyle style = TextButtonStyle::Builder()
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:82:  TextButtonStyle style = TextButtonStyle::Builder()
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:166:int UtcDaliTextButtonStyleP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:173:  TextButtonStyle style = TextButtonStyle::Builder()
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:212:int UtcDaliTextButtonStyleConfigureP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:216:  TextButtonStyle style = TextButtonStyle::Default()
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:256:int UtcDaliTextButtonStyleDefaultKeyP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:260:  UiStyleSheet styleSheet = Components::StyleSheet::New();
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:261:  DALI_TEST_CHECK(!styleSheet.GetStyle(TextButtonStyle::DefaultKey()));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp:263:  TextButtonStyle style = TextButtonStyle::Default();
+repos/dali-ui/dali-ui-foundation/internal/ui-scale-manager-impl.h:36:class View;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:69:class ViewAnimationBridge;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:70:class ViewAnimationSpec;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:72:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:58:class UiStyleSheetImpl : public BaseObject
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:63:    DALI_ASSERT_ALWAYS(!mFrozen && "UiStyleSheet is frozen");
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:89:      DALI_ASSERT_ALWAYS(false && "UiStyleSheet detected recursive style resolution");
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:116:        DALI_LOG_RELEASE_INFO("UiStyleSheet detected style type mismatch for key %u\n", keyValue);
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:139:  ~UiStyleSheetImpl() override = default;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:150:Internal::UiStyleSheetImpl& GetStyleSheetImpl(UiStyleSheet& styleSheet)
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:153:  return static_cast<Internal::UiStyleSheetImpl&>(handle);
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:156:const Internal::UiStyleSheetImpl& GetStyleSheetImpl(const UiStyleSheet& styleSheet)
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:159:  return static_cast<const Internal::UiStyleSheetImpl&>(handle);
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:164:UiStyleSheet UiStyleSheet::New()
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:166:  IntrusivePtr<Internal::UiStyleSheetImpl> impl(new Internal::UiStyleSheetImpl());
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:167:  return UiStyleSheet(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:170:void UiStyleSheet::SetStyle(uint32_t keyValue, UiStyleCreator creator)
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:172:  DALI_ASSERT_ALWAYS(*this && "UiStyleSheet is uninitialized");
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:176:UiStyle UiStyleSheet::GetStyle(uint32_t keyValue, Internal::UiStyleValidator validator) const
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:186:bool UiStyleSheet::IsFrozen() const
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:191:void UiStyleSheet::Freeze()
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:193:  DALI_ASSERT_ALWAYS(*this && "UiStyleSheet is uninitialized");
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp:197:UiStyleSheet::UiStyleSheet(Internal::UiStyleSheetImpl* impl)
+repos/dali-ui/dali-ui-foundation/internal/layouts/layout-transition-dispatcher.h:44:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:36:class UiStyleSheetImpl;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:49:class DALI_UI_API UiStyleSheet : public BaseHandle
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:53:   * @brief Creates an uninitialized UiStyleSheet handle.
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:55:  UiStyleSheet() = default;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:62:  static UiStyleSheet New();
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:79:  UiStyleSheet& SetStyle(UiStyleKey<StyleType> key, UiStyleCreator creator)
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h:136:  explicit UiStyleSheet(Internal::UiStyleSheetImpl* impl);
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-key.h:31:class UiStyle;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-key.h:37: * as dense indices in one UiStyleSheet storage.
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-key.h:44: * @brief A lightweight identifier for a style entry in UiStyleSheet.
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-key.h:52: * used by UiStyleSheet::GetStyle() and helps prevent key/type mismatches at
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h:33:class UiStyleImpl;
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h:59:   * @brief Static downcasts a style already verified by UiStyleSheet.
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h:81: * UiStyleSheet calls a creator when a style entry is first resolved, then
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h:86: * through UiStyleSheet::GetStyle().
+repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h:93:using UiStyleCreator = UiStyle (*)();
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:32:class TextButtonStyleImpl : public Provider::UiStyleImpl
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:35:  TextButtonStyleImpl();
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:36:  TextButtonStyleImpl(const TextButtonStyleImpl& rhs);
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:87:  ~TextButtonStyleImpl() override;
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:109:inline Internal::TextButtonStyleImpl& GetImpl(Ui::TextButtonStyle& style)
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:112:  return static_cast<Internal::TextButtonStyleImpl&>(handle);
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:115:inline const Internal::TextButtonStyleImpl& GetImpl(const Ui::TextButtonStyle& style)
+repos/dali-ui/dali-ui-components/internal/styles/text-button-style-impl.h:118:  return static_cast<const Internal::TextButtonStyleImpl&>(handle);
+repos/dali-ui/dali-ui-components/public-api/text-button.h:48:  static TextButton New(TextButtonStyle style);
+repos/dali-ui/dali-ui-components/public-api/text-button.h:50:  static TextButton New(const Dali::String& text, TextButtonStyle style);
+repos/dali-ui/dali-ui-components/internal/text-button-impl.h:35:  static Ui::TextButton New(TextButtonStyle style);
+repos/dali-ui/dali-ui-components/internal/text-button-impl.h:67:  void ApplyInitialStyle(TextButtonStyle style);
+repos/dali-ui/dali-ui-components/internal/text-button-impl.cpp:64:Ui::TextButton TextButtonImpl::New(TextButtonStyle style)
+repos/dali-ui/dali-ui-components/internal/text-button-impl.cpp:66:  DALI_ASSERT_ALWAYS(style && "TextButtonStyle must be initialized");
+repos/dali-ui/dali-ui-components/internal/text-button-impl.cpp:157:void TextButtonImpl::ApplyInitialStyle(TextButtonStyle style)
+repos/dali-ui/dali-ui-components/public-api/text-button.cpp:35:  return New(TextButtonStyle::Default());
+repos/dali-ui/dali-ui-components/public-api/text-button.cpp:38:TextButton TextButton::New(TextButtonStyle style)
+repos/dali-ui/dali-ui-components/public-api/text-button.cpp:45:  TextButton button = New(TextButtonStyle::Default());
+repos/dali-ui/dali-ui-components/public-api/text-button.cpp:50:TextButton TextButton::New(const Dali::String& text, TextButtonStyle style)
+repos/dali-ui/dali-ui-components/public-api/styles/components-style-sheet.cpp:30:UiStyleSheet New()
+repos/dali-ui/dali-ui-components/public-api/styles/components-style-sheet.cpp:32:  return UiStyleSheet::New();
+repos/dali-ui/dali-ui-components/public-api/styles/components-style-sheet.h:43:DALI_UI_API UiStyleSheet New();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:41:class TextButtonStyleImpl;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:47:class DALI_UI_API TextButtonStyle : public UiStyle
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:52:  TextButtonStyle() = default;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:54:  static UiStyleKey<TextButtonStyle> DefaultKey();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:64:  static TextButtonStyle DefaultPreset();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:75:  static TextButtonStyle Default();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:76:  static TextButtonStyle DownCast(BaseHandle handle);
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:77:  static TextButtonStyle StaticDownCast(UiStyle style);
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:113:  explicit DALI_INTERNAL TextButtonStyle(Internal::TextButtonStyleImpl* impl);
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:118: * @brief Mutable builder used to create TextButtonStyle handles.
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:120:class DALI_UI_API TextButtonStyle::Builder
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:186:  TextButtonStyle Build() &&;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:189:  explicit Builder(Internal::TextButtonStyleImpl* impl);
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:191:  friend class TextButtonStyle;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h:194:  IntrusivePtr<Internal::TextButtonStyleImpl> mImpl;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:43:UiStyleKey<TextButtonStyle> TextButtonStyle::DefaultKey()
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:45:  static UiStyleKey<TextButtonStyle> key = UiStyleKey<TextButtonStyle>::Alloc();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:49:TextButtonStyle TextButtonStyle::DefaultPreset()
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:53:  static TextButtonStyle style = TextButtonStyle::Builder().Build();
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:57:TextButtonStyle TextButtonStyle::Default()
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:61:  TextButtonStyle style = UiConfig::GetCurrent().GetStyle(DefaultKey());
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:69:TextButtonStyle TextButtonStyle::DownCast(BaseHandle handle)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:71:  return TextButtonStyle(dynamic_cast<Internal::TextButtonStyleImpl*>(handle.GetObjectPtr()));
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:74:TextButtonStyle TextButtonStyle::StaticDownCast(UiStyle style)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:76:  return TextButtonStyle(static_cast<Internal::TextButtonStyleImpl*>(style.GetObjectPtr()));
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:79:TextButtonStyle::Builder TextButtonStyle::Configure() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:81:  IntrusivePtr<Internal::TextButtonStyleImpl> impl(new Internal::TextButtonStyleImpl(GetImpl(*this)));
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:85:float TextButtonStyle::GetMinimumWidth() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:90:float TextButtonStyle::GetMinimumHeight() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:95:float TextButtonStyle::GetMaximumWidth() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:100:float TextButtonStyle::GetMaximumHeight() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:105:Vector4 TextButtonStyle::GetCornerRadius() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:110:CornerRadiusPolicy TextButtonStyle::GetCornerRadiusPolicy() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:115:Extents TextButtonStyle::GetPadding() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:120:UiColor TextButtonStyle::GetBackgroundColor() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:125:LayoutAlignment TextButtonStyle::GetHorizontalAlignment() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:130:LayoutAlignment TextButtonStyle::GetVerticalAlignment() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:135:UiColor TextButtonStyle::GetTextColor() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:140:float TextButtonStyle::GetFontSize() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:145:Dali::String TextButtonStyle::GetFontFamily() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:150:StateEffect TextButtonStyle::GetStateEffect() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:155:Text::Underline TextButtonStyle::GetTextUnderline() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:160:TextButtonStyle::TextButtonStyle(Internal::TextButtonStyleImpl* impl)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:165:TextButtonStyle::Builder::Builder()
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:166:: mImpl(new Internal::TextButtonStyleImpl())
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:170:TextButtonStyle::Builder::Builder(Builder&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:172:TextButtonStyle::Builder& TextButtonStyle::Builder::operator=(Builder&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:174:TextButtonStyle::Builder::~Builder() = default;
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:176:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumWidth(float width) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:182:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumWidth(float width) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:188:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumHeight(float height) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:194:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumHeight(float height) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:200:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumWidth(float width) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:206:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumWidth(float width) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:212:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumHeight(float height) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:218:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumHeight(float height) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:224:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumSize(const Vector2& size) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:230:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumSize(const Vector2& size) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:236:TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumSize(const Vector2& size) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:242:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumSize(const Vector2& size) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:248:TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadius(float radius) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:253:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadius(float radius) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:259:TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadius(const Vector4& radius) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:265:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadius(const Vector4& radius) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:271:TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadiusPolicy(CornerRadiusPolicy policy) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:277:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadiusPolicy(CornerRadiusPolicy policy) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:283:TextButtonStyle::Builder& TextButtonStyle::Builder::SetPadding(const Extents& padding) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:289:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetPadding(const Extents& padding) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:295:TextButtonStyle::Builder& TextButtonStyle::Builder::SetBackgroundColor(const UiColor& color) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:301:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetBackgroundColor(const UiColor& color) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:307:TextButtonStyle::Builder& TextButtonStyle::Builder::SetHorizontalAlignment(LayoutAlignment alignment) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:313:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetHorizontalAlignment(LayoutAlignment alignment) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:319:TextButtonStyle::Builder& TextButtonStyle::Builder::SetVerticalAlignment(LayoutAlignment alignment) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:325:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetVerticalAlignment(LayoutAlignment alignment) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:331:TextButtonStyle::Builder& TextButtonStyle::Builder::SetTextColor(const UiColor& color) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:337:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetTextColor(const UiColor& color) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:343:TextButtonStyle::Builder& TextButtonStyle::Builder::SetFontSize(float fontSize) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:349:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetFontSize(float fontSize) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:355:TextButtonStyle::Builder& TextButtonStyle::Builder::SetFontFamily(const Dali::String& fontFamily) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:361:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetFontFamily(const Dali::String& fontFamily) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:367:TextButtonStyle::Builder& TextButtonStyle::Builder::SetStateEffect(StateEffect effect) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:373:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetStateEffect(StateEffect effect) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:379:TextButtonStyle::Builder& TextButtonStyle::Builder::SetTextUnderline(const Text::Underline& underline) &
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:385:TextButtonStyle::Builder&& TextButtonStyle::Builder::SetTextUnderline(const Text::Underline& underline) &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:391:TextButtonStyle TextButtonStyle::Builder::Build() &&
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:393:  DALI_ASSERT_ALWAYS(mImpl && "TextButtonStyle::Builder has already been consumed");
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:394:  TextButtonStyle style(mImpl.Get());
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:399:TextButtonStyle::Builder::Builder(Internal::TextButtonStyleImpl* impl)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:407:void TextButtonStyleImpl::SetMinimumWidth(float width)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:412:float TextButtonStyleImpl::GetMinimumWidth() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:417:void TextButtonStyleImpl::SetMinimumHeight(float height)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:422:float TextButtonStyleImpl::GetMinimumHeight() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:427:void TextButtonStyleImpl::SetMaximumWidth(float width)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:432:float TextButtonStyleImpl::GetMaximumWidth() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:437:void TextButtonStyleImpl::SetMaximumHeight(float height)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:442:float TextButtonStyleImpl::GetMaximumHeight() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:447:void TextButtonStyleImpl::SetMinimumSize(const Vector2& size)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:453:void TextButtonStyleImpl::SetMaximumSize(const Vector2& size)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:459:void TextButtonStyleImpl::SetCornerRadius(const Vector4& radius)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:464:Vector4 TextButtonStyleImpl::GetCornerRadius() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:469:void TextButtonStyleImpl::SetCornerRadiusPolicy(CornerRadiusPolicy policy)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:474:CornerRadiusPolicy TextButtonStyleImpl::GetCornerRadiusPolicy() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:479:void TextButtonStyleImpl::SetPadding(const Extents& padding)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:484:Extents TextButtonStyleImpl::GetPadding() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:489:void TextButtonStyleImpl::SetBackgroundColor(const UiColor& color)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:494:UiColor TextButtonStyleImpl::GetBackgroundColor() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:499:void TextButtonStyleImpl::SetHorizontalAlignment(LayoutAlignment alignment)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:504:LayoutAlignment TextButtonStyleImpl::GetHorizontalAlignment() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:509:void TextButtonStyleImpl::SetVerticalAlignment(LayoutAlignment alignment)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:514:LayoutAlignment TextButtonStyleImpl::GetVerticalAlignment() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:519:void TextButtonStyleImpl::SetTextColor(const UiColor& color)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:524:UiColor TextButtonStyleImpl::GetTextColor() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:529:void TextButtonStyleImpl::SetFontSize(float fontSize)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:534:float TextButtonStyleImpl::GetFontSize() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:539:void TextButtonStyleImpl::SetFontFamily(const Dali::String& fontFamily)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:544:Dali::String TextButtonStyleImpl::GetFontFamily() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:549:void TextButtonStyleImpl::SetStateEffect(StateEffect effect)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:554:StateEffect TextButtonStyleImpl::GetStateEffect() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:559:void TextButtonStyleImpl::SetTextUnderline(const Text::Underline& underline)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:564:Text::Underline TextButtonStyleImpl::GetTextUnderline() const
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:569:TextButtonStyleImpl::TextButtonStyleImpl()
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:588:TextButtonStyleImpl::TextButtonStyleImpl(const TextButtonStyleImpl& rhs)
+repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp:607:TextButtonStyleImpl::~TextButtonStyleImpl() = default;
+repos/dali-ui/dali-ui-foundation/internal/text/text-view.h:39:class View : public ViewInterface
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/text-renderer.h:35:class ViewInterface;
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/text-typesetter.h:39:class ViewModel;
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/text-typesetter-impl.h:41:class ViewModel;
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/view-model.h:41:class ViewModel : public ModelInterface
+repos/dali-ui/dali-ui-foundation/internal/text/text-view-interface.h:52:class ViewInterface
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-background-actor.h:31:class View;
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h:34:class ViewImpl;
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h:53:class ViewStateManager
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller.h:47:class View;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:31:class ViewDataImpl::AccessibilityData : public ConnectionTracker
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-visual-data.h:75:class ViewDataImpl::VisualData : public Visual::EventObserver, public Visual::ConstraintObserver
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.h:84:class ViewDataImpl : public ConnectionTracker, public Dali::Integration::Processor
+
+exec
+/bin/bash -lc "rg --files | rg '((ui-style|style|text-button|view).*\\.(h|cpp)|utc-Dali-(UiStyle|TextButton|Components)\\.cpp)"'$'"'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 1 in 0ms:
+exec
+/bin/bash -lc "sed -n '1,230p' repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-key.h>
+#include <dali-ui-foundation/public-api/styles/ui-style.h>
+#include <dali-ui-foundation/public-api/text/style/underline.h>
+#include <dali-ui-foundation/public-api/types/ui-color.h>
+#include <dali-ui-foundation/public-api/views/effects/state-effect.h>
+#include <dali-ui-foundation/public-api/views/view-types.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/common/extents.h>
+#include <dali/public-api/common/intrusive-ptr.h>
+#include <dali/public-api/math/vector2.h>
+#include <dali/public-api/math/vector4.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Internal
+{
+class TextButtonStyleImpl;
+}
+
+/**
+ * @brief Style values used to initialize TextButton appearance and layout.
+ */
+class DALI_UI_API TextButtonStyle : public UiStyle
+{
+public:
+  class Builder;
+
+  TextButtonStyle() = default;
+
+  static UiStyleKey<TextButtonStyle> DefaultKey();
+
+  /**
+   * @brief Gets the cached built-in default preset.
+   *
+   * The returned style is created from the builder defaults and reused across
+   * calls. This function requires UiConfig::Apply().
+   *
+   * @return The built-in default preset
+   */
+  static TextButtonStyle DefaultPreset();
+
+  /**
+   * @brief Gets the default style from the current UiConfig.
+   *
+   * This resolves the style registered for DefaultKey() in the current style
+   * sheet. If no override is registered, DefaultPreset() is returned. This
+   * function requires UiConfig::Apply().
+   *
+   * @return The default TextButton style
+   */
+  static TextButtonStyle Default();
+  static TextButtonStyle DownCast(BaseHandle handle);
+  static TextButtonStyle StaticDownCast(UiStyle style);
+
+  Builder Configure() const;
+
+  float GetMinimumWidth() const;
+
+  float GetMinimumHeight() const;
+
+  float GetMaximumWidth() const;
+
+  float GetMaximumHeight() const;
+
+  Vector4 GetCornerRadius() const;
+
+  CornerRadiusPolicy GetCornerRadiusPolicy() const;
+
+  Extents GetPadding() const;
+
+  UiColor GetBackgroundColor() const;
+
+  LayoutAlignment GetHorizontalAlignment() const;
+
+  LayoutAlignment GetVerticalAlignment() const;
+
+  UiColor GetTextColor() const;
+
+  float GetFontSize() const;
+
+  Dali::String GetFontFamily() const;
+
+  StateEffect GetStateEffect() const;
+
+  Text::Underline GetTextUnderline() const;
+
+public: // Not intended for application developers
+  /// @cond internal
+  explicit DALI_INTERNAL TextButtonStyle(Internal::TextButtonStyleImpl* impl);
+  /// @endcond
+};
+
+/**
+ * @brief Mutable builder used to create TextButtonStyle handles.
+ */
+class DALI_UI_API TextButtonStyle::Builder
+{
+public:
+  Builder();
+  Builder(Builder&& rhs) noexcept;
+  Builder& operator=(Builder&& rhs) noexcept;
+
+  Builder(const Builder&)            = delete;
+  Builder& operator=(const Builder&) = delete;
+
+  ~Builder();
+
+  Builder&  SetMinimumWidth(float width) &;
+  Builder&& SetMinimumWidth(float width) &&;
+
+  Builder&  SetMinimumHeight(float height) &;
+  Builder&& SetMinimumHeight(float height) &&;
+
+  Builder&  SetMaximumWidth(float width) &;
+  Builder&& SetMaximumWidth(float width) &&;
+
+  Builder&  SetMaximumHeight(float height) &;
+  Builder&& SetMaximumHeight(float height) &&;
+
+  Builder&  SetMinimumSize(const Vector2& size) &;
+  Builder&& SetMinimumSize(const Vector2& size) &&;
+
+  Builder&  SetMaximumSize(const Vector2& size) &;
+  Builder&& SetMaximumSize(const Vector2& size) &&;
+
+  Builder&  SetCornerRadius(float radius) &;
+  Builder&& SetCornerRadius(float radius) &&;
+
+  Builder&  SetCornerRadius(const Vector4& radius) &;
+  Builder&& SetCornerRadius(const Vector4& radius) &&;
+
+  Builder&  SetCornerRadiusPolicy(CornerRadiusPolicy policy) &;
+  Builder&& SetCornerRadiusPolicy(CornerRadiusPolicy policy) &&;
+
+  Builder&  SetPadding(const Extents& padding) &;
+  Builder&& SetPadding(const Extents& padding) &&;
+
+  Builder&  SetBackgroundColor(const UiColor& color) &;
+  Builder&& SetBackgroundColor(const UiColor& color) &&;
+
+  Builder&  SetHorizontalAlignment(LayoutAlignment alignment) &;
+  Builder&& SetHorizontalAlignment(LayoutAlignment alignment) &&;
+
+  Builder&  SetVerticalAlignment(LayoutAlignment alignment) &;
+  Builder&& SetVerticalAlignment(LayoutAlignment alignment) &&;
+
+  Builder&  SetTextColor(const UiColor& color) &;
+  Builder&& SetTextColor(const UiColor& color) &&;
+
+  Builder&  SetFontSize(float fontSize) &;
+  Builder&& SetFontSize(float fontSize) &&;
+
+  Builder&  SetFontFamily(const Dali::String& fontFamily) &;
+  Builder&& SetFontFamily(const Dali::String& fontFamily) &&;
+
+  Builder&  SetStateEffect(StateEffect effect) &;
+  Builder&& SetStateEffect(StateEffect effect) &&;
+
+  Builder&  SetTextUnderline(const Text::Underline& underline) &;
+  Builder&& SetTextUnderline(const Text::Underline& underline) &&;
+
+  TextButtonStyle Build() &&;
+
+private:
+  explicit Builder(Internal::TextButtonStyleImpl* impl);
+
+  friend class TextButtonStyle;
+
+private:
+  IntrusivePtr<Internal::TextButtonStyleImpl> mImpl;
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/base-handle.h>
+#include <type_traits>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-key.h>
+#include <dali-ui-foundation/public-api/styles/ui-style.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Internal
+{
+class UiStyleSheetImpl;
+
+using UiStyleValidator = bool (*)(BaseHandle handle);
+} // namespace Internal
+
+/**
+ * @brief Collection of style creators keyed by UiStyleKey.
+ *
+ * A style sheet is mutable until it is frozen by UiConfig::Apply(). Once
+ * frozen, calling SetStyle() triggers an assertion failure. Style creators are
+ * registered before Apply(), and resolved after Apply() when components request
+ * style objects.
+ */
+class DALI_UI_API UiStyleSheet : public BaseHandle
+{
+public:
+  /**
+   * @brief Creates an uninitialized UiStyleSheet handle.
+   */
+  UiStyleSheet() = default;
+
+  /**
+   * @brief Creates an initialized, mutable style sheet.
+   *
+   * @return A new style sheet
+   */
+  static UiStyleSheet New();
+
+  /**
+   * @brief Registers a style creator for @p key.
+   *
+   * The creator must return a style compatible with @p key's StyleType.
+   * UiStyleCreator itself returns UiStyle, so this is not enforced at
+   * registration time. The created style is type-checked when the entry is first
+   * resolved through GetStyle().
+   *
+   * @pre The style sheet must not be frozen.
+   *
+   * @param[in] key The style key
+   * @param[in] creator A function pointer that creates the style
+   * @return This style sheet, for chained SetStyle() calls
+   */
+  template<typename StyleType>
+  UiStyleSheet& SetStyle(UiStyleKey<StyleType> key, UiStyleCreator creator)
+  {
+    static_assert(std::is_base_of<UiStyle, StyleType>::value, "StyleType must inherit UiStyle");
+    SetStyle(key.value, creator);
+    return *this;
+  }
+
+  /**
+   * @brief Gets the style registered for @p key.
+   *
+   * If no creator is found, an uninitialized UiStyle is returned.
+   * The creator is called only on the first lookup for the entry. The returned
+   * style is cached for later lookups, even if the returned handle is
+   * uninitialized.
+   *
+   * @pre UiConfig::Apply() must have been called before resolving style objects.
+   * @pre StyleType must inherit UiStyle and provide static DownCast(BaseHandle)
+   *      and StaticDownCast(UiStyle). DownCast() validates the creator result
+   *      on first resolution, and StaticDownCast() converts the verified cached
+   *      UiStyle without repeated dynamic_cast.
+   *
+   * @param[in] key The style key
+   * @return The resolved style, or an uninitialized handle
+   */
+  template<typename StyleType>
+  StyleType GetStyle(UiStyleKey<StyleType> key) const
+  {
+    static_assert(std::is_base_of<UiStyle, StyleType>::value, "StyleType must inherit UiStyle");
+
+    UiStyle style = GetStyle(
+      key.value,
+      [](BaseHandle handle)
+    {
+      return static_cast<bool>(StyleType::DownCast(handle));
+    });
+    if(!style)
+    {
+      return StyleType();
+    }
+    return StyleType::StaticDownCast(style);
+  }
+
+  /**
+   * @brief Returns whether this style sheet is frozen.
+   *
+   * @return True if frozen
+   */
+  bool IsFrozen() const;
+
+  /**
+   * @brief Freezes this style sheet.
+   *
+   * Setter calls after this point trigger an assertion failure.
+   */
+  DALI_INTERNAL void Freeze();
+
+private:
+  explicit UiStyleSheet(Internal::UiStyleSheetImpl* impl);
+
+  void    SetStyle(uint32_t keyValue, UiStyleCreator creator);
+  UiStyle GetStyle(uint32_t keyValue, Internal::UiStyleValidator validator) const;
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,140p' repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/base-handle.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Provider
+{
+class UiStyleImpl;
+}
+
+/**
+ * @brief Base handle for immutable UI style objects.
+ *
+ * Style objects may depend on the applied UiConfig. Create or resolve
+ * initialized style objects only after UiConfig::Apply().
+ */
+class DALI_UI_API UiStyle : public BaseHandle
+{
+public:
+  /**
+   * @brief Creates an uninitialized UiStyle handle.
+   */
+  UiStyle() = default;
+
+  /**
+   * @brief Downcasts a handle to UiStyle.
+   *
+   * @param[in] handle The handle to downcast
+   * @return An initialized UiStyle on success, otherwise empty
+   */
+  static UiStyle DownCast(BaseHandle handle);
+
+  /**
+   * @brief Static downcasts a style already verified by UiStyleSheet.
+   *
+   * @param[in] style The verified style handle
+   * @return The same style handle
+   */
+  static UiStyle StaticDownCast(UiStyle style)
+  {
+    return style;
+  }
+
+protected:
+  /**
+   * @brief Creates a UiStyle handle from its implementation.
+   *
+   * @param[in] impl The implementation object
+   */
+  explicit UiStyle(Provider::UiStyleImpl* impl);
+};
+
+/**
+ * @brief Function pointer type used to create immutable style objects.
+ *
+ * UiStyleSheet calls a creator when a style entry is first resolved, then
+ * caches the returned style. It is not called for each component instance.
+ * Creators are resolved only after UiConfig::Apply().
+ * The returned style must be compatible with the UiStyleKey used to register
+ * the creator. This compatibility is validated when the entry is first resolved
+ * through UiStyleSheet::GetStyle().
+ *
+ * Capture-less lambdas can be converted to UiStyleCreator. Capturing lambdas
+ * and stateful callables are intentionally not supported by this API.
+ *
+ * @return A style object
+ */
+using UiStyleCreator = UiStyle (*)();
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,110p' repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h && sed -n '1,80p' repos/dali-ui/dali-ui-foundation/public-api/views/view-types.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/extents.h>
+#include <dali/public-api/math/vector2.h>
+#include <cfloat>
+#include <cstdint>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/types/callback.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+class View;
+
+/**
+ * @brief Enumeration for layout alignment options.
+ */
+enum class LayoutAlignment : uint8_t
+{
+  /**
+   * @brief Fill the available space
+   */
+  FILL = 0,
+  /**
+   * @brief Align to the start (left/top)
+   */
+  START = 1,
+  /**
+   * @brief Align to the center
+   */
+  CENTER = 2,
+  /**
+   * @brief Align to the end (right/bottom)
+   */
+  END = 3
+};
+
+/**
+ * @brief Constant representing wrap-content sizing.
+ *
+ * When RequestedWidth or RequestedHeight is set to this value (the default),
+ * the View sizes to fit its content (natural size or children bounding box).
+ */
+constexpr float WRAP_CONTENT = -1.0f;
+
+/**
+ * @brief Constant representing match-parent sizing.
+ *
+ * When RequestedWidth or RequestedHeight is set to this value,
+ * the View fills the parent container's available space on that axis.
+ */
+constexpr float MATCH_PARENT = -2.0f;
+
+/**
+ * @brief Constant representing no minimum size constraint.
+ *
+ * Use this with minimum width or height APIs to remove the lower size bound.
+ */
+constexpr float UNCONSTRAINED_MIN_SIZE = 0.0f;
+
+/**
+ * @brief Constant representing no maximum size constraint.
+ *
+ * Use this with maximum width or height APIs to remove the upper size bound.
+ */
+constexpr float UNCONSTRAINED_MAX_SIZE = FLT_MAX;
+
+/**
+ * @brief Layout mode of a View.
+ *
+ * Default: the parent container's layout system manages this View's size and position
+ * (measure/arrange follow the parent's layout rules and the View participates in
+ * the parent's accumulation, spacing and index calculations).
+ *
+ * Standalone: the parent container excludes this View from its accumulation/spacing/
+ * index calculations. The View's size is still measured normally (so MATCH_PARENT,
+ * WRAP_CONTENT and explicit RequestedWidth/Height work as usual), but its position is
+ * taken from the View's own SetRequestedPositionX/SetRequestedPositionY instead of
+ * being decided by the parent's layout. Useful for floating overlays, drag previews,
+ * tooltips and absolute positioning within an arbitrary LayoutManager.
+ */
+enum class LayoutMode : uint8_t
+{
+  DEFAULT    = 0, ///< Managed by the parent container's layout (default).
+  STANDALONE = 1, ///< Excluded from parent's layout accumulation; uses SetRequestedPositionX/SetRequestedPositionY.
+};
+
+/**
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief Specifies how corner radius values are interpreted.
+ *
+ * @note Enum values match Ui::Visual::Transform::Policy::Type internally.
+ */
+enum class CornerRadiusPolicy
+{
+  RELATIVE = 0, ///< Relative to the view size (percentage [0.0, 0.5] of the shorter side)
+  ABSOLUTE = 1, ///< Absolute value in world units (default)
+};
+
+/**
+ * @brief Controls whether sibling-order changes (Raise/Lower/RaiseAbove/LowerBelow)
+ * also reorder the layout children list.
+ *
+ * Visual z-order (Actor sibling order) and layout order are kept in sync by default.
+ * Use PRESERVE when only the drawing/hit order should change while layout arrangement
+ * stays the same.
+ */
+enum class LayoutOrderPolicy
+{
+  UPDATE   = 0, ///< Also reorder layout children to match the new sibling order.
+  PRESERVE = 1, ///< Keep layout children order unchanged; only visual z-order is affected.
+};
+
+/**
+ * @brief Controls how View::Remove(View, RemovePolicy) treats an attached
+ * LayoutTransition's EXIT slot.
+ *
+ * ENTER is dispatched automatically for every add path (Actor::Add, Insert),
+ * but EXIT cannot be hooked transparently on removal, so the EXIT intent must
+ * be requested explicitly through this policy.
+ *
+ * @note IMMEDIATE is not identical to the inherited Actor::Remove(Actor): it
+ * still runs the View's child bookkeeping and the in-flight-ghost guard, but
+ * unparents now and skips BOTH the view's own EXIT slot and any inherited
+ * SUBTREE-scope EXIT effect.
+ */
+enum class RemovePolicy
+{
+  IMMEDIATE    = 0, ///< Unparent now; do not run any EXIT transition.
+  ANIMATE_EXIT = 1, ///< Run the attached EXIT transition (own or inherited SUBTREE) first, then unparent; immediate when no EXIT slot is configured.
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,460p' repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,230p' repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-sheet.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '150,290p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-UiStyle.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+
+int UtcDaliUiStyleKeyAllocP(void)
+{
+  UiStyleKey<> key1 = UiStyleKey<>::Alloc();
+  UiStyleKey<> key2 = UiStyleKey<>::Alloc();
+
+  DALI_TEST_CHECK(key1 != key2);
+  END_TEST;
+}
+
+int UtcDaliUiStyleSheetSetStyleGetStyleP(void)
+{
+  UiStyleKey<> key     = UiStyleKey<>::Alloc();
+  UiStyleKey<> missing = UiStyleKey<>::Alloc();
+
+  UiStyleSheet styleSheet = UiStyleSheet::New();
+  DALI_TEST_CHECK(styleSheet);
+  DALI_TEST_CHECK(!styleSheet.IsFrozen());
+
+  styleSheet.SetStyle(key, CreatePrimaryStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(styleSheet);
+  config.Apply();
+
+  TestStyle style = TestStyle::DownCast(styleSheet.GetStyle(key));
+  TestStyle cachedStyle = TestStyle::DownCast(styleSheet.GetStyle(key));
+  DALI_TEST_CHECK(style);
+  DALI_TEST_CHECK(cachedStyle);
+  DALI_TEST_EQUALS(style.GetValue(), 7, TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetObjectPtr() == cachedStyle.GetObjectPtr());
+  DALI_TEST_EQUALS(gPrimaryStyleCreateCount, 1, TEST_LOCATION);
+  DALI_TEST_CHECK(!styleSheet.GetStyle(missing));
+  END_TEST;
+}
+
+int UtcDaliUiStyleSheetEmptyCreatorMaterializedP(void)
+{
+  UiStyleKey<> key = UiStyleKey<>::Alloc();
+
+  UiStyleSheet styleSheet = UiStyleSheet::New();
+  styleSheet.SetStyle(key, CreateEmptyStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(styleSheet);
+  config.Apply();
+
+  DALI_TEST_CHECK(!styleSheet.GetStyle(key));
+  DALI_TEST_CHECK(!styleSheet.GetStyle(key));
+  DALI_TEST_EQUALS(gEmptyStyleCreateCount, 1, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliUiStyleSheetWrongTypeCachedAsEmptyP(void)
+{
+  UiStyleKey<TestStyle> key = UiStyleKey<TestStyle>::Alloc();
+
+  UiStyleSheet styleSheet = UiStyleSheet::New();
+  styleSheet.SetStyle(key, CreateWrongStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(styleSheet);
+  config.Apply();
+
+  DALI_TEST_CHECK(!styleSheet.GetStyle(key));
+  DALI_TEST_CHECK(!styleSheet.GetStyle(key));
+  END_TEST;
+}
+
+int UtcDaliUiStyleSheetFreezeViaConfigP(void)
+{
+  UiStyleKey<> key = UiStyleKey<>::Alloc();
+
+  UiStyleSheet styleSheet = UiStyleSheet::New();
+  styleSheet.SetStyle(key, CreatePrimaryStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(styleSheet);
+  config.Apply();
+
+  DALI_TEST_CHECK(styleSheet.IsFrozen());
+  DALI_TEST_ASSERTION(styleSheet.SetStyle(key, CreateOverrideStyle), "UiStyleSheet is frozen");
+
+  TestStyle style = TestStyle::DownCast(styleSheet.GetStyle(key));
+  DALI_TEST_CHECK(style);
+  DALI_TEST_EQUALS(style.GetValue(), 7, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliUiStyleSheetRecursiveResolutionN(void)
+{
+  gRecursiveStyleSheet = UiStyleSheet::New();
+  gRecursiveStyleSheet.SetStyle(gRecursiveKey, CreateRecursiveStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(gRecursiveStyleSheet);
+  config.Apply();
+
+  DALI_TEST_ASSERTION(gRecursiveStyleSheet.GetStyle(gRecursiveKey), "UiStyleSheet detected recursive style resolution");
+  END_TEST;
+}
+
+int UtcDaliUiConfigStyleSheetP(void)
+{
+  UiStyleKey<> key = UiStyleKey<>::Alloc();
+
+  UiStyleSheet styleSheet = UiStyleSheet::New();
+  styleSheet.SetStyle(key, CreatePrimaryStyle);
+
+  UiConfig config = UiConfig::New();
+  config.ResetStyleSheet(styleSheet);
+  config.Apply();
+
+  DALI_TEST_CHECK(styleSheet.IsFrozen());
+
+  TestStyle style = TestStyle::DownCast(UiConfig::GetCurrent().GetStyle(key));
+  DALI_TEST_CHECK(style);
+  DALI_TEST_EQUALS(style.GetValue(), 7, TEST_LOCATION);
+
+  DALI_TEST_ASSERTION(styleSheet.SetStyle(key, CreateOverrideStyle), "UiStyleSheet is frozen");
+  DALI_TEST_ASSERTION(config.ResetStyleSheet(styleSheet), "UiConfig is frozen after UiConfig::Apply()");
+  END_TEST;
+}
+
+int UtcDaliUiConfigStyleSheetAccessorP(void)
+{
+  UiStyleKey<> key = UiStyleKey<>::Alloc();
+
+  UiConfig config     = UiConfig::New();
+  UiStyleSheet sheet1 = config.StyleSheet();
+  UiStyleSheet sheet2 = config.StyleSheet();
+
+  DALI_TEST_CHECK(sheet1);
+  DALI_TEST_CHECK(sheet1.GetObjectPtr() == sheet2.GetObjectPtr());
+
+  config.StyleSheet().SetStyle(key, CreatePrimaryStyle);
+  config.Apply();
+
+  DALI_TEST_CHECK(sheet1.IsFrozen());
+
+  TestStyle style = TestStyle::DownCast(UiConfig::GetCurrent().GetStyle(key));
+
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+// EXTERNAL INCLUDES
+#include <dali/integration-api/debug.h>
+#include <dali/public-api/common/intrusive-ptr.h>
+#include <dali/public-api/object/base-object.h>
+#include <cstddef>
+#include <vector>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Internal
+{
+namespace
+{
+enum class StyleEntryState
+{
+  UNRESOLVED,
+  RESOLVING,
+  RESOLVED_VALID,
+  RESOLVED_EMPTY,
+  RESOLVED_INVALID
+};
+
+struct StyleEntry
+{
+  mutable UiStyleCreator  creator{nullptr};
+  mutable UiStyle         style;
+  mutable StyleEntryState state{StyleEntryState::UNRESOLVED};
+};
+
+// UiStyleKey is allocated sequentially, and expected style entry counts are
+// small: roughly 20-200 entries, with about 500 as a generous upper bound.
+// Dense vector indexing keeps lookup simple and fast for that range.
+using StyleEntryContainer = std::vector<StyleEntry>;
+} //namespace
+
+class UiStyleSheetImpl : public BaseObject
+{
+public:
+  void SetStyle(uint32_t keyValue, UiStyleCreator creator)
+  {
+    DALI_ASSERT_ALWAYS(!mFrozen && "UiStyleSheet is frozen");
+    DALI_ASSERT_ALWAYS(creator && "UiStyleCreator must not be null");
+
+    const auto index = static_cast<std::size_t>(keyValue);
+    if(index >= mEntries.size())
+    {
+      mEntries.resize(index + 1u);
+    }
+
+    StyleEntry& entry = mEntries[index];
+    entry.creator     = creator;
+    entry.style       = UiStyle();
+    entry.state       = StyleEntryState::UNRESOLVED;
+  }
+
+  UiStyle GetStyle(uint32_t keyValue, UiStyleValidator validator) const
+  {
+    const auto index = static_cast<std::size_t>(keyValue);
+    if(index >= mEntries.size())
+    {
+      return UiStyle();
+    }
+
+    const StyleEntry& entry = mEntries[index];
+    if(entry.state == StyleEntryState::RESOLVING)
+    {
+      DALI_ASSERT_ALWAYS(false && "UiStyleSheet detected recursive style resolution");
+    }
+
+    if(entry.state == StyleEntryState::RESOLVED_VALID)
+    {
+      return entry.style;
+    }
+
+    if(entry.state == StyleEntryState::RESOLVED_EMPTY ||
+       entry.state == StyleEntryState::RESOLVED_INVALID)
+    {
+      return UiStyle();
+    }
+
+    if(entry.state == StyleEntryState::UNRESOLVED && entry.creator)
+    {
+      entry.state   = StyleEntryState::RESOLVING;
+      entry.style   = entry.creator();
+      entry.creator = nullptr;
+      if(!entry.style)
+      {
+        entry.state = StyleEntryState::RESOLVED_EMPTY;
+        return UiStyle();
+      }
+
+      if(!validator(entry.style))
+      {
+        DALI_LOG_RELEASE_INFO("UiStyleSheet detected style type mismatch for key %u\n", keyValue);
+        entry.style = UiStyle();
+        entry.state = StyleEntryState::RESOLVED_INVALID;
+        return UiStyle();
+      }
+
+      entry.state = StyleEntryState::RESOLVED_VALID;
+    }
+
+    return entry.style;
+  }
+
+  void Freeze()
+  {
+    mFrozen = true;
+  }
+
+  bool IsFrozen() const
+  {
+    return mFrozen;
+  }
+
+protected:
+  ~UiStyleSheetImpl() override = default;
+
+private:
+  StyleEntryContainer mEntries;
+  bool                mFrozen{false};
+};
+
+} // namespace Internal
+namespace
+{
+
+Internal::UiStyleSheetImpl& GetStyleSheetImpl(UiStyleSheet& styleSheet)
+{
+  BaseObject& handle = styleSheet.GetBaseObject();
+  return static_cast<Internal::UiStyleSheetImpl&>(handle);
+}
+
+const Internal::UiStyleSheetImpl& GetStyleSheetImpl(const UiStyleSheet& styleSheet)
+{
+  const BaseObject& handle = styleSheet.GetBaseObject();
+  return static_cast<const Internal::UiStyleSheetImpl&>(handle);
+}
+
+} // namespace
+
+UiStyleSheet UiStyleSheet::New()
+{
+  IntrusivePtr<Internal::UiStyleSheetImpl> impl(new Internal::UiStyleSheetImpl());
+  return UiStyleSheet(impl.Get());
+}
+
+void UiStyleSheet::SetStyle(uint32_t keyValue, UiStyleCreator creator)
+{
+  DALI_ASSERT_ALWAYS(*this && "UiStyleSheet is uninitialized");
+  GetStyleSheetImpl(*this).SetStyle(keyValue, creator);
+}
+
+UiStyle UiStyleSheet::GetStyle(uint32_t keyValue, Internal::UiStyleValidator validator) const
+{
+  if(!*this)
+  {
+    return UiStyle();
+  }
+
+  return GetStyleSheetImpl(*this).GetStyle(keyValue, validator);
+}
+
+bool UiStyleSheet::IsFrozen() const
+{
+  return *this && GetStyleSheetImpl(*this).IsFrozen();
+}
+
+void UiStyleSheet::Freeze()
+{
+  DALI_ASSERT_ALWAYS(*this && "UiStyleSheet is uninitialized");
+  GetStyleSheetImpl(*this).Freeze();
+}
+
+UiStyleSheet::UiStyleSheet(Internal::UiStyleSheetImpl* impl)
+: BaseHandle(impl)
+{
+}
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/internal/styles/text-button-style-impl.h>
+#include <dali-ui-foundation/provider-api/styles/ui-style-debug.h>
+#include <dali-ui-foundation/public-api/configuration/ui-config.h>
+
+// EXTERNAL INCLUDES
+#include <utility>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace
+{
+
+StateEffect CreateDefaultTextButtonStateEffect()
+{
+  return StateEffect::DefaultForInteractive();
+}
+
+} // namespace
+
+UiStyleKey<TextButtonStyle> TextButtonStyle::DefaultKey()
+{
+  static UiStyleKey<TextButtonStyle> key = UiStyleKey<TextButtonStyle>::Alloc();
+  return key;
+}
+
+TextButtonStyle TextButtonStyle::DefaultPreset()
+{
+  DebugAssertStyleConfigApplied();
+
+  static TextButtonStyle style = TextButtonStyle::Builder().Build();
+  return style;
+}
+
+TextButtonStyle TextButtonStyle::Default()
+{
+  DebugAssertStyleConfigApplied();
+
+  TextButtonStyle style = UiConfig::GetCurrent().GetStyle(DefaultKey());
+  if(style)
+  {
+    return style;
+  }
+  return DefaultPreset();
+}
+
+TextButtonStyle TextButtonStyle::DownCast(BaseHandle handle)
+{
+  return TextButtonStyle(dynamic_cast<Internal::TextButtonStyleImpl*>(handle.GetObjectPtr()));
+}
+
+TextButtonStyle TextButtonStyle::StaticDownCast(UiStyle style)
+{
+  return TextButtonStyle(static_cast<Internal::TextButtonStyleImpl*>(style.GetObjectPtr()));
+}
+
+TextButtonStyle::Builder TextButtonStyle::Configure() const
+{
+  IntrusivePtr<Internal::TextButtonStyleImpl> impl(new Internal::TextButtonStyleImpl(GetImpl(*this)));
+  return Builder(impl.Get());
+}
+
+float TextButtonStyle::GetMinimumWidth() const
+{
+  return GetImpl(*this).GetMinimumWidth();
+}
+
+float TextButtonStyle::GetMinimumHeight() const
+{
+  return GetImpl(*this).GetMinimumHeight();
+}
+
+float TextButtonStyle::GetMaximumWidth() const
+{
+  return GetImpl(*this).GetMaximumWidth();
+}
+
+float TextButtonStyle::GetMaximumHeight() const
+{
+  return GetImpl(*this).GetMaximumHeight();
+}
+
+Vector4 TextButtonStyle::GetCornerRadius() const
+{
+  return GetImpl(*this).GetCornerRadius();
+}
+
+CornerRadiusPolicy TextButtonStyle::GetCornerRadiusPolicy() const
+{
+  return GetImpl(*this).GetCornerRadiusPolicy();
+}
+
+Extents TextButtonStyle::GetPadding() const
+{
+  return GetImpl(*this).GetPadding();
+}
+
+UiColor TextButtonStyle::GetBackgroundColor() const
+{
+  return GetImpl(*this).GetBackgroundColor();
+}
+
+LayoutAlignment TextButtonStyle::GetHorizontalAlignment() const
+{
+  return GetImpl(*this).GetHorizontalAlignment();
+}
+
+LayoutAlignment TextButtonStyle::GetVerticalAlignment() const
+{
+  return GetImpl(*this).GetVerticalAlignment();
+}
+
+UiColor TextButtonStyle::GetTextColor() const
+{
+  return GetImpl(*this).GetTextColor();
+}
+
+float TextButtonStyle::GetFontSize() const
+{
+  return GetImpl(*this).GetFontSize();
+}
+
+Dali::String TextButtonStyle::GetFontFamily() const
+{
+  return GetImpl(*this).GetFontFamily();
+}
+
+StateEffect TextButtonStyle::GetStateEffect() const
+{
+  return GetImpl(*this).GetStateEffect();
+}
+
+Text::Underline TextButtonStyle::GetTextUnderline() const
+{
+  return GetImpl(*this).GetTextUnderline();
+}
+
+TextButtonStyle::TextButtonStyle(Internal::TextButtonStyleImpl* impl)
+: UiStyle(impl)
+{
+}
+
+TextButtonStyle::Builder::Builder()
+: mImpl(new Internal::TextButtonStyleImpl())
+{
+}
+
+TextButtonStyle::Builder::Builder(Builder&& rhs) noexcept = default;
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::operator=(Builder&& rhs) noexcept = default;
+
+TextButtonStyle::Builder::~Builder() = default;
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumWidth(float width) &
+{
+  mImpl->SetMinimumWidth(width);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumWidth(float width) &&
+{
+  SetMinimumWidth(width);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumHeight(float height) &
+{
+  mImpl->SetMinimumHeight(height);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumHeight(float height) &&
+{
+  SetMinimumHeight(height);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumWidth(float width) &
+{
+  mImpl->SetMaximumWidth(width);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumWidth(float width) &&
+{
+  SetMaximumWidth(width);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumHeight(float height) &
+{
+  mImpl->SetMaximumHeight(height);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumHeight(float height) &&
+{
+  SetMaximumHeight(height);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMinimumSize(const Vector2& size) &
+{
+  mImpl->SetMinimumSize(size);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMinimumSize(const Vector2& size) &&
+{
+  SetMinimumSize(size);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetMaximumSize(const Vector2& size) &
+{
+  mImpl->SetMaximumSize(size);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetMaximumSize(const Vector2& size) &&
+{
+  SetMaximumSize(size);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadius(float radius) &
+{
+  return SetCornerRadius(Vector4(radius, radius, radius, radius));
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadius(float radius) &&
+{
+  SetCornerRadius(radius);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadius(const Vector4& radius) &
+{
+  mImpl->SetCornerRadius(radius);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadius(const Vector4& radius) &&
+{
+  SetCornerRadius(radius);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetCornerRadiusPolicy(CornerRadiusPolicy policy) &
+{
+  mImpl->SetCornerRadiusPolicy(policy);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetCornerRadiusPolicy(CornerRadiusPolicy policy) &&
+{
+  SetCornerRadiusPolicy(policy);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetPadding(const Extents& padding) &
+{
+  mImpl->SetPadding(padding);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetPadding(const Extents& padding) &&
+{
+  SetPadding(padding);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetBackgroundColor(const UiColor& color) &
+{
+  mImpl->SetBackgroundColor(color);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetBackgroundColor(const UiColor& color) &&
+{
+  SetBackgroundColor(color);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetHorizontalAlignment(LayoutAlignment alignment) &
+{
+  mImpl->SetHorizontalAlignment(alignment);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetHorizontalAlignment(LayoutAlignment alignment) &&
+{
+  SetHorizontalAlignment(alignment);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetVerticalAlignment(LayoutAlignment alignment) &
+{
+  mImpl->SetVerticalAlignment(alignment);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetVerticalAlignment(LayoutAlignment alignment) &&
+{
+  SetVerticalAlignment(alignment);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetTextColor(const UiColor& color) &
+{
+  mImpl->SetTextColor(color);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetTextColor(const UiColor& color) &&
+{
+  SetTextColor(color);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetFontSize(float fontSize) &
+{
+  mImpl->SetFontSize(fontSize);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetFontSize(float fontSize) &&
+{
+  SetFontSize(fontSize);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetFontFamily(const Dali::String& fontFamily) &
+{
+  mImpl->SetFontFamily(fontFamily);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetFontFamily(const Dali::String& fontFamily) &&
+{
+  SetFontFamily(fontFamily);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetStateEffect(StateEffect effect) &
+{
+  mImpl->SetStateEffect(effect);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetStateEffect(StateEffect effect) &&
+{
+  SetStateEffect(effect);
+  return std::move(*this);
+}
+
+TextButtonStyle::Builder& TextButtonStyle::Builder::SetTextUnderline(const Text::Underline& underline) &
+{
+  mImpl->SetTextUnderline(underline);
+  return *this;
+}
+
+TextButtonStyle::Builder&& TextButtonStyle::Builder::SetTextUnderline(const Text::Underline& underline) &&
+{
+  SetTextUnderline(underline);
+  return std::move(*this);
+}
+
+TextButtonStyle TextButtonStyle::Builder::Build() &&
+{
+  DALI_ASSERT_ALWAYS(mImpl && "TextButtonStyle::Builder has already been consumed");
+  TextButtonStyle style(mImpl.Get());
+  mImpl.Reset();
+  return style;
+}
+
+TextButtonStyle::Builder::Builder(Internal::TextButtonStyleImpl* impl)
+: mImpl(impl)
+{
+}
+
+namespace Internal
+{
+
+void TextButtonStyleImpl::SetMinimumWidth(float width)
+{
+  mMinimumWidth = width;
+}
+
+float TextButtonStyleImpl::GetMinimumWidth() const
+{
+  return mMinimumWidth;
+}
+
+void TextButtonStyleImpl::SetMinimumHeight(float height)
+{
+  mMinimumHeight = height;
+}
+
+float TextButtonStyleImpl::GetMinimumHeight() const
+{
+  return mMinimumHeight;
+}
+
+void TextButtonStyleImpl::SetMaximumWidth(float width)
+{
+  mMaximumWidth = width;
+}
+
+float TextButtonStyleImpl::GetMaximumWidth() const
+{
+  return mMaximumWidth;
+}
+
+void TextButtonStyleImpl::SetMaximumHeight(float height)
+{
+  mMaximumHeight = height;
+}
+
+float TextButtonStyleImpl::GetMaximumHeight() const
+{
+  return mMaximumHeight;
+}
+
+void TextButtonStyleImpl::SetMinimumSize(const Vector2& size)
+{
+  mMinimumWidth  = size.width;
+  mMinimumHeight = size.height;
+}
+
+void TextButtonStyleImpl::SetMaximumSize(const Vector2& size)
+{
+  mMaximumWidth  = size.width;
+  mMaximumHeight = size.height;
+}
+
+void TextButtonStyleImpl::SetCornerRadius(const Vector4& radius)
+{
+
+exec
+/bin/bash -lc "sed -n '60,285p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-TextButton.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+
+int UtcDaliTextButtonNewWithStyleP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+
+  TextButtonStyle style = TextButtonStyle::Builder()
+                            .SetMinimumWidth(80.0f)
+                            .SetMinimumHeight(40.0f)
+                            .SetFontSize(18.0f)
+                            .Build();
+
+  TextButton button = TextButton::New(style);
+  DALI_TEST_EQUALS(button.GetMinimumWidth(), 80.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetMinimumHeight(), 40.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetFontSize(), 18.0f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonNewWithTextAndStyleP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+
+  TextButtonStyle style = TextButtonStyle::Builder()
+                            .SetTextColor(UiColor(Color::RED))
+                            .Build();
+
+  TextButton button = TextButton::New("OK", style);
+  DALI_TEST_EQUALS(button.GetText(), std::string("OK"), TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetTextColor().GetRgba(), Color::RED, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonTextP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New();
+  button.SetText("Apply");
+  DALI_TEST_EQUALS(button.GetText(), std::string("Apply"), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonCopyAndMoveP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New("OK");
+  TextButton        copy(button);
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(copy == button);
+
+  TextButton moved(std::move(button));
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(moved.GetText(), std::string("OK"), TEST_LOCATION);
+  DALI_TEST_CHECK(!button);
+  END_TEST;
+}
+
+int UtcDaliTextButtonAssignmentP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New("OK");
+  TextButton        copy;
+  copy = button;
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(copy == button);
+
+  TextButton moved;
+  moved = std::move(button);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(moved.GetText(), std::string("OK"), TEST_LOCATION);
+  DALI_TEST_CHECK(!button);
+  END_TEST;
+}
+
+int UtcDaliTextButtonDownCastP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New();
+  BaseHandle        object(button);
+
+  TextButton downcast1 = TextButton::DownCast(object);
+  TextButton downcast2 = DownCast<TextButton>(object);
+  DALI_TEST_CHECK(downcast1);
+  DALI_TEST_CHECK(downcast2);
+  END_TEST;
+}
+
+int UtcDaliTextButtonDownCastN(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  BaseHandle        object;
+  DALI_TEST_CHECK(!TextButton::DownCast(object));
+  DALI_TEST_CHECK(!DownCast<TextButton>(object));
+  END_TEST;
+}
+
+int UtcDaliTextButtonAlignmentP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New();
+  button.SetHorizontalAlignment(LayoutAlignment::END);
+  button.SetVerticalAlignment(LayoutAlignment::START);
+  DALI_TEST_EQUALS(button.GetHorizontalAlignment(), LayoutAlignment::END, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetVerticalAlignment(), LayoutAlignment::START, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonStyleP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+
+  Text::Underline underline;
+  underline.SetThickness(2.0f);
+
+  TextButtonStyle style = TextButtonStyle::Builder()
+                            .SetMinimumWidth(80.0f)
+                            .SetMinimumHeight(40.0f)
+                            .SetMaximumWidth(200.0f)
+                            .SetMaximumHeight(100.0f)
+                            .SetCornerRadius(6.0f)
+                            .SetCornerRadiusPolicy(CornerRadiusPolicy::RELATIVE)
+                            .SetPadding(Extents(4u, 5u, 6u, 7u))
+                            .SetBackgroundColor(UiColor(Color::BLUE))
+                            .SetHorizontalAlignment(LayoutAlignment::END)
+                            .SetVerticalAlignment(LayoutAlignment::START)
+                            .SetTextColor(UiColor(Color::RED))
+                            .SetFontSize(18.0f)
+                            .SetFontFamily("Roboto")
+                            .SetStateEffect(StateEffect::None())
+                            .SetTextUnderline(underline)
+                            .Build();
+
+  TextButton button = TextButton::New(style);
+
+  DALI_TEST_EQUALS(button.GetMinimumWidth(), 80.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetMinimumHeight(), 40.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetMaximumWidth(), 200.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetMaximumHeight(), 100.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetCornerRadius(), Vector4(6.0f, 6.0f, 6.0f, 6.0f), TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetCornerRadiusPolicy(), CornerRadiusPolicy::RELATIVE, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetPadding(), Extents(4u, 5u, 6u, 7u), TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetBackgroundColor().GetRgba(), Color::BLUE, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetHorizontalAlignment(), LayoutAlignment::END, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetVerticalAlignment(), LayoutAlignment::START, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetTextColor().GetRgba(), Color::RED, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetFontSize(), 18.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetFontFamily(), std::string("Roboto"), TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetStateEffect().IsNone());
+  DALI_TEST_CHECK(button.GetTextUnderline() != Text::Underline::None());
+  DALI_TEST_EQUALS(button.GetTextUnderline().GetThickness(), 2.0f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliTextButtonStyleConfigureP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+
+  TextButtonStyle style = TextButtonStyle::Default()
+                            .Configure()
+                            .SetFontSize(20.0f)
+                            .SetTextColor(UiColor(Color::WHITE))
+                            .SetStateEffect(StateEffect::None())
+                            .Build();
+
+  DALI_TEST_EQUALS(style.GetMinimumWidth(), 10.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetMinimumHeight(), 10.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetPadding(), Extents(16u, 16u, 12u, 12u), TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetFontSize(), 20.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetTextColor().GetRgba(), Color::WHITE, TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetStateEffect().IsNone());
+  END_TEST;
+}
+
+int UtcDaliTextButtonTextPropertiesP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  TextButton        button = TextButton::New();
+
+  button.SetTextColor(UiColor(Color::GREEN));
+  button.SetFontSize(22.0f);
+  button.SetFontFamily("Sans");
+
+  Text::Underline underline;
+  underline.SetThickness(3.0f);
+  button.SetTextUnderline(underline);
+
+  DALI_TEST_EQUALS(button.GetTextColor().GetRgba(), Color::GREEN, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetFontSize(), 22.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(button.GetFontFamily(), std::string("Sans"), TEST_LOCATION);
+  DALI_TEST_CHECK(button.GetTextUnderline() != Text::Underline::None());
+  DALI_TEST_EQUALS(button.GetTextUnderline().GetThickness(), 3.0f, TEST_LOCATION);
+
+  button.SetTextUnderline(Text::Underline::None());
+  DALI_TEST_CHECK(button.GetTextUnderline() == Text::Underline::None());
+  END_TEST;
+}
+
+int UtcDaliTextButtonStyleDefaultKeyP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+
+  UiStyleSheet styleSheet = Components::StyleSheet::New();
+  DALI_TEST_CHECK(!styleSheet.GetStyle(TextButtonStyle::DefaultKey()));
+
+  TextButtonStyle style = TextButtonStyle::Default();
+  DALI_TEST_CHECK(style);
+  DALI_TEST_EQUALS(style.GetMinimumWidth(), 10.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetMinimumHeight(), 10.0f, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetCornerRadius(), Vector4(0.5f, 0.5f, 0.5f, 0.5f), TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetCornerRadiusPolicy(), CornerRadiusPolicy::RELATIVE, TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetPadding(), Extents(16u, 16u, 12u, 12u), TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetBackgroundColor().HasColorId());
+  DALI_TEST_EQUALS(style.GetBackgroundColor().GetColorId(), UiColor::PRIMARY.GetColorId(), TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetTextColor().HasColorId());
+  DALI_TEST_EQUALS(style.GetTextColor().GetColorId(), UiColor::ON_PRIMARY.GetColorId(), TEST_LOCATION);
+  DALI_TEST_EQUALS(style.GetFontSize(), 16.0f, TEST_LOCATION);
+  DALI_TEST_CHECK(style.GetStateEffect());
+  END_TEST;
+}
+
+exec
+/bin/bash -lc "sed -n '459,630p' repos/dali-ui/dali-ui-components/public-api/styles/text-button-style.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+void TextButtonStyleImpl::SetCornerRadius(const Vector4& radius)
+{
+  mCornerRadius = radius;
+}
+
+Vector4 TextButtonStyleImpl::GetCornerRadius() const
+{
+  return mCornerRadius;
+}
+
+void TextButtonStyleImpl::SetCornerRadiusPolicy(CornerRadiusPolicy policy)
+{
+  mCornerRadiusPolicy = policy;
+}
+
+CornerRadiusPolicy TextButtonStyleImpl::GetCornerRadiusPolicy() const
+{
+  return mCornerRadiusPolicy;
+}
+
+void TextButtonStyleImpl::SetPadding(const Extents& padding)
+{
+  mPadding = padding;
+}
+
+Extents TextButtonStyleImpl::GetPadding() const
+{
+  return mPadding;
+}
+
+void TextButtonStyleImpl::SetBackgroundColor(const UiColor& color)
+{
+  mBackgroundColor = color;
+}
+
+UiColor TextButtonStyleImpl::GetBackgroundColor() const
+{
+  return mBackgroundColor;
+}
+
+void TextButtonStyleImpl::SetHorizontalAlignment(LayoutAlignment alignment)
+{
+  mHorizontalAlignment = alignment;
+}
+
+LayoutAlignment TextButtonStyleImpl::GetHorizontalAlignment() const
+{
+  return mHorizontalAlignment;
+}
+
+void TextButtonStyleImpl::SetVerticalAlignment(LayoutAlignment alignment)
+{
+  mVerticalAlignment = alignment;
+}
+
+LayoutAlignment TextButtonStyleImpl::GetVerticalAlignment() const
+{
+  return mVerticalAlignment;
+}
+
+void TextButtonStyleImpl::SetTextColor(const UiColor& color)
+{
+  mTextColor = color;
+}
+
+UiColor TextButtonStyleImpl::GetTextColor() const
+{
+  return mTextColor;
+}
+
+void TextButtonStyleImpl::SetFontSize(float fontSize)
+{
+  mFontSize = fontSize;
+}
+
+float TextButtonStyleImpl::GetFontSize() const
+{
+  return mFontSize;
+}
+
+void TextButtonStyleImpl::SetFontFamily(const Dali::String& fontFamily)
+{
+  mFontFamily = fontFamily;
+}
+
+Dali::String TextButtonStyleImpl::GetFontFamily() const
+{
+  return mFontFamily;
+}
+
+void TextButtonStyleImpl::SetStateEffect(StateEffect effect)
+{
+  mStateEffect = effect ? effect : StateEffect::None();
+}
+
+StateEffect TextButtonStyleImpl::GetStateEffect() const
+{
+  return mStateEffect;
+}
+
+void TextButtonStyleImpl::SetTextUnderline(const Text::Underline& underline)
+{
+  mUnderline = underline;
+}
+
+Text::Underline TextButtonStyleImpl::GetTextUnderline() const
+{
+  return mUnderline;
+}
+
+TextButtonStyleImpl::TextButtonStyleImpl()
+: mMinimumWidth(10.0f),
+  mMinimumHeight(10.0f),
+  mMaximumWidth(UNCONSTRAINED_MAX_SIZE),
+  mMaximumHeight(UNCONSTRAINED_MAX_SIZE),
+  mCornerRadius(0.5f, 0.5f, 0.5f, 0.5f),
+  mCornerRadiusPolicy(CornerRadiusPolicy::RELATIVE),
+  mPadding(16u, 16u, 12u, 12u),
+  mBackgroundColor(UiColor::PRIMARY),
+  mHorizontalAlignment(LayoutAlignment::CENTER),
+  mVerticalAlignment(LayoutAlignment::CENTER),
+  mTextColor(UiColor::ON_PRIMARY),
+  mFontSize(16.0f),
+  mFontFamily("SamsungOneUI600"),
+  mStateEffect(CreateDefaultTextButtonStateEffect()),
+  mUnderline(Text::Underline::None())
+{
+}
+
+TextButtonStyleImpl::TextButtonStyleImpl(const TextButtonStyleImpl& rhs)
+: mMinimumWidth(rhs.mMinimumWidth),
+  mMinimumHeight(rhs.mMinimumHeight),
+  mMaximumWidth(rhs.mMaximumWidth),
+  mMaximumHeight(rhs.mMaximumHeight),
+  mCornerRadius(rhs.mCornerRadius),
+  mCornerRadiusPolicy(rhs.mCornerRadiusPolicy),
+  mPadding(rhs.mPadding),
+  mBackgroundColor(rhs.mBackgroundColor),
+  mHorizontalAlignment(rhs.mHorizontalAlignment),
+  mVerticalAlignment(rhs.mVerticalAlignment),
+  mTextColor(rhs.mTextColor),
+  mFontSize(rhs.mFontSize),
+  mFontFamily(rhs.mFontFamily),
+  mStateEffect(rhs.mStateEffect),
+  mUnderline(rhs.mUnderline)
+{
+}
+
+TextButtonStyleImpl::~TextButtonStyleImpl() = default;
+
+} // namespace Internal
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '780,860p' repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.h && sed -n '540,575p' repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-config.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * @return The delay in milliseconds
+   */
+  uint32_t GetAmbiguousPressDelay() const;
+
+  /**
+   * @brief Sets how long a completed ambiguous press is kept visible.
+   *
+   * This duration is used only when an ambiguous press is still delayed and a
+   * release or tap completes it before the press delay expires. In that case,
+   * the pressed state is applied synchronously and then kept for this duration
+   * before being released.
+   *
+   * @pre The config must not be frozen.
+   * @param[in] timeMs The duration in milliseconds
+   */
+  void SetAmbiguousPressDuration(uint32_t timeMs);
+
+  /**
+   * @brief Retrieves how long a completed ambiguous press is kept visible.
+   *
+   * @return The duration in milliseconds
+   */
+  uint32_t GetAmbiguousPressDuration() const;
+
+  /**
+   * @brief Returns whether a current global UiConfig is available.
+   *
+   * @return True if UiConfig::Apply() has been called
+   */
+  static bool HasCurrent();
+
+  /**
+   * @brief Returns the currently applied global UiConfig.
+   *
+   * @pre UiConfig::Apply() must have been called.
+   * @return The currently applied UiConfig handle
+   */
+  static UiConfig GetCurrent();
+
+  /**
+   * @brief Replaces the style sheet used by dali-ui components.
+   *
+   * The style sheet is stored as a shared handle. If no style sheet is set
+   * before Apply(), components use their default presets.
+   *
+   * @pre The config must not be frozen.
+   * @param[in] styleSheet The style sheet to use
+   */
+  void ResetStyleSheet(UiStyleSheet styleSheet);
+
+  /**
+   * @brief Accesses the mutable style sheet used by dali-ui components.
+   *
+   * If no style sheet has been set, a new mutable style sheet is created and
+   * stored in this config. This allows applications to inspect or override a
+   * provider preset before Apply().
+   *
+   * @return The style sheet stored in this config
+   */
+  UiStyleSheet StyleSheet() const;
+
+  /**
+   * @brief Gets the style registered for @p key in this config's style sheet.
+   *
+   * If no style sheet or style entry is found, an uninitialized UiStyle is returned.
+   * Components may use their own default preset in that case.
+   *
+   * @pre UiConfig::Apply() must have been called before resolving style objects.
+   *
+   * @param[in] key The style key
+   * @return The resolved style, or an uninitialized handle
+   */
+  template<typename StyleT>
+  StyleT GetStyle(UiStyleKey<StyleT> key) const
+  {
+    return StyleSheet().GetStyle(key);
+  }
+
+public: // Not intended for Application developers
+  /**
+   * @brief This constructor is used by provider config presets to wrap an implementation object.
+{
+  GetImpl(*this).SetAmbiguousPressDelay(timeMs);
+}
+
+uint32_t UiConfig::GetAmbiguousPressDelay() const
+{
+  return GetImpl(*this).GetAmbiguousPressDelay();
+}
+
+void UiConfig::SetAmbiguousPressDuration(uint32_t timeMs)
+{
+  GetImpl(*this).SetAmbiguousPressDuration(timeMs);
+}
+
+uint32_t UiConfig::GetAmbiguousPressDuration() const
+{
+  return GetImpl(*this).GetAmbiguousPressDuration();
+}
+
+void UiConfig::ResetStyleSheet(UiStyleSheet styleSheet)
+{
+  GetImpl(*this).ResetStyleSheet(styleSheet);
+}
+
+UiStyleSheet UiConfig::StyleSheet() const
+{
+  return GetImpl(*this).StyleSheet();
+}
+
+void UiConfig::DefaultViewInitializer(View view)
+{
+  // NOTE: UI layout coordinates are normally based on the parent's top-left,
+  // while scale/rotation transform origins are normally centered. Keep
+  // ParentOrigin as TOP_LEFT for placement and leave PIVOT unset here so the
+  // DALi default CENTER pivot remains the View transform origin.
+  view.SetParentOrigin(ParentOrigin::TOP_LEFT);
+
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-ui/dali-ui-components/public-api/styles/components-style-sheet.h && sed -n '1,70p' repos/dali-ui/dali-ui-components/public-api/styles/components-style-sheet.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Components
+{
+namespace StyleSheet
+{
+
+/**
+ * @brief Creates a new components style sheet.
+ *
+ * Components::UiConfig already provides a components style sheet. Applications
+ * usually override entries through Components::UiConfig::StyleSheet().
+ * Create a separate sheet only when a provider needs to replace the whole
+ * style sheet through UiConfig::ResetStyleSheet().
+ *
+ * @return A new components style sheet
+ */
+DALI_UI_API UiStyleSheet New();
+
+} // namespace StyleSheet
+} // namespace Components
+} // namespace Ui
+} // namespace Dali
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-components/public-api/styles/components-style-sheet.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Components
+{
+namespace StyleSheet
+{
+
+UiStyleSheet New()
+{
+  return UiStyleSheet::New();
+}
+
+} // namespace StyleSheet
+} // namespace Components
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,95p' repos/dali-ui/dali-ui-foundation/public-api/styles/ui-style-key.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <cstdint>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+class UiStyle;
+
+/**
+ * @brief Allocates and returns the next unique style key value.
+ *
+ * This is shared by all UiStyleKey<T> instantiations so key values can be used
+ * as dense indices in one UiStyleSheet storage.
+ *
+ * @return A new unique style key value
+ */
+DALI_UI_API uint32_t AllocateUiStyleKeyValue();
+
+/**
+ * @brief A lightweight identifier for a style entry in UiStyleSheet.
+ *
+ * UiStyleKey values are allocated sequentially via UiStyleKey<T>::Alloc().
+ * Allocate one key per logical style slot and store the returned key in static
+ * storage so it can be reused for style sheet registration and lookup.
+ *
+ * The template parameter is a typed marker for the concrete style handle. It
+ * does not change the stored key value, but it binds the key to the style type
+ * used by UiStyleSheet::GetStyle() and helps prevent key/type mismatches at
+ * compile time.
+ */
+template<typename StyleT = UiStyle>
+struct UiStyleKey
+{
+  /**
+   * @brief Allocates and returns the next unique UiStyleKey.
+   *
+   * Uses an internal atomic counter. Thread-safe and lock-free.
+   * If the uint32_t id space is exhausted, an assertion is raised instead of
+   * wrapping around to an already allocated key.
+   *
+   * @return A new unique UiStyleKey
+   */
+  static UiStyleKey Alloc()
+  {
+    return UiStyleKey(AllocateUiStyleKeyValue());
+  }
+
+  /**
+   * @brief Equality operator.
+   */
+  bool operator==(const UiStyleKey& other) const
+  {
+    return value == other.value;
+  }
+
+  /**
+   * @brief Inequality operator.
+   */
+  bool operator!=(const UiStyleKey& other) const
+  {
+    return value != other.value;
+  }
+
+  uint32_t value;
+
+private:
+  explicit UiStyleKey(uint32_t v)
+  : value(v)
+  {
+  }
+};
+
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-ui/dali-ui-foundation/public-api/text/style/underline.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,190p' repos/dali-ui/dali-ui-foundation/public-api/types/ui-color.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,160p' repos/dali-ui/dali-ui-foundation/public-api/views/effects/state-effect.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <cstdint>
+
+#include <dali-ui-foundation/public-api/types/ui-color.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Text
+{
+
+/**
+ * @brief Describes underline styling for text.
+ *
+ * This is a value-type object used to configure underline appearance.
+ */
+class DALI_UI_API Underline
+{
+public:
+  /**
+   * @brief The underline rendering type.
+   */
+  enum class Type : uint8_t
+  {
+    /**
+     * @brief Draws a solid underline.
+     */
+    SOLID,
+    /**
+     * @brief Draws a dashed underline.
+     *
+     * Dash length and dash gap are applied when this type is used.
+     */
+    DASHED,
+    /**
+     * @brief Draws a double underline.
+     */
+    DOUBLE
+  };
+
+public:
+  /**
+   * @brief Creates an underline with default values.
+   */
+  Underline();
+
+  /**
+   * @brief Creates an underline by copying another underline.
+   *
+   * @param[in] rhs The underline to copy.
+   */
+  Underline(const Underline& rhs);
+
+  /**
+   * @brief Creates an underline by moving another underline.
+   *
+   * @param[in] rhs The underline to move.
+   */
+  Underline(Underline&& rhs) noexcept;
+
+  /**
+   * @brief Copies another underline to this object.
+   *
+   * @param[in] rhs The underline to copy.
+   */
+  Underline& operator=(const Underline& rhs);
+
+  /**
+   * @brief Moves another underline to this object.
+   *
+   * @param[in] rhs The underline to move.
+   */
+  Underline& operator=(Underline&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   */
+  ~Underline();
+
+  /**
+   * @brief Returns a value representing no underline style.
+   *
+   * This value can be passed to SetTextUnderline() to clear the underline style.
+   *
+   * @return A shared immutable none value.
+   */
+  static const Underline& None();
+
+  /**
+   * @brief Compares this underline with another underline.
+   *
+   * @param[in] rhs The underline to compare with.
+   * @return true if both values are equal.
+   */
+  bool operator==(const Underline& rhs) const;
+
+  /**
+   * @brief Compares this underline with another underline.
+   *
+   * @param[in] rhs The underline to compare with.
+   * @return true if both values are not equal.
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/math/vector4.h>
+#include <cstdint>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief A color value that can hold either direct RGBA components or a
+ * string identifier that is resolved at runtime via the current theme.
+ *
+ * When constructed with RGBA values, UiColor behaves like a lightweight
+ * wrapper around Vector4. When constructed with a string color ID, the
+ * actual RGBA values are looked up from the current ThemeLoaderInterface
+ * at the point of GetRgba().
+ *
+ * @code
+ *   // Direct RGBA
+ *   UiColor red(1.0f, 0.0f, 0.0f, 1.0f);
+ *
+ *   // ID-based (resolved from current theme)
+ *   UiColor primary("Primary");
+ *
+ *   // Predefined color IDs
+ *   view.SetBackgroundColor(UiColor::PRIMARY);
+ * @endcode
+ */
+class DALI_UI_API UiColor
+{
+public:
+  static const UiColor PRIMARY;
+  static const UiColor ON_PRIMARY;
+  static const UiColor BACKGROUND;
+  static const UiColor SURFACE;
+  static const UiColor ON_SURFACE;
+  static const UiColor OUTLINE;
+  static const UiColor SHADOW;
+  static const UiColor BLUR_SURFACE;
+
+  /**
+   * @brief Creates a default UiColor (transparent black, no ID).
+   */
+  UiColor();
+
+  /**
+   * @brief Creates a UiColor with explicit RGBA components.
+   *
+   * @param[in] r Red component (0.0 ~ 1.0)
+   * @param[in] g Green component (0.0 ~ 1.0)
+   * @param[in] b Blue component (0.0 ~ 1.0)
+   * @param[in] a Alpha component (0.0 ~ 1.0), defaults to 1.0
+   */
+  UiColor(float r, float g, float b, float a = 1.0f);
+
+  /**
+   * @brief Creates a UiColor from a Vector4.
+   *
+   * @param[in] color The RGBA color as Vector4
+   */
+  UiColor(const Vector4& color);
+
+  /**
+   * @brief Creates a UiColor with a string identifier.
+   *
+   * The actual RGBA value is resolved from the current theme when
+   * GetRgba() is called.
+   *
+   * @param[in] colorId The color identifier string
+   */
+  explicit UiColor(const String& colorId);
+
+  /**
+   * @brief Creates a UiColor with a string identifier (rvalue overload).
+   *
+   * The actual RGBA value is resolved from the current theme when
+   * GetRgba() is called.
+   *
+   * This overload enables moving the string into the internal token registry
+   * to avoid an extra copy when the caller provides an rvalue.
+   *
+   * @param[in] colorId The color identifier string
+   */
+  explicit UiColor(String&& colorId);
+
+  /**
+   * @brief Creates a UiColor from a hex RGB value.
+   *
+   * @param[in] rgb 0xRRGGBB format hex color
+   * @param[in] a Alpha component (0.0 ~ 1.0), defaults to 1.0
+   */
+  explicit UiColor(uint32_t rgb, float a = 1.0f);
+
+  ~UiColor() = default;
+
+  UiColor(const UiColor&)                = default;
+  UiColor(UiColor&&) noexcept            = default;
+  UiColor& operator=(const UiColor&)     = default;
+  UiColor& operator=(UiColor&&) noexcept = default;
+
+  /**
+   * @brief Compares this color with another color.
+   *
+   * This compares the stored color representation, not the currently resolved
+   * RGBA value from the theme.
+   *
+   * @param[in] rhs The color to compare with
+   * @return true if both colors have the same stored representation
+   */
+  bool operator==(const UiColor& rhs) const;
+
+  /**
+   * @brief Compares this color with another color.
+   *
+   * @param[in] rhs The color to compare with
+   * @return true if both colors do not have the same stored representation
+   */
+  bool operator!=(const UiColor& rhs) const;
+
+  /**
+   * @brief Returns whether this UiColor holds a string color ID.
+   *
+   * @return True if this UiColor was constructed with a color ID
+   */
+  bool HasColorId() const;
+
+  /**
+   * @brief Returns the color ID string.
+   *
+   * @return The color ID, or an empty string if this is a direct RGBA color
+   */
+  String GetColorId() const;
+
+  /**
+   * @brief Returns the RGBA value as a Vector4.
+   *
+   * If this UiColor has a color ID, the value is looked up from the
+   * current theme. If the ID is not found, returns the fallback
+   * mColor value (default transparent black).
+   * If this UiColor has direct RGBA values, returns them as-is.
+   *
+   * @return The resolved RGBA color
+   */
+  Vector4 GetRgba() const;
+
+  /**
+   * @brief Implicit conversion to Vector4.
+   *
+   * Equivalent to calling GetRgba().
+   */
+  operator Vector4() const;
+
+  /**
+   * @brief Returns a UiColor with alpha scaled by the given factor.
+   *
+   * - RGBA: out.a = in.a * factor
+   * - Token: the resolved alpha is scaled by factor
+   */
+  UiColor ScaleAlpha(float factor) const;
+
+  /**
+   * @brief Returns a UiColor with alpha replaced by the given value.
+   *
+   * - RGBA: out.a = alpha
+   * - Token: the resolved alpha is replaced with alpha
+   */
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali/public-api/object/base-handle.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class StateEffectImpl;
+}
+
+/**
+ * @brief Base handle for effects that react to ViewState changes.
+ */
+class DALI_UI_API StateEffect : public BaseHandle
+{
+public:
+  /**
+   * @brief Creates an uninitialized StateEffect handle.
+   */
+  StateEffect() = default;
+
+  /**
+   * @brief Downcasts a handle to StateEffect.
+   *
+   * @param[in] handle The handle to downcast
+   * @return An initialized StateEffect on success, otherwise empty
+   */
+  static StateEffect DownCast(BaseHandle handle);
+
+  /**
+   * @brief Creates a no-op StateEffect.
+   *
+   * Use this to explicitly disable state effects on a View or to indicate that
+   * no default state effect should be applied.
+   *
+   * @return A StateEffect that does not react to state changes
+   */
+  static StateEffect None();
+
+  /**
+   * @brief Gets the current default StateEffect for Views that become interactive.
+   *
+   * This returns UiConfig::GetDefaultStateEffectForInteractive() from the
+   * current UiConfig.
+   *
+   * @pre UiConfig::Apply() must have been called.
+   * @return The default StateEffect for interactive Views
+   */
+  static StateEffect DefaultForInteractive();
+
+  /**
+   * @brief Returns whether this effect is a no-op effect created by StateEffect::None().
+   *
+   * @return True if this effect is StateEffect::None(), otherwise false
+   */
+  bool IsNone() const;
+
+protected:
+  /**
+   * @brief Creates a StateEffect handle from its implementation.
+   *
+   * @param[in] impl The implementation object
+   */
+  explicit StateEffect(Integration::StateEffectImpl* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '120,280p' repos/dali-ui/dali-ui-foundation/public-api/text/style/underline.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * @return true if both values are not equal.
+   */
+  bool operator!=(const Underline& rhs) const;
+
+public:
+  /**
+   * @brief Sets the underline color.
+   *
+   * @param[in] color The underline color.
+   */
+  void SetColor(const UiColor& color);
+
+  /**
+   * @brief Returns the underline color.
+   *
+   * @return The underline color.
+   */
+  const UiColor& GetColor() const;
+
+  /**
+   * @brief Sets the underline thickness.
+   *
+   * @param[in] thickness The underline thickness in pixels.
+   */
+  void SetThickness(float thickness);
+
+  /**
+   * @brief Returns the underline thickness.
+   *
+   * @return The underline thickness in pixels.
+   */
+  float GetThickness() const;
+
+  /**
+   * @brief Sets the underline type.
+   *
+   * @param[in] type The underline type.
+   */
+  void SetType(Type type);
+
+  /**
+   * @brief Returns the underline type.
+   *
+   * @return The underline type.
+   */
+  Type GetType() const;
+
+  /**
+   * @brief Sets the dash length for a dashed underline.
+   *
+   * This value is used only when the underline type is DASHED.
+   *
+   * @param[in] length The length of each dash in pixels.
+   */
+  void SetDashLength(float length);
+
+  /**
+   * @brief Returns the dash length for a dashed underline.
+   *
+   * @return The dash length in pixels.
+   */
+  float GetDashLength() const;
+
+  /**
+   * @brief Sets the gap between dashes for a dashed underline.
+   *
+   * This value is used only when the underline type is DASHED.
+   *
+   * @param[in] gap The gap between dashes in pixels.
+   */
+  void SetDashGap(float gap);
+
+  /**
+   * @brief Returns the gap between dashes for a dashed underline.
+   *
+   * @return The gap between dashes in pixels.
+   */
+  float GetDashGap() const;
+
+private:
+  class Impl;
+  Impl* mImpl{nullptr};
+};
+
+} // namespace Text
+} // namespace Ui
+} // namespace Dali
+
+codex
+---
+title: Styles
+sidebar_label: Styles
+category: styling-theme-config
+---
+
+# Styles
+
+Styles let a dali-ui application define reusable, typed appearance presets for `Dali::Ui::View`-based components.
+
+## Table of Contents
+
+- [Style Objects and Style Sheets](#style-objects-and-style-sheets)
+- [Build a Text Button Style](#build-a-text-button-style)
+- [Override a Default Style](#override-a-default-style)
+- [Derive a Style Variant](#derive-a-style-variant)
+- [Resolve and Inspect Styles](#resolve-and-inspect-styles)
+- [Keys, Caching, and Mutability](#keys-caching-and-mutability)
+
+## Style Objects and Style Sheets
+
+`Dali::Ui::UiStyle` is the base handle for immutable style objects. A concrete style such as `Dali::Ui::TextButtonStyle` stores the values used to initialize a `Dali::Ui::View`-based component's appearance and layout.
+
+`Dali::Ui::UiStyleSheet` stores creator functions indexed by `Dali::Ui::UiStyleKey`. Application code works through the public `Dali::Ui::UiStyleSheet` handle. `Dali::Ui::Internal::UiStyleSheetImpl` is the implementation behind that handle and owns the stored entries.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+Dali::Ui::UiStyleSheet CreateApplicationStyleSheet()
+{
+  Dali::Ui::UiStyleSheet styleSheet = Dali::Ui::UiStyleSheet::New();
+
+  styleSheet.SetStyle(Dali::Ui::TextButtonStyle::DefaultKey(), []() -> Dali::Ui::UiStyle
+  {
+    return Dali::Ui::TextButtonStyle::Builder()
+      .SetMinimumSize(Dali::Vector2(96.0f, 40.0f))
+      .SetCornerRadius(8.0f)
+      .SetCornerRadiusPolicy(Dali::Ui::CornerRadiusPolicy::ABSOLUTE)
+      .SetPadding(Dali::Extents(18u, 18u, 10u, 10u))
+      .SetFontSize(16.0f)
+      .SetFontFamily("SamsungOneUI600")
+      .Build();
+  });
+
+  return styleSheet;
+}
+```
+
+Register style creators before the application configuration is applied. After the style sheet is frozen, `Dali::Ui::UiStyleSheet::SetStyle` is no longer a valid operation.
+
+## Build a Text Button Style
+
+Use `Dali::Ui::TextButtonStyle::Builder` to create a `Dali::Ui::TextButtonStyle`. The builder has typed setters such as `SetMinimumWidth`, `SetPadding`, `SetTextColor`, and `SetHorizontalAlignment`; use these instead of raw property access.
+
+`Dali::Ui::TextButtonStyle::Build` is an rvalue-qualified method, so it is naturally used at the end of a temporary builder chain.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+
+Dali::Ui::TextButtonStyle CreatePrimaryActionStyle()
+{
+  return Dali::Ui::TextButtonStyle::Builder()
+    .SetMinimumWidth(120.0f)
+    .SetMinimumHeight(44.0f)
+    .SetMaximumWidth(320.0f)
+    .SetMaximumHeight(56.0f)
+    .SetCornerRadius(10.0f)
+    .SetCornerRadiusPolicy(Dali::Ui::CornerRadiusPolicy::ABSOLUTE)
+    .SetPadding(Dali::Extents(20u, 20u, 12u, 12u))
+    .SetBackgroundColor(Dali::Ui::UiColor(0x1F6FEBu))
+    .SetTextColor(Dali::Ui::UiColor(0xFFFFFFu))
+    .SetFontSize(17.0f)
+    .SetFontFamily("SamsungOneUI600")
+    .SetHorizontalAlignment(Dali::Ui::LayoutAlignment::CENTER)
+    .SetVerticalAlignment(Dali::Ui::LayoutAlignment::CENTER)
+    .Build();
+}
+```
+
+For a named builder variable, move it when calling `Dali::Ui::TextButtonStyle::Build`.
+
+```cpp
+#include <utility>
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+
+Dali::Ui::TextButtonStyle CreateCompactStyle()
+{
+  Dali::Ui::TextButtonStyle::Builder builder;
+  builder.SetMinimumWidth(72.0f);
+  builder.SetMinimumHeight(32.0f);
+  builder.SetFontSize(14.0f);
+  builder.SetPadding(Dali::Extents(12u, 12u, 8u, 8u));
+
+  return std::move(builder).Build();
+}
+```
+
+## Override a Default Style
+
+`Dali::Ui::TextButtonStyle::DefaultKey` is the key used for the default text button style. Register a creator for that key in a `Dali::Ui::UiStyleSheet` to replace the default style resolved by `Dali::Ui::TextButtonStyle::Default`.
+
+A `Dali::Ui::UiStyleCreator` is a function pointer returning `Dali::Ui::UiStyle`, so use a capture-less lambda or a compatible free function.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+Dali::Ui::UiStyle CreateDefaultTextButtonStyle()
+{
+  return Dali::Ui::TextButtonStyle::Builder()
+    .SetMinimumSize(Dali::Vector2(104.0f, 42.0f))
+    .SetMaximumSize(Dali::Vector2(360.0f, 60.0f))
+    .SetCornerRadius(0.5f)
+    .SetCornerRadiusPolicy(Dali::Ui::CornerRadiusPolicy::RELATIVE)
+    .SetBackgroundColor(Dali::Ui::UiColor(0x246BFEu))
+    .SetTextColor(Dali::Ui::UiColor(0xFFFFFFu))
+    .SetFontSize(16.0f)
+    .SetHorizontalAlignment(Dali::Ui::LayoutAlignment::CENTER)
+    .SetVerticalAlignment(Dali::Ui::LayoutAlignment::CENTER)
+    .Build();
+}
+
+Dali::Ui::UiStyleSheet CreateStyleSheetWithDefaultOverride()
+{
+  Dali::Ui::UiStyleSheet styleSheet = Dali::Ui::UiStyleSheet::New();
+
+  styleSheet.SetStyle(
+    Dali::Ui::TextButtonStyle::DefaultKey(),
+    CreateDefaultTextButtonStyle);
+
+  return styleSheet;
+}
+```
+
+Do not call `Dali::Ui::TextButtonStyle::Default` from inside the creator registered for `Dali::Ui::TextButtonStyle::DefaultKey`. The style sheet resolves creators lazily, and recursive resolution is treated as an error.
+
+## Derive a Style Variant
+
+Use `Dali::Ui::TextButtonStyle::Configure` when you want to start from an existing immutable style and change only a few values. `Configure` returns a new `Dali::Ui::TextButtonStyle::Builder` initialized from the existing style.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+
+Dali::Ui::TextButtonStyle CreateSecondaryActionStyle()
+{
+  Dali::Ui::TextButtonStyle baseStyle = Dali::Ui::TextButtonStyle::DefaultPreset();
+
+  return baseStyle.Configure()
+    .SetBackgroundColor(Dali::Ui::UiColor(0xE8EAEDu))
+    .SetTextColor(Dali::Ui::UiColor(0x202124u))
+    .SetMinimumHeight(40.0f)
+    .SetFontSize(15.0f)
+    .Build();
+}
+```
+
+This keeps the original `Dali::Ui::TextButtonStyle` unchanged. The returned style is a separate immutable handle built from the configured copy.
+
+## Resolve and Inspect Styles
+
+`Dali::Ui::UiStyleSheet::GetStyle` returns the typed style associated with a typed `Dali::Ui::UiStyleKey`. For text button defaults, pass `Dali::Ui::TextButtonStyle::DefaultKey`.
+
+If no entry is registered for a key, `GetStyle` returns an uninitialized style handle. A component default can then fall back to `Dali::Ui::TextButtonStyle::DefaultPreset`.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+Dali::Ui::TextButtonStyle ResolveTextButtonStyle(Dali::Ui::UiStyleSheet styleSheet)
+{
+  Dali::Ui::TextButtonStyle style =
+    styleSheet.GetStyle(Dali::Ui::TextButtonStyle::DefaultKey());
+
+  if(!style)
+  {
+    style = Dali::Ui::TextButtonStyle::DefaultPreset();
+  }
+
+  float minimumWidth = style.GetMinimumWidth();
+  float minimumHeight = style.GetMinimumHeight();
+  float fontSize = style.GetFontSize();
+  Dali::Vector4 cornerRadius = style.GetCornerRadius();
+  Dali::Extents padding = style.GetPadding();
+  Dali::Ui::LayoutAlignment horizontalAlignment = style.GetHorizontalAlignment();
+  Dali::Ui::LayoutAlignment verticalAlignment = style.GetVerticalAlignment();
+
+  return style;
+}
+```
+
+`Dali::Ui::TextButtonStyle` provides typed getters for every value set by the builder, including `GetBackgroundColor`, `GetTextColor`, `GetFontFamily`, `GetMaximumWidth`, `GetMaximumHeight`, `GetCornerRadiusPolicy`, `GetStateEffect`, and `GetTextUnderline`.
+
+## Keys, Caching, and Mutability
+
+Use `Dali::Ui::UiStyleKey::Alloc` only when you need an additional logical style slot. For built-in component defaults, prefer the component's key, such as `Dali::Ui::TextButtonStyle::DefaultKey`.
+
+```cpp
+#include <dali-ui-components/public-api/styles/text-button-style.h>
+#include <dali-ui-foundation/public-api/styles/ui-style-sheet.h>
+
+Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle> PrimaryButtonStyleKey()
+{
+  static Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle> key =
+    Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle>::Alloc();
+
+  return key;
+}
+
+Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle> DangerButtonStyleKey()
+{
+  static Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle> key =
+    Dali::Ui::UiStyleKey<Dali::Ui::TextButtonStyle>::Alloc();
+
+  return key;
+}
+
+Dali::Ui::UiStyleSheet CreateKeyedButtonStyles()
+{
+  Dali::Ui::UiStyleSheet styleSheet = Dali::Ui::UiStyleSheet::New();
+
+  if(!styleSheet.IsFrozen())
+  {
+    styleSheet
+      .SetStyle(PrimaryButtonStyleKey(), []() -> Dali::Ui::UiStyle
+      {
+        return Dali::Ui::TextButtonStyle::Builder()
+          .SetBackgroundColor(Dali::Ui::UiColor(0x246BFEu))
+          .SetTextColor(Dali::Ui::UiColor(0xFFFFFFu))
+          .SetMinimumHeight(44.0f)
+          .Build();
+      })
+      .SetStyle(DangerButtonStyleKey(), []() -> Dali::Ui::UiStyle
+      {
+        return Dali::Ui::TextButtonStyle::Builder()
+          .SetBackgroundColor(Dali::Ui::UiColor(0xD93025u))
+          .SetTextColor(Dali::Ui::UiColor(0xFFFFFFu))
+          .SetMinimumHeight(44.0f)
+          .Build();
+      });
+  }
+
+  return styleSheet;
+}
+```
+
+A style creator is called only on the first successful lookup for its key. The resolved `Dali::Ui::UiStyle` is cached, and later calls to `Dali::Ui::UiStyleSheet::GetStyle` return the cached style. The typed lookup uses `Dali::Ui::TextButtonStyle::DownCast` for the first validation and `Dali::Ui::TextButtonStyle::StaticDownCast` for the verified cached style.
+tokens used
+65,555

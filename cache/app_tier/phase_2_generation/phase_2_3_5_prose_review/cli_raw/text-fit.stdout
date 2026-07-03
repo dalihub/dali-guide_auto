@@ -1,0 +1,234 @@
+-----BEGIN_REVISED_MARKDOWN-----
+---
+title: Text Fit
+sidebar_label: Text Fit
+category: text
+---
+
+# Text Fit
+
+Text Fit configures a `Dali::Ui::Label` to choose a font size, or a font-size and line-height pair, that fits within the available layout space.
+
+## Table of Contents
+
+- [Choose a Fitting Strategy](#choose-a-fitting-strategy)
+- [Range-Based Text Fit](#range-based-text-fit)
+- [Candidate-Based Text Fit](#candidate-based-text-fit)
+- [Reading the Current Fit Configuration](#reading-the-current-fit-configuration)
+- [Clearing Text Fit](#clearing-text-fit)
+
+## Choose a Fitting Strategy
+
+`Dali::Ui::Text::Fit` represents one complete text-fit configuration. It has three states, reported by `Dali::Ui::Text::Fit::GetType()`:
+
+- `Dali::Ui::Text::Fit::Type::NONE`: text fit is disabled.
+- `Dali::Ui::Text::Fit::Type::RANGE`: text fit uses `Dali::Ui::Text::Fit::Range`.
+- `Dali::Ui::Text::Fit::Type::CANDIDATES`: text fit uses a list of `Dali::Ui::Text::Fit::Candidate` values.
+
+Use `Dali::Ui::Text::Fit::Range` when the label can choose any size between a minimum and maximum. Use `Dali::Ui::Text::Fit::Candidate` when your design system has approved text sizes and line heights. Apply the resulting configuration with `Dali::Ui::Label::SetTextFit()`.
+
+```cpp
+Dali::Ui::Text::Fit BuildCompactTextFit()
+{
+  Dali::Ui::Text::Fit::Range range;
+  range.SetMinimumFontSize(14.0f);
+  range.SetMaximumFontSize(24.0f);
+  range.SetFontSizeStep(2.0f);
+
+  return Dali::Ui::Text::Fit::FromRange(range);
+}
+```
+
+## Range-Based Text Fit
+
+`Dali::Ui::Text::Fit::Range` stores the minimum font size, maximum font size, and search step in pixels. The text system searches the configured range and selects the largest font size that fits the available layout space.
+
+For predictable results, use a bounded label size. Range-based fitting does not set a line height itself; the current text style supplies the line-height mode and value.
+
+```cpp
+Dali::Ui::Text::Fit::Range BuildBodyRange()
+{
+  Dali::Ui::Text::Fit::Range range;
+  range.SetMinimumFontSize(16.0f);
+  range.SetMaximumFontSize(32.0f);
+  range.SetFontSizeStep(4.0f);
+
+  return range;
+}
+
+Dali::Ui::Text::Fit BuildBodyTextFit()
+{
+  const Dali::Ui::Text::Fit::Range range = BuildBodyRange();
+  return Dali::Ui::Text::Fit::FromRange(range);
+}
+
+float GetConfiguredMaximumFontSize(const Dali::Ui::Text::Fit::Range& range)
+{
+  return range.GetMaximumFontSize();
+}
+```
+
+Use a smaller `Dali::Ui::Text::Fit::Range::SetFontSizeStep()` value when visual precision matters. Use a larger step when only a few size levels are acceptable.
+
+```cpp
+Dali::Ui::Text::Fit BuildPreciseTitleFit()
+{
+  Dali::Ui::Text::Fit::Range range;
+  range.SetMinimumFontSize(18.0f);
+  range.SetMaximumFontSize(36.0f);
+  range.SetFontSizeStep(1.0f);
+
+  return Dali::Ui::Text::Fit::FromRange(range);
+}
+```
+
+## Candidate-Based Text Fit
+
+`Dali::Ui::Text::Fit::Candidate` stores one approved font-size and line-height pair. Candidate-based fitting selects the largest candidate that fits. The candidate line height is an absolute pixel value.
+
+```cpp
+Dali::Ui::Text::Fit::Candidate MakeTextFitCandidate(float fontSize, float lineHeight)
+{
+  Dali::Ui::Text::Fit::Candidate candidate;
+  candidate.SetFontSize(fontSize);
+  candidate.SetLineHeight(lineHeight);
+
+  return candidate;
+}
+```
+
+You can build candidates from smallest to largest when you want the list to mirror your typography scale. The fit configuration is created with `Dali::Ui::Text::Fit::FromCandidates()`.
+
+```cpp
+Dali::Ui::Text::Fit BuildCandidateTextFit(
+  const Dali::Vector<Dali::Ui::Text::Fit::Candidate>& candidates)
+{
+  return Dali::Ui::Text::Fit::FromCandidates(candidates);
+}
+```
+
+You can also inspect a candidate before adding it to your application’s candidate list.
+
+```cpp
+bool UsesLargeLineHeight(const Dali::Ui::Text::Fit::Candidate& candidate)
+{
+  return candidate.GetLineHeight() >= 40.0f;
+}
+
+float GetCandidateFontSize(const Dali::Ui::Text::Fit::Candidate& candidate)
+{
+  return candidate.GetFontSize();
+}
+```
+
+If the candidate list passed to `Dali::Ui::Text::Fit::FromCandidates()` is empty, the returned configuration is `Dali::Ui::Text::Fit::None()`.
+
+## Reading the Current Fit Configuration
+
+Use `Dali::Ui::Label::GetTextFit()` to read the label configuration, then use `Dali::Ui::Text::Fit::GetType()` before calling `Dali::Ui::Text::Fit::GetRange()` or `Dali::Ui::Text::Fit::GetCandidates()`. `Dali::Ui::Text::Fit::GetRange()` is valid only for `Dali::Ui::Text::Fit::Type::RANGE`, and `Dali::Ui::Text::Fit::GetCandidates()` is valid only for `Dali::Ui::Text::Fit::Type::CANDIDATES`.
+
+```cpp
+float GetMinimumConfiguredFontSize(const Dali::Ui::Text::Fit& fit)
+{
+  switch(fit.GetType())
+  {
+    case Dali::Ui::Text::Fit::Type::RANGE:
+    {
+      const Dali::Ui::Text::Fit::Range& range = fit.GetRange();
+      return range.GetMinimumFontSize();
+    }
+
+    case Dali::Ui::Text::Fit::Type::CANDIDATES:
+    {
+      const Dali::Vector<Dali::Ui::Text::Fit::Candidate>& candidates = fit.GetCandidates();
+      float minimumFontSize = candidates[0].GetFontSize();
+
+      for(uint32_t index = 1u; index < candidates.Count(); ++index)
+      {
+        const float fontSize = candidates[index].GetFontSize();
+        if(fontSize < minimumFontSize)
+        {
+          minimumFontSize = fontSize;
+        }
+      }
+
+      return minimumFontSize;
+    }
+
+    case Dali::Ui::Text::Fit::Type::NONE:
+    default:
+    {
+      return 0.0f;
+    }
+  }
+}
+```
+
+For diagnostic UI, keep the readback logic narrow: check the type, read only the matching data, and format the values your app needs.
+
+```cpp
+bool IsRangeFit(const Dali::Ui::Text::Fit& fit)
+{
+  return fit.GetType() == Dali::Ui::Text::Fit::Type::RANGE;
+}
+
+bool IsCandidateFit(const Dali::Ui::Text::Fit& fit)
+{
+  return fit.GetType() == Dali::Ui::Text::Fit::Type::CANDIDATES;
+}
+```
+
+## Clearing Text Fit
+
+`Dali::Ui::Text::Fit::None()` returns the disabled text-fit configuration. Use it when the label should return to its normal font-size behavior.
+
+```cpp
+const Dali::Ui::Text::Fit& DisabledTextFit()
+{
+  return Dali::Ui::Text::Fit::None();
+}
+
+bool IsTextFitDisabled(const Dali::Ui::Text::Fit& fit)
+{
+  return fit.GetType() == Dali::Ui::Text::Fit::Type::NONE;
+}
+```
+
+`Dali::Ui::Text::Fit`, `Dali::Ui::Text::Fit::Range`, and `Dali::Ui::Text::Fit::Candidate` are regular C++ value objects. You can copy range and candidate objects when reusing a configuration, and you can copy or move a `Dali::Ui::Text::Fit` when returning or storing a newly built configuration.
+
+```cpp
+Dali::Ui::Text::Fit::Range CopyRange(const Dali::Ui::Text::Fit::Range& source)
+{
+  Dali::Ui::Text::Fit::Range copy(source);
+  return copy;
+}
+
+Dali::Ui::Text::Fit::Candidate CopyCandidate(const Dali::Ui::Text::Fit::Candidate& source)
+{
+  Dali::Ui::Text::Fit::Candidate copy(source);
+  return copy;
+}
+```
+-----END_REVISED_MARKDOWN-----
+-----BEGIN_PROSE_REVIEW_REPORT-----
+# Text Fit Prose Review
+
+Changed prose:
+- Replaced generic “dali-ui text view” / “view” wording with `Dali::Ui::Label` / “label” where the public API surface is specifically `Dali::Ui::Label::SetTextFit()` and `Dali::Ui::Label::GetTextFit()`.
+- Added a localized note that `Dali::Ui::Label::SetTextFit()` applies the constructed fit configuration.
+- Tightened bounded-size guidance to “bounded label size” and clarified that range-based fitting follows the current line-height mode and value.
+- Updated the readback section to start from `Dali::Ui::Label::GetTextFit()`.
+- Revised the candidate branch in `GetMinimumConfiguredFontSize()` so it actually returns the minimum configured candidate font size instead of assuming the first candidate is the minimum.
+- Changed “you can move a `Dali::Ui::Text::Fit`” to “you can copy or move” because the public type supports both copy and move operations.
+
+Source evidence:
+- `repos/dali-ui/dali-ui-foundation/public-api/text/fit/text-fit.h`: defines `Dali::Ui::Text::Fit`, `Range`, `Candidate`, `Type`, `None()`, `FromRange()`, `FromCandidates()`, `GetType()`, `GetRange()`, and `GetCandidates()`.
+- `repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h`: documents `Dali::Ui::Label::SetTextFit()` overloads, `Dali::Ui::Label::GetTextFit()`, bounded layout-size recommendation, empty candidate vector clearing behavior, and WRAP_CONTENT notes.
+- `repos/dali-ui/dali-ui-foundation/integration-api/label-impl.cpp`: confirms `SetTextFit(Text::Fit::None())` clears text fit, range and candidate modes are mutually applied, empty candidate vectors clear text fit, and `GetTextFit()` returns the current mode.
+- `repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextValueTypes.cpp`: confirms value-object copy/move behavior, `FromCandidates()` with an empty vector returns `NONE`, and wrong getters assert.
+- `repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-Label.cpp`: confirms `Label::SetTextFit()` and `Label::GetTextFit()` behavior for range, candidates, `None()`, and empty candidates.
+- `repos/dali-ui/samples/text/text-fit-example.cpp` and `repos/dali-ui/samples/text/text-fit-candidate-example.cpp`: show app-facing usage with `Dali::Ui::Label`, `SetTextFit()`, `GetTextFit()`, bounded sizes, range values, candidate vectors, and clearing with `Text::Fit::None()`.
+
+Remaining concerns:
+- The guide remains focused on `Dali::Ui::Text::Fit` value construction and readback. It now names `Dali::Ui::Label::SetTextFit()`, but it does not add a full label setup example because the review rules prefer localized edits and code-block preservation.
+-----END_PROSE_REVIEW_REPORT-----

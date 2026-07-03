@@ -1,0 +1,3773 @@
+2026-07-03T04:41:51.804480Z  WARN codex_app_server::skills_watcher: failed to initialize skills file watcher: No file descriptors available (os error 24)
+2026-07-03T04:41:51.804836Z  WARN codex_app_server::fs_watch: filesystem watch manager falling back to noop core watcher: No file descriptors available (os error 24)
+2026-07-03T04:41:51.832001Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.142.5
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f2648-79d3-73d3-9d03-de0c1c0f92fc
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: WebView (web-view)
+- Category: views-components
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-adaptor": 2,
+    "dali-ui": 104
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::WebView | scope=primary
+- Dali::Ui::WebView::AddCustomHeader | bool AddCustomHeader(const Dali::String &name, const Dali::String &value) | scope=primary_member
+- Dali::Ui::WebView::AddJavaScriptMessageHandler | void AddJavaScriptMessageHandler(const Dali::String &exposedObjectName, JavaScriptCallback callback) | scope=primary_member
+- Dali::Ui::WebView::CanGoBack | bool CanGoBack() const | scope=primary_member
+- Dali::Ui::WebView::CanGoForward | bool CanGoForward() const | scope=primary_member
+- Dali::Ui::WebView::CheckVideoPlayingAsynchronously | bool CheckVideoPlayingAsynchronously(VideoPlayingCallback callback) | scope=primary_member
+- Dali::Ui::WebView::ClearAllTilesResources | void ClearAllTilesResources() | scope=primary_member
+- Dali::Ui::WebView::ClearCache | void ClearCache() | scope=primary_member
+- Dali::Ui::WebView::ClearCookies | void ClearCookies() | scope=primary_member
+- Dali::Ui::WebView::ClearHistory | void ClearHistory() | scope=primary_member
+- Dali::Ui::WebView::DownCast | WebView DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::WebView::EvaluateJavaScript | void EvaluateJavaScript(const Dali::String &script) | scope=primary_member
+- Dali::Ui::WebView::ExitFullscreen | void ExitFullscreen() | scope=primary_member
+- Dali::Ui::WebView::FeedKeyEvent | bool FeedKeyEvent(const KeyEvent &keyEvent) | scope=primary_member
+- Dali::Ui::WebView::FeedMouseWheel | void FeedMouseWheel(bool yDirection, int step, int x, int y) | scope=primary_member
+- Dali::Ui::WebView::FeedTouchEvent | bool FeedTouchEvent(const TouchEvent &touchEvent) | scope=primary_member
+- Dali::Ui::WebView::FindText | bool FindText(const Dali::String &text, WebViewFindOption options, uint32_t maxMatchCount) | scope=primary_member
+- Dali::Ui::WebView::FrameRenderedSignal | FrameRenderedSignalType & FrameRenderedSignal() | scope=primary_member
+- Dali::Ui::WebView::FullscreenEnteredSignal | FullscreenEnteredSignalType & FullscreenEnteredSignal() | scope=primary_member
+- Dali::Ui::WebView::FullscreenExitedSignal | FullscreenExitedSignalType & FullscreenExitedSignal() | scope=primary_member
+- Dali::Ui::WebView::GeolocationPermissionSignal | GeolocationPermissionSignalType & GeolocationPermissionSignal() | scope=primary_member
+- Dali::Ui::WebView::GetContentSize | Dali::Vector2 GetContentSize() const | scope=primary_member
+- Dali::Ui::WebView::GetFavicon | Dali::Ui::ImageView GetFavicon() const | scope=primary_member
+- Dali::Ui::WebView::GetLoadProgressPercentage | float GetLoadProgressPercentage() const | scope=primary_member
+- Dali::Ui::WebView::GetPageZoomFactor | float GetPageZoomFactor() const | scope=primary_member
+- Dali::Ui::WebView::GetPlainTextAsynchronously | void GetPlainTextAsynchronously(PlainTextCallback callback) | scope=primary_member
+- Dali::Ui::WebView::GetScaleFactor | float GetScaleFactor() const | scope=primary_member
+- Dali::Ui::WebView::GetScreenshot | Dali::Ui::ImageView GetScreenshot(Dali::BoundsInteger viewArea, float scaleFactor) | scope=primary_member
+- Dali::Ui::WebView::GetScreenshotAsynchronously | bool GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, ScreenshotCapturedCallback callback) | scope=primary_member
+- Dali::Ui::WebView::GetScrollPosition | Dali::Vector2 GetScrollPosition() const | scope=primary_member
+- Dali::Ui::WebView::GetScrollSize | Dali::Vector2 GetScrollSize() const | scope=primary_member
+- Dali::Ui::WebView::GetSelectedText | Dali::String GetSelectedText() const | scope=primary_member
+- Dali::Ui::WebView::GetTextZoomFactor | float GetTextZoomFactor() const | scope=primary_member
+- Dali::Ui::WebView::GetTitle | Dali::String GetTitle() const | scope=primary_member
+- Dali::Ui::WebView::GetUrl | Dali::String GetUrl() const | scope=primary_member
+- Dali::Ui::WebView::GetUserAgent | Dali::String GetUserAgent() const | scope=primary_member
+- Dali::Ui::WebView::GoBack | void GoBack() | scope=primary_member
+- Dali::Ui::WebView::GoForward | void GoForward() | scope=primary_member
+- Dali::Ui::WebView::IsKeyEventsEnabled | bool IsKeyEventsEnabled() const | scope=primary_member
+- Dali::Ui::WebView::IsMouseEventsEnabled | bool IsMouseEventsEnabled() const | scope=primary_member
+- Dali::Ui::WebView::IsVideoHoleEnabled | bool IsVideoHoleEnabled() const | scope=primary_member
+- Dali::Ui::WebView::JavaScriptAlertReply | void JavaScriptAlertReply() | scope=primary_member
+- Dali::Ui::WebView::JavaScriptConfirmReply | void JavaScriptConfirmReply(bool confirmed) | scope=primary_member
+- Dali::Ui::WebView::JavaScriptPromptReply | void JavaScriptPromptReply(const Dali::String &result) | scope=primary_member
+- Dali::Ui::WebView::LoadContents | bool LoadContents(const int8_t *contents, uint32_t contentSize, const Dali::String &mimeType, const Dali::String &encoding, const Dali::String &baseUri) | scope=primary_member
+- Dali::Ui::WebView::LoadHtmlString | void LoadHtmlString(const Dali::String &htmlString) | scope=primary_member
+- Dali::Ui::WebView::LoadHtmlStringOverrideCurrentEntry | bool LoadHtmlStringOverrideCurrentEntry(const Dali::String &html, const Dali::String &basicUri, const Dali::String &unreachableUrl) | scope=primary_member
+- Dali::Ui::WebView::LoadUrl | void LoadUrl(const Dali::String &url) | scope=primary_member
+- Dali::Ui::WebView::New | WebView New() | scope=primary_member
+- Dali::Ui::WebView::OverScrolledSignal | OverScrolledSignalType & OverScrolledSignal() | scope=primary_member
+- Dali::Ui::WebView::PageLoadErrorSignal | PageLoadErrorSignalType & PageLoadErrorSignal() | scope=primary_member
+- Dali::Ui::WebView::PageLoadFinishedSignal | PageLoadFinishedSignalType & PageLoadFinishedSignal() | scope=primary_member
+- Dali::Ui::WebView::PageLoadInProgressSignal | PageLoadInProgressSignalType & PageLoadInProgressSignal() | scope=primary_member
+- Dali::Ui::WebView::PageLoadStartedSignal | PageLoadStartedSignalType & PageLoadStartedSignal() | scope=primary_member
+- Dali::Ui::WebView::RegisterJavaScriptAlertCallback | void RegisterJavaScriptAlertCallback(JavaScriptAlertCallback callback) | scope=primary_member
+- Dali::Ui::WebView::RegisterJavaScriptConfirmCallback | void RegisterJavaScriptConfirmCallback(JavaScriptConfirmCallback callback) | scope=primary_member
+- Dali::Ui::WebView::RegisterJavaScriptPromptCallback | void RegisterJavaScriptPromptCallback(JavaScriptPromptCallback callback) | scope=primary_member
+- Dali::Ui::WebView::Reload | void Reload() | scope=primary_member
+- Dali::Ui::WebView::ReloadWithoutCache | bool ReloadWithoutCache() | scope=primary_member
+- Dali::Ui::WebView::RemoveCustomHeader | bool RemoveCustomHeader(const Dali::String &name) | scope=primary_member
+- Dali::Ui::WebView::Resume | void Resume() | scope=primary_member
+- Dali::Ui::WebView::ResumeNetworkLoading | void ResumeNetworkLoading() | scope=primary_member
+- Dali::Ui::WebView::ScrollBy | void ScrollBy(int32_t deltaX, int32_t deltaY) | scope=primary_member
+- Dali::Ui::WebView::ScrollEdgeBy | bool ScrollEdgeBy(int32_t deltaX, int32_t deltaY) | scope=primary_member
+- Dali::Ui::WebView::ScrollEdgeReachedSignal | ScrollEdgeReachedSignalType & ScrollEdgeReachedSignal() | scope=primary_member
+- Dali::Ui::WebView::SetCursorEnabledByClient | void SetCursorEnabledByClient(bool enabled) | scope=primary_member
+- Dali::Ui::WebView::SetDocumentBackgroundColor | void SetDocumentBackgroundColor(const Dali::Vector4 &color) | scope=primary_member
+- Dali::Ui::WebView::SetKeyEventsEnabled | void SetKeyEventsEnabled(bool enabled) | scope=primary_member
+- Dali::Ui::WebView::SetMouseEventsEnabled | void SetMouseEventsEnabled(bool enabled) | scope=primary_member
+- Dali::Ui::WebView::SetPageZoomFactor | void SetPageZoomFactor(float zoomFactor) | scope=primary_member
+- Dali::Ui::WebView::SetScaleFactor | void SetScaleFactor(float scaleFactor, Dali::Vector2 point) | scope=primary_member
+- Dali::Ui::WebView::SetTextZoomFactor | void SetTextZoomFactor(float zoomFactor) | scope=primary_member
+- Dali::Ui::WebView::SetTileCoverAreaMultiplier | void SetTileCoverAreaMultiplier(float multiplier) | scope=primary_member
+- Dali::Ui::WebView::SetTilesClearedWhenHidden | void SetTilesClearedWhenHidden(bool cleared) | scope=primary_member
+- Dali::Ui::WebView::SetUserAgent | void SetUserAgent(const Dali::String &userAgent) | scope=primary_member
+- Dali::Ui::WebView::SetVideoHoleEnabled | void SetVideoHoleEnabled(bool enabled) | scope=primary_member
+- Dali::Ui::WebView::TextFoundSignal | TextFoundSignalType & TextFoundSignal() | scope=primary_member
+- Dali::Ui::WebView::UrlChangedSignal | UrlChangedSignalType & UrlChangedSignal() | scope=primary_member
+- Dali::Ui::WebView::WebProcessCrashedSignal | WebProcessCrashedSignalType & WebProcessCrashedSignal() | scope=primary_member
+- Dali::Application | scope=context_lookup
+- Dali::Application::Application | Application(Application &&rhs) noexcept | scope=context_lookup
+- Dali::Ui::Align | scope=context_lookup
+- Dali::Ui::Align::Type | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_BEGIN | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_CENTER | scope=context_lookup
+- Dali::Ui::Align::Type::BOTTOM_END | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER_BEGIN | scope=context_lookup
+- Dali::Ui::Align::Type::CENTER_END | scope=context_lookup
+- Dali::Ui::Align::Type::TOP_BEGIN | scope=context_lookup
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "web-view_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::WebView::New",
+      "Dali::Ui::WebView::SetCursorEnabledByClient",
+      "Dali::Ui::WebView::SetDocumentBackgroundColor",
+      "Dali::Ui::WebView::SetKeyEventsEnabled",
+      "Dali::Ui::WebView::SetMouseEventsEnabled",
+      "Dali::Ui::WebView::SetPageZoomFactor",
+      "Dali::Ui::WebView::SetScaleFactor",
+      "Dali::Ui::WebView::SetTextZoomFactor",
+      "Dali::Ui::WebView::SetTileCoverAreaMultiplier",
+      "Dali::Ui::WebView::SetTilesClearedWhenHidden",
+      "Dali::Ui::WebView::SetUserAgent",
+      "Dali::Ui::WebView::SetVideoHoleEnabled"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  },
+  {
+    "avoid_symbols": [],
+    "confidence": 0.8,
+    "id": "web-view_signals",
+    "intent": "React to user or resource events through public signals.",
+    "preferred_symbols": [
+      "Dali::Ui::WebView::FrameRenderedSignal",
+      "Dali::Ui::WebView::FullscreenEnteredSignal",
+      "Dali::Ui::WebView::FullscreenExitedSignal",
+      "Dali::Ui::WebView::GeolocationPermissionSignal",
+      "Dali::Ui::WebView::OverScrolledSignal",
+      "Dali::Ui::WebView::PageLoadErrorSignal",
+      "Dali::Ui::WebView::PageLoadFinishedSignal",
+      "Dali::Ui::WebView::PageLoadInProgressSignal"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Use signal connection APIs only with their owning trait or class."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/web-view/web-browser-example.cpp:23 (sample, score=1.0)
+```cpp
+using namespace Dali;
+using namespace Dali::Ui;
+
+// === Test instrumentation ===
+// Plain DALI_LOG_RELEASE_INFO calls with a [WVLOG] prefix so signal/callback firing is
+// observable on the console. Filter with:  ./web-browser.example 2>&1 | grep WVLOG
+//   [WVLOG][signal] = WebView signal handler actually fired   (the thing under test)
+//   [WVLOG][button] = button TouchedSignal fired
+//   [WVLOG][cmd]    = imperative WebView call (LoadUrl/GoBack/query...)
+//   [WVLOG][init]   = setup / lifecycle
+//
+// Newly added APIs under test (see migration from EWK):
+//   PageLoadErrorSignal -> OnPageLoadError ([WVLOG][signal], e.g. load an unreachable URL)
+//   Key 'C' = ClearCache(), Key 'K' = ClearCookies()  ([WVLOG][cmd])
+
+namespace
+{
+const char* HOME_URL       = "https://www.samsung.com";
+const float TOOLBAR_HEIGHT = 52.0f;
+const float STATUS_HEIGHT  = 28.0f;
+const float NAV_BTN_WIDTH  = 78.0f;
+const float GO_BTN_WIDTH   = 48.0f;
+const float FONT_SIZE_BTN  = 20.0f;
+const float FONT_SIZE_URL  = 19.0f;
+```
+
+- repos/dali-ui/samples/web-view/web-view-example.cpp:15 (sample, score=1.0)
+```cpp
+*/
+
+/**
+ * @file  web-view-example.cpp
+ * @brief Basic WebView sample: loads a URL, shows page-load events and title.
+ *
+ * Key bindings
+ *   ESC / BACK   Quit
+ *   F            GoForward
+ *   B            GoBack
+ *   R            Reload
+ *   H            LoadHtmlString (inline HTML demo)
+ *   L            Load local HTML file (test.html)
+ *   J            EvaluateJavaScript (get document.title)
+ *   S            GetScreenshot → saved as screenshot.png via PixelData
+ *   T            FindText ("the") → highlights matches; count via TextFoundSignal
+ *   C            ClearCache (clears the web engine resource cache)
+ *   K            ClearCookies (clears all cookies)
+ *
+ * Page-load failures are reported through PageLoadErrorSignal (see OnPageLoadError).
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/layouts/stack-layout.h>
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "CENTER",
+      "CanGoBack",
+      "CanGoForward",
+      "ClearCache",
+      "ClearCookies",
+      "GetLoadProgressPercentage",
+      "GetTitle",
+      "GoBack",
+      "GoForward",
+      "InputField",
+      "Label",
+      "LoadUrl",
+      "New",
+      "PageLoadErrorSignal",
+      "PageLoadFinishedSignal",
+      "PageLoadInProgressSignal",
+      "PageLoadStartedSignal",
+      "Reload",
+      "StackLayout"
+    ],
+    "path": "repos/dali-ui/samples/web-view/web-browser-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 102,
+    "snippet_start_line": 23
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "CanGoBack",
+      "CanGoForward",
+      "ClearCache",
+      "ClearCookies",
+      "EvaluateJavaScript",
+      "FindText",
+      "FrameRenderedSignal",
+      "GetScreenshot",
+      "GetScreenshotAsynchronously",
+      "GetTitle",
+      "GoBack",
+      "GoForward",
+      "ImageView",
+      "LoadHtmlString",
+      "LoadUrl",
+      "New",
+      "PageLoadErrorSignal",
+      "PageLoadFinishedSignal",
+      "PageLoadStartedSignal"
+    ],
+    "path": "repos/dali-ui/samples/web-view/web-view-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 94,
+    "snippet_start_line": 15
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AddCustomHeader",
+      "AddJavaScriptMessageHandler",
+      "CanGoBack",
+      "CanGoForward",
+      "CheckVideoPlayingAsynchronously",
+      "ClearAllTilesResources",
+      "ClearCache",
+      "ClearCookies",
+      "ClearHistory",
+      "DownCast",
+      "EvaluateJavaScript",
+      "ExitFullscreen",
+      "FeedMouseWheel",
+      "FindText",
+      "FrameRenderedSignal",
+      "FullscreenEnteredSignal",
+      "FullscreenExitedSignal",
+      "GeolocationPermissionSignal",
+      "GetContentSize",
+      "GetFavicon"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 188,
+    "snippet_start_line": 109
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+2026-07-03T04:41:51.954498Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+2026-07-03T04:41:51.967665Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.967681Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.968147Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.968164Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.968633Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.968648Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.969108Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.969131Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.970059Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.970074Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.970480Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:51.970492Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.312954Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+2026-07-03T04:41:52.314519Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+2026-07-03T04:41:52.591306Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+2026-07-03T04:41:52.607488Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.607503Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.607808Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.607817Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.608142Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.608154Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.608475Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.608486Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.609117Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.609125Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.609480Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-03T04:41:52.609488Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-foundation/public-api/controls/web-view/web-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 2 in 0ms:
+sed: can't read repos/dali-ui/dali-ui-foundation/public-api/controls/web-view/web-view.h: No such file or directory
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/samples/web-view/web-browser-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/views/web/web-view.h>
+#include <dali/integration-api/debug.h>
+#include <cstdio>
+#include <cstring>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+// === Test instrumentation ===
+// Plain DALI_LOG_RELEASE_INFO calls with a [WVLOG] prefix so signal/callback firing is
+// observable on the console. Filter with:  ./web-browser.example 2>&1 | grep WVLOG
+//   [WVLOG][signal] = WebView signal handler actually fired   (the thing under test)
+//   [WVLOG][button] = button TouchedSignal fired
+//   [WVLOG][cmd]    = imperative WebView call (LoadUrl/GoBack/query...)
+//   [WVLOG][init]   = setup / lifecycle
+//
+// Newly added APIs under test (see migration from EWK):
+//   PageLoadErrorSignal -> OnPageLoadError ([WVLOG][signal], e.g. load an unreachable URL)
+//   Key 'C' = ClearCache(), Key 'K' = ClearCookies()  ([WVLOG][cmd])
+
+namespace
+{
+const char* HOME_URL       = "https://www.samsung.com";
+const float TOOLBAR_HEIGHT = 52.0f;
+const float STATUS_HEIGHT  = 28.0f;
+const float NAV_BTN_WIDTH  = 78.0f;
+const float GO_BTN_WIDTH   = 48.0f;
+const float FONT_SIZE_BTN  = 20.0f;
+const float FONT_SIZE_URL  = 19.0f;
+const float FONT_SIZE_STS  = 15.0f;
+
+Label MakeNavButton(const char* text)
+{
+  Label button = Label::New(text);
+  button.SetFontSize(FONT_SIZE_BTN);
+  button.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+  button.SetVerticalTextAlignment(Text::Alignment::CENTER);
+  button.SetBackgroundColor(Color::IVORY);
+  button.SetTextColor(Color::DARK_BLUE);
+  button.SetRequestedWidth(NAV_BTN_WIDTH);
+  button.SetRequestedHeight(TOOLBAR_HEIGHT);
+  button.SetFocusable(true);
+  return button;
+}
+
+} // namespace
+
+class BrowserController : public ConnectionTracker
+{
+public:
+  explicit BrowserController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, [this](Application application) {
+      OnInit(application);
+    });
+  }
+
+private:
+  void OnInit(Application& application)
+  {
+    Window window = application.GetWindow();
+    auto posSize = window.GetPositionSize();
+    mWindowSize = Vector2(posSize.width, posSize.height);
+
+    DALI_LOG_RELEASE_INFO("[WVLOG][init] OnInit: window=%.0fx%.0f\n", mWindowSize.width, mWindowSize.height);
+
+    BuildUI(window);
+    ConnectSignals(window);
+
+    DALI_LOG_RELEASE_INFO("[WVLOG][init] OnInit: navigating to HOME_URL=%s\n", HOME_URL);
+    Navigate(Dali::String(HOME_URL));
+  }
+
+  void BuildUI(Window& window)
+  {
+    mBtnBack    = MakeNavButton("Back");
+    mBtnForward = MakeNavButton("Forward");
+    mBtnReload  = MakeNavButton("Reload");
+
+    mUrlBar = InputField::New();
+    mUrlBar.SetPlaceholder("Enter URL");
+    mUrlBar.SetPlaceholderColor(Color::GRAY);
+    mUrlBar.SetText(Dali::String(HOME_URL));
+    mUrlBar.SetFontSize(FONT_SIZE_URL);
+    mUrlBar.SetTextColor(Color::DARK_BLUE);
+    mUrlBar.SetBackgroundColor(Color::LIGHT_SKY_BLUE);
+    mUrlBar.SetCursorWidth(2);
+    mUrlBar.SetRequestedWidth(0.0f);
+    mUrlBar.SetRequestedHeight(TOOLBAR_HEIGHT);
+    mUrlBar.SetPadding(Extents(10, 10, 0, 0));
+    mUrlBar.SetVerticalTextAlignment(Text::Alignment::CENTER);
+    mUrlBar.SetFocusable(true);
+    mUrlBar.SetLayoutParams(StackLayoutParams::New().SetWeight(1.0f).SetAlignment(LayoutAlignment::FILL));
+
+    mBtnGo = Label::New("Go");
+    mBtnGo.SetFontSize(FONT_SIZE_BTN);
+    mBtnGo.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    mBtnGo.SetVerticalTextAlignment(Text::Alignment::CENTER);
+    mBtnGo.SetTextColor(Color::WHITE);
+    mBtnGo.SetBackgroundColor(Color::DARK_ORANGE);
+    mBtnGo.SetRequestedWidth(GO_BTN_WIDTH);
+    mBtnGo.SetRequestedHeight(TOOLBAR_HEIGHT);
+    mBtnGo.SetFocusable(true);
+
+    StackLayout toolbar = StackLayout::New(StackOrientation::HORIZONTAL);
+    toolbar.SetRequestedWidth(MATCH_PARENT);
+    toolbar.SetRequestedHeight(TOOLBAR_HEIGHT);
+    toolbar.SetSpacing(2.0f);
+    toolbar.SetBackgroundColor(Color::AQUA_MARINE);
+
+      toolbar.Add(mBtnBack);
+      toolbar.Add(mBtnForward);
+      toolbar.Add(mBtnReload);
+      toolbar.Add(mUrlBar);
+      toolbar.Add(mBtnGo);
+
+    mStatusLabel = Label::New("Ready");
+    mStatusLabel.SetFontSize(FONT_SIZE_STS);
+    mStatusLabel.SetHorizontalTextAlignment(Text::Alignment::START);
+    mStatusLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+    mStatusLabel.SetTextColor(Color::YELLOW);
+    mStatusLabel.SetBackgroundColor(Color::DEEP_PINK);
+    mStatusLabel.SetRequestedWidth(MATCH_PARENT);
+    mStatusLabel.SetRequestedHeight(STATUS_HEIGHT);
+    mStatusLabel.SetPadding(Extents(8, 8, 0, 0));
+
+    float webViewHeight = static_cast<float>(mWindowSize.height) - TOOLBAR_HEIGHT - STATUS_HEIGHT;
+    mWebView = WebView::New();
+    DALI_LOG_RELEASE_INFO("[WVLOG][init] WebView::New() -> handle=%s\n", mWebView ? "valid" : "EMPTY");
+    mWebView.SetRequestedWidth(static_cast<float>(mWindowSize.width));
+    mWebView.SetRequestedHeight(webViewHeight);
+    mWebView.SetRequestedPositionX(0.0f);
+    mWebView.SetRequestedPositionY(TOOLBAR_HEIGHT + STATUS_HEIGHT);
+
+    StackLayout root = StackLayout::New(StackOrientation::VERTICAL);
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+
+      root.Add(toolbar);
+      root.Add(mStatusLabel);
+      root.Add(mWebView);
+
+    window.Add(root);
+  }
+
+  void ConnectSignals(Window& window)
+  {
+    mBtnBack.TouchEventSignal().Connect(this, [this](Actor actor, const TouchEvent& touch) {
+      return OnBackTouched(actor, touch);
+    });
+    mBtnForward.TouchEventSignal().Connect(this, [this](Actor actor, const TouchEvent& touch) {
+      return OnForwardTouched(actor, touch);
+    });
+    mBtnReload.TouchEventSignal().Connect(this, [this](Actor actor, const TouchEvent& touch) {
+      return OnReloadTouched(actor, touch);
+    });
+    mBtnGo.TouchEventSignal().Connect(this, [this](Actor actor, const TouchEvent& touch) {
+      return OnGoTouched(actor, touch);
+    });
+
+    DALI_LOG_RELEASE_INFO("[WVLOG][init] ConnectSignals: connecting 4 WebView signals...\n");
+    mWebView.PageLoadStartedSignal().Connect(this, &BrowserController::OnPageLoadStarted);
+    mWebView.PageLoadInProgressSignal().Connect(this, &BrowserController::OnPageLoadInProgress);
+    mWebView.PageLoadFinishedSignal().Connect(this, &BrowserController::OnPageLoadFinished);
+    mWebView.PageLoadErrorSignal().Connect(this, &BrowserController::OnPageLoadError);
+    mWebView.UrlChangedSignal().Connect(this, &BrowserController::OnUrlChanged);
+    DALI_LOG_RELEASE_INFO("[WVLOG][init] ConnectSignals: connected (started/inProgress/finished/error/urlChanged). If these never fire on load, signals are dead.\n");
+
+    window.KeyEventSignal().Connect(this, [this](Window /*window*/, const KeyEvent& event) {
+      OnKeyEvent(event);
+    });
+  }
+
+  void Navigate(Dali::String url)
+  {
+    if(!strstr(url.CStr(), "://"))
+    {
+      url = Dali::String("https://") + url;
+    }
+
+    DALI_LOG_RELEASE_INFO("[WVLOG][cmd] Navigate -> WebView.LoadUrl(%s)\n", url.CStr());
+    mWebView.LoadUrl(url);
+    mUrlBar.SetText(url);
+    UpdateNavButtons();
+  }
+
+  void UpdateNavButtons()
+  {
+    bool canBack = mWebView.CanGoBack();
+    bool canFwd  = mWebView.CanGoForward();
+    DALI_LOG_RELEASE_INFO("[WVLOG][cmd] UpdateNavButtons: CanGoBack=%d CanGoForward=%d isLoading=%d\n", canBack, canFwd, mIsLoading);
+    mBtnBack.SetTextColor(canBack ? Color::BLACK : Color::GRAY);
+    mBtnForward.SetTextColor(canFwd ? Color::BLACK : Color::GRAY);
+    mBtnReload.SetText(mIsLoading ? Dali::String("Stop") : Dali::String("Reload"));
+  }
+
+  void SetStatus(const Dali::String& text)
+  {
+    mStatusLabel.SetText(text);
+  }
+
+  bool OnBackTouched(Actor /*actor*/, const TouchEvent& touch)
+  {
+    DALI_LOG_RELEASE_INFO("[WVLOG][button] Back touched (pointState=%d) canGoBack=%d\n", static_cast<int>(touch.GetState(0)), mWebView.CanGoBack());
+    if(mWebView.CanGoBack())
+    {
+      DALI_LOG_RELEASE_INFO("[WVLOG][cmd] WebView.GoBack()\n");
+      mWebView.GoBack();
+      UpdateNavButtons();
+    }
+    return true;
+  }
+
+  bool OnForwardTouched(Actor /*actor*/, const TouchEvent& touch)
+  {
+    DALI_LOG_RELEASE_INFO("[WVLOG][button] Forward touched (pointState=%d) canGoForward=%d\n", static_cast<int>(touch.GetState(0)), mWebView.CanGoForward());
+    if(mWebView.CanGoForward())
+    {
+      DALI_LOG_RELEASE_INFO("[WVLOG][cmd] WebView.GoForward()\n");
+      mWebView.GoForward();
+      UpdateNavButtons();
+    }
+    return true;
+  }
+
+  bool OnReloadTouched(Actor /*actor*/, const TouchEvent& touch)
+  {
+    DALI_LOG_RELEASE_INFO("[WVLOG][button] Reload/Stop touched (pointState=%d) isLoading=%d\n", static_cast<int>(touch.GetState(0)), mIsLoading);
+    if(mIsLoading)
+    {
+      DALI_LOG_RELEASE_INFO("[WVLOG][cmd] WebView.StopLoading()\n");
+      mWebView.StopLoading();
+      mIsLoading = false;
+      SetStatus(Dali::String("Stopped"));
+    }
+    else
+    {
+      DALI_LOG_RELEASE_INFO("[WVLOG][cmd] WebView.Reload()\n");
+      mWebView.Reload();
+    }
+    UpdateNavButtons();
+
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/samples/web-view/web-view-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * @file  web-view-example.cpp
+ * @brief Basic WebView sample: loads a URL, shows page-load events and title.
+ *
+ * Key bindings
+ *   ESC / BACK   Quit
+ *   F            GoForward
+ *   B            GoBack
+ *   R            Reload
+ *   H            LoadHtmlString (inline HTML demo)
+ *   L            Load local HTML file (test.html)
+ *   J            EvaluateJavaScript (get document.title)
+ *   S            GetScreenshot → saved as screenshot.png via PixelData
+ *   T            FindText ("the") → highlights matches; count via TextFoundSignal
+ *   C            ClearCache (clears the web engine resource cache)
+ *   K            ClearCookies (clears all cookies)
+ *
+ * Page-load failures are reported through PageLoadErrorSignal (see OnPageLoadError).
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-foundation/public-api/layouts/stack-layout.h>
+#include <dali-ui-foundation/public-api/views/web/web-view.h>
+#include <dali/integration-api/debug.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+namespace
+{
+// URL loaded on startup (change to any reachable URL for live testing)
+const char* DEFAULT_URL = "https://www.naver.com";
+
+// Local HTML file path (relative to application resource directory)
+const char* LOCAL_HTML_PATH = "test.html";
+
+// Fallback HTML content when local file is not available
+const char* FALLBACK_HTML =
+  "<!DOCTYPE html>"
+  "<html><head><meta charset='UTF-8'><title>Offline Mode</title></head>"
+  "<body style='background:linear-gradient(135deg,#1a1a2e,#16213e);color:#eee;font-family:sans-serif;padding:40px;text-align:center'>"
+  "<h1 style='color:#e94560'>🌐 No Internet Connection</h1>"
+  "<p>Unable to connect to the internet.</p>"
+  "<p>Please check your network connection and try again.</p>"
+  "<hr style='border-color:#333;margin:30px 0'>"
+  "<p style='color:#888'>Press <b>R</b> to reload</p>"
+  "</body></html>";
+} // namespace
+
+// ---------------------------------------------------------------------------
+// Controller
+// ---------------------------------------------------------------------------
+
+class WebViewSampleController : public ConnectionTracker
+{
+public:
+  explicit WebViewSampleController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &WebViewSampleController::OnInit);
+  }
+
+private:
+  // -----------------------------------------------------------------------
+  // Init
+  // -----------------------------------------------------------------------
+  void OnInit(Application application)
+  {
+    Window window     = application.GetWindow();
+    auto   windowSize    = window.GetPositionSize();
+    window.SetBackgroundColor(Color::BLACK);
+
+    // ---- Create WebView ------------------------------------------------
+    mWebView = WebView::New();
+    mWebView.SetRequestedWidth(static_cast<float>(windowSize.width));
+    mWebView.SetRequestedHeight(static_cast<float>(windowSize.height));
+    mWebView.SetRequestedPositionX(0.0f);
+    mWebView.SetRequestedPositionY(0.0f);
+
+    window.Add(mWebView);
+
+    // ---- Connect signals ----------------------------------
+    mWebView.PageLoadStartedSignal().Connect(this, &WebViewSampleController::OnPageLoadStarted);
+    mWebView.PageLoadFinishedSignal().Connect(this, &WebViewSampleController::OnPageLoadFinished);
+    mWebView.PageLoadErrorSignal().Connect(this, &WebViewSampleController::OnPageLoadError);
+    mWebView.UrlChangedSignal().Connect(this, &WebViewSampleController::OnUrlChanged);
+    mWebView.FrameRenderedSignal().Connect(this, &WebViewSampleController::OnFrameRendered);
+    mWebView.TextFoundSignal().Connect(this, &WebViewSampleController::OnTextFound);
+
+    // ---- Load initial URL ----------------------------------------------
+    mWebView.LoadUrl(Dali::String(DEFAULT_URL));
+
+    // ---- Key & window signals ------------------------------------------
+    window.KeyEventSignal().Connect(this, &WebViewSampleController::OnKeyEvent);
+
+    DALI_LOG_RELEASE_INFO("[WebViewSample] Initialized. Loading: %s\n", DEFAULT_URL);
+  }
+
+  // -----------------------------------------------------------------------
+  // Page-load callbacks (Signal handlers - first param is WebView)
+  // -----------------------------------------------------------------------
+  void OnPageLoadStarted(WebView view, const Dali::String& url)
+  {
+    DALI_LOG_RELEASE_INFO("[WebViewSample] Page load started: %s\n", url.CStr());
+  }
+
+  void OnPageLoadFinished(WebView view, const Dali::String& url)
+  {
+    Dali::String title = mWebView.GetTitle();
+    DALI_LOG_RELEASE_INFO("[WebViewSample] Page load finished: %s  title=\"%s\"\n",
+                          url.CStr(), title.CStr());
+  }
+
+  void OnPageLoadError(WebView view, const WebViewPageLoadError& error)
+  {
+    DALI_LOG_RELEASE_INFO("[WebViewSample] Page load error: url=%s code=%d desc=\"%s\"\n",
+                          error.url.CStr(),
+                          static_cast<int>(error.code),
+                          error.description.CStr());
+  }
+
+  bool TryLoadLocalHtml(const Dali::String& path)
+  {
+    // Try to load from file:// protocol
+    // Note: The path should be absolute or relative to app's resource directory
+    FILE* file = fopen(path.CStr(), "r");
+    if(file)
+    {
+      fclose(file);
+      Dali::String fileUrl = Dali::String("file://") + path;
+      mWebView.LoadUrl(fileUrl);
+      return true;
+    }
+    return false;
+  }
+
+  void OnUrlChanged(WebView view, const Dali::String& url)
+  {
+    DALI_LOG_RELEASE_INFO("[WebViewSample] URL changed: %s\n", url.CStr());
+  }
+
+  void OnFrameRendered(WebView view)
+  {
+    // Called each time a new frame from the web engine is composited.
+    // We only log the very first frame to avoid flooding the log.
+    if(!mFirstFrameReceived)
+    {
+      mFirstFrameReceived = true;
+      DALI_LOG_RELEASE_INFO("[WebViewSample] First frame rendered!\n");
+    }
+  }
+
+  void OnTextFound(WebView view, uint32_t matchCount)
+  {
+    DALI_LOG_RELEASE_INFO("[WebViewSample] FindText matches: %u\n", matchCount);
+  }
+
+  // -----------------------------------------------------------------------
+  // Key input
+  // -----------------------------------------------------------------------
+  void OnKeyEvent(Window window, KeyEvent event)
+  {
+    if(event.GetState() != KeyEvent::DOWN)
+    {
+      return;
+    }
+
+    if(IsKey(event, Dali::DALI_KEY_ESCAPE) || IsKey(event, Dali::DALI_KEY_BACK))
+    {
+      mApplication.Quit();
+    }
+    else if(event.GetKeyName() == "F" || event.GetKeyName() == "f")
+    {
+      if(mWebView.CanGoForward())
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] GoForward\n");
+        mWebView.GoForward();
+      }
+      else
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] Cannot go forward\n");
+      }
+    }
+    else if(event.GetKeyName() == "B" || event.GetKeyName() == "b")
+    {
+      if(mWebView.CanGoBack())
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] GoBack\n");
+        mWebView.GoBack();
+      }
+      else
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] Cannot go back\n");
+      }
+    }
+    else if(event.GetKeyName() == "R" || event.GetKeyName() == "r")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] Reload\n");
+      mWebView.Reload();
+    }
+    else if(event.GetKeyName() == "H" || event.GetKeyName() == "h")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] LoadHtmlString\n");
+      mWebView.LoadHtmlString(Dali::String(
+        "<html><body style='background:#1a1a2e;color:#eee;font-family:sans-serif;padding:40px'>"
+        "<h1>dali-ui WebView</h1>"
+        "<p>Loaded from <b>LoadHtmlString()</b>.</p>"
+        "<p>Press <b>B</b> to go back, <b>R</b> to reload.</p>"
+        "</body></html>"));
+    }
+    else if(event.GetKeyName() == "L" || event.GetKeyName() == "l")
+    {
+      // Load local HTML file
+      DALI_LOG_RELEASE_INFO("[WebViewSample] Load local HTML\n");
+      Dali::String localPath = Dali::String(LOCAL_HTML_PATH);
+      if(TryLoadLocalHtml(localPath))
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] Loaded local HTML: %s\n", localPath.CStr());
+      }
+      else
+      {
+        DALI_LOG_RELEASE_INFO("[WebViewSample] Local HTML not found, using fallback\n");
+        mWebView.LoadHtmlString(Dali::String(FALLBACK_HTML));
+      }
+    }
+    else if(event.GetKeyName() == "J" || event.GetKeyName() == "j")
+    {
+      // Evaluate JavaScript and log result
+      DALI_LOG_RELEASE_INFO("[WebViewSample] EvaluateJavaScript\n");
+      mWebView.EvaluateJavaScript(
+        Dali::String("document.title"),
+        WebView::JavaScriptCallback::New(this, &WebViewSampleController::OnJavaScriptResult));
+    }
+    else if(event.GetKeyName() == "S" || event.GetKeyName() == "s")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] GetScreenshotAsynchronously\n");
+      Dali::BoundsInteger viewArea(0, 0,
+                                   static_cast<int32_t>(mWebView.GetProperty<float>(Actor::Property::SIZE_WIDTH)),
+                                   static_cast<int32_t>(mWebView.GetProperty<float>(Actor::Property::SIZE_HEIGHT)));
+      mWebView.GetScreenshotAsynchronously(
+        viewArea,
+        /*scaleFactor=*/1.0f,
+        WebView::ScreenshotCapturedCallback::New(this, &WebViewSampleController::OnScreenshotCaptured));
+    }
+
+exec
+/bin/bash -lc 'rg -n "class WebView|typedef.*Signal|using.*Signal|PageLoadStartedSignal|JavaScriptCallback|PlainTextCallback|ScreenshotCapturedCallback|VideoPlayingCallback|WebViewFindOption|AddJavaScriptMessageHandler|RegisterJavaScriptAlertCallback" repos/dali-ui -S' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/provider-api/theme-loader-interface.h:49:  using ThemeChangedSignalType = Signal<void()>;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:146:  using PageEventSignalType          = Signal<void(Navigator, View, bool /*byPop*/)>;
+repos/dali-ui/dali-ui-components/public-api/navigator/navigator.h:147:  using TransitionFinishedSignalType = Signal<void(Navigator)>;
+repos/dali-ui/dali-ui-components/public-api/dialog/dialog-container.h:93:  using ScrimClickedSignalType = Signal<void(DialogContainer)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:217:  using DataPointSelectedSignalType  = Signal<void(const ChartPointEventArgs&)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:218:  using LegendItemTappedSignalType   = Signal<void(int, bool)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:219:  using MultiPointSelectedSignalType = Signal<void(const ChartPointEventArgs&)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:220:  using ZoomedSignalType             = Signal<void(const ChartViewportArgs&)>;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-axis-impl.h:41:  using ConfigChangedSignalType = Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/focus-manager/focus-manager.h:55:  typedef Signal<void(View, View)> FocusChangedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/render-effects/gaussian-blur-effect.h:54:  typedef Signal<void()> FinishedSignalType;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h:41:  using DataChangedSignalType = Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/render-effects/background-blur-effect.h:57:  typedef Signal<void()> FinishedSignalType;
+repos/dali-ui/dali-ui-foundation/integration-api/ui-theme-manager-impl.h:49:  using ThemeChangedSignalType = Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/image-loader/async-image-loader.h:100:  typedef Signal<void(uint32_t, PixelData)> ImageLoadedSignalType; ///< Image loaded signal type
+repos/dali-ui/dali-ui-foundation/integration-api/image-loader/async-image-loader-integ.h:34:typedef Signal<void(uint32_t, std::vector<Devel::PixelBuffer>&)> PixelBufferLoadedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/configuration/ui-theme-manager.h:52:  using ThemeChangedSignalType = Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view.h:91:  typedef Signal<void(View)> AnimationFinishedSignalType;
+repos/dali-ui/wiki/WebView.md:141:webView.AddJavaScriptMessageHandler(
+repos/dali-ui/wiki/WebView.md:164:webView.RegisterJavaScriptAlertCallback(
+repos/dali-ui/wiki/WebView.md:198:webView.PageLoadStartedSignal().Connect(
+repos/dali-ui/wiki/WebView.md:234:| `PageLoadStartedSignal()` | Emitted when page load starts. |
+repos/dali-ui/wiki/WebView.md:442:  Dali::Ui::WebViewFindOption::CASE_INSENSITIVE | 
+repos/dali-ui/wiki/WebView.md:443:  Dali::Ui::WebViewFindOption::SHOW_HIGHLIGHT,
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view.h:87:  typedef Signal<void(View)> AnimationFinishedSignalType;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:41:  typedef Signal<void(TestButton&)> PanelDownSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:42:  typedef Signal<void(TestButton&)> PanelUpSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:115:  typedef Signal<void()> VoidRetNoParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:118:  typedef Signal<void(int)> VoidRet1ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:121:  typedef Signal<void(int&)> VoidRet1RefParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:124:  typedef Signal<void(int, int)> VoidRet2ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:127:  typedef Signal<void(int, int, int)> VoidRet3ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:130:  typedef Signal<bool(float)> BoolRet1ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:133:  typedef Signal<bool(float, int)> BoolRet2ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:136:  typedef Signal<int(float, int)> IntRet2ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:139:  typedef Signal<float()> FloatRet0ParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:142:  typedef Signal<float(float)> FloatRet1ParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:145:  typedef Signal<float(float, float)> FloatRet2ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:148:  typedef Signal<float(float, float, float)> FloatRet3ValueParamSignal;
+repos/dali-ui/automated-tests/src/common/signal-helper.h:151:  typedef Signal<void(float, float, float)> VoidSignalTypeFloatValue3;
+repos/dali-ui/wiki/ChartView.md:1202:- **`SetFindingStrategy(SAME_X)` fires `MultiPointSelectedSignal`.** When using `SAME_X` or `SAME_X_NEAREST_Y`, the `MultiPointSelectedSignal` fires once for each matching point. `DataPointSelectedSignal` still fires for the closest single point independently.
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:49:class WebViewImpl;
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:288:   * @copydoc Dali::Ui::WebView::EvaluateJavaScript(const Dali::String&, JavaScriptCallback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:290:  void EvaluateJavaScript(const Dali::String& script, WebView::JavaScriptCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:293:   * @copydoc Dali::Ui::WebView::AddJavaScriptMessageHandler
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:295:  void AddJavaScriptMessageHandler(const Dali::String& exposedObjectName, WebView::JavaScriptCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:298:   * @copydoc Dali::Ui::WebView::RegisterJavaScriptAlertCallback
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:300:  void RegisterJavaScriptAlertCallback(WebView::JavaScriptAlertCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:367:  bool GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, WebView::ScreenshotCapturedCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:388:  void GetPlainTextAsynchronously(WebView::PlainTextCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:393:  bool FindText(const Dali::String& text, WebViewFindOption options, uint32_t maxMatchCount);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:470:  bool CheckVideoPlayingAsynchronously(WebView::VideoPlayingCallback callback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:473:  /// @brief Emits the PageLoadStartedSignal
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:593:   * @brief Converts a WebViewFindOption to WebEnginePlugin::FindOption.
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:595:  static Dali::WebEnginePlugin::FindOption ToEngineFindOption(WebViewFindOption options);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h:631:  WebView::PageLoadStartedSignalType       mPageLoadStartedSignal;
+repos/dali-ui/dali-ui-foundation/integration-api/drag-drop-detector/drag-and-drop-detector.h:114:  using DragAndDropSignal = Signal<void(Dali::Ui::View, DragAndDropDetector)>; ///< Drag & Drop signal
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:103:  using StateChangedSignalType = Signal<void(Ui::View, StateEvent)>;
+repos/dali-ui/dali-ui-foundation/integration-api/builder/builder.h:446:  typedef Signal<void()> BuilderSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:282:bool WebView::GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, ScreenshotCapturedCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:302:void WebView::GetPlainTextAsynchronously(PlainTextCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:372:bool WebView::CheckVideoPlayingAsynchronously(VideoPlayingCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:382:void WebView::EvaluateJavaScript(const Dali::String& script, JavaScriptCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:387:void WebView::AddJavaScriptMessageHandler(const Dali::String& exposedObjectName, JavaScriptCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:389:  GetImpl(*this).AddJavaScriptMessageHandler(exposedObjectName, std::move(callback));
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:392:void WebView::RegisterJavaScriptAlertCallback(JavaScriptAlertCallback callback)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:394:  GetImpl(*this).RegisterJavaScriptAlertCallback(std::move(callback));
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:422:bool WebView::FindText(const Dali::String& text, WebViewFindOption options, uint32_t maxMatchCount)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:427:WebView::PageLoadStartedSignalType& WebView::PageLoadStartedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp:429:  return GetImpl(*this).mPageLoadStartedSignal;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:33:enum class WebViewScrollEdge
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:44:enum class WebViewOverScrolled
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:55:enum class WebViewFindOption : uint32_t
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:73:enum class WebViewPageLoadErrorCode
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:96:enum class WebViewPageLoadErrorType
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:120:// Enable bitwise OR/AND so WebViewFindOption flags can be combined.
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h:123:struct EnableBitMaskOperators<Dali::Ui::WebViewFindOption>
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1503:  using StateChangedSignalType = Signal<void(View, StateEvent)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1948:  typedef Signal<bool(View, KeyEvent)> KeyEventSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1951:  typedef Signal<void(View, bool)> FocusChangedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1954:  typedef Signal<void(View)> ResourceReadySignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1957:  typedef Signal<void(View)> OffScreenRenderingFinishedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1960:  typedef Signal<void()> AccessibilityActivateSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1963:  typedef Signal<void()> AccessibilityReadingSkippedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1966:  typedef Signal<void()> AccessibilityReadingPausedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1969:  typedef Signal<void()> AccessibilityReadingResumedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1972:  typedef Signal<void()> AccessibilityReadingCancelledSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1975:  typedef Signal<void()> AccessibilityReadingStoppedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1978:  typedef Signal<void(Dali::String&)> AccessibilityGetNameSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1981:  typedef Signal<void(Dali::String&)> AccessibilityGetDescriptionSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1985:  typedef Signal<void(bool)> AccessibilityHighlightedSignalType;
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1988:  typedef Signal<void(View, Dali::Property::Index, Dali::Property::Index)> VisualEventSignalType;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:38:void OnJavaScriptCallback(const Dali::String& result) {}
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:43:void OnVideoPlayingCallback(bool isPlaying) {}
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:44:void OnPlainTextCallback(const Dali::String& text) {}
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:432:  auto callback = WebView::JavaScriptCallback::New(OnJavaScriptCallback);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:438:int UtcDaliWebViewAddJavaScriptMessageHandlerP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:442:  auto callback = WebView::JavaScriptCallback::New(OnJavaScriptCallback);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:443:  view.AddJavaScriptMessageHandler(Dali::String("testObject"), std::move(callback));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:448:int UtcDaliWebViewRegisterJavaScriptAlertCallbackP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:453:  view.RegisterJavaScriptAlertCallback(std::move(callback));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:557:  auto callback = WebView::ScreenshotCapturedCallback::New(OnScreenshotCallback);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:599:  auto callback = WebView::PlainTextCallback::New(OnPlainTextCallback);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:709:  auto callback = WebView::VideoPlayingCallback::New(OnVideoPlayingCallback);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:719:int UtcDaliWebViewPageLoadStartedSignalP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:723:  view.PageLoadStartedSignal().Connect([](WebView v, const Dali::String& url) {});
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:847:  // Single option and OR-combined options (WebViewFindOption supports bitwise OR).
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:848:  view.FindText("hello", WebViewFindOption::CASE_INSENSITIVE, 100u);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:849:  view.FindText("world", WebViewFindOption::CASE_INSENSITIVE | WebViewFindOption::WRAP_AROUND, 10u);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:898:int UtcDaliWebViewFindOptionEnumP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:900:  DALI_TEST_EQUALS(static_cast<uint32_t>(WebViewFindOption::NONE), 0u, TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:901:  DALI_TEST_EQUALS(static_cast<uint32_t>(WebViewFindOption::CASE_INSENSITIVE), 1u << 0, TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:902:  DALI_TEST_EQUALS(static_cast<uint32_t>(WebViewFindOption::AT_WORD_STARTS), 1u << 1, TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:903:  DALI_TEST_EQUALS(static_cast<uint32_t>(WebViewFindOption::BACKWARDS), 1u << 3, TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp:904:  DALI_TEST_EQUALS(static_cast<uint32_t>(WebViewFindOption::WRAP_AROUND), 1u << 4, TEST_LOCATION);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:36:class WebViewImpl;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:54:  using JavaScriptCallback = Callback<void(const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:65:  using ScreenshotCapturedCallback = Callback<void(Dali::Ui::ImageView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:68:  using PlainTextCallback = Callback<void(const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:71:  using VideoPlayingCallback = Callback<void(bool)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:75:  using PageLoadStartedSignalType = Signal<void(WebView, const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:78:  using PageLoadInProgressSignalType = Signal<void(WebView, const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:81:  using PageLoadFinishedSignalType = Signal<void(WebView, const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:83:  using PageLoadErrorSignalType = Signal<void(WebView, const WebViewPageLoadError&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:85:  using UrlChangedSignalType = Signal<void(WebView, const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:87:  using FrameRenderedSignalType = Signal<void(WebView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:89:  using ScrollEdgeReachedSignalType = Signal<void(WebView, WebViewScrollEdge)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:92:  using OverScrolledSignalType = Signal<void(WebView, WebViewOverScrolled)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:94:  using FullscreenEnteredSignalType = Signal<void(WebView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:97:  using FullscreenExitedSignalType = Signal<void(WebView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:99:  using TextFoundSignalType = Signal<void(WebView, uint32_t)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:101:  using GeolocationPermissionSignalType = Signal<bool(WebView, const Dali::String&, const Dali::String&)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:103:  using WebProcessCrashedSignalType = Signal<void(WebView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:556:  bool GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, ScreenshotCapturedCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:570:  void GetPlainTextAsynchronously(PlainTextCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:578:  bool CheckVideoPlayingAsynchronously(VideoPlayingCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:594:  void EvaluateJavaScript(const Dali::String& script, JavaScriptCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:602:  void AddJavaScriptMessageHandler(const Dali::String& exposedObjectName, JavaScriptCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:609:  void RegisterJavaScriptAlertCallback(JavaScriptAlertCallback callback);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:651:   * @param[in] options The find options (combine WebViewFindOption values with bitwise OR)
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:655:  bool FindText(const Dali::String& text, WebViewFindOption options, uint32_t maxMatchCount);
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h:661:  PageLoadStartedSignalType& PageLoadStartedSignal();
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:676:Dali::WebEnginePlugin::FindOption WebViewImpl::ToEngineFindOption(WebViewFindOption options)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:957:void WebViewImpl::EvaluateJavaScript(const Dali::String& script, WebView::JavaScriptCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:972:void WebViewImpl::AddJavaScriptMessageHandler(const Dali::String& exposedObjectName, WebView::JavaScriptCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:979:  mWebEngine.AddJavaScriptMessageHandler(ToStdString(exposedObjectName),
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:987:void WebViewImpl::RegisterJavaScriptAlertCallback(WebView::JavaScriptAlertCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:999:  mWebEngine.RegisterJavaScriptAlertCallback(mJavaScriptAlertCallback);
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1114:bool WebViewImpl::GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, WebView::ScreenshotCapturedCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1159:void WebViewImpl::GetPlainTextAsynchronously(WebView::PlainTextCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1174:bool WebViewImpl::FindText(const Dali::String& text, WebViewFindOption options, uint32_t maxMatchCount)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1313:bool WebViewImpl::CheckVideoPlayingAsynchronously(WebView::VideoPlayingCallback callback)
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1337:  if(mPageLoadStartedSignal.Empty()) return;
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp:1338:  mPageLoadStartedSignal.Emit(WebView::DownCast(Self()), url);
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/i-page-scrollable.h:59:  using PageChangedSignalType = Dali::Signal<void(int /*currentPage*/, int /*pageCount*/)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/i-page-scrollable.h:66:  using DestroyingSignalType = Dali::Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.h:60:  using PullSignalType     = Dali::Signal<void(float, float)>; ///< (deltaDistance, displacement)
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.h:61:  using ReleaseSignalType  = Dali::Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.h:62:  using AbsorbSignalType   = Dali::Signal<void(float)>; ///< (velocity)
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.h:63:  using FinishedSignalType = Dali::Signal<void()>;
+repos/dali-ui/dali-ui-foundation/internal/feedback/feedback-style.cpp:83:typedef std::vector<SignalFeedbackInfo>             SignalFeedbackInfoContainer;
+repos/dali-ui/dali-ui-foundation/internal/feedback/feedback-style.cpp:84:typedef SignalFeedbackInfoContainer::const_iterator SignalFeedbackInfoConstIter;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.h:65:  using PullSignalType     = Dali::Signal<void(float, float)>; ///< (deltaDistance, displacement)
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.h:66:  using ReleaseSignalType  = Dali::Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.h:67:  using AbsorbSignalType   = Dali::Signal<void(float)>; ///< (velocity)
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.h:68:  using FinishedSignalType = Dali::Signal<void()>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:457:  using ScrollStartedSignalType = Signal<void(ScrollView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:462:  using ScrollFinishedSignalType = Signal<void(ScrollView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:467:  using ScrollingSignalType = Signal<void(ScrollView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:472:  using DragStartedSignalType = Signal<void(ScrollView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:477:  using DragFinishedSignalType = Signal<void(ScrollView)>;
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h:482:  using DraggingSignalType = Signal<void(ScrollView, float, float)>; // scrollView, deltaX, deltaY
+repos/dali-ui/dali-ui-foundation/internal/scroll-state-observer.h:49:  using StateSignalType = Signal<void()>;
+repos/dali-ui/samples/web-view/web-browser-example.cpp:180:    mWebView.PageLoadStartedSignal().Connect(this, &BrowserController::OnPageLoadStarted);
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:48:typedef Signal<void(Window, bool)>      FocusChangedSignalType;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:49:typedef Signal<void(Window, Int32Pair)> ResizedSignalType;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:57:  using KeyEventSignalType          = Signal<void(Window, KeyEvent)>;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:58:  using TouchEventSignalType        = Signal<void(Window, TouchEvent)>;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:59:  using WheelEventSignalType        = Signal<void(Window, WheelEvent)>;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:60:  using ResizedSignalType            = Signal<void(Window, WindowSize)>;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h:61:  using VisibilityChangedSignalType = Signal<void(Window, bool)>;
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/keyinput-focus-manager.h:49:  typedef Signal<void(View, View)> KeyInputFocusChangedSignalType;
+repos/dali-ui/samples/web-view/web-view-example.cpp:70:class WebViewSampleController : public ConnectionTracker
+repos/dali-ui/samples/web-view/web-view-example.cpp:99:    mWebView.PageLoadStartedSignal().Connect(this, &WebViewSampleController::OnPageLoadStarted);
+repos/dali-ui/samples/web-view/web-view-example.cpp:248:        WebView::JavaScriptCallback::New(this, &WebViewSampleController::OnJavaScriptResult));
+repos/dali-ui/samples/web-view/web-view-example.cpp:259:        WebView::ScreenshotCapturedCallback::New(this, &WebViewSampleController::OnScreenshotCaptured));
+repos/dali-ui/samples/web-view/web-view-example.cpp:266:                        WebViewFindOption::CASE_INSENSITIVE | WebViewFindOption::SHOW_HIGHLIGHT,
+repos/dali-ui/samples/tv-extension/flux-image-view-data.h:25:  using AsyncImageResizeFinishedSignalType = Dali::Signal<bool(Dali::Ui::ImageView)>;
+repos/dali-ui/samples/tv-extension/flux-view-data.h:36:  using FluxPolicyAppliedSignalType = Dali::Signal<void(Dali::Ui::View)>;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-timer.h:45:  typedef Signal<bool()> TimerSignalType;
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-lifecycle-controller.h:38:  typedef Signal<void(void)> LifecycleSignalType;
+repos/dali-ui/dali-ui-foundation/internal/drag-drop-detector/drag-and-drop-detector-impl.h:48:  using DragAndDropSignal = Dali::Ui::Integration::DragAndDropDetector::DragAndDropSignal;
+repos/dali-ui/dali-ui-foundation/internal/visuals/svg/svg-loader-observer.h:38:  typedef Signal<void(SvgLoaderObserver*)> DestructionSignalType; ///< Signal prototype for the Destruction Signal.
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:37:  typedef Signal<void()> AccessibilityActivateSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:40:  typedef Signal<void()> AccessibilityReadingSkippedSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:43:  typedef Signal<void()> AccessibilityReadingPausedSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:46:  typedef Signal<void()> AccessibilityReadingResumedSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:49:  typedef Signal<void()> AccessibilityReadingCancelledSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:52:  typedef Signal<void()> AccessibilityReadingStoppedSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:55:  typedef Signal<void(Dali::String&)> AccessibilityGetNameSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:58:  typedef Signal<void(Dali::String&)> AccessibilityGetDescriptionSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:61:  typedef Signal<void(std::pair<Dali::Accessibility::GestureInfo, bool>&)> AccessibilityDoGestureSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:64:  typedef Signal<bool(const Dali::Accessibility::ActionInfo&)> AccessibilityActionSignalType;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h:68:  typedef Signal<void(bool)> AccessibilityHighlightedSignalType;
+repos/dali-ui/dali-ui-foundation/internal/text/async-text/text-load-observer.h:40:  typedef Signal<void(TextLoadObserver*)> DestructionSignalType; ///< Signal prototype for the Destruction Signal.
+repos/dali-ui/dali-ui-foundation/internal/texture-manager/texture-upload-observer.h:43:  typedef Signal<void(TextureUploadObserver*)> DestructionSignalType; ///< Signal prototype for the Destruction Signal.
+repos/dali-ui/dali-ui-foundation/internal/visuals/animated-vector-image/vector-animation-task.h:60:  using ResourceReadySignalType = Signal<void(ResourceStatus)>;
+
+2026-07-03T04:42:06.202632Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+exec
+/bin/bash -lc "sed -n '1,180p' repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali/devel-api/common/bitwise-enum.h>
+#include <dali/public-api/common/dali-string.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief Enumeration for the scroll edge.
+ */
+enum class WebViewScrollEdge
+{
+  LEFT,   ///< Left edge reached.
+  RIGHT,  ///< Right edge reached.
+  TOP,    ///< Top edge reached.
+  BOTTOM, ///< Bottom edge reached.
+};
+
+/**
+ * @brief Enumeration for the over-scroll direction.
+ */
+enum class WebViewOverScrolled
+{
+  LEFT,   ///< Left over-scrolled.
+  RIGHT,  ///< Right over-scrolled.
+  TOP,    ///< Top over-scrolled.
+  BOTTOM, ///< Bottom over-scrolled.
+};
+
+/**
+ * @brief Enumeration for the find-text options (can be combined with bitwise OR).
+ */
+enum class WebViewFindOption : uint32_t
+{
+  NONE                               = 0,
+  CASE_INSENSITIVE                   = 1 << 0,
+  AT_WORD_STARTS                     = 1 << 1,
+  TREAT_MEDIAL_CAPITAL_AS_WORD_START = 1 << 2,
+  BACKWARDS                          = 1 << 3,
+  WRAP_AROUND                        = 1 << 4,
+  SHOW_OVERLAY                       = 1 << 5,
+  SHOW_FIND_INDICATOR                = 1 << 6,
+  SHOW_HIGHLIGHT                     = 1 << 7,
+};
+
+/**
+ * @brief Enumeration for the error code of a page load failure.
+ *
+ * The values mirror the underlying web engine's load-error codes.
+ */
+enum class WebViewPageLoadErrorCode
+{
+  UNKNOWN = 0,           ///< Unknown error.
+  CANCELED,              ///< User canceled.
+  CANT_SUPPORT_MIMETYPE, ///< Can't show the page for this MIME type.
+  FAILED_FILE_IO,        ///< File IO error.
+  CANT_CONNECT,          ///< Cannot connect to the network.
+  CANT_LOOKUP_HOST,      ///< Failed to look up the host from the DNS.
+  FAILED_TLS_HANDSHAKE,  ///< Failed the SSL/TLS handshake.
+  INVALID_CERTIFICATE,   ///< The received certificate is invalid.
+  REQUEST_TIMEOUT,       ///< Connection timeout.
+  TOO_MANY_REDIRECTS,    ///< Too many redirects.
+  TOO_MANY_REQUESTS,     ///< Too many requests during this load.
+  BAD_URL,               ///< Malformed URL.
+  UNSUPPORTED_SCHEME,    ///< Unsupported scheme.
+  AUTHENTICATION,        ///< User authentication failed on the server.
+  INTERNAL_SERVER,       ///< The web server reported an internal error.
+  OTHER,                 ///< Other error.
+};
+
+/**
+ * @brief Enumeration for the type of a page load failure.
+ */
+enum class WebViewPageLoadErrorType
+{
+  NONE,     ///< No error type.
+  INTERNAL, ///< Internal error.
+  NETWORK,  ///< Network error.
+  POLICY,   ///< Policy error.
+  PLUGIN,   ///< Plugin error.
+  DOWNLOAD, ///< Download error.
+  PRINT,    ///< Print error.
+};
+
+/**
+ * @brief Holds the details of a page load failure, reported through PageLoadErrorSignal.
+ */
+struct WebViewPageLoadError
+{
+  Dali::String             url;                                     ///< The URL that failed to load.
+  WebViewPageLoadErrorCode code{WebViewPageLoadErrorCode::UNKNOWN}; ///< The error code.
+  Dali::String             description;                             ///< A human-readable description of the error.
+  WebViewPageLoadErrorType type{WebViewPageLoadErrorType::NONE};    ///< The error type.
+};
+
+} // namespace Ui
+
+// Enable bitwise OR/AND so WebViewFindOption flags can be combined.
+// (EnableBitMaskOperators must be specialized in namespace Dali.)
+template<>
+struct EnableBitMaskOperators<Dali::Ui::WebViewFindOption>
+{
+  static const bool ENABLE = true;
+};
+
+} // namespace Dali
+exec
+/bin/bash -lc "sed -n '700,780p;820,875p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  view.SetVideoHoleEnabled(false);
+  DALI_TEST_EQUALS(view.IsVideoHoleEnabled(), false, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliWebViewCheckVideoPlayingAsynchronouslyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::VideoPlayingCallback::New(OnVideoPlayingCallback);
+  view.CheckVideoPlayingAsynchronously(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Signals — Page Loading
+// ===========================================================================
+
+int UtcDaliWebViewPageLoadStartedSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.PageLoadStartedSignal().Connect([](WebView v, const Dali::String& url) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewPageLoadInProgressSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.PageLoadInProgressSignal().Connect([](WebView v, const Dali::String& url) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewPageLoadFinishedSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.PageLoadFinishedSignal().Connect([](WebView v, const Dali::String& url) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewPageLoadErrorSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.PageLoadErrorSignal().Connect([](WebView v, const WebViewPageLoadError& error) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Signals — Scroll
+// ===========================================================================
+
+int UtcDaliWebViewScrollEdgeReachedSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.ScrollEdgeReachedSignal().Connect([](WebView v, WebViewScrollEdge edge) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewOverScrolledSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.OverScrolledSignal().Connect([](WebView v, WebViewOverScrolled direction) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Signals — Navigation
+// ===========================================================================
+
+  view.FullscreenExitedSignal().Connect([](WebView v) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Signals — Text Search & Geolocation
+// ===========================================================================
+
+int UtcDaliWebViewTextFoundSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.TextFoundSignal().Connect([](WebView v, uint32_t count) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewFindTextP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  DALI_TEST_CHECK(view);
+
+  // Matches are reported asynchronously through TextFoundSignal().
+  view.TextFoundSignal().Connect([](WebView /*v*/, uint32_t /*count*/) {});
+
+  // Single option and OR-combined options (WebViewFindOption supports bitwise OR).
+  view.FindText("hello", WebViewFindOption::CASE_INSENSITIVE, 100u);
+  view.FindText("world", WebViewFindOption::CASE_INSENSITIVE | WebViewFindOption::WRAP_AROUND, 10u);
+
+  END_TEST;
+}
+
+int UtcDaliWebViewGeolocationPermissionSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.GeolocationPermissionSignal().Connect([](WebView v, const Dali::String& host, const Dali::String& protocol) -> bool { return true; });
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Signals — Process Events
+// ===========================================================================
+
+int UtcDaliWebViewWebProcessCrashedSignalP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.WebProcessCrashedSignal().Connect([](WebView v) {});
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+
+exec
+/bin/bash -lc "sed -n '240,340p' repos/dali-ui/samples/web-view/web-view-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,760p' repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+      }
+    }
+    else if(event.GetKeyName() == "J" || event.GetKeyName() == "j")
+    {
+      // Evaluate JavaScript and log result
+      DALI_LOG_RELEASE_INFO("[WebViewSample] EvaluateJavaScript\n");
+      mWebView.EvaluateJavaScript(
+        Dali::String("document.title"),
+        WebView::JavaScriptCallback::New(this, &WebViewSampleController::OnJavaScriptResult));
+    }
+    else if(event.GetKeyName() == "S" || event.GetKeyName() == "s")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] GetScreenshotAsynchronously\n");
+      Dali::BoundsInteger viewArea(0, 0,
+                                   static_cast<int32_t>(mWebView.GetProperty<float>(Actor::Property::SIZE_WIDTH)),
+                                   static_cast<int32_t>(mWebView.GetProperty<float>(Actor::Property::SIZE_HEIGHT)));
+      mWebView.GetScreenshotAsynchronously(
+        viewArea,
+        /*scaleFactor=*/1.0f,
+        WebView::ScreenshotCapturedCallback::New(this, &WebViewSampleController::OnScreenshotCaptured));
+    }
+    else if(event.GetKeyName() == "T" || event.GetKeyName() == "t")
+    {
+      // Find & highlight text; the match count is reported via TextFoundSignal -> OnTextFound.
+      DALI_LOG_RELEASE_INFO("[WebViewSample] FindText(\"the\")\n");
+      mWebView.FindText(Dali::String("the"),
+                        WebViewFindOption::CASE_INSENSITIVE | WebViewFindOption::SHOW_HIGHLIGHT,
+                        /*maxMatchCount=*/100u);
+    }
+    else if(event.GetKeyName() == "C" || event.GetKeyName() == "c")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] ClearCache\n");
+      mWebView.ClearCache();
+    }
+    else if(event.GetKeyName() == "K" || event.GetKeyName() == "k")
+    {
+      DALI_LOG_RELEASE_INFO("[WebViewSample] ClearCookies\n");
+      mWebView.ClearCookies();
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // JavaScript result callback
+  // -----------------------------------------------------------------------
+  void OnJavaScriptResult(const Dali::String& result)
+  {
+    DALI_LOG_RELEASE_INFO("[WebViewSample] JS result: %s\n", result.CStr());
+  }
+
+  // -----------------------------------------------------------------------
+  // Screenshot callback
+  // -----------------------------------------------------------------------
+  void OnScreenshotCaptured(Dali::Ui::ImageView screenshot)
+  {
+    if(!screenshot)
+    {
+      DALI_LOG_ERROR("[WebViewSample] Screenshot failed\n");
+      return;
+    }
+    DALI_LOG_RELEASE_INFO("[WebViewSample] Screenshot captured! URL=%s\n",
+                          screenshot.GetResourceUrl().CStr());
+  }
+
+private:
+  Application&     mApplication;
+  Dali::Ui::WebView mWebView;
+  bool              mFirstFrameReceived{false};
+};
+
+// ---------------------------------------------------------------------------
+// Entry point
+// ---------------------------------------------------------------------------
+
+int DALI_EXPORT_API main(int argc, char** argv)
+{
+  Application           application = Application::New(&argc, &argv);
+  UiConfig::New().Apply();
+  WebViewSampleController sample(application);
+  application.MainLoop();
+  return 0;
+}
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+#include <dali-ui-foundation/public-api/types/callback.h>
+#include <dali-ui-foundation/public-api/views/image/image-view.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+#include <dali-ui-foundation/public-api/views/web/web-view-types.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/events/key-event.h>
+#include <dali/public-api/events/touch-event.h>
+#include <dali/public-api/math/rect.h>
+#include <dali/public-api/math/vector2.h>
+#include <dali/public-api/math/vector4.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Integration DALI_INTERNAL
+{
+class WebViewImpl;
+} //namespace Integration DALI_INTERNAL
+
+/**
+ * @brief WebView is a View for displaying web content.
+ *
+ * This enables embedding web pages in the application.
+ * For a working WebView, a web engine plugin for the target platform must be provided.
+ *
+ * @code
+ * WebView view = WebView::New();
+ * view.LoadUrl("https://www.example.com");
+ * @endcode
+ */
+class DALI_UI_API WebView : public View
+{
+public: // Callback types
+  /// @brief Callback for JavaScript result or message.
+  using JavaScriptCallback = Callback<void(const Dali::String&)>;
+
+  /// @brief Callback for JavaScript alert dialog.
+  using JavaScriptAlertCallback = Callback<bool(const Dali::String&)>;
+
+  /// @brief Callback for JavaScript confirm dialog.
+  using JavaScriptConfirmCallback = Callback<bool(const Dali::String&)>;
+
+  /// @brief Callback for JavaScript prompt dialog.
+  using JavaScriptPromptCallback = Callback<bool(const Dali::String&, const Dali::String&)>;
+  /// @brief Callback for screenshot captured asynchronously.
+  using ScreenshotCapturedCallback = Callback<void(Dali::Ui::ImageView)>;
+
+  /// @brief Callback for plain text retrieval.
+  using PlainTextCallback = Callback<void(const Dali::String&)>;
+
+  /// @brief Callback for video playing status check.
+  using VideoPlayingCallback = Callback<void(bool)>;
+
+public: // Signal types
+  /// @brief Signal type for page load started events.
+  using PageLoadStartedSignalType = Signal<void(WebView, const Dali::String&)>;
+
+  /// @brief Signal type for page load in progress events.
+  using PageLoadInProgressSignalType = Signal<void(WebView, const Dali::String&)>;
+
+  /// @brief Signal type for page load finished events.
+  using PageLoadFinishedSignalType = Signal<void(WebView, const Dali::String&)>;
+  /// @brief Signal type for page load error events.
+  using PageLoadErrorSignalType = Signal<void(WebView, const WebViewPageLoadError&)>;
+  /// @brief Signal type for URL changes.
+  using UrlChangedSignalType = Signal<void(WebView, const Dali::String&)>;
+  /// @brief Signal type for frame rendered events.
+  using FrameRenderedSignalType = Signal<void(WebView)>;
+  /// @brief Signal type for scroll edge reached events.
+  using ScrollEdgeReachedSignalType = Signal<void(WebView, WebViewScrollEdge)>;
+
+  /// @brief Signal type for over-scroll events.
+  using OverScrolledSignalType = Signal<void(WebView, WebViewOverScrolled)>;
+  /// @brief Signal type for fullscreen enter events.
+  using FullscreenEnteredSignalType = Signal<void(WebView)>;
+
+  /// @brief Signal type for fullscreen exit events.
+  using FullscreenExitedSignalType = Signal<void(WebView)>;
+  /// @brief Signal type for text search results.
+  using TextFoundSignalType = Signal<void(WebView, uint32_t)>;
+  /// @brief Signal type for geolocation permission requests.
+  using GeolocationPermissionSignalType = Signal<bool(WebView, const Dali::String&, const Dali::String&)>;
+  /// @brief Signal type for web process crash events.
+  using WebProcessCrashedSignalType = Signal<void(WebView)>;
+
+public: // Creation & Destruction
+  /**
+   * @brief Creates an uninitialized WebView handle.
+   */
+  WebView();
+
+  /**
+   * @brief Creates an initialized WebView.
+   * @return A handle to a newly allocated Dali resource
+   */
+  static WebView New();
+
+  /**
+   * @brief Creates an initialized WebView and immediately loads the given URL.
+   * @param[in] url The URL to load
+   * @return A handle to a newly allocated Dali resource
+   */
+  static WebView New(const Dali::String& url);
+
+  /**
+   * @brief Destructor.
+   */
+  ~WebView();
+
+  /**
+   * @brief Copy constructor.
+   */
+  WebView(const WebView& webView);
+
+  /**
+   * @brief Move constructor.
+   */
+  WebView(WebView&& rhs) noexcept;
+
+public: // Operators
+  /**
+   * @brief Copy assignment operator.
+   */
+  WebView& operator=(const WebView& webView);
+
+  /**
+   * @brief Move assignment operator.
+   */
+  WebView& operator=(WebView&& rhs) noexcept;
+
+  DALI_UI_VIEW_WITH(WebView)
+
+public: // Static Methods
+  /**
+   * @brief Downcasts a handle to WebView.
+   */
+  static WebView DownCast(BaseHandle handle);
+
+public: // Setters & actions
+  /**
+   * @brief Sets the user agent string.
+   *
+   * @param[in] userAgent The user agent string
+   */
+  void SetUserAgent(const Dali::String& userAgent);
+
+  /**
+   * @brief Loads the specified URL.
+   *
+   * @param[in] url The URL to load
+   */
+  void LoadUrl(const Dali::String& url);
+
+  /**
+   * @brief Loads the specified HTML string.
+   *
+   * @param[in] htmlString The HTML string to load
+   */
+  void LoadHtmlString(const Dali::String& htmlString);
+
+  /**
+   * @brief Reloads the current page.
+   *
+   */
+  void Reload();
+
+  /**
+   * @brief Stops loading the current page.
+   *
+   */
+  void StopLoading();
+
+  /**
+   * @brief Suspends the web view.
+   *
+   */
+  void Suspend();
+
+  /**
+   * @brief Resumes the web view.
+   *
+   */
+  void Resume();
+
+  /**
+   * @brief Navigates forward in history.
+   *
+   */
+  void GoForward();
+
+  /**
+   * @brief Navigates backward in history.
+   *
+   */
+  void GoBack();
+
+  /**
+   * @brief Clears the navigation history.
+   *
+   */
+  void ClearHistory();
+
+  /**
+   * @brief Sets the page zoom factor.
+   *
+   * @param[in] zoomFactor The zoom factor
+   */
+  void SetPageZoomFactor(float zoomFactor);
+
+  /**
+   * @brief Sets the text zoom factor.
+   *
+   * @param[in] zoomFactor The zoom factor
+   */
+  void SetTextZoomFactor(float zoomFactor);
+
+  /**
+   * @brief Sets whether mouse events are enabled.
+   *
+   * @param[in] enabled True to enable mouse events
+   */
+  void SetMouseEventsEnabled(bool enabled);
+
+  /**
+   * @brief Sets whether key events are enabled.
+   *
+   * @param[in] enabled True to enable key events
+   */
+  void SetKeyEventsEnabled(bool enabled);
+
+  /**
+   * @brief Sets whether video hole is enabled.
+   *
+   * @param[in] enabled True to enable video hole
+   */
+  void SetVideoHoleEnabled(bool enabled);
+
+  /**
+   * @brief Sets the document background color.
+   *
+   * @param[in] color The background color
+   */
+  void SetDocumentBackgroundColor(const Dali::Vector4& color);
+
+  /**
+   * @brief Sets whether tiles are cleared when hidden.
+   *
+   * @param[in] cleared True to clear tiles when hidden
+   */
+  void SetTilesClearedWhenHidden(bool cleared);
+
+  /**
+   * @brief Sets the tile cover area multiplier.
+   *
+   * @param[in] multiplier The multiplier value
+   */
+  void SetTileCoverAreaMultiplier(float multiplier);
+
+  /**
+   * @brief Sets whether cursor is enabled by client.
+   *
+   * @param[in] enabled True to enable cursor by client
+   */
+  void SetCursorEnabledByClient(bool enabled);
+
+public: // Getters
+  /**
+   * @brief Gets the current URL.
+   *
+   * @return The current URL
+   */
+  Dali::String GetUrl() const;
+
+  /**
+   * @brief Gets the user agent string.
+   *
+   * @return The user agent string
+   */
+  Dali::String GetUserAgent() const;
+
+  /**
+   * @brief Gets the scroll position.
+   *
+   * @return The current scroll position
+   */
+  Dali::Vector2 GetScrollPosition() const;
+
+  /**
+   * @brief Gets the scroll size.
+   *
+   * @return The scroll size
+   */
+  Dali::Vector2 GetScrollSize() const;
+
+  /**
+   * @brief Gets the content size.
+   *
+   * @return The content size
+   */
+  Dali::Vector2 GetContentSize() const;
+
+  /**
+   * @brief Gets the page title.
+   *
+   * @return The page title
+   */
+  Dali::String GetTitle() const;
+
+  /**
+   * @brief Gets the load progress percentage.
+   *
+   * @return The load progress percentage (0.0 - 100.0)
+   */
+  float GetLoadProgressPercentage() const;
+
+  /**
+   * @brief Gets the page zoom factor.
+   *
+   * @return The page zoom factor
+   */
+  float GetPageZoomFactor() const;
+
+  /**
+   * @brief Gets the text zoom factor.
+   *
+   * @return The text zoom factor
+   */
+  float GetTextZoomFactor() const;
+
+  /**
+   * @brief Gets whether mouse events are enabled.
+   *
+   * @return True if mouse events are enabled
+   */
+  bool IsMouseEventsEnabled() const;
+
+  /**
+   * @brief Gets whether key events are enabled.
+   *
+   * @return True if key events are enabled
+   */
+  bool IsKeyEventsEnabled() const;
+
+  /**
+   * @brief Gets whether video hole is enabled.
+   *
+   * @return True if video hole is enabled
+   */
+  bool IsVideoHoleEnabled() const;
+
+  /**
+   * @brief Gets the currently selected text.
+   *
+   * @return The selected text
+   */
+  Dali::String GetSelectedText() const;
+
+  /**
+   * @brief Gets the scale factor.
+   *
+   * @return The scale factor
+   */
+  float GetScaleFactor() const;
+
+public: // Query methods
+  /**
+   * @brief Checks if forward navigation is possible.
+   *
+   * @return True if can go forward
+   */
+  bool CanGoForward() const;
+
+  /**
+   * @brief Checks if backward navigation is possible.
+   *
+   * @return True if can go back
+   */
+  bool CanGoBack() const;
+
+  /**
+   * @brief Loads HTML string with override current entry.
+   *
+   * @param[in] html The HTML string
+   * @param[in] basicUri The base URI
+   * @param[in] unreachableUrl The unreachable URL
+   * @return True on success
+   */
+  bool LoadHtmlStringOverrideCurrentEntry(const Dali::String& html, const Dali::String& basicUri, const Dali::String& unreachableUrl);
+
+  /**
+   * @brief Loads contents.
+   *
+   * @param[in] contents The content data
+   * @param[in] contentSize The size of content data
+   * @param[in] mimeType The MIME type
+   * @param[in] encoding The encoding
+   * @param[in] baseUri The base URI
+   * @return True on success
+   */
+  bool LoadContents(const int8_t* contents, uint32_t contentSize, const Dali::String& mimeType, const Dali::String& encoding, const Dali::String& baseUri);
+
+  /**
+   * @brief Reloads without cache.
+   *
+   * @return True on success
+   */
+  bool ReloadWithoutCache();
+
+  /**
+   * @brief Adds a custom header.
+   *
+   * @param[in] name The header name
+   * @param[in] value The header value
+   * @return True on success
+   */
+  bool AddCustomHeader(const Dali::String& name, const Dali::String& value);
+
+  /**
+   * @brief Removes a custom header.
+   *
+   * @param[in] name The header name
+   * @return True on success
+   */
+  bool RemoveCustomHeader(const Dali::String& name);
+
+public: // Actions
+  /**
+   * @brief Scrolls by the specified delta.
+   *
+   * @param[in] deltaX The horizontal scroll delta
+   * @param[in] deltaY The vertical scroll delta
+   */
+  void ScrollBy(int32_t deltaX, int32_t deltaY);
+
+  /**
+   * @brief Scrolls by edge delta.
+   *
+   * @param[in] deltaX The horizontal scroll delta
+   * @param[in] deltaY The vertical scroll delta
+   * @return True on success
+   */
+  bool ScrollEdgeBy(int32_t deltaX, int32_t deltaY);
+
+  /**
+   * @brief Exits fullscreen mode.
+   */
+  void ExitFullscreen();
+
+  /**
+   * @brief Clears all tiles resources.
+   */
+  void ClearAllTilesResources();
+
+  /**
+   * @brief Clears the web engine's resource cache.
+   *
+   * The cache is shared by all WebViews that use the same browsing context, so
+   * this affects every page loaded in that context.
+   */
+  void ClearCache();
+
+  /**
+   * @brief Clears all cookies stored by the web engine.
+   *
+   * The cookie store is shared by all WebViews that use the same browsing context.
+   */
+  void ClearCookies();
+
+  /**
+   * @brief Suspends network loading.
+   */
+  void SuspendNetworkLoading();
+
+  /**
+   * @brief Resumes network loading.
+   */
+  void ResumeNetworkLoading();
+
+  /**
+   * @brief Sets the scale factor at a point.
+   *
+   * @param[in] scaleFactor The scale factor
+   * @param[in] point The point to scale around
+   */
+  void SetScaleFactor(float scaleFactor, Dali::Vector2 point);
+
+  /**
+   * @brief Feeds mouse wheel event.
+   *
+   * @param[in] yDirection True for Y direction
+   * @param[in] step The wheel step
+   * @param[in] x The X coordinate
+   * @param[in] y The Y coordinate
+   */
+  void FeedMouseWheel(bool yDirection, int step, int x, int y);
+
+  /**
+   * @brief Feeds a key event directly to the web engine.
+   *
+   * Use this to forward key events to the web engine when automatic key event
+   * forwarding is disabled (SetKeyEventsEnabled(false)).
+   *
+   * @param[in] keyEvent The key event to feed
+   * @return True if the event was consumed by the web engine
+   */
+  bool FeedKeyEvent(const KeyEvent& keyEvent);
+
+  /**
+   * @brief Feeds a touch event directly to the web engine.
+   *
+   * Use this to forward touch events to the web engine when automatic touch
+   * forwarding is disabled (SetMouseEventsEnabled(false)).
+   *
+   * @param[in] touchEvent The touch event to feed
+   * @return True if the event was consumed by the web engine
+   */
+  bool FeedTouchEvent(const TouchEvent& touchEvent);
+
+public: // Screenshot & Page Info
+  /**
+   * @brief Gets a screenshot.
+   *
+   * @param[in] viewArea The view area
+   * @param[in] scaleFactor The scale factor
+   * @return An ImageView containing the screenshot
+   */
+  Dali::Ui::ImageView GetScreenshot(Dali::BoundsInteger viewArea, float scaleFactor);
+
+  /**
+   * @brief Gets a screenshot asynchronously.
+   *
+   * @param[in] viewArea The view area
+   * @param[in] scaleFactor The scale factor
+   * @param[in] callback The callback to receive the screenshot
+   * @return True if the operation started successfully
+   */
+  bool GetScreenshotAsynchronously(Dali::BoundsInteger viewArea, float scaleFactor, ScreenshotCapturedCallback callback);
+
+  /**
+   * @brief Gets the favicon.
+   *
+   * @return An ImageView containing the favicon
+   */
+  Dali::Ui::ImageView GetFavicon() const;
+
+  /**
+   * @brief Gets plain text asynchronously.
+   *
+   * @param[in] callback The callback to receive the plain text
+   */
+  void GetPlainTextAsynchronously(PlainTextCallback callback);
+
+  /**
+   * @brief Checks if video is playing asynchronously.
+   *
+   * @param[in] callback The callback to receive the result
+   * @return True if the operation started successfully
+   */
+  bool CheckVideoPlayingAsynchronously(VideoPlayingCallback callback);
+
+public: // JavaScript
+  /**
+   * @brief Evaluates JavaScript code.
+   *
+   * @param[in] script The JavaScript code to evaluate
+   */
+  void EvaluateJavaScript(const Dali::String& script);
+
+  /**
+   * @brief Evaluates JavaScript code with callback.
+   *
+   * @param[in] script The JavaScript code to evaluate
+   * @param[in] callback The callback to receive the result
+   */
+  void EvaluateJavaScript(const Dali::String& script, JavaScriptCallback callback);
+
+  /**
+   * @brief Adds a JavaScript message handler.
+   *
+   * @param[in] exposedObjectName The exposed object name
+   * @param[in] callback The callback to handle messages
+   */
+  void AddJavaScriptMessageHandler(const Dali::String& exposedObjectName, JavaScriptCallback callback);
+
+  /**
+   * @brief Registers a JavaScript alert callback.
+   *
+   * @param[in] callback The callback for alert dialogs
+   */
+  void RegisterJavaScriptAlertCallback(JavaScriptAlertCallback callback);
+
+  /**
+   * @brief Replies to a JavaScript alert.
+   */
+  void JavaScriptAlertReply();
+
+  /**
+   * @brief Registers a JavaScript confirm callback.
+   *
+   * @param[in] callback The callback for confirm dialogs
+   */
+  void RegisterJavaScriptConfirmCallback(JavaScriptConfirmCallback callback);
+
+  /**
+   * @brief Replies to a JavaScript confirm.
+   *
+   * @param[in] confirmed The confirmation result
+   */
+  void JavaScriptConfirmReply(bool confirmed);
+
+  /**
+   * @brief Registers a JavaScript prompt callback.
+   *
+   * @param[in] callback The callback for prompt dialogs
+   */
+  void RegisterJavaScriptPromptCallback(JavaScriptPromptCallback callback);
+
+  /**
+   * @brief Replies to a JavaScript prompt.
+   *
+   * @param[in] result The prompt result
+   */
+  void JavaScriptPromptReply(const Dali::String& result);
+
+public: // Text search
+  /**
+   * @brief Searches for and highlights the given text in the page.
+   *
+   * The number of matches is reported asynchronously through TextFoundSignal().
+   *
+   * @param[in] text The text to find
+   * @param[in] options The find options (combine WebViewFindOption values with bitwise OR)
+   * @param[in] maxMatchCount The maximum number of matches to highlight
+   * @return True if the search was started successfully
+   */
+  bool FindText(const Dali::String& text, WebViewFindOption options, uint32_t maxMatchCount);
+
+public: // Signals
+  /**
+   * @brief Signal emitted when page load starts.
+   */
+  PageLoadStartedSignalType& PageLoadStartedSignal();
+
+  /**
+   * @brief Signal emitted while page is loading.
+   */
+  PageLoadInProgressSignalType& PageLoadInProgressSignal();
+
+  /**
+   * @brief Signal emitted when page load finishes.
+   */
+  PageLoadFinishedSignalType& PageLoadFinishedSignal();
+
+  /**
+   * @brief Signal emitted when an error occurs during page load.
+   */
+  PageLoadErrorSignalType& PageLoadErrorSignal();
+
+  /**
+   * @brief Signal emitted when URL changes.
+   */
+  UrlChangedSignalType& UrlChangedSignal();
+
+  /**
+   * @brief Signal emitted when scroll edge is reached.
+   */
+  ScrollEdgeReachedSignalType& ScrollEdgeReachedSignal();
+
+  /**
+   * @brief Signal emitted when over-scroll occurs.
+   */
+  OverScrolledSignalType& OverScrolledSignal();
+
+  /**
+   * @brief Signal emitted when a frame is rendered.
+   */
+  FrameRenderedSignalType& FrameRenderedSignal();
+
+  /**
+   * @brief Signal emitted when entering fullscreen.
+   */
+  FullscreenEnteredSignalType& FullscreenEnteredSignal();
+
+  /**
+   * @brief Signal emitted when exiting fullscreen.
+   */
+  FullscreenExitedSignalType& FullscreenExitedSignal();
+
+  /**
+   * @brief Signal emitted when text is found.
+   */
+  TextFoundSignalType& TextFoundSignal();
+
+  /**
+   * @brief Signal emitted for geolocation permission request.
+   */
+  GeolocationPermissionSignalType& GeolocationPermissionSignal();
+
+  /**
+   * @brief Signal emitted when web process crashes.
+   */
+  WebProcessCrashedSignalType& WebProcessCrashedSignal();
+
+public: // Not intended for application developers
+  /// @cond internal
+  explicit DALI_INTERNAL WebView(Integration::WebViewImpl& implementation);
+  explicit DALI_INTERNAL WebView(Dali::Internal::CustomActor* internal);
+  /// @endcond
+
+public:
+};
+
+} // namespace Ui
+} // namespace Dali
+
+2026-07-03T04:42:13.881910Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+exec
+/bin/bash -lc "sed -n '420,470p;550,610p;640,660p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.EvaluateJavaScript(Dali::String("1+1"));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewEvaluateJavaScriptWithCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptCallback::New(OnJavaScriptCallback);
+  view.EvaluateJavaScript(Dali::String("document.title"), std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewAddJavaScriptMessageHandlerP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptCallback::New(OnJavaScriptCallback);
+  view.AddJavaScriptMessageHandler(Dali::String("testObject"), std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewRegisterJavaScriptAlertCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptAlertCallback::New(OnJavaScriptAlertCallback);
+  view.RegisterJavaScriptAlertCallback(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewJavaScriptAlertReplyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.JavaScriptAlertReply();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewRegisterJavaScriptConfirmCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  END_TEST;
+}
+
+int UtcDaliWebViewGetScreenshotAsynchronouslyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::ScreenshotCapturedCallback::New(OnScreenshotCallback);
+  Dali::BoundsInteger area(0, 0, 100, 100);
+  view.GetScreenshotAsynchronously(area, 1.0f, std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Page Info
+// ===========================================================================
+
+int UtcDaliWebViewGetTitleP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  Dali::String title = view.GetTitle();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewGetFaviconP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  Dali::Ui::ImageView favicon = view.GetFavicon();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewGetSelectedTextP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  Dali::String text = view.GetSelectedText();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewGetPlainTextAsynchronouslyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::PlainTextCallback::New(OnPlainTextCallback);
+  view.GetPlainTextAsynchronously(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Document Appearance
+// ===========================================================================
+
+int UtcDaliWebViewSetDocumentBackgroundColorP(void)
+{
+  WebView view = WebView::New();
+  view.SetCursorEnabledByClient(true);
+  view.SetCursorEnabledByClient(false);
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Input & Video
+// ===========================================================================
+
+int UtcDaliWebViewSetIsMouseEventsEnabledP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  DALI_TEST_EQUALS(view.IsMouseEventsEnabled(), true, TEST_LOCATION);
+  view.SetMouseEventsEnabled(false);
+  DALI_TEST_EQUALS(view.IsMouseEventsEnabled(), false, TEST_LOCATION);
+  view.SetMouseEventsEnabled(true);
+  DALI_TEST_EQUALS(view.IsMouseEventsEnabled(), true, TEST_LOCATION);
+  END_TEST;
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-foundation/public-api/types/callback.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/unique-ptr.h>
+#include <dali/public-api/signals/callback.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief Move-only typed callback wrapper (similar to std::move_only_function).
+ *
+ * Primary template — not defined; use one of the specialisations below.
+ *
+ * Supported forms:
+ *   Callback<void()>
+ *   Callback<Ret()>
+ *   Callback<void(Arg0)>
+ *   Callback<Ret(Arg0)>
+ *   Callback<void(Arg0, Arg1)>
+ *   Callback<Ret(Arg0, Arg1)>
+ *   Callback<void(Arg0, Arg1, Arg2)>
+ *   Callback<Ret(Arg0, Arg1, Arg2)>
+ */
+template<typename Signature>
+class Callback;
+
+// ---------------------------------------------------------------------------
+// 0 parameters, void return
+// ---------------------------------------------------------------------------
+
+template<>
+class DALI_UI_API Callback<void()>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<void()> New(void (*func)())
+  {
+    return Callback<void()>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<void()> New(T* obj, void (T::*func)())
+  {
+    return Callback<void()>(MakeCallback(obj, func));
+  }
+
+  void Invoke()
+  {
+    CallbackBase::Execute(*mCallback);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 0 parameters, non-void return
+// ---------------------------------------------------------------------------
+
+template<typename Ret>
+class DALI_UI_API Callback<Ret()>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<Ret()> New(Ret (*func)())
+  {
+    return Callback<Ret()>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<Ret()> New(T* obj, Ret (T::*func)())
+  {
+    return Callback<Ret()>(MakeCallback(obj, func));
+  }
+
+  Ret Invoke()
+  {
+    return CallbackBase::ExecuteReturn<Ret>(*mCallback);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 1 parameter, void return
+// ---------------------------------------------------------------------------
+
+template<typename Arg0>
+class DALI_UI_API Callback<void(Arg0)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<void(Arg0)> New(void (*func)(Arg0))
+  {
+    return Callback<void(Arg0)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<void(Arg0)> New(T* obj, void (T::*func)(Arg0))
+  {
+    return Callback<void(Arg0)>(MakeCallback(obj, func));
+  }
+
+  void Invoke(Arg0 arg0)
+  {
+    CallbackBase::template Execute<Arg0>(*mCallback, arg0);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 1 parameter, non-void return
+// ---------------------------------------------------------------------------
+
+exec
+/bin/bash -lc "sed -n '100,240p' repos/dali-ui/wiki/WebView.md" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+| `ClearHistory()` | Clear the entire navigation history. |
+| `Reload()` | Reload the current page. |
+| `ReloadWithoutCache()` | Reload without using cached resources. |
+| `StopLoading()` | Stop the current page load. |
+
+```cpp
+if (webView.CanGoBack())
+{
+  webView.GoBack();
+}
+
+webView.Reload();
+webView.StopLoading();
+```
+
+---
+
+## 4. JavaScript Integration
+
+### Evaluate JavaScript
+
+Execute JavaScript and optionally receive the result:
+
+```cpp
+// Execute without result
+webView.EvaluateJavaScript("console.log('Hello from C++');");
+
+// Execute and receive result via callback
+webView.EvaluateJavaScript(
+  "document.title",
+  [](const Dali::String& result) {
+    Dali::DALI_LOG_INFO("Title: %s", result.c_str());
+  }
+);
+```
+
+### JavaScript Message Handler
+
+Register a handler to receive messages from JavaScript:
+
+```cpp
+webView.AddJavaScriptMessageHandler(
+  "nativeObject",
+  [](const Dali::String& message) {
+    Dali::DALI_LOG_INFO("Message from JS: %s", message.c_str());
+  }
+);
+```
+
+JavaScript can then send messages:
+
+```javascript
+// In the web page
+if (window.nativeObject) {
+  window.nativeObject("Hello from JavaScript");
+}
+```
+
+### JavaScript Dialogs
+
+Handle JavaScript alert, confirm, and prompt dialogs:
+
+```cpp
+// Alert callback
+webView.RegisterJavaScriptAlertCallback(
+  [webView](const Dali::String& message) {
+    Dali::DALI_LOG_INFO("Alert: %s", message.c_str());
+    webView.JavaScriptAlertReply();
+    return true;
+  }
+);
+
+// Confirm callback
+webView.RegisterJavaScriptConfirmCallback(
+  [webView](const Dali::String& message) {
+    Dali::DALI_LOG_INFO("Confirm: %s", message.c_str());
+    webView.JavaScriptConfirmReply(true); // or false
+    return true;
+  }
+);
+
+// Prompt callback
+webView.RegisterJavaScriptPromptCallback(
+  [webView](const Dali::String& message, const Dali::String& defaultText) {
+    Dali::DALI_LOG_INFO("Prompt: %s, Default: %s", message.c_str(), defaultText.c_str());
+    webView.JavaScriptPromptReply("user input");
+    return true;
+  }
+);
+```
+
+---
+
+## 5. Event Handling & Signals
+
+Connect to WebView signals to handle page load events and other notifications:
+
+```cpp
+webView.PageLoadStartedSignal().Connect(
+  [](WebView view, const Dali::String& url) {
+    Dali::DALI_LOG_INFO("Page load started: %s", url.c_str());
+  }
+);
+
+webView.PageLoadInProgressSignal().Connect(
+  [](WebView view, const Dali::String& url) {
+    // Called periodically during loading
+    Dali::DALI_LOG_INFO("Loading in progress...");
+  }
+);
+
+webView.PageLoadFinishedSignal().Connect(
+  [](WebView view, const Dali::String& url) {
+    Dali::DALI_LOG_INFO("Page load finished: %s", url.c_str());
+  }
+);
+
+webView.PageLoadErrorSignal().Connect(
+  [](WebView view, const WebViewPageLoadError& error) {
+    Dali::DALI_LOG_ERROR("Load error: %s", error.description.c_str());
+  }
+);
+
+webView.UrlChangedSignal().Connect(
+  [](WebView view, const Dali::String& url) {
+    Dali::DALI_LOG_INFO("URL changed: %s", url.c_str());
+  }
+);
+```
+
+### Available Signals
+
+| Signal | Description |
+|---|---|
+| `PageLoadStartedSignal()` | Emitted when page load starts. |
+| `PageLoadInProgressSignal()` | Emitted during page loading. |
+| `PageLoadFinishedSignal()` | Emitted when page load completes. |
+| `PageLoadErrorSignal()` | Emitted when a page load error occurs. |
+| `UrlChangedSignal()` | Emitted when the URL changes. |
+| `FrameRenderedSignal()` | Emitted after a frame is rendered. |
+| `ScrollEdgeReachedSignal()` | Emitted when scroll reaches an edge. |
+
+2026-07-03T04:42:39.077210Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+exec
+/bin/bash -lc "sed -n '30,50p;448,525p' repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-WebView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+
+void utc_dali_webview_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+namespace
+{
+void OnJavaScriptCallback(const Dali::String& result) {}
+bool OnJavaScriptAlertCallback(const Dali::String& message) { return true; }
+bool OnJavaScriptConfirmCallback(const Dali::String& message) { return true; }
+bool OnJavaScriptPromptCallback(const Dali::String& message, const Dali::String& defaultValue) { return true; }
+void OnScreenshotCallback(Dali::Ui::ImageView screenshot) {}
+void OnVideoPlayingCallback(bool isPlaying) {}
+void OnPlainTextCallback(const Dali::String& text) {}
+
+} // namespace
+
+// ===========================================================================
+// Construction & Destruction
+// ===========================================================================
+int UtcDaliWebViewRegisterJavaScriptAlertCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptAlertCallback::New(OnJavaScriptAlertCallback);
+  view.RegisterJavaScriptAlertCallback(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewJavaScriptAlertReplyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.JavaScriptAlertReply();
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewRegisterJavaScriptConfirmCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptConfirmCallback::New(OnJavaScriptConfirmCallback);
+  view.RegisterJavaScriptConfirmCallback(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewJavaScriptConfirmReplyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.JavaScriptConfirmReply(true);
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewRegisterJavaScriptPromptCallbackP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  auto callback = WebView::JavaScriptPromptCallback::New(OnJavaScriptPromptCallback);
+  view.RegisterJavaScriptPromptCallback(std::move(callback));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+int UtcDaliWebViewJavaScriptPromptReplyP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.JavaScriptPromptReply(Dali::String("test input"));
+  DALI_TEST_CHECK(view);
+  END_TEST;
+}
+
+// ===========================================================================
+// Scale & Zoom
+// ===========================================================================
+
+int UtcDaliWebViewSetGetScaleFactorP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.SetScaleFactor(2.0f, Vector2(100.0f, 100.0f));
+  float scale = view.GetScaleFactor();
+  DALI_TEST_CHECK(scale > 0.0f);
+  END_TEST;
+}
+
+int UtcDaliWebViewSetGetPageZoomFactorP(void)
+{
+  UiTestApplication application;
+  WebView view = WebView::New();
+  view.SetPageZoomFactor(1.5f);
+  float zoom = view.GetPageZoomFactor();
+  DALI_TEST_CHECK(zoom > 0.0f);
+
+exec
+/bin/bash -lc "sed -n '220,340p' repos/dali-ui/dali-ui-foundation/public-api/types/callback.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+// ---------------------------------------------------------------------------
+
+template<typename Ret, typename Arg0>
+class DALI_UI_API Callback<Ret(Arg0)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<Ret(Arg0)> New(Ret (*func)(Arg0))
+  {
+    return Callback<Ret(Arg0)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<Ret(Arg0)> New(T* obj, Ret (T::*func)(Arg0))
+  {
+    return Callback<Ret(Arg0)>(MakeCallback(obj, func));
+  }
+
+  Ret Invoke(Arg0 arg0)
+  {
+    return CallbackBase::template ExecuteReturn<Ret, Arg0>(*mCallback, arg0);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 2 parameters, void return
+// ---------------------------------------------------------------------------
+
+template<typename Arg0, typename Arg1>
+class DALI_UI_API Callback<void(Arg0, Arg1)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<void(Arg0, Arg1)> New(void (*func)(Arg0, Arg1))
+  {
+    return Callback<void(Arg0, Arg1)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<void(Arg0, Arg1)> New(T* obj, void (T::*func)(Arg0, Arg1))
+  {
+    return Callback<void(Arg0, Arg1)>(MakeCallback(obj, func));
+  }
+
+  void Invoke(Arg0 arg0, Arg1 arg1)
+  {
+    CallbackBase::template Execute<Arg0, Arg1>(*mCallback, arg0, arg1);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 2 parameters, non-void return
+// ---------------------------------------------------------------------------
+
+template<typename Ret, typename Arg0, typename Arg1>
+class DALI_UI_API Callback<Ret(Arg0, Arg1)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+
+exec
+/bin/bash -lc "sed -n '340,520p' repos/dali-ui/dali-ui-foundation/public-api/types/callback.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<Ret(Arg0, Arg1)> New(Ret (*func)(Arg0, Arg1))
+  {
+    return Callback<Ret(Arg0, Arg1)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<Ret(Arg0, Arg1)> New(T* obj, Ret (T::*func)(Arg0, Arg1))
+  {
+    return Callback<Ret(Arg0, Arg1)>(MakeCallback(obj, func));
+  }
+
+  Ret Invoke(Arg0 arg0, Arg1 arg1)
+  {
+    return CallbackBase::template ExecuteReturn<Ret, Arg0, Arg1>(*mCallback, arg0, arg1);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 3 parameters, void return
+// ---------------------------------------------------------------------------
+
+template<typename Arg0, typename Arg1, typename Arg2>
+class DALI_UI_API Callback<void(Arg0, Arg1, Arg2)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<void(Arg0, Arg1, Arg2)> New(void (*func)(Arg0, Arg1, Arg2))
+  {
+    return Callback<void(Arg0, Arg1, Arg2)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<void(Arg0, Arg1, Arg2)> New(T* obj, void (T::*func)(Arg0, Arg1, Arg2))
+  {
+    return Callback<void(Arg0, Arg1, Arg2)>(MakeCallback(obj, func));
+  }
+
+  void Invoke(Arg0 arg0, Arg1 arg1, Arg2 arg2)
+  {
+    CallbackBase::template Execute<Arg0, Arg1, Arg2>(*mCallback, arg0, arg1, arg2);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+// ---------------------------------------------------------------------------
+// 3 parameters, non-void return
+// ---------------------------------------------------------------------------
+
+template<typename Ret, typename Arg0, typename Arg1, typename Arg2>
+class DALI_UI_API Callback<Ret(Arg0, Arg1, Arg2)>
+{
+public:
+  Callback() = default;
+
+  Callback(Callback&&) noexcept            = default;
+  Callback& operator=(Callback&&) noexcept = default;
+
+  Callback(const Callback&)            = delete;
+  Callback& operator=(const Callback&) = delete;
+
+  explicit operator bool() const
+  {
+    return static_cast<bool>(mCallback);
+  }
+
+  static Callback<Ret(Arg0, Arg1, Arg2)> New(Ret (*func)(Arg0, Arg1, Arg2))
+  {
+    return Callback<Ret(Arg0, Arg1, Arg2)>(MakeCallback(func));
+  }
+
+  template<class T>
+  static Callback<Ret(Arg0, Arg1, Arg2)> New(T* obj, Ret (T::*func)(Arg0, Arg1, Arg2))
+  {
+    return Callback<Ret(Arg0, Arg1, Arg2)>(MakeCallback(obj, func));
+  }
+
+  Ret Invoke(Arg0 arg0, Arg1 arg1, Arg2 arg2)
+  {
+    return CallbackBase::template ExecuteReturn<Ret, Arg0, Arg1, Arg2>(*mCallback, arg0, arg1, arg2);
+  }
+
+  const CallbackBase& Get() const
+  {
+    return *mCallback;
+  }
+
+  CallbackBase* Release()
+  {
+    return mCallback.Release();
+  }
+
+private:
+  explicit Callback(CallbackBase* cb)
+  : mCallback(cb)
+  {
+  }
+
+  UniquePtr<CallbackBase> mCallback;
+};
+
+} // namespace Ui
+} // namespace Dali
+
+2026-07-03T04:42:47.601451Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt[0]: prompt must be at most 128 characters path=/home/seungho/.codex/.tmp/plugins/plugins/ngs-analysis/.codex-plugin/plugin.json
+codex
+---
+title: WebView
+sidebar_label: WebView
+category: views-components
+---
+
+# WebView
+
+`Dali::Ui::WebView` embeds web content in a dali-ui application as a `Dali::Ui::View`.
+
+## Table of Contents
+
+- [Create and Configure a WebView](#create-and-configure-a-webview)
+- [Load Content and Navigate](#load-content-and-navigate)
+- [Track Page Loading and Page State](#track-page-loading-and-page-state)
+- [Integrate JavaScript](#integrate-javascript)
+- [Search, Capture, and Read Page Content](#search-capture-and-read-page-content)
+- [Handle Input, Scrolling, Fullscreen, and Resources](#handle-input-scrolling-fullscreen-and-resources)
+
+## Create and Configure a WebView
+
+Create the control with `Dali::Ui::WebView::New`, then configure it with typed setters before loading content. `Dali::Ui::WebView` is a `Dali::Ui::View`, so keep it in your app's view tree and layout it the same way as other dali-ui views.
+
+A working `Dali::Ui::WebView` also needs a web engine plugin on the target platform.
+
+```cpp
+Dali::Ui::WebView CreateWebView()
+{
+  Dali::Ui::WebView webView = Dali::Ui::WebView::New();
+
+  webView.SetUserAgent(Dali::String("DaliUiApp/1.0"));
+  webView.SetDocumentBackgroundColor(Dali::Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+
+  webView.SetMouseEventsEnabled(true);
+  webView.SetKeyEventsEnabled(true);
+  webView.SetVideoHoleEnabled(true);
+  webView.SetCursorEnabledByClient(true);
+
+  webView.SetPageZoomFactor(1.0f);
+  webView.SetTextZoomFactor(1.0f);
+  webView.SetScaleFactor(1.0f, Dali::Vector2(0.0f, 0.0f));
+
+  webView.SetTilesClearedWhenHidden(true);
+  webView.SetTileCoverAreaMultiplier(2.0f);
+
+  return webView;
+}
+```
+
+Use typed getters such as `Dali::Ui::WebView::GetUserAgent`, `Dali::Ui::WebView::IsMouseEventsEnabled`, `Dali::Ui::WebView::IsKeyEventsEnabled`, `Dali::Ui::WebView::IsVideoHoleEnabled`, `Dali::Ui::WebView::GetPageZoomFactor`, `Dali::Ui::WebView::GetTextZoomFactor`, and `Dali::Ui::WebView::GetScaleFactor` when you need to mirror current settings in your UI.
+
+```cpp
+struct WebViewDisplaySettings
+{
+  Dali::String userAgent;
+  bool         mouseEventsEnabled;
+  bool         keyEventsEnabled;
+  bool         videoHoleEnabled;
+  float        pageZoomFactor;
+  float        textZoomFactor;
+  float        scaleFactor;
+};
+
+WebViewDisplaySettings ReadDisplaySettings(const Dali::Ui::WebView& webView)
+{
+  WebViewDisplaySettings settings;
+  settings.userAgent          = webView.GetUserAgent();
+  settings.mouseEventsEnabled = webView.IsMouseEventsEnabled();
+  settings.keyEventsEnabled   = webView.IsKeyEventsEnabled();
+  settings.videoHoleEnabled   = webView.IsVideoHoleEnabled();
+  settings.pageZoomFactor     = webView.GetPageZoomFactor();
+  settings.textZoomFactor     = webView.GetTextZoomFactor();
+  settings.scaleFactor        = webView.GetScaleFactor();
+  return settings;
+}
+```
+
+## Load Content and Navigate
+
+Use `Dali::Ui::WebView::LoadUrl` for normal navigation and `Dali::Ui::WebView::LoadHtmlString` for app-provided HTML. Query history with `Dali::Ui::WebView::CanGoBack` and `Dali::Ui::WebView::CanGoForward` before calling `Dali::Ui::WebView::GoBack` or `Dali::Ui::WebView::GoForward`.
+
+```cpp
+void OpenHomePage(Dali::Ui::WebView webView)
+{
+  webView.LoadUrl(Dali::String("https://www.example.com"));
+}
+
+void LoadInlinePage(Dali::Ui::WebView webView)
+{
+  webView.LoadHtmlString(Dali::String(
+    "<html>"
+    "<head><title>dali-ui WebView</title></head>"
+    "<body><h1>Embedded content</h1></body>"
+    "</html>"));
+}
+
+void NavigateBackOrReload(Dali::Ui::WebView webView)
+{
+  if(webView.CanGoBack())
+  {
+    webView.GoBack();
+    return;
+  }
+
+  webView.Reload();
+}
+```
+
+`Dali::Ui::WebView::AddCustomHeader` and `Dali::Ui::WebView::RemoveCustomHeader` let an app manage request headers around navigation. `Dali::Ui::WebView::ReloadWithoutCache` starts a cache-bypassing reload and reports whether the operation started.
+
+```cpp
+bool OpenAuthenticatedPage(Dali::Ui::WebView webView, const Dali::String& token)
+{
+  const bool headerAdded = webView.AddCustomHeader(Dali::String("Authorization"), token);
+  if(!headerAdded)
+  {
+    return false;
+  }
+
+  webView.LoadUrl(Dali::String("https://www.example.com/account"));
+  return true;
+}
+
+void ClearAuthenticatedHeader(Dali::Ui::WebView webView)
+{
+  webView.RemoveCustomHeader(Dali::String("Authorization"));
+}
+
+bool RefreshFromNetwork(Dali::Ui::WebView webView)
+{
+  return webView.ReloadWithoutCache();
+}
+```
+
+For generated content with an explicit base URI, use `Dali::Ui::WebView::LoadHtmlStringOverrideCurrentEntry`. For byte content, use `Dali::Ui::WebView::LoadContents` with a MIME type, encoding, and base URI.
+
+```cpp
+bool ReplaceCurrentEntryWithHtml(Dali::Ui::WebView webView)
+{
+  return webView.LoadHtmlStringOverrideCurrentEntry(
+    Dali::String("<html><body><p>Updated local document</p></body></html>"),
+    Dali::String("https://app.local/"),
+    Dali::String(""));
+}
+```
+
+## Track Page Loading and Page State
+
+Use `Dali::Ui::WebView::PageLoadStartedSignal`, `Dali::Ui::WebView::PageLoadInProgressSignal`, `Dali::Ui::WebView::PageLoadFinishedSignal`, `Dali::Ui::WebView::PageLoadErrorSignal`, and `Dali::Ui::WebView::UrlChangedSignal` to keep browser chrome, progress UI, and error UI synchronized with the page.
+
+```cpp
+class PageStatusController
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+
+    mWebView.PageLoadStartedSignal().Connect(this, &PageStatusController::OnPageLoadStarted);
+    mWebView.PageLoadInProgressSignal().Connect(this, &PageStatusController::OnPageLoadInProgress);
+    mWebView.PageLoadFinishedSignal().Connect(this, &PageStatusController::OnPageLoadFinished);
+    mWebView.PageLoadErrorSignal().Connect(this, &PageStatusController::OnPageLoadError);
+    mWebView.UrlChangedSignal().Connect(this, &PageStatusController::OnUrlChanged);
+    mWebView.FrameRenderedSignal().Connect(this, &PageStatusController::OnFrameRendered);
+    mWebView.WebProcessCrashedSignal().Connect(this, &PageStatusController::OnWebProcessCrashed);
+  }
+
+private:
+  void OnPageLoadStarted(Dali::Ui::WebView view, const Dali::String& url)
+  {
+    mCurrentUrl = url;
+    mLoading    = true;
+    mProgress   = view.GetLoadProgressPercentage();
+  }
+
+  void OnPageLoadInProgress(Dali::Ui::WebView view, const Dali::String& url)
+  {
+    mCurrentUrl = url;
+    mProgress   = view.GetLoadProgressPercentage();
+  }
+
+  void OnPageLoadFinished(Dali::Ui::WebView view, const Dali::String& url)
+  {
+    mCurrentUrl = url;
+    mTitle      = view.GetTitle();
+    mLoading    = false;
+    mProgress   = view.GetLoadProgressPercentage();
+  }
+
+  void OnPageLoadError(Dali::Ui::WebView, const Dali::Ui::WebViewPageLoadError& error)
+  {
+    mLastFailedUrl      = error.url;
+    mLastErrorMessage   = error.description;
+    mLoading            = false;
+  }
+
+  void OnUrlChanged(Dali::Ui::WebView, const Dali::String& url)
+  {
+    mCurrentUrl = url;
+  }
+
+  void OnFrameRendered(Dali::Ui::WebView view)
+  {
+    mLastContentSize = view.GetContentSize();
+  }
+
+  void OnWebProcessCrashed(Dali::Ui::WebView)
+  {
+    mLoading = false;
+  }
+
+  Dali::Ui::WebView mWebView;
+  Dali::String      mCurrentUrl;
+  Dali::String      mLastFailedUrl;
+  Dali::String      mLastErrorMessage;
+  Dali::String      mTitle;
+  Dali::Vector2     mLastContentSize;
+  float             mProgress{0.0f};
+  bool              mLoading{false};
+};
+```
+
+`Dali::Ui::WebView::GetUrl`, `Dali::Ui::WebView::GetTitle`, `Dali::Ui::WebView::GetLoadProgressPercentage`, `Dali::Ui::WebView::GetScrollPosition`, `Dali::Ui::WebView::GetScrollSize`, and `Dali::Ui::WebView::GetContentSize` are useful when updating browser controls after a signal.
+
+```cpp
+struct PageSnapshot
+{
+  Dali::String  url;
+  Dali::String  title;
+  float         loadProgress;
+  Dali::Vector2 scrollPosition;
+  Dali::Vector2 scrollSize;
+  Dali::Vector2 contentSize;
+};
+
+PageSnapshot CapturePageSnapshot(const Dali::Ui::WebView& webView)
+{
+  PageSnapshot snapshot;
+  snapshot.url            = webView.GetUrl();
+  snapshot.title          = webView.GetTitle();
+  snapshot.loadProgress   = webView.GetLoadProgressPercentage();
+  snapshot.scrollPosition = webView.GetScrollPosition();
+  snapshot.scrollSize     = webView.GetScrollSize();
+  snapshot.contentSize    = webView.GetContentSize();
+  return snapshot;
+}
+```
+
+## Integrate JavaScript
+
+Use `Dali::Ui::WebView::EvaluateJavaScript` for app-to-page script execution. Use `Dali::Ui::WebView::AddJavaScriptMessageHandler` when the page needs to send string messages back to the app.
+
+```cpp
+class JavaScriptBridge
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+
+    mWebView.AddJavaScriptMessageHandler(
+      Dali::String("nativeBridge"),
+      Dali::Ui::WebView::JavaScriptCallback::New(this, &JavaScriptBridge::OnMessageFromPage));
+  }
+
+  void UpdatePageTheme()
+  {
+    mWebView.EvaluateJavaScript(Dali::String(
+      "document.documentElement.style.colorScheme = 'dark';"));
+  }
+
+private:
+  void OnMessageFromPage(const Dali::String& message)
+  {
+    mLastMessage = message;
+  }
+
+  Dali::Ui::WebView mWebView;
+  Dali::String      mLastMessage;
+};
+```
+
+Register JavaScript dialog callbacks with `Dali::Ui::WebView::RegisterJavaScriptAlertCallback`, `Dali::Ui::WebView::RegisterJavaScriptConfirmCallback`, and `Dali::Ui::WebView::RegisterJavaScriptPromptCallback`. Reply with the matching `Dali::Ui::WebView::JavaScriptAlertReply`, `Dali::Ui::WebView::JavaScriptConfirmReply`, or `Dali::Ui::WebView::JavaScriptPromptReply`.
+
+```cpp
+class JavaScriptDialogController
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+
+    mWebView.RegisterJavaScriptAlertCallback(
+      Dali::Ui::WebView::JavaScriptAlertCallback::New(this, &JavaScriptDialogController::OnAlert));
+
+    mWebView.RegisterJavaScriptConfirmCallback(
+      Dali::Ui::WebView::JavaScriptConfirmCallback::New(this, &JavaScriptDialogController::OnConfirm));
+
+    mWebView.RegisterJavaScriptPromptCallback(
+      Dali::Ui::WebView::JavaScriptPromptCallback::New(this, &JavaScriptDialogController::OnPrompt));
+  }
+
+private:
+  bool OnAlert(const Dali::String& message)
+  {
+    mLastDialogText = message;
+    mWebView.JavaScriptAlertReply();
+    return true;
+  }
+
+  bool OnConfirm(const Dali::String& message)
+  {
+    mLastDialogText = message;
+    mWebView.JavaScriptConfirmReply(true);
+    return true;
+  }
+
+  bool OnPrompt(const Dali::String& message, const Dali::String& defaultValue)
+  {
+    mLastDialogText    = message;
+    mLastPromptDefault = defaultValue;
+    mWebView.JavaScriptPromptReply(Dali::String("accepted"));
+    return true;
+  }
+
+  Dali::Ui::WebView mWebView;
+  Dali::String      mLastDialogText;
+  Dali::String      mLastPromptDefault;
+};
+```
+
+## Search, Capture, and Read Page Content
+
+Use `Dali::Ui::WebView::FindText` to start a page text search. Match counts arrive through `Dali::Ui::WebView::TextFoundSignal`.
+
+```cpp
+class WebTextSearch
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+    mWebView.TextFoundSignal().Connect(this, &WebTextSearch::OnTextFound);
+  }
+
+  bool Find(const Dali::String& text)
+  {
+    return mWebView.FindText(
+      text,
+      Dali::Ui::WebViewFindOption::CASE_INSENSITIVE |
+        Dali::Ui::WebViewFindOption::SHOW_HIGHLIGHT |
+        Dali::Ui::WebViewFindOption::WRAP_AROUND,
+      100u);
+  }
+
+private:
+  void OnTextFound(Dali::Ui::WebView, uint32_t matchCount)
+  {
+    mMatchCount = matchCount;
+  }
+
+  Dali::Ui::WebView mWebView;
+  uint32_t          mMatchCount{0u};
+};
+```
+
+Use `Dali::Ui::WebView::GetScreenshot` for an immediate `Dali::Ui::ImageView`, or `Dali::Ui::WebView::GetScreenshotAsynchronously` when capture completion should be delivered later. Use `Dali::Ui::WebView::GetFavicon`, `Dali::Ui::WebView::GetSelectedText`, and `Dali::Ui::WebView::GetPlainTextAsynchronously` to populate surrounding UI.
+
+```cpp
+class WebPageCapture
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+  }
+
+  Dali::Ui::ImageView CapturePreview()
+  {
+    Dali::BoundsInteger area(0, 0, 320, 180);
+    return mWebView.GetScreenshot(area, 1.0f);
+  }
+
+  bool CaptureFullPreviewAsync()
+  {
+    Dali::BoundsInteger area(0, 0, 1280, 720);
+    return mWebView.GetScreenshotAsynchronously(
+      area,
+      1.0f,
+      Dali::Ui::WebView::ScreenshotCapturedCallback::New(this, &WebPageCapture::OnScreenshotCaptured));
+  }
+
+  void ReadPlainText()
+  {
+    mWebView.GetPlainTextAsynchronously(
+      Dali::Ui::WebView::PlainTextCallback::New(this, &WebPageCapture::OnPlainText));
+  }
+
+  void RefreshPageAssets()
+  {
+    mFavicon      = mWebView.GetFavicon();
+    mSelectedText = mWebView.GetSelectedText();
+  }
+
+private:
+  void OnScreenshotCaptured(Dali::Ui::ImageView screenshot)
+  {
+    mLastScreenshot = screenshot;
+  }
+
+  void OnPlainText(const Dali::String& text)
+  {
+    mPlainText = text;
+  }
+
+  Dali::Ui::WebView  mWebView;
+  Dali::Ui::ImageView mFavicon;
+  Dali::Ui::ImageView mLastScreenshot;
+  Dali::String        mSelectedText;
+  Dali::String        mPlainText;
+};
+```
+
+## Handle Input, Scrolling, Fullscreen, and Resources
+
+`Dali::Ui::WebView::SetMouseEventsEnabled` and `Dali::Ui::WebView::SetKeyEventsEnabled` control automatic event handling. If your app disables automatic forwarding, use `Dali::Ui::WebView::FeedKeyEvent`, `Dali::Ui::WebView::FeedTouchEvent`, or `Dali::Ui::WebView::FeedMouseWheel` to pass selected events to the web engine.
+
+```cpp
+bool ForwardKeyWhenManual(Dali::Ui::WebView webView, const Dali::KeyEvent& keyEvent)
+{
+  if(webView.IsKeyEventsEnabled())
+  {
+    return false;
+  }
+
+  return webView.FeedKeyEvent(keyEvent);
+}
+
+bool ForwardTouchWhenManual(Dali::Ui::WebView webView, const Dali::TouchEvent& touchEvent)
+{
+  if(webView.IsMouseEventsEnabled())
+  {
+    return false;
+  }
+
+  return webView.FeedTouchEvent(touchEvent);
+}
+
+void ForwardWheel(Dali::Ui::WebView webView, int x, int y)
+{
+  webView.FeedMouseWheel(true, 1, x, y);
+}
+```
+
+For page movement, call `Dali::Ui::WebView::ScrollBy` for normal deltas and `Dali::Ui::WebView::ScrollEdgeBy` when you need the operation result. `Dali::Ui::WebView::ScrollEdgeReachedSignal` and `Dali::Ui::WebView::OverScrolledSignal` report edge conditions.
+
+```cpp
+class WebScrollController
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+
+    mWebView.ScrollEdgeReachedSignal().Connect(this, &WebScrollController::OnScrollEdgeReached);
+    mWebView.OverScrolledSignal().Connect(this, &WebScrollController::OnOverScrolled);
+  }
+
+  void PageDown()
+  {
+    mWebView.ScrollBy(0, 480);
+  }
+
+  bool NudgeAtEdge()
+  {
+    return mWebView.ScrollEdgeBy(0, 64);
+  }
+
+private:
+  void OnScrollEdgeReached(Dali::Ui::WebView, Dali::Ui::WebViewScrollEdge edge)
+  {
+    mLastScrollEdge = edge;
+  }
+
+  void OnOverScrolled(Dali::Ui::WebView, Dali::Ui::WebViewOverScrolled direction)
+  {
+    mLastOverScroll = direction;
+  }
+
+  Dali::Ui::WebView          mWebView;
+  Dali::Ui::WebViewScrollEdge mLastScrollEdge{Dali::Ui::WebViewScrollEdge::TOP};
+  Dali::Ui::WebViewOverScrolled mLastOverScroll{Dali::Ui::WebViewOverScrolled::TOP};
+};
+```
+
+Use `Dali::Ui::WebView::FullscreenEnteredSignal`, `Dali::Ui::WebView::FullscreenExitedSignal`, and `Dali::Ui::WebView::ExitFullscreen` to coordinate web fullscreen state with your app UI. Use `Dali::Ui::WebView::GeolocationPermissionSignal` to approve or reject geolocation requests.
+
+```cpp
+class WebPermissionAndFullscreenController
+{
+public:
+  void Attach(Dali::Ui::WebView webView)
+  {
+    mWebView = webView;
+
+    mWebView.FullscreenEnteredSignal().Connect(this, &WebPermissionAndFullscreenController::OnFullscreenEntered);
+    mWebView.FullscreenExitedSignal().Connect(this, &WebPermissionAndFullscreenController::OnFullscreenExited);
+    mWebView.GeolocationPermissionSignal().Connect(this, &WebPermissionAndFullscreenController::OnGeolocationPermission);
+  }
+
+  void LeaveFullscreen()
+  {
+    if(mFullscreen)
+    {
+      mWebView.ExitFullscreen();
+    }
+  }
+
+private:
+  void OnFullscreenEntered(Dali::Ui::WebView)
+  {
+    mFullscreen = true;
+  }
+
+  void OnFullscreenExited(Dali::Ui::WebView)
+  {
+    mFullscreen = false;
+  }
+
+  bool OnGeolocationPermission(Dali::Ui::WebView, const Dali::String& host, const Dali::String& protocol)
+  {
+    return host == mTrustedHost && protocol == mTrustedProtocol;
+  }
+
+  Dali::Ui::WebView mWebView;
+  Dali::String      mTrustedHost{Dali::String("www.example.com")};
+  Dali::String      mTrustedProtocol{Dali::String("https")};
+  bool              mFullscreen{false};
+};
+```
+
+For resource policy, `Dali::Ui::WebView::ClearCache` clears the web engine resource cache, and `Dali::Ui::WebView::ClearCookies` clears stored cookies. These stores can be shared by web views that use the same browsing context. `Dali::Ui::WebView::ClearHistory`, `Dali::Ui::WebView::ClearAllTilesResources`, `Dali::Ui::WebView::Resume`, and `Dali::Ui::WebView::ResumeNetworkLoading` are direct control actions for history, tile resources, and resumed activity.
+
+```cpp
+void ResetBrowsingData(Dali::Ui::WebView webView)
+{
+  webView.ClearHistory();
+  webView.ClearCache();
+  webView.ClearCookies();
+}
+
+void ResumeWebContent(Dali::Ui::WebView webView)
+{
+  webView.Resume();
+  webView.ResumeNetworkLoading();
+}
+
+void ReleaseHiddenPageTiles(Dali::Ui::WebView webView)
+{
+  webView.ClearAllTilesResources();
+}
+```
+tokens used
+69,394

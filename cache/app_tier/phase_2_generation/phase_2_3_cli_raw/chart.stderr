@@ -1,0 +1,3737 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f259e-73d7-7a03-8b80-6d3f6ed3aa82
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Chart (chart)
+- Category: input-interaction
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-ui": 180
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::BarSeries | scope=primary
+- Dali::Ui::ChartAxis | scope=primary
+- Dali::Ui::ChartPointEventArgs | scope=primary
+- Dali::Ui::ChartSection | scope=primary
+- Dali::Ui::ChartSeries | scope=primary
+- Dali::Ui::ChartView | scope=primary
+- Dali::Ui::ChartView::Property | scope=primary
+- Dali::Ui::ChartViewPropertyIndex | scope=primary
+- Dali::Ui::ChartViewportArgs | scope=primary
+- Dali::Ui::LineSeries | scope=primary
+- Dali::Ui::PieSeries | scope=primary
+- Dali::Ui::ScatterSeries | scope=primary
+- Dali::Ui::BarSeries::BarSeries | BarSeries() | scope=primary_member
+- Dali::Ui::BarSeries::DownCast | BarSeries DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::BarSeries::GetBarGroupWidth | float GetBarGroupWidth() const | scope=primary_member
+- Dali::Ui::BarSeries::GetColor | Vector4 GetColor() const | scope=primary_member
+- Dali::Ui::BarSeries::GetDataLabelColor | Vector4 GetDataLabelColor() const | scope=primary_member
+- Dali::Ui::BarSeries::GetDataLabelFormat | Dali::String GetDataLabelFormat() const | scope=primary_member
+- Dali::Ui::BarSeries::GetDataLabelSize | float GetDataLabelSize() const | scope=primary_member
+- Dali::Ui::BarSeries::IsDataLabelsVisible | bool IsDataLabelsVisible() const | scope=primary_member
+- Dali::Ui::BarSeries::IsStacked | bool IsStacked() const | scope=primary_member
+- Dali::Ui::BarSeries::New | BarSeries New() | scope=primary_member
+- Dali::Ui::BarSeries::SetBarGroupWidth | void SetBarGroupWidth(float ratio) | scope=primary_member
+- Dali::Ui::BarSeries::SetColor | void SetColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::BarSeries::SetDataLabelColor | void SetDataLabelColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::BarSeries::SetDataLabelFormat | void SetDataLabelFormat(const Dali::String &fmt) | scope=primary_member
+- Dali::Ui::BarSeries::SetDataLabelSize | void SetDataLabelSize(float pointSize) | scope=primary_member
+- Dali::Ui::BarSeries::SetDataLabelsVisible | void SetDataLabelsVisible(bool visible) | scope=primary_member
+- Dali::Ui::BarSeries::SetStacked | void SetStacked(bool stacked) | scope=primary_member
+- Dali::Ui::BarSeries::operator= | BarSeries & operator=(const BarSeries &)=default | scope=primary_member
+- Dali::Ui::BarSeries::~BarSeries | ~BarSeries() | scope=primary_member
+- Dali::Ui::ChartAxis::ChartAxis | ChartAxis(const ChartAxis &rhs) | scope=primary_member
+- Dali::Ui::ChartAxis::DownCast | ChartAxis DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Ui::ChartAxis::GetAxisLineColor | Vector4 GetAxisLineColor() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetAxisLineWidth | float GetAxisLineWidth() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetDataPadding | float GetDataPadding() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetGridColor | Vector4 GetGridColor() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetGridDash | void GetGridDash(float &dashLength, float &gapLength) const | scope=primary_member
+- Dali::Ui::ChartAxis::GetLabelSize | float GetLabelSize() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetLabels | std::vector< Dali::String > GetLabels() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetLabelsRotation | float GetLabelsRotation() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetMaxLimit | float GetMaxLimit() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetMinLimit | float GetMinLimit() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetMinStep | float GetMinStep() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetShowGridLines | bool GetShowGridLines() const | scope=primary_member
+- Dali::Ui::ChartAxis::GetTitle | Dali::String GetTitle() const | scope=primary_member
+- Dali::Ui::ChartAxis::IsAutoRange | bool IsAutoRange() const | scope=primary_member
+- Dali::Ui::ChartAxis::New | ChartAxis New() | scope=primary_member
+- Dali::Ui::ChartAxis::SetAutoRange | void SetAutoRange(bool autoRange) | scope=primary_member
+- Dali::Ui::ChartAxis::SetAxisLineColor | void SetAxisLineColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::ChartAxis::SetAxisLineWidth | void SetAxisLineWidth(float width) | scope=primary_member
+- Dali::Ui::ChartAxis::SetDataPadding | void SetDataPadding(float fraction) | scope=primary_member
+- Dali::Ui::ChartAxis::SetGridColor | void SetGridColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::ChartAxis::SetGridDash | void SetGridDash(float dashLength, float gapLength) | scope=primary_member
+- Dali::Ui::ChartAxis::SetLabelSize | void SetLabelSize(float size) | scope=primary_member
+- Dali::Ui::ChartAxis::SetLabels | void SetLabels(const std::vector< Dali::String > &labels) | scope=primary_member
+- Dali::Ui::ChartAxis::SetLabelsRotation | void SetLabelsRotation(float degrees) | scope=primary_member
+- Dali::Ui::ChartAxis::SetMaxLimit | void SetMaxLimit(float max) | scope=primary_member
+- Dali::Ui::ChartAxis::SetMinLimit | void SetMinLimit(float min) | scope=primary_member
+- Dali::Ui::ChartAxis::SetMinStep | void SetMinStep(float step) | scope=primary_member
+- Dali::Ui::ChartAxis::SetShowGridLines | void SetShowGridLines(bool show) | scope=primary_member
+- Dali::Ui::ChartAxis::SetTitle | void SetTitle(const Dali::String &title) | scope=primary_member
+- Dali::Ui::ChartAxis::operator= | ChartAxis & operator=(ChartAxis &&rhs) | scope=primary_member
+- Dali::Ui::ChartAxis::~ChartAxis | ~ChartAxis() | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::dataX | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::dataY | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::pointIndex | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::seriesIndex | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::seriesName | scope=primary_member
+- Dali::Ui::ChartPointEventArgs::xLabel | scope=primary_member
+- Dali::Ui::ChartSection::ChartSection | ChartSection() | scope=primary_member
+- Dali::Ui::ChartSection::GetFillColor | Vector4 GetFillColor() const | scope=primary_member
+- Dali::Ui::ChartSection::GetStrokeColor | Vector4 GetStrokeColor() const | scope=primary_member
+- Dali::Ui::ChartSection::GetStrokeWidth | float GetStrokeWidth() const | scope=primary_member
+- Dali::Ui::ChartSection::GetXMax | float GetXMax() const | scope=primary_member
+- Dali::Ui::ChartSection::GetXMin | float GetXMin() const | scope=primary_member
+- Dali::Ui::ChartSection::GetYMax | float GetYMax() const | scope=primary_member
+- Dali::Ui::ChartSection::GetYMin | float GetYMin() const | scope=primary_member
+- Dali::Ui::ChartSection::New | ChartSection New() | scope=primary_member
+- Dali::Ui::ChartSection::SetFillColor | void SetFillColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::ChartSection::SetStrokeColor | void SetStrokeColor(const Vector4 &color) | scope=primary_member
+- Dali::Ui::ChartSection::SetStrokeWidth | void SetStrokeWidth(float width) | scope=primary_member
+- Dali::Ui::ChartSection::SetXMax | void SetXMax(float value) | scope=primary_member
+- Dali::Ui::ChartSection::SetXMin | void SetXMin(float value) | scope=primary_member
+- Dali::Ui::ChartSection::SetYMax | void SetYMax(float value) | scope=primary_member
+- Dali::Ui::ChartSection::SetYMin | void SetYMin(float value) | scope=primary_member
+- Dali::Ui::ChartSection::operator= | ChartSection & operator=(const ChartSection &)=default | scope=primary_member
+- Dali::Ui::ChartSection::~ChartSection | ~ChartSection() | scope=primary_member
+- Dali::Ui::ChartSeries::AppendValue | void AppendValue(float x, float y) | scope=primary_member
+- Dali::Ui::ChartSeries::AppendValues | void AppendValues(const std::vector< float > &values) | scope=primary_member
+
+Property owner table:
+- Dali::Ui::ChartView::Property: ANIMATION_DURATION, AXIS_LABEL_SIZE, BACKGROUND_COLOR, GRID_COLOR, HOVER_ENABLED, LEGEND_POSITION, LINE_WIDTH, MARKER_RADIUS, SHOW_GRID, SHOW_LEGEND, SHOW_MARKERS, SHOW_TOOLTIP, TITLE_SIZE, TOUCH_ENABLED, Y_AXIS_AUTO_RANGE
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "chart_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::BarSeries::New",
+      "Dali::Ui::ChartAxis::New",
+      "Dali::Ui::ChartSection::New",
+      "Dali::Ui::ChartView::New",
+      "Dali::Ui::BarSeries::SetBarGroupWidth",
+      "Dali::Ui::BarSeries::SetColor",
+      "Dali::Ui::BarSeries::SetDataLabelColor",
+      "Dali::Ui::BarSeries::SetDataLabelFormat",
+      "Dali::Ui::BarSeries::SetDataLabelSize",
+      "Dali::Ui::BarSeries::SetDataLabelsVisible",
+      "Dali::Ui::BarSeries::SetStacked",
+      "Dali::Ui::ChartAxis::SetAutoRange",
+      "Dali::Ui::ChartAxis::SetAxisLineColor",
+      "Dali::Ui::ChartAxis::SetAxisLineWidth",
+      "Dali::Ui::ChartAxis::SetDataPadding",
+      "Dali::Ui::ChartAxis::SetGridColor"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  },
+  {
+    "avoid_symbols": [],
+    "confidence": 0.8,
+    "id": "chart_signals",
+    "intent": "React to user or resource events through public signals.",
+    "preferred_symbols": [
+      "Dali::Ui::ChartView::DataPointSelectedSignal",
+      "Dali::Ui::ChartView::LegendItemTappedSignal",
+      "Dali::Ui::ChartView::MultiPointSelectedSignal"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Use signal connection APIs only with their owning trait or class."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/chart-view/chart-gallery.cpp:72 (sample, score=1.0)
+```cpp
+{
+public:
+  explicit ChartGalleryController(Application& app)
+  : mApplication(app)
+  {
+    mApplication.InitSignal().Connect(this, &ChartGalleryController::OnCreate);
+  }
+
+  // Update all chart/label AbsoluteLayoutParams Y when scroll offset changes.
+  void UpdateScrollPositions()
+  {
+    for(int i = 0; i < static_cast<int>(mAllCharts.size()); ++i)
+    {
+      float x = GAP + (i % COLS) * (mCw + GAP);
+      float y = GAP + (i / COLS) * mRowH + mScrollY;
+      mAllCharts[i].SetLayoutParams(AbsoluteLayoutParams::New()
+                                      .SetX(x)
+                                      .SetY(y)
+                                      .SetWidth(mCw)
+                                      .SetHeight(mCh));
+    }
+    for(int i = 0; i < static_cast<int>(mEntryLabels.size()); ++i)
+    {
+      float x = GAP + (i % COLS) * (mCw + GAP);
+```
+
+- repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:11 (sample, score=1.0)
+```cpp
+* distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * @file  chart-memory-probe.cpp
+ * @brief ChartView memory & performance measurement sample app
+ *
+ * Runs 18 phases sequentially and measures, before and after each phase:
+ *   - memory:      /proc/self/status (VmRSS, VmHWM) + mallinfo2 heap usage
+ *   - build time:  main-thread CPU time to create + configure the chart (ms)
+ *   - render time: wall-clock from build start until the GPU finishes the
+ *                  first frame containing the chart, via the DevelWindow
+ *                  frame-rendered callback
+ * Results are shown in the right-side info panel and printed to stdout.
+ *
+ * Note: build time is measured on the event thread and render time on the
+ * render thread. They are distinct numbers and must not be summed.
+ *
+ * Controls:
+ *   [Next]  button / → / Enter — advance to next phase
+ *   [Auto]  button / A         — toggle auto-advance (1.2 s delay between phases)
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "AddGaugeRange",
+      "AddSection",
+      "AddSeries",
+      "AddSlice",
+      "AppendValue",
+      "AppendValues",
+      "BACKGROUND_COLOR",
+      "BarSeries",
+      "ChartAxis",
+      "ChartSection",
+      "ChartView",
+      "EasingType",
+      "GRID_COLOR",
+      "LineSeries",
+      "MarkerShape",
+      "New",
+      "PieSeries",
+      "Property"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-gallery.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 151,
+    "snippet_start_line": 72
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "AddSeries",
+      "AddSlice",
+      "BarSeries",
+      "ChartAxis",
+      "ChartView",
+      "LineSeries",
+      "New",
+      "PieSeries",
+      "Property",
+      "SHOW_LEGEND",
+      "SetColor",
+      "SetLabels",
+      "SetMaxLimit",
+      "SetMinLimit",
+      "SetName",
+      "SetTitle",
+      "SetValues",
+      "SetXAxis"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-memory-probe.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 90,
+    "snippet_start_line": 11
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AXIS_LABEL_SIZE",
+      "AbsoluteLayout",
+      "AbsoluteLayoutParams",
+      "AddGaugeRange",
+      "AddSection",
+      "AddSeries",
+      "AddSlice",
+      "AppendValue",
+      "AppendValues",
+      "BACKGROUND_COLOR",
+      "BarSeries",
+      "ChartAxis",
+      "ChartPointEventArgs",
+      "ChartSection",
+      "ChartView",
+      "ChartViewportArgs",
+      "DataPointSelectedSignal",
+      "EasingType",
+      "FindingStrategy",
+      "HOVER_ENABLED"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-view-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 90,
+    "snippet_start_line": 11
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "ChartAxis",
+      "DownCast",
+      "GetAxisLineColor",
+      "GetAxisLineWidth",
+      "GetDataPadding",
+      "GetGridColor",
+      "GetGridDash",
+      "GetLabels",
+      "GetLabelsRotation",
+      "GetMaxLimit",
+      "GetMinLimit",
+      "GetMinStep",
+      "GetShowGridLines",
+      "GetTitle",
+      "IsAutoRange",
+      "New",
+      "SetAutoRange",
+      "SetAxisLineColor",
+      "SetAxisLineWidth",
+      "SetDataPadding"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 114,
+    "snippet_start_line": 35
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "ChartSection",
+      "GetFillColor",
+      "GetStrokeColor",
+      "GetStrokeWidth",
+      "GetXMax",
+      "GetXMin",
+      "GetYMax",
+      "GetYMin",
+      "New",
+      "SetFillColor",
+      "SetStrokeColor",
+      "SetStrokeWidth",
+      "SetXMax",
+      "SetXMin",
+      "SetYMax",
+      "SetYMin"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSection.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 112,
+    "snippet_start_line": 33
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AppendValue",
+      "AppendValues",
+      "BarSeries",
+      "ChartSeries",
+      "DownCast",
+      "GetBarGroupWidth",
+      "GetColor",
+      "GetDataLabelFormat",
+      "GetFillColor",
+      "GetLineWidth",
+      "GetMarkerRadius",
+      "GetMarkerShape",
+      "GetMaxDataPoints",
+      "GetName",
+      "GetSmoothness",
+      "GetZIndex",
+      "IsDataLabelsVisible",
+      "IsFillEnabled",
+      "IsMarkersVisible",
+      "IsStacked"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 114,
+    "snippet_start_line": 35
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "ANIMATION_DURATION",
+      "AddGaugeRange",
+      "AddSection",
+      "AddSeries",
+      "ChartPointEventArgs",
+      "ChartSection",
+      "ChartView",
+      "ClearGaugeRanges",
+      "ClearSections",
+      "DataPointSelectedSignal",
+      "DownCast",
+      "EasingType",
+      "FindingStrategy",
+      "GetAnimationDuration",
+      "GetAnimationEasing",
+      "GetFindingStrategy",
+      "GetGaugeArcSpan",
+      "GetGaugeCenterLabel",
+      "GetGaugeMaxValue",
+      "GetGaugeMinValue"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 118,
+    "snippet_start_line": 39
+  },
+  {
+    "kind": "utc",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "AddSlice",
+      "ClearSlices",
+      "DownCast",
+      "GetCenterLabel",
+      "GetColor",
+      "GetDataLabelMinAngle",
+      "GetInnerRadiusRatio",
+      "GetMarkerRadius",
+      "GetMarkerShape",
+      "GetSliceCount",
+      "GetSliceGap",
+      "IsDataLabelsVisible",
+      "MarkerShape",
+      "New",
+      "PieSeries",
+      "ScatterSeries",
+      "SetCenterLabel",
+      "SetColor",
+      "SetDataLabelMinAngle",
+      "SetDataLabelsVisible"
+    ],
+    "path": "repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-PieSeries.cpp",
+    "relevance": "strong",
+    "score": 0.75,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 113,
+    "snippet_start_line": 34
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[]
+exec
+/bin/bash -lc "rg --files repos/dali-ui | rg 'chart.*\\.(h|cpp)|Chart.*\\.(h|cpp)'" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSection.cpp
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-section.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/scatter-series.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/scatter-series.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view-properties.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h
+repos/dali-ui/dali-ui-components/public-api/chart/pie-series.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/pie-series.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.h
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-section.h
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-axis-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-scale-engine.h
+repos/dali-ui/dali-ui-components/integration-api/chart/scatter-series-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.h
+repos/dali-ui/dali-ui-components/integration-api/chart/scatter-series-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-axis-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/pie-series-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-color-palette.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-hit-tester.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-color-palette.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-hit-tester.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-model.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-section-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/pie-series-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.h
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-section-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp
+repos/dali-ui/samples/chart-view/chart-view-example.cpp
+repos/dali-ui/samples/chart-view/chart-gallery.cpp
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp
+
+exec
+/bin/bash -lc 'rg "class ChartView|ChartView::New|DataPointSelectedSignal|AddSeries|SetXAxis|SetValues|SetName|SetTitle|ChartPointEventArgs|LegendItemTappedSignal|MultiPointSelectedSignal" repos/dali-ui -n' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp:65:int UtcDaliChartSeriesSetNameP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp:69:  series.SetName(Dali::String("temperature"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp:74:int UtcDaliChartSeriesSetValuesP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp:78:  series.SetValues({1.0f, 2.0f, 3.0f, 4.0f, 5.0f});
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-AlertDialog.cpp:132:  alertDialog.SetTitle("Delete?");
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-AlertDialog.cpp:136:  alertDialog.SetTitle("");
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp:115:int UtcDaliChartAxisSetTitleP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp:120:  axis.SetTitle(Dali::String("Month"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp:211:  axis.SetTitle(Dali::String("Value"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:47:void OnDataPointSelected(const ChartPointEventArgs&)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:64:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:72:  ChartView         chartView = ChartView::New(ChartView::Type::BAR, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:80:  ChartView         chartView = ChartView::New(ChartView::Type::PIE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:88:  ChartView         chartView = ChartView::New(ChartView::Type::GAUGE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:96:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:106:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:119:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:130:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:144:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:160:int UtcDaliChartViewSetTitleP(void)
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:163:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:165:  chartView.SetTitle(Dali::String("Monthly Sales"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:168:  chartView.SetTitlePosition(ChartView::TitlePosition::TOP_LEFT);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:173:  chartView.SetTitleColor(Vector4(1.0f, 0.0f, 0.0f, 1.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:181:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:199:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:201:  series.SetName(Dali::String("series1"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:203:  chartView.AddSeries(series);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:212:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:222:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:225:  s1.SetName(Dali::String("s1"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:226:  s2.SetName(Dali::String("s2"));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:227:  chartView.AddSeries(s1);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:228:  chartView.AddSeries(s2);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:237:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:253:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:268:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:284:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:287:  chartView.DataPointSelectedSignal().Connect(OnDataPointSelected);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:289:  chartView.DataPointSelectedSignal().Disconnect(OnDataPointSelected);
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:296:  ChartView         chartView = ChartView::New(ChartView::Type::GAUGE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:320:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:335:  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp:337:  chartView.SetTitle(Dali::String("Test"));
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextVisual.cpp:505:  visual.SetName("TextVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-TextVisual.cpp:540:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:132:  visual.SetName("TestVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:490:  TestVisualBaseChanged([](VisualBase visual){visual.SetName("Hello");}, false);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:546:  TestVisualBaseChanged([](VisualBase visual){visual.SetName("Hello");}, false);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:623:  TestVisualBaseChanged([](VisualBase visual){visual.SetName("Hello");}, false);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:716:  TestVisualBaseChanged([](VisualBase visual){visual.SetName("Hello");}, false);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:813:  TestVisualBaseChanged([](VisualBase visual){visual.SetName("Hello");}, false);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-VisualBase.cpp:866:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-base.cpp:54:void Visual::Base::SetName(const std::string& name)
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-base.cpp:56:  GetImplementation(*this).SetName(name);
+repos/dali-ui/dali-ui-foundation/public-api/visuals/visual-base.cpp:99:void VisualBase::SetName(const Dali::String& name)
+repos/dali-ui/dali-ui-foundation/public-api/visuals/visual-base.cpp:101:  GetImplementation(*this).SetName(name);
+repos/dali-ui/dali-ui-foundation/integration-api/visual-factory/visual-base.h:124:  void SetName(const std::string& name);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:73:void SetNamedStateHandler(ViewImpl& viewImpl, const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback)
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:75:  GetViewImplData(viewImpl).SetNamedStateHandler(id, tracker, callback);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:95:void SetNamedStateHandler(Ui::View view, const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback)
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:97:  GetViewImplData(GetImpl(view)).SetNamedStateHandler(id, tracker, callback);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:135:DALI_UI_API void SetNamedStateHandler(ViewImpl& viewImpl, const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:158:    SetNamedStateHandler(viewImpl, id, obj, MakeCallback(obj, func));
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:174:    SetNamedStateHandler(viewImpl, id, tracker, new CallbackFunctor2<std::decay_t<F>, Ui::View, const StateEvent&>(std::forward<F>(func)));
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:204:DALI_UI_API void SetNamedStateHandler(Ui::View view, const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:218:    SetNamedStateHandler(view, id, obj, MakeCallback(obj, func));
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:234:    SetNamedStateHandler(view, id, tracker, new CallbackFunctor2<std::decay_t<F>, Ui::View, const StateEvent&>(std::forward<F>(func)));
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:40:- **스로틀 타이머** — 레이아웃/렌더 사이클을 시작하기 전에 빠르게 연속 호출되는 `series.SetValues()`를 합산 처리합니다.
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:125:class ChartView : public View          // handle — holds only a pointer
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:129:  ChartView& AddSeries(Ui::ChartSeries series);
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:134:class ChartViewImpl : public ViewImpl  // impl — owns all state and logic
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:253:**`series.SetValues()`에 의해 트리거되는 정상 상태 업데이트:**
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:256:series.SetValues(newData)
+repos/dali-ui/wiki/ChartView-Architecture-(kr).md:566:series.SetValues(newData)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-View.cpp:160:  view.SetName("ViewExtension");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-View.cpp:170:  label.SetName("LabelExtensionWithArgs");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ImageVisual.cpp:120:  visual.SetName("ImageVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ImageVisual.cpp:246:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/dali-ui-foundation/public-api/visuals/visual-base.h:233:  void SetName(const Dali::String& name);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-BorderVisual.cpp:170:  visual.SetName("BorderVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-BorderVisual.cpp:205:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:263:  trait.SetGroupName("UtcSetName");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:265:  DALI_TEST_EQUALS(trait.GetGroupName(), std::string("UtcSetName"), TEST_LOCATION);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:267:  SelectionGroup group = SelectionGroup::Find("UtcSetName");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GradientVisual.cpp:281:  visual.SetName("GradientVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GradientVisual.cpp:316:  TestAssertFunction([&]() { empty.SetName("ShouldBeCrash"); });
+repos/dali-ui/dali-ui-foundation/integration-api/visuals/visual-base-impl.h:113:   * @copydoc Dali::Ui::VisualBase::SetName()
+repos/dali-ui/dali-ui-foundation/integration-api/visuals/visual-base-impl.h:115:  void SetName(const Dali::String& name);
+repos/dali-ui/wiki/ChartView-Architecture.md:40:- **Throttle timer** — coalesces rapid `series.SetValues()` calls before triggering a layout/render cycle.
+repos/dali-ui/wiki/ChartView-Architecture.md:125:class ChartView : public View          // handle — holds only a pointer
+repos/dali-ui/wiki/ChartView-Architecture.md:129:  ChartView& AddSeries(Ui::ChartSeries series);
+repos/dali-ui/wiki/ChartView-Architecture.md:134:class ChartViewImpl : public ViewImpl  // impl — owns all state and logic
+repos/dali-ui/wiki/ChartView-Architecture.md:255:**Steady-state update triggered by `series.SetValues()`:**
+repos/dali-ui/wiki/ChartView-Architecture.md:258:series.SetValues(newData)
+repos/dali-ui/wiki/ChartView-Architecture.md:568:series.SetValues(newData)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-LottieAnimationVisual.cpp:120:  visual.SetName("LottieAnimationVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-LottieAnimationVisual.cpp:298:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ColorVisual.cpp:166:  visual.SetName("ColorVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ColorVisual.cpp:201:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-AnimatedImageVisual.cpp:120:  visual.SetName("AnimatedImageVisual");
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-AnimatedImageVisual.cpp:311:  TestAssertFunction([&](){empty.SetName("ShouldBeCrash");});
+repos/dali-ui/dali-ui-foundation/integration-api/visuals/visual-base-impl.cpp:329:void VisualBaseImpl::SetName(const Dali::String& name)
+repos/dali-ui/dali-ui-foundation/integration-api/visuals/visual-base-impl.cpp:332:  DALI_LOG_INFO(gVisualBaseLogFilter, Debug::General, "VisualBaseImpl[%p](%s) SetName (Visual::Base[%p])\n", this, GetName().CStr(), mVisual.GetObjectPtr());
+repos/dali-ui/wiki/ChartView-(kr).md:67:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:70:chart.SetTitle("Monthly Revenue");
+repos/dali-ui/wiki/ChartView-(kr).md:72:xAxis.SetTitle("Month");
+repos/dali-ui/wiki/ChartView-(kr).md:74:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView-(kr).md:77:yAxis.SetTitle("Amount (USD)");
+repos/dali-ui/wiki/ChartView-(kr).md:81:series.SetName("Revenue");
+repos/dali-ui/wiki/ChartView-(kr).md:82:series.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 210.0f, 280.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:83:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView-(kr).md:120:`ChartView::New()`에 타입을 전달합니다. 타입은 생성 후 변경할 수 없습니다.
+repos/dali-ui/wiki/ChartView-(kr).md:138:ChartView lineChart    = ChartView::New(ChartView::Type::LINE,    Vector2(480, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:139:ChartView barChart     = ChartView::New(ChartView::Type::BAR,     Vector2(480, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:140:ChartView pieChart     = ChartView::New(ChartView::Type::PIE,     Vector2(400, 400));
+repos/dali-ui/wiki/ChartView-(kr).md:141:ChartView areaChart    = ChartView::New(ChartView::Type::AREA,    Vector2(480, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:142:ChartView scatterChart = ChartView::New(ChartView::Type::SCATTER, Vector2(480, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:143:ChartView gaugeChart   = ChartView::New(ChartView::Type::GAUGE,   Vector2(360, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:161:chart.AddSeries(LineSeries::New()
+repos/dali-ui/wiki/ChartView-(kr).md:162:    .SetName("Revenue")
+repos/dali-ui/wiki/ChartView-(kr).md:164:    .SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f}));
+repos/dali-ui/wiki/ChartView-(kr).md:230:series.SetValues({100.0f, 150.0f, 120.0f,
+repos/dali-ui/wiki/ChartView-(kr).md:249:sales.SetName("Sales");
+repos/dali-ui/wiki/ChartView-(kr).md:251:sales.SetValues({50.0f, 80.0f, 60.0f, 100.0f, 70.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:261:chart.AddSeries(sales);
+repos/dali-ui/wiki/ChartView-(kr).md:280:revenue.SetName("Revenue");
+repos/dali-ui/wiki/ChartView-(kr).md:281:revenue.SetValues({320.0f, 410.0f, 380.0f, 450.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:282:chart.AddSeries(revenue);
+repos/dali-ui/wiki/ChartView-(kr).md:287:cost.SetName("Cost");
+repos/dali-ui/wiki/ChartView-(kr).md:288:cost.SetValues({210.0f, 250.0f, 230.0f, 280.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:289:chart.AddSeries(cost);
+repos/dali-ui/wiki/ChartView-(kr).md:298:base.SetName("Base");
+repos/dali-ui/wiki/ChartView-(kr).md:299:base.SetValues({200.0f, 240.0f, 220.0f, 270.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:300:chart.AddSeries(base);
+repos/dali-ui/wiki/ChartView-(kr).md:305:addon.SetName("Add-on");
+repos/dali-ui/wiki/ChartView-(kr).md:306:addon.SetValues({80.0f, 110.0f, 90.0f, 130.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:307:chart.AddSeries(addon);
+repos/dali-ui/wiki/ChartView-(kr).md:334:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480, 360));
+repos/dali-ui/wiki/ChartView-(kr).md:337:bars.SetValues({320.0f, 410.0f, 380.0f, 450.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:338:chart.AddSeries(bars);
+repos/dali-ui/wiki/ChartView-(kr).md:341:trend.SetName("Target");
+repos/dali-ui/wiki/ChartView-(kr).md:342:trend.SetValues({380.0f, 400.0f, 400.0f, 420.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:344:chart.AddSeries(trend);
+repos/dali-ui/wiki/ChartView-(kr).md:360:ChartView chart = ChartView::New(ChartView::Type::PIE, Vector2(400.0f, 400.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:361:chart.SetTitle("Browser Market Share");
+repos/dali-ui/wiki/ChartView-(kr).md:371:chart.AddSeries(pie);
+repos/dali-ui/wiki/ChartView-(kr).md:390:chart.AddSeries(pie);
+repos/dali-ui/wiki/ChartView-(kr).md:413:ChartView chart = ChartView::New(ChartView::Type::SCATTER, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:417:// SetValues는 (x, y) 쌍의 벡터를 받음
+repos/dali-ui/wiki/ChartView-(kr).md:419:groupA.SetName("Group A");
+repos/dali-ui/wiki/ChartView-(kr).md:423:groupA.SetValues({{0.5f, 30.0f}, {1.8f, 55.0f}, {3.2f, 45.0f}, {4.1f, 80.0f}});
+repos/dali-ui/wiki/ChartView-(kr).md:424:chart.AddSeries(groupA);
+repos/dali-ui/wiki/ChartView-(kr).md:427:groupB.SetName("Group B");
+repos/dali-ui/wiki/ChartView-(kr).md:431:groupB.SetValues({{1.0f, 70.0f}, {2.5f, 40.0f}, {3.8f, 90.0f}, {5.0f, 25.0f}});
+repos/dali-ui/wiki/ChartView-(kr).md:432:chart.AddSeries(groupB);
+repos/dali-ui/wiki/ChartView-(kr).md:458:xAxis.SetTitle("Quarter");
+repos/dali-ui/wiki/ChartView-(kr).md:460:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView-(kr).md:463:yAxis.SetTitle("Revenue (USD)");
+repos/dali-ui/wiki/ChartView-(kr).md:514:xAxis.SetTitle("Month");
+repos/dali-ui/wiki/ChartView-(kr).md:518:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView-(kr).md:521:yAxis.SetTitle("Units Sold");
+repos/dali-ui/wiki/ChartView-(kr).md:658:chart.SetTitle("Sales Dashboard");
+repos/dali-ui/wiki/ChartView-(kr).md:659:chart.SetTitlePosition(ChartView::TitlePosition::TOP_LEFT);   // TOP_CENTER (기본값), TOP_LEFT, TOP_RIGHT, BOTTOM_CENTER
+repos/dali-ui/wiki/ChartView-(kr).md:660:chart.SetTitleColor(Vector4(0.1f, 0.1f, 0.1f, 1.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:666:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView-(kr).md:685:series.SetName("CPU Usage");
+repos/dali-ui/wiki/ChartView-(kr).md:688:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView-(kr).md:718:liveSeries.SetName("Temperature");
+repos/dali-ui/wiki/ChartView-(kr).md:723:chart.AddSeries(liveSeries);
+repos/dali-ui/wiki/ChartView-(kr).md:810:chart.SetLegendToggleEnabled(false);   // 시그널 전용 모드: LegendItemTappedSignal은 발생하지만 가시성은 변경되지 않음
+repos/dali-ui/wiki/ChartView-(kr).md:827:### DataPointSelectedSignal
+repos/dali-ui/wiki/ChartView-(kr).md:835:    void OnPointSelected(const ChartPointEventArgs& e)
+repos/dali-ui/wiki/ChartView-(kr).md:841:        // e.seriesName   — SetName()으로 설정한 이름
+repos/dali-ui/wiki/ChartView-(kr).md:850:chart.DataPointSelectedSignal().Connect(&handler, &MyHandler::OnPointSelected);
+repos/dali-ui/wiki/ChartView-(kr).md:853:### LegendItemTappedSignal
+repos/dali-ui/wiki/ChartView-(kr).md:864:chart.LegendItemTappedSignal().Connect(&handler, &MyHandler::OnLegendTapped);
+repos/dali-ui/wiki/ChartView-(kr).md:867:### MultiPointSelectedSignal
+repos/dali-ui/wiki/ChartView-(kr).md:869:`FindingStrategy::SAME_X` 또는 `SAME_X_NEAREST_Y`가 활성화된 경우 매칭된 각 포인트마다 발생합니다. `DataPointSelectedSignal`과 동일한 `ChartPointEventArgs` 레이아웃으로 매칭되는 포인트마다 한 번씩 발생합니다.
+repos/dali-ui/wiki/ChartView-(kr).md:873:chart.MultiPointSelectedSignal().Connect(&handler, &MyHandler::OnMultiPoint);
+repos/dali-ui/wiki/ChartView-(kr).md:896:| `DataPointSelectedSignal` | `void(const ChartPointEventArgs&)` | 단일 포인트를 탭하거나 호버할 때 |
+repos/dali-ui/wiki/ChartView-(kr).md:897:| `LegendItemTappedSignal` | `void(int index, bool isVisible)` | 범례 항목을 탭할 때 |
+repos/dali-ui/wiki/ChartView-(kr).md:898:| `MultiPointSelectedSignal` | `void(const ChartPointEventArgs&)` | SAME_X 전략에서 매칭되는 각 포인트마다 |
+repos/dali-ui/wiki/ChartView-(kr).md:909:`ChartView`는 `SetValues()`를 통해 데이터가 업데이트될 때 전환을 애니메이션으로 표현할 수 있습니다.
+repos/dali-ui/wiki/ChartView-(kr).md:930:// 다음 SetValues() 호출이 전환을 애니메이션으로 표현
+repos/dali-ui/wiki/ChartView-(kr).md:931:series.SetValues({60.0f, 40.0f, 280.0f, 100.0f, 310.0f, 180.0f});
+repos/dali-ui/wiki/ChartView-(kr).md:942:`GAUGE` 차트 타입은 원형 호 게이지를 렌더링합니다. `AddSeries()`를 사용하지 **않으며**, 모든 구성은 `ChartView`의 전용 게이지 메서드로 수행합니다.
+repos/dali-ui/wiki/ChartView-(kr).md:949:ChartView gauge = ChartView::New(ChartView::Type::GAUGE, Vector2(360.0f, 360.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:950:gauge.SetTitle("CPU Usage");
+repos/dali-ui/wiki/ChartView-(kr).md:1027:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView-(kr).md:1046:// 크기는 ChartView::New()에서 고정; 위치만 설정
+repos/dali-ui/wiki/ChartView-(kr).md:1189:- **차트 타입은 생성 시 고정됩니다.** `ChartView::New(type, size)`는 객체의 생명주기 동안 차트 타입을 결정합니다. `SetType()` 메서드는 없으므로 다른 타입이 필요하면 새 `ChartView`를 생성해야 합니다.
+repos/dali-ui/wiki/ChartView-(kr).md:1195:- **`Gauge` 타입은 `AddSeries()`를 사용하지 않습니다.** `ChartView::Type::GAUGE`는 전용 `SetGauge*()` 및 `AddGaugeRange()` 메서드를 사용합니다. GAUGE 차트에서 `AddSeries()`를 호출해도 아무 효과가 없습니다.
+repos/dali-ui/wiki/ChartView-(kr).md:1203:- **`SetFindingStrategy(SAME_X)`는 `MultiPointSelectedSignal`을 발생시킵니다.** `SAME_X` 또는 `SAME_X_NEAREST_Y`를 사용할 때 `MultiPointSelectedSignal`은 매칭되는 각 포인트마다 한 번씩 발생합니다. `DataPointSelectedSignal`은 독립적으로 가장 가까운 단일 포인트에 대해 여전히 발생합니다.
+repos/dali-ui/wiki/ChartView-(kr).md:1205:- **`SetLegendToggleEnabled(false)`는 시그널 전용 모드입니다.** `false`일 때도 `LegendItemTappedSignal`은 발생하지만, `ChartView`는 해당 시리즈를 자동으로 숨기거나 표시하지 않습니다. 이를 통해 콜백에서 커스텀 토글 로직을 구현할 수 있습니다.
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:27: * Scene 7 — "Touch & Hover"           : DataPointSelectedSignal, SHOW_TOOLTIP toggle
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:28: * Scene 8 — "Legend Signal & Toggle"  : LegendItemTappedSignal, SetLegendToggleEnabled
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:105:class ChartViewController : public ConnectionTracker
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:342:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:346:    mChart.SetTitle("Monthly Sales");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:350:      chartAxis1.SetTitle("Month");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:352:      mChart.SetXAxis(chartAxis1);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:357:      chartAxis2.SetTitle("Amount");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:389:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:392:    mChart.SetTitle("Sales Comparison");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:396:      chartAxis3.SetTitle("Quarter");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:398:      mChart.SetXAxis(chartAxis3);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:403:      chartAxis4.SetTitle("Revenue (M)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:410:    // Measure AddSeries rebuild time
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:413:    mSeriesA.SetName("Product A");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:414:    mSeriesA.SetValues(DATA_A_INITIAL);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:416:    mChart.AddSeries(mSeriesA);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:421:      lineSeries1.SetName("Product B");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:422:      lineSeries1.SetValues(DATA_B);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:423:      mChart.AddSeries(lineSeries1);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:430:    UpdateDebugLabel(elapsed, "AddSeries");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:432:    DALI_LOG_DEBUG_INFO("Scene2 AddSeries elapsed: %lldms\n", (long long)elapsed);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:444:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:447:    mChart.SetTitle("Resize Test");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:451:      chartAxis5.SetTitle("X");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:453:      mChart.SetXAxis(chartAxis5);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:458:      chartAxis6.SetTitle("Y");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:464:      lineSeries2.SetName("Data");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:465:      lineSeries2.SetValues({20.0f, 60.0f, 40.0f, 80.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:466:      mChart.AddSeries(lineSeries2);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:518:      mSeriesA.SetValues(newData);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:589:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:590:    mChart.SetTitle("Marker Shapes & Data Labels");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:595:      mChart.SetXAxis(chartAxis7);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:606:      lineSeries3.SetValues({10.0f, 20.0f, 15.0f, 25.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:607:      mChart.AddSeries(lineSeries3);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:617:      lineSeries4.SetValues({20.0f, 30.0f, 25.0f, 35.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:618:      mChart.AddSeries(lineSeries4);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:630:      lineSeries5.SetValues({30.0f, 40.0f, 35.0f, 45.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:631:      mChart.AddSeries(lineSeries5);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:641:      lineSeries6.SetValues({40.0f, 50.0f, 45.0f, 55.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:642:      mChart.AddSeries(lineSeries6);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:650:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:651:    mChart.SetTitle("Area Chart (Fill Enabled)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:656:      mChart.SetXAxis(chartAxis8);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:664:      lineSeries7.SetValues({50, 80, 60, 100, 70});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:665:      mChart.AddSeries(lineSeries7);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:673:  // — DataPointSelectedSignal updates debug label
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:678:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:680:    mChart.SetTitle("Touch or Hover a Data Point");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:687:      mChart.SetXAxis(chartAxis9);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:696:      lineSeries8.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:697:      lineSeries8.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 210.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:698:      mChart.AddSeries(lineSeries8);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:705:      lineSeries9.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:706:      lineSeries9.SetValues({80.0f, 110.0f, 130.0f, 160.0f, 140.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:707:      mChart.AddSeries(lineSeries9);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:710:    // DataPointSelectedSignal: update debug label with hit info
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:711:    mChart.DataPointSelectedSignal().Connect(this, &ChartViewController::OnScene7DataPointSelected);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:723:  void OnScene7DataPointSelected(const ChartPointEventArgs& e)
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:758:  // — LegendItemTappedSignal shows which series was tapped
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:763:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:765:    mChart.SetTitle("Legend Interaction");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:772:      mChart.SetXAxis(chartAxis10);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:781:      lineSeries10.SetName("Alpha");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:782:      lineSeries10.SetValues({100.0f, 140.0f, 120.0f, 180.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:783:      mChart.AddSeries(lineSeries10);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:790:      lineSeries11.SetName("Beta");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:791:      lineSeries11.SetValues({60.0f, 90.0f, 80.0f, 130.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:792:      mChart.AddSeries(lineSeries11);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:799:      lineSeries12.SetName("Gamma");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:800:      lineSeries12.SetValues({40.0f, 70.0f, 55.0f, 95.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:801:      mChart.AddSeries(lineSeries12);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:804:    // LegendItemTappedSignal: show tap info in debug label
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:805:    mChart.LegendItemTappedSignal().Connect(this, &ChartViewController::OnScene8LegendTapped);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:852:    mChart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:854:    mChart.SetTitle("Input Enable / Disable");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:861:      mChart.SetXAxis(chartAxis11);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:870:      lineSeries13.SetName("Series A");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:871:      lineSeries13.SetValues({30.0f, 70.0f, 50.0f, 90.0f, 60.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:872:      mChart.AddSeries(lineSeries13);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:879:      lineSeries14.SetName("Series B");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:880:      lineSeries14.SetValues({20.0f, 45.0f, 65.0f, 55.0f, 80.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:881:      mChart.AddSeries(lineSeries14);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:931:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:935:    mChart.SetTitle("Custom Chart Style");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:936:    mChart.SetTitlePosition(ChartView::TitlePosition::TOP_LEFT);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:937:    mChart.SetTitleColor(COLOR_DARK_RED);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:943:      mChart.SetXAxis(chartAxis12);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:959:      lineSeries15.SetValues({10, 30, 20, 50});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:960:      mChart.AddSeries(lineSeries15);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:971:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:975:    mChart.SetTitle("Real-time AppendValue (max 10 pts)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:977:    mChart.SetXAxis(ChartAxis::New());
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:988:    mScene10Series.SetName("Live");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1004:    mChart.AddSeries(mScene10Series);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1050:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1055:    mChart.SetTitle("SAME_X Strategy — hover to compare");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1060:    // Connect MultiPointSelectedSignal to show in debug label
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1061:    mChart.MultiPointSelectedSignal().Connect(this, &ChartViewController::OnMultiPointSelected);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1066:      mChart.SetXAxis(chartAxis14);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1073:      lineSeries16.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1074:      lineSeries16.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1075:      mChart.AddSeries(lineSeries16);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1082:      lineSeries17.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1083:      lineSeries17.SetValues({80.0f, 100.0f, 90.0f, 130.0f, 110.0f, 150.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1084:      mChart.AddSeries(lineSeries17);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1091:      lineSeries18.SetName("Profit");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1092:      lineSeries18.SetValues({40.0f, 90.0f, 60.0f, 120.0f, 110.0f, 130.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1093:      mChart.AddSeries(lineSeries18);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1102:  void OnMultiPointSelected(const ChartPointEventArgs& e)
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1114:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1117:    mChart.SetTitle("ZIndex + NaN Gap");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1122:      mChart.SetXAxis(chartAxis15);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1131:      lineSeries19.SetName("Gap Series (ZIndex=10)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1132:      lineSeries19.SetValues({100.0f, 150.0f, 120.0f,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1135:      mChart.AddSeries(lineSeries19);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1145:      lineSeries20.SetName("Base Series (ZIndex=0)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1146:      lineSeries20.SetValues({80.0f, 130.0f, 160.0f, 140.0f, 170.0f, 160.0f, 190.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1147:      mChart.AddSeries(lineSeries20);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1161:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1164:    mChart.SetTitle("Animation (300ms EASE_OUT)");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1172:    mChart.SetXAxis(xAxis);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1175:    mScene13Series.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1176:    mScene13Series.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1179:    mChart.AddSeries(mScene13Series);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1201:      mScene13Series.SetValues({60.0f, 40.0f, 280.0f, 100.0f, 310.0f, 180.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1203:      mScene13Series.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1212:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1215:    mChart.SetTitle("LineSmoothness  [touch outside = toggle]");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1219:    mChart.SetXAxis(xAxis);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1222:    mScene14Series.SetName("Smooth");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1223:    mScene14Series.SetValues({50.0f, 180.0f, 90.0f, 240.0f, 130.0f, 210.0f, 160.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1227:    mChart.AddSeries(mScene14Series);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1260:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1263:    mChart.SetTitle("LabelsRotation 45° + MinStep 50 + DataPadding 10%");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1271:      mChart.SetXAxis(chartAxis16);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1286:      lineSeries21.SetName("Sales");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1287:      lineSeries21.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1288:      mChart.AddSeries(lineSeries21);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1302:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1306:    mChart.SetTitle("Zoom & Pan");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1320:      mChart.SetXAxis(chartAxis18);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1333:      lineSeries22.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1334:      lineSeries22.SetValues({120, 150, 130, 190, 210, 250, 230, 280, 260, 300, 290, 320,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1336:      mChart.AddSeries(lineSeries22);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1343:      lineSeries23.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1344:      lineSeries23.SetValues({80, 95, 90, 110, 130, 150, 140, 170, 160, 190, 180, 200,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1346:      mChart.AddSeries(lineSeries23);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1379:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1382:    mChart.SetTitle("BarSeries");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1388:      mChart.SetXAxis(chartAxis20);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1402:      barSeries1.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1403:      barSeries1.SetValues({320, 410, 380, 450});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1404:      mChart.AddSeries(barSeries1);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1412:      barSeries2.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1413:      barSeries2.SetValues({210, 250, 230, 280});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1414:      mChart.AddSeries(barSeries2);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1422:      barSeries3.SetName("Profit");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1423:      barSeries3.SetValues({110, 160, 150, 170});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1424:      mChart.AddSeries(barSeries3);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1432:      lineSeries24.SetName("Trend");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1433:      lineSeries24.SetValues({320, 410, 380, 450});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1434:      mChart.AddSeries(lineSeries24);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1448:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1451:    mChart.SetTitle("BarSeries Stacked");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1456:      mChart.SetXAxis(chartAxis22);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1471:      barSeries4.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1472:      barSeries4.SetValues({200, 240, 220, 270});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1473:      mChart.AddSeries(barSeries4);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1481:      barSeries5.SetName("Export");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1482:      barSeries5.SetValues({80, 110, 90, 130});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1483:      mChart.AddSeries(barSeries5);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1491:      barSeries6.SetName("Other");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1492:      barSeries6.SetValues({40, 60, 50, 70});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1493:      mChart.AddSeries(barSeries6);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1501:      barSeries7.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1502:      barSeries7.SetValues({150, 180, 160, 200});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1503:      mChart.AddSeries(barSeries7);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1511:      lineSeries25.SetName("Target");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1512:      lineSeries25.SetValues({350, 430, 400, 500});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1513:      mChart.AddSeries(lineSeries25);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1527:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1530:    mChart.SetTitle("Stacked + Zoom");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1539:      mChart.SetXAxis(chartAxis24);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1553:      barSeries8.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1554:      barSeries8.SetValues({120, 140, 130, 160, 170, 200, 190, 210, 200, 230, 220, 250,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1556:      mChart.AddSeries(barSeries8);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1564:      barSeries9.SetName("Export");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1565:      barSeries9.SetValues({50, 60, 55, 70, 75, 90, 80, 95, 85, 100, 95, 110,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1567:      mChart.AddSeries(barSeries9);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1575:      barSeries10.SetName("Other");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1576:      barSeries10.SetValues({20, 25, 22, 30, 28, 35, 32, 38, 35, 42, 40, 45,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1578:      mChart.AddSeries(barSeries10);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1586:      barSeries11.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1587:      barSeries11.SetValues({90, 100, 95, 110, 115, 130, 120, 140, 130, 150, 145, 160,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1589:      mChart.AddSeries(barSeries11);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1612:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1615:    mChart.SetTitle("BarSeries + Zoom");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1624:      mChart.SetXAxis(chartAxis26);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1637:      barSeries12.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1638:      barSeries12.SetValues({120, 150, 130, 190, 210, 250, 230, 280, 260, 300, 290, 320,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1640:      mChart.AddSeries(barSeries12);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1647:      barSeries13.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1648:      barSeries13.SetValues({80, 95, 90, 110, 130, 150, 140, 170, 160, 190, 180, 200,
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1650:      mChart.AddSeries(barSeries13);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1672:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1675:    mChart.SetTitle("ScatterSeries");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1683:      scatterSeries1.SetName("Circle");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1684:      scatterSeries1.SetValues({{0.5f, 30.f}, {1.8f, 55.f}, {3.2f, 45.f}, {4.1f, 80.f}, {5.7f, 60.f}});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1685:      mChart.AddSeries(scatterSeries1);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1694:      scatterSeries2.SetName("Square");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1695:      scatterSeries2.SetValues({{1.0f, 70.f}, {2.5f, 40.f}, {3.8f, 90.f}, {5.0f, 25.f}, {6.2f, 65.f}});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1696:      mChart.AddSeries(scatterSeries2);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1705:      scatterSeries3.SetName("Triangle");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1706:      scatterSeries3.SetValues({{0.2f, 85.f}, {2.0f, 20.f}, {4.5f, 70.f}, {5.5f, 50.f}, {6.8f, 40.f}});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1707:      mChart.AddSeries(scatterSeries3);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1716:      scatterSeries4.SetName("Diamond");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1717:      scatterSeries4.SetValues({{1.5f, 95.f}, {3.0f, 10.f}, {4.8f, 55.f}, {6.0f, 85.f}});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1718:      mChart.AddSeries(scatterSeries4);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1726:      lineSeries26.SetName("Trend");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1727:      lineSeries26.SetValues({{0.0f, 20.f}, {7.0f, 90.f}});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1728:      mChart.AddSeries(lineSeries26);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1741:    mChart = ChartView::New(ChartView::Type::LINE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1744:    mChart.SetTitle("Sections");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1751:      mChart.SetXAxis(chartAxis28);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1765:      lineSeries27.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1766:      lineSeries27.SetValues({120, 150, 130, 190, 210, 250, 230, 280, 260, 300, 290, 320});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1767:      mChart.AddSeries(lineSeries27);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1774:      lineSeries28.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1775:      lineSeries28.SetValues({80, 95, 90, 110, 130, 150, 140, 170, 160, 190, 180, 200});
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1776:      mChart.AddSeries(lineSeries28);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1886:    mChart = ChartView::New(ChartView::Type::PIE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1888:    mChart.SetTitle("Browser Market Share");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1897:    mChart.AddSeries(pie);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1901:    mChart.DataPointSelectedSignal().Connect(this, &ChartViewController::OnPieSliceTapped);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1912:    mChart = ChartView::New(ChartView::Type::PIE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1914:    mChart.SetTitle("Q1 Revenue by Region");
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1925:    mChart.AddSeries(pie);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1929:    mChart.DataPointSelectedSignal().Connect(this, &ChartViewController::OnPieSliceTapped);
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1935:  void OnPieSliceTapped(const ChartPointEventArgs& args)
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1947:    mChart = ChartView::New(ChartView::Type::GAUGE, Vector2(CHART_WIDTH, CHART_HEIGHT));
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:1948:    mChart.SetTitle("CPU Usage");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:269:      mAnimSeries.SetValues({60.0f, 40.0f, 280.0f, 100.0f, 310.0f, 180.0f});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:271:      mAnimSeries.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:316:    auto c = ChartView::New(ChartView::Type::AREA, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:329:        lineSeries1.SetName(std::get<0>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:330:        lineSeries1.SetValues(std::get<2>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:331:        c.AddSeries(lineSeries1);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:364:        lineSeries2.SetName(g.nm);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:365:        lineSeries2.SetValues(g.v);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:366:        c.AddSeries(lineSeries2);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:384:      c.SetXAxis(chartAxis1);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:388:    mAnimSeries.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:392:    mAnimSeries.SetValues({120, 190, 150, 250, 220, 280});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:393:    c.AddSeries(mAnimSeries);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:400:      lineSeries3.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:401:      lineSeries3.SetValues({80, 110, 90, 150, 130, 160});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:402:      c.AddSeries(lineSeries3);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:413:    mAppendSeries.SetName("Value");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:418:    c.AddSeries(mAppendSeries);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:434:    mSineSeries.SetName("Signal");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:438:    c.AddSeries(mSineSeries);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:450:      c.SetXAxis(chartAxis3);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:458:      lineSeries4.SetName("Gaps");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:459:      lineSeries4.SetValues({3, N, N, 5, 2, N, 8, 4, N, 6});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:460:      c.AddSeries(lineSeries4);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:468:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:474:      c.SetXAxis(chartAxis4);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:485:        barSeries1.SetName(std::get<0>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:486:        barSeries1.SetValues(std::get<2>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:487:        c.AddSeries(barSeries1);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:496:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:502:      c.SetXAxis(chartAxis5);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:513:        barSeries2.SetName(std::get<0>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:514:        barSeries2.SetValues(std::get<2>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:515:        c.AddSeries(barSeries2);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:524:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:530:      c.SetXAxis(chartAxis6);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:541:        barSeries3.SetName(std::get<0>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:542:        barSeries3.SetValues(std::get<2>(p));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:543:        c.AddSeries(barSeries3);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:552:    auto c = ChartView::New(ChartView::Type::PIE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:563:    c.AddSeries(pie);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:570:    auto c = ChartView::New(ChartView::Type::GAUGE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:588:    auto c = ChartView::New(ChartView::Type::LINE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:607:        scatterSeries1.SetName(s.nm);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:608:        scatterSeries1.SetValues(s.pts);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:609:        c.AddSeries(scatterSeries1);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:624:      c.SetXAxis(chartAxis7);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:633:      lineSeries5.SetName("Top (ZIndex=10)");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:634:      lineSeries5.SetValues({100, 150, 120, 170, 200, 180, 220});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:635:      c.AddSeries(lineSeries5);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:645:      lineSeries6.SetName("Base (ZIndex=0)");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:646:      lineSeries6.SetValues({80, 130, 160, 140, 170, 160, 190});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:647:      c.AddSeries(lineSeries6);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:713:    auto c = ChartView::New(ChartView::Type::BAR, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:719:      c.SetXAxis(chartAxis9);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:726:      barSeries4.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:727:      barSeries4.SetValues({210, 280, 250, 320, 300, 360});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:728:      c.AddSeries(barSeries4);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:736:      lineSeries7.SetName("Target");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:737:      lineSeries7.SetValues({220, 260, 270, 300, 310, 340});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:738:      c.AddSeries(lineSeries7);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:749:      chartAxis10.SetTitle("Month");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:751:      c.SetXAxis(chartAxis10);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:755:      chartAxis11.SetTitle("Revenue (M)");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:779:      c.SetXAxis(chartAxis12);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:796:      c.SetXAxis(chartAxis13);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:803:      lineSeries8.SetName("Revenue");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:804:      lineSeries8.SetValues({120, 150, 130, 190, 210, 250, 230, 280, 260, 300, 290, 320});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:805:      c.AddSeries(lineSeries8);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:812:      lineSeries9.SetName("Cost");
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:813:      lineSeries9.SetValues({80, 95, 90, 110, 130, 150, 140, 170, 160, 190, 180, 200});
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:814:      c.AddSeries(lineSeries9);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:875:    auto c = ChartView::New(ChartView::Type::PIE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:884:    c.AddSeries(pie);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:891:    auto c = ChartView::New(ChartView::Type::LINE, Vector2(w, h));
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:910:      lineSeries10.SetName(name);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:911:      lineSeries10.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-gallery.cpp:912:      c.AddSeries(lineSeries10);
+repos/dali-ui/wiki/ChartView.md:66:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView.md:69:chart.SetTitle("Monthly Revenue");
+repos/dali-ui/wiki/ChartView.md:71:xAxis.SetTitle("Month");
+repos/dali-ui/wiki/ChartView.md:73:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView.md:76:yAxis.SetTitle("Amount (USD)");
+repos/dali-ui/wiki/ChartView.md:80:series.SetName("Revenue");
+repos/dali-ui/wiki/ChartView.md:81:series.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 210.0f, 280.0f});
+repos/dali-ui/wiki/ChartView.md:82:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView.md:119:Pass the type to `ChartView::New()`. The type cannot be changed after creation.
+repos/dali-ui/wiki/ChartView.md:137:ChartView lineChart    = ChartView::New(ChartView::Type::LINE,    Vector2(480, 360));
+repos/dali-ui/wiki/ChartView.md:138:ChartView barChart     = ChartView::New(ChartView::Type::BAR,     Vector2(480, 360));
+repos/dali-ui/wiki/ChartView.md:139:ChartView pieChart     = ChartView::New(ChartView::Type::PIE,     Vector2(400, 400));
+repos/dali-ui/wiki/ChartView.md:140:ChartView areaChart    = ChartView::New(ChartView::Type::AREA,    Vector2(480, 360));
+repos/dali-ui/wiki/ChartView.md:141:ChartView scatterChart = ChartView::New(ChartView::Type::SCATTER, Vector2(480, 360));
+repos/dali-ui/wiki/ChartView.md:142:ChartView gaugeChart   = ChartView::New(ChartView::Type::GAUGE,   Vector2(360, 360));
+repos/dali-ui/wiki/ChartView.md:160:chart.AddSeries(LineSeries::New()
+repos/dali-ui/wiki/ChartView.md:161:    .SetName("Revenue")
+repos/dali-ui/wiki/ChartView.md:163:    .SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f}));
+repos/dali-ui/wiki/ChartView.md:229:series.SetValues({100.0f, 150.0f, 120.0f,
+repos/dali-ui/wiki/ChartView.md:248:sales.SetName("Sales");
+repos/dali-ui/wiki/ChartView.md:250:sales.SetValues({50.0f, 80.0f, 60.0f, 100.0f, 70.0f});
+repos/dali-ui/wiki/ChartView.md:260:chart.AddSeries(sales);
+repos/dali-ui/wiki/ChartView.md:279:revenue.SetName("Revenue");
+repos/dali-ui/wiki/ChartView.md:280:revenue.SetValues({320.0f, 410.0f, 380.0f, 450.0f});
+repos/dali-ui/wiki/ChartView.md:281:chart.AddSeries(revenue);
+repos/dali-ui/wiki/ChartView.md:286:cost.SetName("Cost");
+repos/dali-ui/wiki/ChartView.md:287:cost.SetValues({210.0f, 250.0f, 230.0f, 280.0f});
+repos/dali-ui/wiki/ChartView.md:288:chart.AddSeries(cost);
+repos/dali-ui/wiki/ChartView.md:297:base.SetName("Base");
+repos/dali-ui/wiki/ChartView.md:298:base.SetValues({200.0f, 240.0f, 220.0f, 270.0f});
+repos/dali-ui/wiki/ChartView.md:299:chart.AddSeries(base);
+repos/dali-ui/wiki/ChartView.md:304:addon.SetName("Add-on");
+repos/dali-ui/wiki/ChartView.md:305:addon.SetValues({80.0f, 110.0f, 90.0f, 130.0f});
+repos/dali-ui/wiki/ChartView.md:306:chart.AddSeries(addon);
+repos/dali-ui/wiki/ChartView.md:333:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480, 360));
+repos/dali-ui/wiki/ChartView.md:336:bars.SetValues({320.0f, 410.0f, 380.0f, 450.0f});
+repos/dali-ui/wiki/ChartView.md:337:chart.AddSeries(bars);
+repos/dali-ui/wiki/ChartView.md:340:trend.SetName("Target");
+repos/dali-ui/wiki/ChartView.md:341:trend.SetValues({380.0f, 400.0f, 400.0f, 420.0f});
+repos/dali-ui/wiki/ChartView.md:343:chart.AddSeries(trend);
+repos/dali-ui/wiki/ChartView.md:359:ChartView chart = ChartView::New(ChartView::Type::PIE, Vector2(400.0f, 400.0f));
+repos/dali-ui/wiki/ChartView.md:360:chart.SetTitle("Browser Market Share");
+repos/dali-ui/wiki/ChartView.md:370:chart.AddSeries(pie);
+repos/dali-ui/wiki/ChartView.md:389:chart.AddSeries(pie);
+repos/dali-ui/wiki/ChartView.md:412:ChartView chart = ChartView::New(ChartView::Type::SCATTER, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView.md:416:// SetValues takes a vector of (x, y) pairs
+repos/dali-ui/wiki/ChartView.md:418:groupA.SetName("Group A");
+repos/dali-ui/wiki/ChartView.md:422:groupA.SetValues({{0.5f, 30.0f}, {1.8f, 55.0f}, {3.2f, 45.0f}, {4.1f, 80.0f}});
+repos/dali-ui/wiki/ChartView.md:423:chart.AddSeries(groupA);
+repos/dali-ui/wiki/ChartView.md:426:groupB.SetName("Group B");
+repos/dali-ui/wiki/ChartView.md:430:groupB.SetValues({{1.0f, 70.0f}, {2.5f, 40.0f}, {3.8f, 90.0f}, {5.0f, 25.0f}});
+repos/dali-ui/wiki/ChartView.md:431:chart.AddSeries(groupB);
+repos/dali-ui/wiki/ChartView.md:457:xAxis.SetTitle("Quarter");
+repos/dali-ui/wiki/ChartView.md:459:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView.md:462:yAxis.SetTitle("Revenue (USD)");
+repos/dali-ui/wiki/ChartView.md:513:xAxis.SetTitle("Month");
+repos/dali-ui/wiki/ChartView.md:517:chart.SetXAxis(xAxis);
+repos/dali-ui/wiki/ChartView.md:520:yAxis.SetTitle("Units Sold");
+repos/dali-ui/wiki/ChartView.md:657:chart.SetTitle("Sales Dashboard");
+repos/dali-ui/wiki/ChartView.md:658:chart.SetTitlePosition(ChartView::TitlePosition::TOP_LEFT);   // TOP_CENTER (default), TOP_LEFT, TOP_RIGHT, BOTTOM_CENTER
+repos/dali-ui/wiki/ChartView.md:659:chart.SetTitleColor(Vector4(0.1f, 0.1f, 0.1f, 1.0f));
+repos/dali-ui/wiki/ChartView.md:665:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView.md:684:series.SetName("CPU Usage");
+repos/dali-ui/wiki/ChartView.md:687:chart.AddSeries(series);
+repos/dali-ui/wiki/ChartView.md:717:liveSeries.SetName("Temperature");
+repos/dali-ui/wiki/ChartView.md:722:chart.AddSeries(liveSeries);
+repos/dali-ui/wiki/ChartView.md:809:chart.SetLegendToggleEnabled(false);   // Signal-only mode: LegendItemTappedSignal fires but visibility does not change
+repos/dali-ui/wiki/ChartView.md:826:### DataPointSelectedSignal
+repos/dali-ui/wiki/ChartView.md:834:    void OnPointSelected(const ChartPointEventArgs& e)
+repos/dali-ui/wiki/ChartView.md:840:        // e.seriesName   — name set via SetName()
+repos/dali-ui/wiki/ChartView.md:849:chart.DataPointSelectedSignal().Connect(&handler, &MyHandler::OnPointSelected);
+repos/dali-ui/wiki/ChartView.md:852:### LegendItemTappedSignal
+repos/dali-ui/wiki/ChartView.md:863:chart.LegendItemTappedSignal().Connect(&handler, &MyHandler::OnLegendTapped);
+repos/dali-ui/wiki/ChartView.md:866:### MultiPointSelectedSignal
+repos/dali-ui/wiki/ChartView.md:868:Emitted for each matching point when `FindingStrategy::SAME_X` or `SAME_X_NEAREST_Y` is active. The signal fires once per matching point with the same `ChartPointEventArgs` layout as `DataPointSelectedSignal`.
+repos/dali-ui/wiki/ChartView.md:872:chart.MultiPointSelectedSignal().Connect(&handler, &MyHandler::OnMultiPoint);
+repos/dali-ui/wiki/ChartView.md:895:| `DataPointSelectedSignal` | `void(const ChartPointEventArgs&)` | Single point tapped or hovered |
+repos/dali-ui/wiki/ChartView.md:896:| `LegendItemTappedSignal` | `void(int index, bool isVisible)` | Legend entry tapped |
+repos/dali-ui/wiki/ChartView.md:897:| `MultiPointSelectedSignal` | `void(const ChartPointEventArgs&)` | Each matching point under SAME_X strategy |
+repos/dali-ui/wiki/ChartView.md:908:`ChartView` can animate transitions when data is updated via `SetValues()`.
+repos/dali-ui/wiki/ChartView.md:929:// The next SetValues() call will animate the transition
+repos/dali-ui/wiki/ChartView.md:930:series.SetValues({60.0f, 40.0f, 280.0f, 100.0f, 310.0f, 180.0f});
+repos/dali-ui/wiki/ChartView.md:941:The `GAUGE` chart type renders a circular arc gauge. It does **not** use `AddSeries()` — all configuration is done through dedicated gauge methods on `ChartView`.
+repos/dali-ui/wiki/ChartView.md:948:ChartView gauge = ChartView::New(ChartView::Type::GAUGE, Vector2(360.0f, 360.0f));
+repos/dali-ui/wiki/ChartView.md:949:gauge.SetTitle("CPU Usage");
+repos/dali-ui/wiki/ChartView.md:1026:ChartView chart = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+repos/dali-ui/wiki/ChartView.md:1045:// Size is fixed by ChartView::New(); only position needs setting
+repos/dali-ui/wiki/ChartView.md:1188:- **Chart type is fixed at creation.** `ChartView::New(type, size)` determines the chart type for the lifetime of the object. There is no `SetType()` method — create a new `ChartView` if you need a different type.
+repos/dali-ui/wiki/ChartView.md:1194:- **`Gauge` type does not use `AddSeries()`.** `ChartView::Type::GAUGE` uses a dedicated set of `SetGauge*()` and `AddGaugeRange()` methods. Calling `AddSeries()` on a GAUGE chart has no effect.
+repos/dali-ui/wiki/ChartView.md:1202:- **`SetFindingStrategy(SAME_X)` fires `MultiPointSelectedSignal`.** When using `SAME_X` or `SAME_X_NEAREST_Y`, the `MultiPointSelectedSignal` fires once for each matching point. `DataPointSelectedSignal` still fires for the closest single point independently.
+repos/dali-ui/wiki/ChartView.md:1204:- **`SetLegendToggleEnabled(false)` is signal-only mode.** The `LegendItemTappedSignal` still fires when this is `false`, but `ChartView` will not automatically hide or show the corresponding series. This lets you implement custom toggle logic in your callback.
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:440:  // Measuring immediately after AddSeries() is inaccurate — CanvasView
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:545:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:547:    chart.SetTitle("Memory Probe");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:549:    xAxis0.SetTitle("X");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:552:    chart.SetXAxis(xAxis0);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:554:    yAxis0.SetTitle("Y");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:584:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:589:    chart.SetXAxis(xAxisD);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:608:      series.SetName(name);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:613:      series.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:614:      chart.AddSeries(series);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:653:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:658:    chart.SetXAxis(xAxisC);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:681:        bar.SetName(name);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:683:        bar.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:684:        chart.AddSeries(bar);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:689:        line.SetName(name);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:691:        line.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:692:        chart.AddSeries(line);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:719:    ChartView chart = ChartView::New(ChartView::Type::PIE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:721:    chart.SetTitle("Pie Chart");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:729:    chart.AddSeries(pie);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:750:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:756:    chart.SetXAxis(xAxisS);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:766:      series.SetName(name);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:770:      series.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:771:      chart.AddSeries(series);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:818:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:823:    chart.SetXAxis(xAxisL);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:830:    series.SetName("leak-probe");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:833:    series.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:834:    chart.AddSeries(series);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:918:    ChartView chart = ChartView::New(ChartView::Type::LINE,
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:924:    chart.SetXAxis(xAxisT);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:931:    series.SetName("tick-data");
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:935:    series.SetValues(vals);
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:936:    chart.AddSeries(series);
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1058:  void SetName(const Dali::String& name);
+repos/dali-ui/dali-ui-foundation/public-api/views/view.cpp:620:void View::SetName(const Dali::String& name)
+repos/dali-ui/dali-ui-foundation/public-api/views/view.cpp:622:  GetImpl(*this).SetName(name);
+repos/dali-ui/wiki/Localization-&-Multilingual-UI.md:368:  card.SetTitle(title);
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1062:void ViewImpl::SetName(const Dali::String& name)
+repos/dali-ui/wiki/Localization-&-Multilingual-UI-(kr).md:366:  card.SetTitle(title);
+repos/dali-ui/samples/navigator/navigator-example.cpp:124:    alert.SetTitle("Delete item?");
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:477:   * @copydoc Ui::View::SetName()
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:479:  void SetName(const Dali::String& name);
+repos/dali-ui/samples/dialog/dialog-example.cpp:20:// convenience API (SetTitle / SetMessage / SetActionButtons). Tapping an action
+repos/dali-ui/samples/dialog/dialog-example.cpp:80:    mAlert.SetTitle("Delete item?");
+repos/dali-ui/dali-ui-foundation/internal/builder/tree-node-manipulator.cpp:304:void TreeNodeManipulator::SetName(const char* name)
+repos/dali-ui/dali-ui-foundation/internal/builder/tree-node-manipulator.h:109:  void SetName(const char* name);
+repos/dali-ui/dali-ui-foundation/internal/builder/json-parser-state.cpp:269:  modifyNew.SetName(name);
+repos/dali-ui/dali-ui-foundation/internal/builder/json-parser-state.cpp:320:      modify.SetName(name);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:182:  void SetTitle(const Dali::String& text)
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:370:    card.SetTitle(title);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:404:    card.SetTitle(title);
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp:508:    mDefaultCard.SetTitle("Manual Title");
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-base-impl.h:81:   * @copydoc Ui::Integration::Visual::Base::SetName
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-base-impl.h:83:  void SetName(const std::string& name);
+repos/dali-ui/dali-ui-components/public-api/dialog/alert-dialog.cpp:83:void AlertDialog::SetTitle(const Dali::String& title)
+repos/dali-ui/dali-ui-components/public-api/dialog/alert-dialog.cpp:85:  GetImpl(*this).SetTitle(title);
+repos/dali-ui/dali-ui-components/public-api/dialog/alert-dialog.h:42: * footer (action buttons) sections from SetTitle / SetMessage / SetActionButtons.
+repos/dali-ui/dali-ui-components/public-api/dialog/alert-dialog.h:103:  void SetTitle(const Dali::String& title);
+repos/dali-ui/samples/invoke-method/invoke-method-example.cpp:159:    Invoke(root, "SetName", Dali::String("InvokeMethodRoot"));
+repos/dali-ui/dali-ui-components/integration-api/dialog/alert-dialog-impl.h:49:  void         SetTitle(const Dali::String& title);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.cpp:136:void ChartAxis::SetTitle(const Dali::String& title)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.cpp:138:  GetImplementation(*this).SetTitle(title);
+repos/dali-ui/dali-ui-components/integration-api/dialog/alert-dialog-impl.cpp:71:void AlertDialogImpl::SetTitle(const Dali::String& title)
+repos/dali-ui/dali-ui-foundation/internal/visuals/visual-base-impl.cpp:594:void Visual::Base::SetName(const std::string& name)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:37:class ChartViewImpl;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:43:struct ChartPointEventArgs
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:71: *   auto chart = ChartView::New(ChartView::Type::LINE, Vector2(600, 400));
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:72: *   chart.AddSeries(lineSeries);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:164:  void AddSeries(Ui::ChartSeries series);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:165:  void SetXAxis(Ui::ChartAxis axis);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:170:  void         SetTitle(const Dali::String& title);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:173:  void          SetTitlePosition(TitlePosition position);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:176:  void    SetTitleColor(const Vector4& color);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:217:  using DataPointSelectedSignalType  = Signal<void(const ChartPointEventArgs&)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:218:  using LegendItemTappedSignalType   = Signal<void(int, bool)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:219:  using MultiPointSelectedSignalType = Signal<void(const ChartPointEventArgs&)>;
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:222:  DataPointSelectedSignalType&  DataPointSelectedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:223:  LegendItemTappedSignalType&   LegendItemTappedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h:224:  MultiPointSelectedSignalType& MultiPointSelectedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:66:ChartView ChartView::New(Type type, const Vector2& size)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:76:void ChartView::AddSeries(Ui::ChartSeries series)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:78:  GetImpl(*this).AddSeries(series);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:81:void ChartView::SetXAxis(Ui::ChartAxis axis)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:83:  GetImpl(*this).SetXAxis(axis);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:101:void ChartView::SetTitle(const Dali::String& title)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:103:  GetImpl(*this).SetTitle(title);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:111:void ChartView::SetTitlePosition(TitlePosition position)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:113:  GetImpl(*this).SetTitlePosition(position);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:121:void ChartView::SetTitleColor(const Vector4& color)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:123:  GetImpl(*this).SetTitleColor(color);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:246:ChartView::DataPointSelectedSignalType& ChartView::DataPointSelectedSignal()
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:248:  return GetImpl(*this).DataPointSelectedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:251:ChartView::LegendItemTappedSignalType& ChartView::LegendItemTappedSignal()
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:253:  return GetImpl(*this).LegendItemTappedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:256:ChartView::MultiPointSelectedSignalType& ChartView::MultiPointSelectedSignal()
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp:258:  return GetImpl(*this).MultiPointSelectedSignal();
+repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.h:73:  void         SetTitle(const Dali::String& title);
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.h:208:  void SetNamedStateHandler(const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:70:void ChartSeries::SetName(const Dali::String& name)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:72:  GetImplementation(*this).SetName(name);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:90:void ChartSeries::SetValues(const std::vector<float>& values)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:92:  GetImplementation(*this).SetValues(values);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:95:void ChartSeries::SetValues(const std::vector<std::pair<float, float>>& xyValues)
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.cpp:97:  GetImplementation(*this).SetValues(xyValues);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.h:54:  void         SetName(const Dali::String& name);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.h:62:  void SetValues(const std::vector<float>& values);
+repos/dali-ui/dali-ui-components/public-api/chart/chart-series.h:63:  void SetValues(const std::vector<std::pair<float, float>>& xyValues);
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:668:void ViewDataImpl::SetNamedStateHandler(const Dali::String& id, Dali::ConnectionTrackerInterface* tracker, CallbackBase* callback)
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:991:            visual.SetName("background");
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:2025:    visual.SetName("shadow");
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:2049:  visual.SetName("shadow");
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:2078:    visual.SetName("innerShadow");
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:2148:    visual.SetName("borderline");
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:60:  visual.SetName("CustomShadow1");
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:80:  visual.SetName("CustomShadow2");
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:100:  visual.SetName("CustomShadow3");
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:120:  visual.SetName("CustomInnerShadow1");
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:141:  visual.SetName("CustomInnerShadow2");
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:66:  visual.SetName("CustomShadow1");
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:86:  visual.SetName("CustomShadow2");
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:106:  visual.SetName("CustomShadow3");
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:126:  visual.SetName("CustomInnerShadow1");
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:147:  visual.SetName("CustomInnerShadow2");
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-axis-impl.cpp:105:void ChartAxis::SetTitle(const Dali::String& title)
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:55:  visual.SetName("CustomShadow1");
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:75:  visual.SetName("CustomShadow2");
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:95:  visual.SetName("CustomShadow3");
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:115:  visual.SetName("CustomInnerShadow1");
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:136:  visual.SetName("CustomInnerShadow2");
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:55:  visual.SetName("CustomShadow1");
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:75:  visual.SetName("CustomShadow2");
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:95:  visual.SetName("CustomShadow3");
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:115:  visual.SetName("CustomInnerShadow1");
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:136:  visual.SetName("CustomInnerShadow2");
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-visual-data.cpp:588:      visual.SetName(visualName);
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:47:  visual.SetName("CustomShadow1");
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:67:  visual.SetName("CustomShadow2");
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:87:  visual.SetName("CustomShadow3");
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:107:  visual.SetName("CustomInnerShadow1");
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:128:  visual.SetName("CustomInnerShadow2");
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-model.h:116:  void AddSeries(Ui::ChartSeries series)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h:45:  void         SetName(const Dali::String& name);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h:53:  void SetValues(const std::vector<float>& values);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h:54:  void SetValues(const std::vector<std::pair<float, float>>& xyValues);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-axis-impl.h:81:  void SetTitle(const Dali::String& title);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:50:class ChartViewImpl;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:65:  void AddSeries(Ui::ChartSeries series);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:69:  void SetXAxis(Ui::ChartAxis axis);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:72:  void                         SetTitle(const Dali::String& title);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:74:  void                         SetTitlePosition(Ui::ChartView::TitlePosition position);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:76:  void                         SetTitleColor(const Vector4& color);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:79:  Ui::ChartView::DataPointSelectedSignalType& DataPointSelectedSignal()
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:81:    return mDataPointSelectedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:83:  Ui::ChartView::LegendItemTappedSignalType& LegendItemTappedSignal()
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:85:    return mLegendItemTappedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:87:  Ui::ChartView::MultiPointSelectedSignalType& MultiPointSelectedSignal()
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:89:    return mMultiPointSelectedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:360:  Ui::ChartView::DataPointSelectedSignalType  mDataPointSelectedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:361:  Ui::ChartView::LegendItemTappedSignalType   mLegendItemTappedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:362:  Ui::ChartView::MultiPointSelectedSignalType mMultiPointSelectedSignal;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:288:void ChartViewImpl::AddSeries(Ui::ChartSeries series)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:290:  mModel.AddSeries(series);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:300:void ChartViewImpl::SetXAxis(Ui::ChartAxis axis)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:966:void ChartViewImpl::SetTitle(const Dali::String& title)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:978:void ChartViewImpl::SetTitlePosition(Ui::ChartView::TitlePosition position)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:990:void ChartViewImpl::SetTitleColor(const Vector4& color)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1531:      if(sliceIdx >= 0 && seriesIdx >= 0 && !mDataPointSelectedSignal.Empty())
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1537:        Ui::ChartPointEventArgs args;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1544:        mDataPointSelectedSignal.Emit(args);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1656:      if(emitSignal && !mDataPointSelectedSignal.Empty())
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1658:        Ui::ChartPointEventArgs args;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1665:        mDataPointSelectedSignal.Emit(args);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1681:      if(emitSignal && !mMultiPointSelectedSignal.Empty())
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1685:          Ui::ChartPointEventArgs args;
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1692:          mMultiPointSelectedSignal.Emit(args);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1834:  if(!mLegendItemTappedSignal.Empty())
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1836:    mLegendItemTappedSignal.Emit(idx, nextVisible);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.cpp:37:void ChartSeries::SetName(const Dali::String& name)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.cpp:62:void ChartSeries::SetValues(const std::vector<float>& values)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.cpp:73:void ChartSeries::SetValues(const std::vector<std::pair<float, float>>& xyValues)
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/chart/chart-series.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,280p' repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/object/base-handle.h>
+#include <utility>
+#include <vector>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class ChartSeries;
+}
+
+/**
+ * @brief Base class for all chart series (Line, Bar, Pie, Scatter).
+ */
+class DALI_UI_API ChartSeries : public Dali::BaseHandle
+{
+public:
+  ChartSeries();
+  ~ChartSeries();
+  ChartSeries(const ChartSeries& rhs);
+  ChartSeries(ChartSeries&& rhs);
+  ChartSeries& operator=(const ChartSeries& rhs);
+  ChartSeries& operator=(ChartSeries&& rhs);
+
+  static ChartSeries DownCast(BaseHandle handle);
+
+  void         SetName(const Dali::String& name);
+  Dali::String GetName() const;
+
+  // Common color shared by all concrete series types (line/marker/bar/scatter color).
+  // For PieSeries this sets the default color applied to new slices.
+  void    SetColor(const Vector4& color);
+  Vector4 GetColor() const;
+
+  void SetValues(const std::vector<float>& values);
+  void SetValues(const std::vector<std::pair<float, float>>& xyValues);
+
+  void SetVisible(bool visible);
+  bool IsVisible() const;
+
+  void AppendValue(float y);
+  void AppendValue(float x, float y);
+  void AppendValues(const std::vector<float>& values);
+
+  void SetMaxDataPoints(int maxCount);
+  int  GetMaxDataPoints() const;
+
+  void SetZIndex(int zIndex);
+  int  GetZIndex() const;
+
+public:
+  explicit DALI_UI_API ChartSeries(Integration::ChartSeries* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+#include <dali-ui-components/public-api/chart/chart-axis.h>
+#include <dali-ui-components/public-api/chart/chart-section.h>
+#include <dali-ui-components/public-api/chart/chart-series.h>
+#include <dali-ui-components/public-api/chart/chart-view-properties.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/signals/dali-signal.h>
+#include <functional>
+#include <utility>
+#include <vector>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration DALI_INTERNAL
+{
+class ChartViewImpl;
+}
+
+/**
+ * @brief Event data passed to chart point interaction signals.
+ */
+struct ChartPointEventArgs
+{
+  int          seriesIndex{-1};
+  int          pointIndex{-1};
+  float        dataX{0.0f};
+  float        dataY{0.0f};
+  Dali::String seriesName;
+  Dali::String xLabel;
+};
+
+/**
+ * @brief Viewport extents emitted by ZoomedSignal (data coordinates).
+ */
+struct ChartViewportArgs
+{
+  float xMin{0.0f};
+  float xMax{1.0f};
+  float yMin{0.0f};
+  float yMax{1.0f};
+};
+
+/**
+ * @brief ChartView displays line, bar, pie, area, scatter, and gauge charts.
+ *
+ * Uses multiple CanvasView layers (ThorVG) for rendering and Ui::Label
+ * actors for text elements (axis labels, title, legend, tooltip).
+ *
+ * @code
+ *   auto chart = ChartView::New(ChartView::Type::LINE, Vector2(600, 400));
+ *   chart.AddSeries(lineSeries);
+ *   parent.Add(chart);
+ * @endcode
+ */
+class DALI_UI_API ChartView : public View
+{
+public:
+  enum class Type
+  {
+    LINE,
+    BAR,
+    PIE,
+    AREA, ///< Area chart — equivalent to LINE with FillEnabled on each LineSeries.
+    SCATTER,
+    GAUGE
+  };
+
+  enum class LegendPosition
+  {
+    NONE   = 0,
+    TOP    = 1,
+    BOTTOM = 2,
+    LEFT   = 3,
+    RIGHT  = 4
+  };
+
+  enum class TitlePosition
+  {
+    TOP_CENTER    = 0,
+    TOP_LEFT      = 1,
+    TOP_RIGHT     = 2,
+    BOTTOM_CENTER = 3,
+  };
+
+  enum class EasingType
+  {
+    LINEAR      = 0,
+    EASE_OUT    = 1,
+    EASE_IN_OUT = 2,
+  };
+
+  enum class FindingStrategy
+  {
+    NEAREST,
+    SAME_X,
+    SAME_X_NEAREST_Y,
+  };
+
+  enum class ZoomMode : int
+  {
+    NONE   = 0,
+    PAN_X  = 1 << 0,
+    PAN_Y  = 1 << 1,
+    ZOOM_X = 1 << 2,
+    ZOOM_Y = 1 << 3,
+  };
+
+  struct Property
+  {
+    enum
+    {
+      SHOW_GRID          = ChartViewPropertyIndex::SHOW_GRID,
+      SHOW_LEGEND        = ChartViewPropertyIndex::SHOW_LEGEND,
+      SHOW_TOOLTIP       = ChartViewPropertyIndex::SHOW_TOOLTIP,
+      BACKGROUND_COLOR   = ChartViewPropertyIndex::BACKGROUND_COLOR,
+      GRID_COLOR         = ChartViewPropertyIndex::GRID_COLOR,
+      ANIMATION_DURATION = ChartViewPropertyIndex::ANIMATION_DURATION,
+      Y_AXIS_AUTO_RANGE  = ChartViewPropertyIndex::Y_AXIS_AUTO_RANGE,
+      LEGEND_POSITION    = ChartViewPropertyIndex::LEGEND_POSITION,
+      AXIS_LABEL_SIZE    = ChartViewPropertyIndex::AXIS_LABEL_SIZE,
+      TITLE_SIZE         = ChartViewPropertyIndex::TITLE_SIZE,
+      LINE_WIDTH         = ChartViewPropertyIndex::LINE_WIDTH,
+      SHOW_MARKERS       = ChartViewPropertyIndex::SHOW_MARKERS,
+      MARKER_RADIUS      = ChartViewPropertyIndex::MARKER_RADIUS,
+      HOVER_ENABLED      = ChartViewPropertyIndex::HOVER_ENABLED,
+      TOUCH_ENABLED      = ChartViewPropertyIndex::TOUCH_ENABLED,
+    };
+  };
+
+  ChartView();
+  ~ChartView();
+
+  static ChartView New(Type type, const Vector2& size);
+  static ChartView DownCast(BaseHandle handle);
+
+  ChartView(const ChartView& rhs);
+  ChartView(ChartView&& rhs) noexcept;
+  ChartView& operator=(const ChartView& rhs);
+  ChartView& operator=(ChartView&& rhs) noexcept;
+
+  DALI_UI_VIEW_WITH(ChartView)
+
+  void AddSeries(Ui::ChartSeries series);
+  void SetXAxis(Ui::ChartAxis axis);
+  void SetYAxis(Ui::ChartAxis axis);
+  bool RemoveSeries(const Dali::String& name);
+  void RemoveAllSeries();
+
+  void         SetTitle(const Dali::String& title);
+  Dali::String GetTitle() const;
+
+  void          SetTitlePosition(TitlePosition position);
+  TitlePosition GetTitlePosition() const;
+
+  void    SetTitleColor(const Vector4& color);
+  Vector4 GetTitleColor() const;
+
+  using TooltipFormatterType = std::function<Dali::String(const Dali::String& seriesName,
+                                                          const Dali::String& xLabel,
+                                                          float               dataY)>;
+  void SetTooltipFormatter(TooltipFormatterType formatter);
+
+  void  SetAnimationDuration(float milliseconds);
+  float GetAnimationDuration() const;
+
+  void       SetAnimationEasing(EasingType easing);
+  EasingType GetAnimationEasing() const;
+
+  void  SetUpdateThrottle(float milliseconds);
+  float GetUpdateThrottle() const;
+
+  void  SetHitThreshold(float pixels);
+  float GetHitThreshold() const;
+
+  void            SetFindingStrategy(FindingStrategy strategy);
+  FindingStrategy GetFindingStrategy() const;
+
+  void SetLegendToggleEnabled(bool enabled);
+  bool IsLegendToggleEnabled() const;
+
+  void SetZoomMode(int zoomModeFlags);
+  int  GetZoomMode() const;
+
+  void ResetZoom();
+
+  void SetZoomClampEnabled(bool enabled);
+  bool IsZoomClampEnabled() const;
+
+  void SetAutoFitYOnPan(bool enabled);
+  bool IsAutoFitYOnPan() const;
+
+  void AddSection(ChartSection section);
+  void RemoveSection(ChartSection section);
+  void ClearSections();
+
+  using DataPointSelectedSignalType  = Signal<void(const ChartPointEventArgs&)>;
+  using LegendItemTappedSignalType   = Signal<void(int, bool)>;
+  using MultiPointSelectedSignalType = Signal<void(const ChartPointEventArgs&)>;
+  using ZoomedSignalType             = Signal<void(const ChartViewportArgs&)>;
+
+  DataPointSelectedSignalType&  DataPointSelectedSignal();
+  LegendItemTappedSignalType&   LegendItemTappedSignal();
+  MultiPointSelectedSignalType& MultiPointSelectedSignal();
+  ZoomedSignalType&             ZoomedSignal();
+
+  void  SetGaugeValue(float value);
+  float GetGaugeValue() const;
+
+  void  SetGaugeMinValue(float value);
+  float GetGaugeMinValue() const;
+
+  void  SetGaugeMaxValue(float value);
+  float GetGaugeMaxValue() const;
+
+  void  SetGaugeArcSpan(float degrees);
+  float GetGaugeArcSpan() const;
+
+  void  SetGaugeStartAngle(float degrees);
+  float GetGaugeStartAngle() const;
+
+  void  SetGaugeArcWidth(float ratio);
+  float GetGaugeArcWidth() const;
+
+  void    SetGaugeTrackColor(const Vector4& color);
+  Vector4 GetGaugeTrackColor() const;
+
+  void    SetGaugeProgressColor(const Vector4& color);
+  Vector4 GetGaugeProgressColor() const;
+
+  void         SetGaugeCenterLabel(const Dali::String& text);
+  Dali::String GetGaugeCenterLabel() const;
+
+  void AddGaugeRange(float fromValue, float toValue, const Vector4& color);
+  void ClearGaugeRanges();
+
+public:
+  /// @cond internal
+  explicit DALI_UI_API ChartView(Integration::ChartViewImpl& implementation);
+  explicit DALI_UI_API ChartView(Dali::Internal::CustomActor* internal);
+  /// @endcond
+
+public:
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,240p' repos/dali-ui/dali-ui-components/public-api/chart/chart-axis.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/chart/bar-series.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/math/vector4.h>
+#include <dali/public-api/object/base-handle.h>
+#include <vector>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class ChartAxis;
+}
+
+/**
+ * @brief Represents the X or Y axis of a ChartView.
+ */
+class DALI_UI_API ChartAxis : public Dali::BaseHandle
+{
+public:
+  ChartAxis();
+  ~ChartAxis();
+  ChartAxis(const ChartAxis& rhs);
+  ChartAxis(ChartAxis&& rhs);
+  ChartAxis& operator=(const ChartAxis& rhs);
+  ChartAxis& operator=(ChartAxis&& rhs);
+
+  static ChartAxis New();
+  static ChartAxis DownCast(BaseHandle handle);
+
+  void                      SetLabels(const std::vector<Dali::String>& labels);
+  std::vector<Dali::String> GetLabels() const;
+
+  void  SetMinLimit(float min);
+  float GetMinLimit() const;
+
+  void  SetMaxLimit(float max);
+  float GetMaxLimit() const;
+
+  void SetAutoRange(bool autoRange);
+  bool IsAutoRange() const;
+
+  void SetShowGridLines(bool show);
+  bool GetShowGridLines() const;
+
+  void  SetLabelSize(float size);
+  float GetLabelSize() const;
+
+  void         SetTitle(const Dali::String& title);
+  Dali::String GetTitle() const;
+
+  void    SetAxisLineColor(const Vector4& color);
+  Vector4 GetAxisLineColor() const;
+
+  void  SetAxisLineWidth(float width);
+  float GetAxisLineWidth() const;
+
+  void SetGridDash(float dashLength, float gapLength);
+  void GetGridDash(float& dashLength, float& gapLength) const;
+
+  void    SetGridColor(const Vector4& color);
+  Vector4 GetGridColor() const;
+
+  void  SetMinStep(float step);
+  float GetMinStep() const;
+
+  void  SetDataPadding(float fraction);
+  float GetDataPadding() const;
+
+  void  SetLabelsRotation(float degrees);
+  float GetLabelsRotation() const;
+
+public:
+  explicit DALI_UI_API ChartAxis(Integration::ChartAxis* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/math/vector4.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/public-api/chart/chart-series.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class BarSeries;
+}
+
+/**
+ * @brief Vertical bar chart data series.
+ */
+class DALI_UI_API BarSeries : public ChartSeries
+{
+public:
+  static BarSeries New();
+  static BarSeries DownCast(BaseHandle handle);
+
+  BarSeries();
+  ~BarSeries();
+  BarSeries(const BarSeries&)            = default;
+  BarSeries& operator=(const BarSeries&) = default;
+
+  void    SetColor(const Vector4& color);
+  Vector4 GetColor() const;
+
+  void  SetBarGroupWidth(float ratio);
+  float GetBarGroupWidth() const;
+
+  void SetStacked(bool stacked);
+  bool IsStacked() const;
+
+  void SetDataLabelsVisible(bool visible);
+  bool IsDataLabelsVisible() const;
+
+  void         SetDataLabelFormat(const Dali::String& fmt);
+  Dali::String GetDataLabelFormat() const;
+
+  void    SetDataLabelColor(const Vector4& color);
+  Vector4 GetDataLabelColor() const;
+
+  void  SetDataLabelSize(float pointSize);
+  float GetDataLabelSize() const;
+
+public:
+  explicit DALI_UI_API BarSeries(Integration::BarSeries* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-ui/dali-ui-components/public-api/chart/pie-series.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,240p' repos/dali-ui/dali-ui-components/public-api/chart/line-series.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/chart/scatter-series.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/math/vector4.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/public-api/chart/chart-series.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class PieSeries;
+}
+
+/**
+ * @brief Pie/Donut chart data series.
+ */
+class DALI_UI_API PieSeries : public ChartSeries
+{
+public:
+  PieSeries();
+  ~PieSeries();
+  PieSeries(const PieSeries& rhs);
+  PieSeries(PieSeries&& rhs);
+  PieSeries& operator=(const PieSeries& rhs);
+  PieSeries& operator=(PieSeries&& rhs);
+
+  static PieSeries New();
+  static PieSeries DownCast(BaseHandle handle);
+
+  void AddSlice(const Dali::String& label, float value, const Vector4& color);
+  void ClearSlices();
+  int  GetSliceCount() const;
+
+  void  SetInnerRadiusRatio(float ratio);
+  float GetInnerRadiusRatio() const;
+
+  void         SetCenterLabel(const Dali::String& text);
+  Dali::String GetCenterLabel() const;
+
+  void  SetSliceGap(float degrees);
+  float GetSliceGap() const;
+
+  void SetDataLabelsVisible(bool visible);
+  bool IsDataLabelsVisible() const;
+
+  void  SetDataLabelMinAngle(float degrees);
+  float GetDataLabelMinAngle() const;
+
+public:
+  explicit DALI_UI_API PieSeries(Integration::PieSeries* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/math/vector4.h>
+#include <functional>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/public-api/chart/chart-series.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class LineSeries;
+}
+
+/**
+ * @brief Line chart data series.
+ */
+class DALI_UI_API LineSeries : public ChartSeries
+{
+public:
+  enum class MarkerShape
+  {
+    CIRCLE,
+    SQUARE,
+    TRIANGLE,
+    DIAMOND
+  };
+
+  LineSeries();
+  ~LineSeries();
+  LineSeries(const LineSeries& rhs);
+  LineSeries(LineSeries&& rhs);
+  LineSeries& operator=(const LineSeries& rhs);
+  LineSeries& operator=(LineSeries&& rhs);
+
+  static LineSeries New();
+  static LineSeries DownCast(BaseHandle handle);
+
+  void  SetLineWidth(float width);
+  float GetLineWidth() const;
+
+  void  SetSmoothness(float value);
+  float GetSmoothness() const;
+
+  void    SetColor(const Vector4& color);
+  Vector4 GetColor() const;
+
+  void SetMarkersVisible(bool visible);
+  bool IsMarkersVisible() const;
+
+  void  SetMarkerRadius(float radius);
+  float GetMarkerRadius() const;
+
+  void        SetMarkerShape(MarkerShape shape);
+  MarkerShape GetMarkerShape() const;
+
+  void    SetMarkerColor(const Vector4& color);
+  Vector4 GetMarkerColor() const;
+
+  void    SetMarkerBorderColor(const Vector4& color);
+  Vector4 GetMarkerBorderColor() const;
+
+  void  SetMarkerBorderWidth(float width);
+  float GetMarkerBorderWidth() const;
+
+  void SetDataLabelsVisible(bool visible);
+  bool IsDataLabelsVisible() const;
+
+  void         SetDataLabelFormat(const Dali::String& format);
+  Dali::String GetDataLabelFormat() const;
+
+  void    SetDataLabelColor(const Vector4& color);
+  Vector4 GetDataLabelColor() const;
+
+  void  SetDataLabelSize(float pointSize);
+  float GetDataLabelSize() const;
+
+  void SetFillEnabled(bool enabled);
+  bool IsFillEnabled() const;
+
+  void    SetFillColor(const Vector4& color);
+  Vector4 GetFillColor() const;
+
+  using DataLabelFormatterType = std::function<Dali::String(float value, int pointIndex)>;
+  void                          SetDataLabelFormatter(DataLabelFormatterType formatter);
+  const DataLabelFormatterType& GetDataLabelFormatter() const;
+
+public:
+  explicit DALI_UI_API LineSeries(Integration::LineSeries* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/math/vector4.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-components/public-api/chart/chart-series.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class ScatterSeries;
+}
+
+/**
+ * @brief Scatter plot data series.
+ */
+class DALI_UI_API ScatterSeries : public ChartSeries
+{
+public:
+  enum class MarkerShape
+  {
+    CIRCLE,
+    SQUARE,
+    TRIANGLE,
+    DIAMOND
+  };
+
+  static ScatterSeries New();
+  static ScatterSeries DownCast(BaseHandle handle);
+
+  ScatterSeries();
+  ~ScatterSeries();
+  ScatterSeries(const ScatterSeries&)            = default;
+  ScatterSeries& operator=(const ScatterSeries&) = default;
+
+  void    SetColor(const Vector4& color);
+  Vector4 GetColor() const;
+
+  void  SetMarkerRadius(float radius);
+  float GetMarkerRadius() const;
+
+  void        SetMarkerShape(MarkerShape shape);
+  MarkerShape GetMarkerShape() const;
+
+public:
+  explicit DALI_UI_API ScatterSeries(Integration::ScatterSeries* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/chart/chart-section.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/math/vector4.h>
+#include <dali/public-api/object/base-handle.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+namespace Integration
+{
+class ChartSection;
+}
+
+/**
+ * @brief Defines a highlighted rectangular region on the chart in data coordinates.
+ *
+ * NaN boundary values extend the section to the corresponding plot area edge.
+ * xMin == xMax draws a vertical threshold line; yMin == yMax draws a horizontal one.
+ */
+class DALI_UI_API ChartSection : public BaseHandle
+{
+public:
+  static ChartSection New();
+
+  ChartSection();
+  ~ChartSection();
+  ChartSection(const ChartSection&)            = default;
+  ChartSection& operator=(const ChartSection&) = default;
+
+  void  SetXMin(float value);
+  float GetXMin() const;
+
+  void  SetXMax(float value);
+  float GetXMax() const;
+
+  void  SetYMin(float value);
+  float GetYMin() const;
+
+  void  SetYMax(float value);
+  float GetYMax() const;
+
+  void    SetFillColor(const Vector4& color);
+  Vector4 GetFillColor() const;
+
+  void    SetStrokeColor(const Vector4& color);
+  Vector4 GetStrokeColor() const;
+
+  void  SetStrokeWidth(float width);
+  float GetStrokeWidth() const;
+
+public:
+  explicit DALI_UI_API ChartSection(Integration::ChartSection* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '1,180p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartSeries.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <dali-ui-components/public-api/chart/bar-series.h>
+#include <dali-ui-components/public-api/chart/chart-series.h>
+#include <dali-ui-components/public-api/chart/line-series.h>
+#include <dali-ui-components/public-api/components-ui-config.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-test-suite-utils.h>
+#include <dali.h>
+#include <stdlib.h>
+#include <iostream>
+#include <utility>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+void utc_dali_chartseries_startup(void)
+{
+  test_return_value = TET_UNDEF;
+}
+
+void utc_dali_chartseries_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+// ===========================================================================
+// ChartSeries (base)
+// ===========================================================================
+
+int UtcDaliChartSeriesDownCastP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries = LineSeries::New();
+  BaseHandle        handle(lineSeries);
+  ChartSeries       series = ChartSeries::DownCast(handle);
+  DALI_TEST_CHECK(series);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesDownCastN(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  BaseHandle        unInitializedObject;
+  ChartSeries       series = ChartSeries::DownCast(unInitializedObject);
+  DALI_TEST_CHECK(!series);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesSetNameP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.SetName(Dali::String("temperature"));
+  DALI_TEST_EQUALS(series.GetName(), Dali::String("temperature"), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesSetValuesP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.SetValues({1.0f, 2.0f, 3.0f, 4.0f, 5.0f});
+  DALI_TEST_CHECK(series);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesAppendValueP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.AppendValue(10.0f);
+  series.AppendValue(1.0f, 10.0f);
+  series.AppendValues({5.0f, 6.0f, 7.0f});
+  DALI_TEST_CHECK(series);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesSetVisibleP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.SetVisible(false);
+  DALI_TEST_CHECK(!series.IsVisible());
+  series.SetVisible(true);
+  DALI_TEST_CHECK(series.IsVisible());
+  END_TEST;
+}
+
+int UtcDaliChartSeriesSetMaxDataPointsP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.SetMaxDataPoints(50);
+  DALI_TEST_EQUALS(series.GetMaxDataPoints(), 50, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartSeriesSetZIndexP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        series = LineSeries::New();
+  series.SetZIndex(3);
+  DALI_TEST_EQUALS(series.GetZIndex(), 3, TEST_LOCATION);
+  END_TEST;
+}
+
+// ===========================================================================
+// LineSeries
+// ===========================================================================
+
+int UtcDaliLineSeriesConstructorP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries;
+  DALI_TEST_CHECK(!lineSeries);
+  END_TEST;
+}
+
+int UtcDaliLineSeriesNewP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries = LineSeries::New();
+  DALI_TEST_CHECK(lineSeries);
+  END_TEST;
+}
+
+int UtcDaliLineSeriesCopyConstructorP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries = LineSeries::New();
+  LineSeries        copy(lineSeries);
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(lineSeries == copy);
+  END_TEST;
+}
+
+int UtcDaliLineSeriesMoveConstructor(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries = LineSeries::New();
+  DALI_TEST_EQUALS(1, lineSeries.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+
+  LineSeries moved = std::move(lineSeries);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(1, moved.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(!lineSeries);
+  END_TEST;
+}
+
+int UtcDaliLineSeriesDownCastP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  LineSeries        lineSeries = LineSeries::New();
+  BaseHandle        handle(lineSeries);
+  LineSeries        downCast = LineSeries::DownCast(handle);
+  DALI_TEST_CHECK(downCast);
+  END_TEST;
+}
+
+int UtcDaliLineSeriesDownCastN(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  BaseHandle        unInitializedObject;
+  LineSeries        downCast = LineSeries::DownCast(unInitializedObject);
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// CLASS HEADER
+#include <dali-ui-components/integration-api/chart/bar-series-impl.h>
+
+namespace Dali
+{
+namespace Ui
+{
+namespace Integration
+{
+
+BarSeries::BarSeries() = default;
+
+} // namespace Integration
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '180,340p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartView.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  chartView.SetAnimationDuration(500.0f);
+  DALI_TEST_EQUALS(chartView.GetAnimationDuration(), 500.0f, 0.001f, TEST_LOCATION);
+
+  chartView.SetAnimationEasing(ChartView::EasingType::EASE_OUT);
+  DALI_TEST_EQUALS(static_cast<int>(chartView.GetAnimationEasing()),
+                   static_cast<int>(ChartView::EasingType::EASE_OUT),
+                   TEST_LOCATION);
+
+  chartView.SetUpdateThrottle(50.0f);
+  DALI_TEST_EQUALS(chartView.GetUpdateThrottle(), 50.0f, 0.001f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartViewAddRemoveSeriesP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+  LineSeries        series    = LineSeries::New();
+  series.SetName(Dali::String("series1"));
+
+  chartView.AddSeries(series);
+  bool removed = chartView.RemoveSeries(Dali::String("series1"));
+  DALI_TEST_CHECK(removed);
+  END_TEST;
+}
+
+int UtcDaliChartViewRemoveSeriesN(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  bool removed = chartView.RemoveSeries(Dali::String("nonexistent"));
+  DALI_TEST_CHECK(!removed);
+  END_TEST;
+}
+
+int UtcDaliChartViewRemoveAllSeriesP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+  LineSeries        s1        = LineSeries::New();
+  LineSeries        s2        = LineSeries::New();
+  s1.SetName(Dali::String("s1"));
+  s2.SetName(Dali::String("s2"));
+  chartView.AddSeries(s1);
+  chartView.AddSeries(s2);
+  chartView.RemoveAllSeries();
+  DALI_TEST_CHECK(chartView);
+  END_TEST;
+}
+
+int UtcDaliChartViewZoomModeP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  chartView.SetZoomMode(static_cast<int>(ChartView::ZoomMode::PAN_X));
+  DALI_TEST_EQUALS(chartView.GetZoomMode(), static_cast<int>(ChartView::ZoomMode::PAN_X), TEST_LOCATION);
+
+  chartView.SetZoomClampEnabled(false);
+  DALI_TEST_CHECK(!chartView.IsZoomClampEnabled());
+
+  chartView.SetAutoFitYOnPan(true);
+  DALI_TEST_CHECK(chartView.IsAutoFitYOnPan());
+  END_TEST;
+}
+
+int UtcDaliChartViewHitTestingP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  chartView.SetHitThreshold(20.0f);
+  DALI_TEST_EQUALS(chartView.GetHitThreshold(), 20.0f, 0.001f, TEST_LOCATION);
+
+  chartView.SetFindingStrategy(ChartView::FindingStrategy::SAME_X);
+  DALI_TEST_EQUALS(static_cast<int>(chartView.GetFindingStrategy()),
+                   static_cast<int>(ChartView::FindingStrategy::SAME_X),
+                   TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartViewPropertyP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  chartView.SetProperty(ChartView::Property::SHOW_GRID, false);
+  DALI_TEST_CHECK(!chartView.GetProperty<bool>(ChartView::Property::SHOW_GRID));
+
+  chartView.SetProperty(ChartView::Property::SHOW_LEGEND, true);
+  DALI_TEST_CHECK(chartView.GetProperty<bool>(ChartView::Property::SHOW_LEGEND));
+
+  chartView.SetProperty(ChartView::Property::ANIMATION_DURATION, 200.0f);
+  DALI_TEST_EQUALS(chartView.GetProperty<float>(ChartView::Property::ANIMATION_DURATION), 200.0f, 0.001f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartViewSignalP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  gSignalReceived = false;
+  chartView.DataPointSelectedSignal().Connect(OnDataPointSelected);
+  DALI_TEST_CHECK(!gSignalReceived);
+  chartView.DataPointSelectedSignal().Disconnect(OnDataPointSelected);
+  END_TEST;
+}
+
+int UtcDaliChartViewGaugeP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::GAUGE, Vector2(480.0f, 360.0f));
+
+  chartView.SetGaugeValue(75.0f);
+  DALI_TEST_EQUALS(chartView.GetGaugeValue(), 75.0f, 0.001f, TEST_LOCATION);
+
+  chartView.SetGaugeMinValue(0.0f);
+  chartView.SetGaugeMaxValue(100.0f);
+  DALI_TEST_EQUALS(chartView.GetGaugeMinValue(), 0.0f, 0.001f, TEST_LOCATION);
+  DALI_TEST_EQUALS(chartView.GetGaugeMaxValue(), 100.0f, 0.001f, TEST_LOCATION);
+
+  chartView.SetGaugeArcSpan(270.0f);
+  DALI_TEST_EQUALS(chartView.GetGaugeArcSpan(), 270.0f, 0.001f, TEST_LOCATION);
+
+  chartView.SetGaugeCenterLabel(Dali::String("75%"));
+  DALI_TEST_EQUALS(chartView.GetGaugeCenterLabel(), Dali::String("75%"), TEST_LOCATION);
+
+  chartView.AddGaugeRange(0.0f, 60.0f, Vector4(0.0f, 1.0f, 0.0f, 1.0f));
+  chartView.ClearGaugeRanges();
+  END_TEST;
+}
+
+int UtcDaliChartViewSectionP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+  ChartSection      section   = ChartSection::New();
+  section.SetXMin(1.0f);
+  section.SetXMax(3.0f);
+
+  chartView.AddSection(section);
+  chartView.RemoveSection(section);
+  chartView.ClearSections();
+  DALI_TEST_CHECK(chartView);
+  END_TEST;
+}
+
+int UtcDaliChartViewSettersP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartView         chartView = ChartView::New(ChartView::Type::LINE, Vector2(480.0f, 360.0f));
+
+  chartView.SetTitle(Dali::String("Test"));
+  chartView.SetAnimationDuration(300.0f);
+  chartView.SetHitThreshold(15.0f);
+  DALI_TEST_EQUALS(chartView.GetTitle(), Dali::String("Test"), TEST_LOCATION);
+
+exec
+/bin/bash -lc "sed -n '1,180p' repos/dali-ui/automated-tests/src/dali-ui-components/utc-Dali-ChartAxis.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <dali-ui-components/public-api/chart/chart-axis.h>
+#include <dali-ui-components/public-api/components-ui-config.h>
+#include <dali-ui-foundation/dali-ui-foundation.h>
+#include <dali-ui-test-suite-utils.h>
+#include <dali.h>
+#include <stdlib.h>
+#include <iostream>
+#include <utility>
+#include <vector>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+void utc_dali_chartaxis_startup(void)
+{
+  test_return_value = TET_UNDEF;
+}
+
+void utc_dali_chartaxis_cleanup(void)
+{
+  test_return_value = TET_PASS;
+}
+
+int UtcDaliChartAxisConstructorP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis;
+  DALI_TEST_CHECK(!axis);
+  END_TEST;
+}
+
+int UtcDaliChartAxisNewP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+  DALI_TEST_CHECK(axis);
+  END_TEST;
+}
+
+int UtcDaliChartAxisCopyConstructorP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+  ChartAxis         copy(axis);
+  DALI_TEST_CHECK(copy);
+  DALI_TEST_CHECK(axis == copy);
+  END_TEST;
+}
+
+int UtcDaliChartAxisMoveConstructor(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+  DALI_TEST_EQUALS(1, axis.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+
+  ChartAxis moved = std::move(axis);
+  DALI_TEST_CHECK(moved);
+  DALI_TEST_EQUALS(1, moved.GetBaseObject().ReferenceCount(), TEST_LOCATION);
+  DALI_TEST_CHECK(!axis);
+  END_TEST;
+}
+
+int UtcDaliChartAxisDownCastP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+  BaseHandle        handle(axis);
+  ChartAxis         downCast = ChartAxis::DownCast(handle);
+  DALI_TEST_CHECK(downCast);
+  END_TEST;
+}
+
+int UtcDaliChartAxisDownCastN(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  BaseHandle        unInitializedObject;
+  ChartAxis         downCast = ChartAxis::DownCast(unInitializedObject);
+  DALI_TEST_CHECK(!downCast);
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetLabelsP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  std::vector<Dali::String> labels = {Dali::String("Jan"),
+                                      Dali::String("Feb"),
+                                      Dali::String("Mar")};
+  axis.SetLabels(labels);
+  std::vector<Dali::String> result = axis.GetLabels();
+  DALI_TEST_EQUALS(static_cast<int>(result.size()), 3, TEST_LOCATION);
+  DALI_TEST_EQUALS(result[0], Dali::String("Jan"), TEST_LOCATION);
+  DALI_TEST_EQUALS(result[2], Dali::String("Mar"), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetTitleP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  axis.SetTitle(Dali::String("Month"));
+  DALI_TEST_EQUALS(axis.GetTitle(), Dali::String("Month"), TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetRangeLimitsP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  axis.SetMinLimit(10.0f);
+  DALI_TEST_EQUALS(axis.GetMinLimit(), 10.0f, 0.001f, TEST_LOCATION);
+
+  axis.SetMaxLimit(200.0f);
+  DALI_TEST_EQUALS(axis.GetMaxLimit(), 200.0f, 0.001f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetAutoRangeP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  axis.SetAutoRange(false);
+  DALI_TEST_CHECK(!axis.IsAutoRange());
+
+  axis.SetAutoRange(true);
+  DALI_TEST_CHECK(axis.IsAutoRange());
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetGridLinesP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  axis.SetShowGridLines(false);
+  DALI_TEST_CHECK(!axis.GetShowGridLines());
+
+  axis.SetGridColor(Vector4(0.5f, 0.5f, 0.5f, 1.0f));
+  DALI_TEST_EQUALS(axis.GetGridColor(), Vector4(0.5f, 0.5f, 0.5f, 1.0f), TEST_LOCATION);
+
+  axis.SetGridDash(6.0f, 3.0f);
+  float dash = 0.0f, gap = 0.0f;
+  axis.GetGridDash(dash, gap);
+  DALI_TEST_EQUALS(dash, 6.0f, 0.001f, TEST_LOCATION);
+  DALI_TEST_EQUALS(gap, 3.0f, 0.001f, TEST_LOCATION);
+  END_TEST;
+}
+
+int UtcDaliChartAxisSetAxisLineP(void)
+{
+  UiTestApplication application(Components::UiConfig::New());
+  ChartAxis         axis = ChartAxis::New();
+
+  axis.SetAxisLineColor(Vector4(0.2f, 0.2f, 0.2f, 1.0f));
+  DALI_TEST_EQUALS(axis.GetAxisLineColor(), Vector4(0.2f, 0.2f, 0.2f, 1.0f), TEST_LOCATION);
+
+  axis.SetAxisLineWidth(3.0f);
+  DALI_TEST_EQUALS(axis.GetAxisLineWidth(), 3.0f, 0.001f, TEST_LOCATION);
+  END_TEST;
+
+exec
+/bin/bash -lc "sed -n '150,310p' repos/dali-ui/samples/chart-view/chart-gallery.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '90,220p' repos/dali-ui/samples/chart-view/chart-view-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+                                   .SetHeight(mWinH));
+    mContentArea.SetProperty(Actor::Property::CLIPPING_MODE,
+                             static_cast<int>(ClippingMode::CLIP_TO_BOUNDING_BOX));
+
+    mPanDetector = PanGestureDetector::New();
+    mPanDetector.Attach(mContentArea);
+    mPanDetector.DetectedSignal().Connect(this, &ChartGalleryController::OnPan);
+
+    // Build chart list
+    struct Entry
+    {
+      const char* label;
+      ChartView   view;
+    };
+    std::vector<Entry> entries;
+
+    // Row 0: Line family + updates
+    entries.push_back({"Line Smoothness", MakeLineSmoothness(mCw, mCh)});
+    entries.push_back({"Basic Area", MakeBasicArea(mCw, mCh)});
+    entries.push_back({"Line Geometries", MakeLineGeometries(mCw, mCh)});
+    entries.push_back({"Animation", MakeAnimation(mCw, mCh)});
+    entries.push_back({"Auto Updates", MakeAutoUpdates(mCw, mCh)});
+    entries.push_back({"Real Time", MakeRealTime(mCw, mCh)});
+    entries.push_back({"Gaps / NaN", MakeGapNaN(mCw, mCh)});
+
+    // Row 1: Bar + Pie + Gauge + Scatter + ZIndex
+    entries.push_back({"Basic Bars", MakeBasicBars(mCw, mCh)});
+    entries.push_back({"Stacked Bars", MakeStackedBars(mCw, mCh)});
+    entries.push_back({"Bar + Labels", MakeBarLabels(mCw, mCh)});
+    entries.push_back({"Pie / Donut", MakePieDonut(mCw, mCh)});
+    mGaugeChart = MakeGauge(mCw, mCh);
+    entries.push_back({"Gauge", mGaugeChart});
+    entries.push_back({"Basic Scatter", MakeBasicScatter(mCw, mCh)});
+    entries.push_back({"ZIndex", MakeZIndex(mCw, mCh)});
+
+    // Row 2: Interaction + Advanced
+    entries.push_back({"Zoom & Pan", MakeZoomPan(mCw, mCh)});
+    entries.push_back({"Dynamic Visibility", MakeDynamicVisibility(mCw, mCh)});
+    entries.push_back({"Sections", MakeSections(mCw, mCh)});
+    entries.push_back({"Mixed Line + Bar", MakeMixedLineBar(mCw, mCh)});
+    entries.push_back({"Axis Labels", MakeAxisLabels(mCw, mCh)});
+    entries.push_back({"Formatter", MakeFormatter(mCw, mCh)});
+    entries.push_back({"Sections (Full)", MakeSectionsFull(mCw, mCh)});
+    entries.push_back({"Pie Chart", MakePieChart(mCw, mCh)});
+
+    // Place in grid using AbsoluteLayoutParams — position must go through the
+    // layout system so it is not overridden by ViewImpl::OnArrange.
+    for(int i = 0; i < static_cast<int>(entries.size()); ++i)
+    {
+      float x = GAP + (i % COLS) * (mCw + GAP);
+      float y = GAP + (i / COLS) * mRowH;
+
+      auto& cv = entries[i].view;
+      cv.SetLayoutParams(AbsoluteLayoutParams::New()
+                           .SetX(x)
+                           .SetY(y)
+                           .SetWidth(mCw)
+                           .SetHeight(mCh));
+      mContentArea.Add(cv);
+      mAllCharts.push_back(cv);
+
+      Label lbl = Label::New(entries[i].label);
+      lbl.SetLayoutParams(AbsoluteLayoutParams::New()
+                            .SetX(x)
+                            .SetY(y + mCh)
+                            .SetWidth(mCw)
+                            .SetHeight(LABEL_H));
+      lbl.SetFontSize(6.0f);
+      lbl.SetTextColor(UiColor(0.25f, 0.25f, 0.25f, 1.0f));
+      lbl.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+      lbl.SetVerticalTextAlignment(Text::Alignment::CENTER);
+      mContentArea.Add(lbl);
+      mEntryLabels.push_back(lbl);
+    }
+
+    // mContentArea first (behind), header last (on top — covers scrolled content)
+    mRootLayout.Add(mContentArea);
+    mRootLayout.Add(header);
+    window.Add(mRootLayout);
+
+    // Timers
+    mTimerAnim = Timer::New(2500);
+    mTimerAnim.TickSignal().Connect(this, &ChartGalleryController::OnTimerAnim);
+    mTimerAnim.Start();
+
+    mTimerAppend = Timer::New(900);
+    mTimerAppend.TickSignal().Connect(this, &ChartGalleryController::OnTimerAppend);
+    mTimerAppend.Start();
+
+    mTimerGauge = Timer::New(700);
+    mTimerGauge.TickSignal().Connect(this, &ChartGalleryController::OnTimerGauge);
+    mTimerGauge.Start();
+
+    mTimerSine = Timer::New(100);
+    mTimerSine.TickSignal().Connect(this, &ChartGalleryController::OnTimerSine);
+    mTimerSine.Start();
+  }
+
+  // ── Scroll ────────────────────────────────────────────────────────────────
+  void OnPan(Actor /*actor*/, PanGesture pan)
+  {
+    if(pan.GetState() == GestureState::STARTED ||
+       pan.GetState() == GestureState::CONTINUING)
+    {
+      mScrollY += pan.GetDisplacement().y;
+      // minY is the most negative scroll value: content bottom aligns with viewport bottom.
+      // mTotalH = total content height, mWinH = viewport height (winH - HEADER_H).
+      const float minY = -(mTotalH - mWinH);
+      mScrollY         = std::max(minY, std::min(0.0f, mScrollY));
+      UpdateScrollPositions();
+    }
+  }
+
+  // ── Timers ────────────────────────────────────────────────────────────────
+  bool OnTimerAnim()
+  {
+    if(!mAnimSeries) return false;
+    mAnimToggle = !mAnimToggle;
+    if(mAnimToggle)
+      mAnimSeries.SetValues({60.0f, 40.0f, 280.0f, 100.0f, 310.0f, 180.0f});
+    else
+      mAnimSeries.SetValues({120.0f, 190.0f, 150.0f, 250.0f, 220.0f, 280.0f});
+    return true;
+  }
+
+  bool OnTimerAppend()
+  {
+    if(!mAppendSeries) return false;
+    mAppendY = 1.0f + std::fmod(mAppendY * 1.37f + 11.0f, 8.0f);
+    mAppendSeries.AppendValue(mAppendY);
+    return true;
+  }
+
+  bool OnTimerGauge()
+  {
+    if(!mGaugeChart) return false;
+    mGaugeChart.SetGaugeValue(static_cast<float>(std::rand() % 101));
+    return true;
+  }
+
+  bool OnTimerSine()
+  {
+    if(!mSineSeries) return false;
+    float noise = (static_cast<float>(std::rand() % 100) / 500.0f) - 0.1f;
+    mSineSeries.AppendValue(std::sin(mSineT) + noise);
+    mSineT += 0.3f;
+    return true;
+  }
+
+  // =========================================================================
+  // Chart factories
+  // =========================================================================
+
+  // 1. Line Smoothness
+  ChartView MakeLineSmoothness(float w, float h)
+  {
+    auto c = NewLine(w, h);
+    c.SetProperty(ChartView::Property::SHOW_LEGEND, true);
+    AddLine(c, "Smooth", LC_PURPLE, 0.8f, {5, 0, 8, 3, 7, 2, 9});
+    AddLine(c, "Straight", LC_RED, 0.0f, {4, 6, 2, 8, 1, 7, 4});
+    return c;
+
+ succeeded in 0ms:
+  "Scene 22: Stacked + Zoom  [wheel=zoom, drag=pan, double-tap=reset]",
+  "Scene 23: Pie Chart  [4 slices, legend]",
+  "Scene 24: Donut Chart  [innerRadius=0.55, center label]",
+  "Scene 25: Gauge Chart  [CPU usage, colored zones, touch=change value]"};
+
+// Scene 2 — toggle data
+const std::vector<float> DATA_A_INITIAL = {120.0f, 190.0f, 150.0f, 250.0f};
+const std::vector<float> DATA_A_UPDATED = {200.0f, 350.0f, 280.0f, 420.0f};
+const std::vector<float> DATA_B         = {80.0f, 230.0f, 170.0f, 310.0f};
+
+} // namespace
+
+// ---------------------------------------------------------------------------
+// ChartViewController
+// ---------------------------------------------------------------------------
+class ChartViewController : public ConnectionTracker
+{
+public:
+  explicit ChartViewController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &ChartViewController::Create);
+  }
+
+  ~ChartViewController() = default;
+
+  // -------------------------------------------------------------------------
+  // Lifecycle
+  // -------------------------------------------------------------------------
+  void Create(Application application)
+  {
+    Window  window     = application.GetWindow();
+    auto    posSize    = window.GetPositionSize();
+    Vector2 windowSize = Vector2(posSize.width, posSize.height);
+    window.SetBackgroundColor(Color::LIGHT_GRAY);
+    window.KeyEventSignal().Connect(this, &ChartViewController::OnKeyEvent);
+
+    mWinW = windowSize.x;
+    mWinH = windowSize.y;
+
+    // --- Scene title label (top) ---
+    mSceneLabel = Label::New();
+    mSceneLabel.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetX(10.0f)
+                                  .SetY(4.0f)
+                                  .SetWidth(mWinW - 20.0f)
+                                  .SetHeight(36.0f));
+    mSceneLabel.SetFontSize(9.0f);
+    mSceneLabel.SetTextColor(UiColor(0x000000));
+    mSceneLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    mSceneLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+
+    // --- Debug label (above navigation buttons) ---
+    mDebugLabel = Label::New();
+    mDebugLabel.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetX(10.0f)
+                                  .SetY(mWinH - 92.0f)
+                                  .SetWidth(mWinW - 20.0f)
+                                  .SetHeight(36.0f));
+    mDebugLabel.SetFontSize(7.0f);
+    mDebugLabel.SetTextColor(UiColor(COLOR_DARK_SLATE_GRAY));
+    mDebugLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    mDebugLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+
+    // --- Prev button (bottom-left) ---
+    mPrevButton = AbsoluteLayout::New();
+    mPrevButton.SetRequestedWidth(100.0f);
+    mPrevButton.SetRequestedHeight(50.0f);
+    mPrevButton.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetX(0.0f)
+                                  .SetY(mWinH - 50.0f)
+                                  .SetWidth(100.0f)
+                                  .SetHeight(50.0f));
+    mPrevButton.SetBackgroundColor(UiColor(0x424242, 0.85f));
+    mPrevButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+    { OnPrevScene(); });
+
+    Label prevLabel = Label::New("Prev");
+    prevLabel.SetRequestedWidth(MATCH_PARENT);
+    prevLabel.SetRequestedHeight(MATCH_PARENT);
+    prevLabel.SetFontSize(11.0f);
+    prevLabel.SetTextColor(UiColor(0xFFFFFF));
+    prevLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    prevLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+    mPrevButton.Add(prevLabel);
+
+    // --- Next button (bottom-right) ---
+    mNextButton = AbsoluteLayout::New();
+    mNextButton.SetRequestedWidth(100.0f);
+    mNextButton.SetRequestedHeight(50.0f);
+    mNextButton.SetLayoutParams(AbsoluteLayoutParams::New()
+                                  .SetX(mWinW - 100.0f)
+                                  .SetY(mWinH - 50.0f)
+                                  .SetWidth(100.0f)
+                                  .SetHeight(50.0f));
+    mNextButton.SetBackgroundColor(UiColor(0x424242, 0.85f));
+    mNextButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+    { OnNextScene(); });
+
+    Label nextLabel = Label::New("Next");
+    nextLabel.SetRequestedWidth(MATCH_PARENT);
+    nextLabel.SetRequestedHeight(MATCH_PARENT);
+    nextLabel.SetFontSize(11.0f);
+    nextLabel.SetTextColor(UiColor(0xFFFFFF));
+    nextLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    nextLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+    mNextButton.Add(nextLabel);
+
+    // Single root layout — ALL UI in one hierarchy so the dali-ui layout
+    // system processes everything, including ChartView::OnArrange.
+    mRootLayout = AbsoluteLayout::New();
+    mRootLayout.SetRequestedWidth(MATCH_PARENT);
+    mRootLayout.SetRequestedHeight(MATCH_PARENT);
+    mRootLayout.AddChildren({mSceneLabel, mDebugLabel, mPrevButton, mNextButton});
+    window.Add(mRootLayout);
+
+    // Show first scene
+    CreateScene(mCurrentScene);
+  }
+
+  // -------------------------------------------------------------------------
+  // Scene management
+  // -------------------------------------------------------------------------
+  void CreateScene(int sceneIndex)
+  {
+    Window window = mApplication.GetWindow();
+
+    // Update scene title label
+    mSceneLabel.SetProperty(Label::Property::TEXT, SCENE_TITLES[sceneIndex]);
+    mDebugLabel.SetProperty(Label::Property::TEXT, "");
+
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-components/public-api/chart/chart-view-properties.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/property-index-ranges.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/types/ui-property-index-ranges.h>
+
+namespace Dali
+{
+namespace Ui
+{
+
+/**
+ * @brief Property index definitions for ChartView.
+ *
+ * Shared between ChartView::Property (public-api) and ChartViewImpl
+ * (integration-api, for DALI_PROPERTY_REGISTRATION_EXTERNAL).
+ */
+struct ChartViewPropertyIndex
+{
+  enum PropertyRange
+  {
+    // +2001: intentional gap to avoid index collisions with other dali-ui-components controls
+    PROPERTY_START_INDEX = Ui::VIEW_PROPERTY_END_INDEX + 2001,
+    PROPERTY_END_INDEX   = PROPERTY_START_INDEX + 1000,
+  };
+
+  enum
+  {
+    SHOW_GRID = PROPERTY_START_INDEX,
+    SHOW_LEGEND,
+    SHOW_TOOLTIP,
+    BACKGROUND_COLOR,
+    GRID_COLOR,
+    ANIMATION_DURATION,
+    Y_AXIS_AUTO_RANGE,
+    LEGEND_POSITION,
+    AXIS_LABEL_SIZE,
+    TITLE_SIZE,
+    LINE_WIDTH,
+    SHOW_MARKERS,
+    MARKER_RADIUS,
+    HOVER_ENABLED,
+    TOUCH_ENABLED,
+  };
+};
+
+} // namespace Ui
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '220,380p' repos/dali-ui/samples/chart-view/chart-view-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+
+    switch(sceneIndex)
+    {
+      case 0:
+        CreateBasicFrameScene(window);
+        break;
+      case 1:
+        CreateMultiSeriesScene(window);
+        break;
+      case 2:
+        CreateSizeChangeScene(window);
+        break;
+      case 3:
+        CreateMarkerShapesScene(window);
+        break;
+      case 4:
+        CreateAreaChartScene(window);
+        break;
+      case 5:
+        CreateCustomStylingScene(window);
+        break;
+      case 6:
+        CreateTouchHoverScene(window);
+        break;
+      case 7:
+        CreateLegendSignalScene(window);
+        break;
+      case 8:
+        CreateInputControlScene(window);
+        break;
+      case 9:
+        CreateFormatterAppendScene(window);
+        break;
+      case 10:
+        CreateSameXStrategyScene(window);
+        break;
+      case 11:
+        CreateZIndexNanGapScene(window);
+        break;
+      case 12:
+        CreateAnimationScene(window);
+        break;
+      case 13:
+        CreateSmoothnessScene(window);
+        break;
+      case 14:
+        CreateAxisOptionsScene(window);
+        break;
+      case 15:
+        CreateZoomPanScene(window);
+        break;
+      case 16:
+        CreateSectionsScene(window);
+        break;
+      case 17:
+        CreateScatterScene(window);
+        break;
+      case 18:
+        CreateBarScene(window);
+        break;
+      case 19:
+        CreateBarZoomScene(window);
+        break;
+      case 20:
+        CreateStackedBarScene(window);
+        break;
+      case 21:
+        CreateStackedBarZoomScene(window);
+        break;
+      case 22:
+        CreatePieScene(window);
+        break;
+      case 23:
+        CreateDonutScene(window);
+        break;
+      case 24:
+        CreateGaugeScene(window);
+        break;
+    }
+  }
+
+  void ResetScene()
+  {
+    // Stop size timer if running
+    if(mSizeTimer)
+    {
+      mSizeTimer.Stop();
+      mSizeTimer.Reset();
+    }
+
+    // Remove and reset the chart
+    if(mChart)
+    {
+      mRootLayout.Remove(mChart);
+      mChart.Reset();
+    }
+
+    // Disconnect root-layer touch signals used by individual scenes
+    Layer rootLayer = mApplication.GetWindow().GetRootLayer();
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene2Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene7Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene8Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene9Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene10Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene13Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene14Touch);
+    rootLayer.TouchEventSignal().Disconnect(this, &ChartViewController::OnScene25Touch);
+
+    mScene2TouchToggle  = false;
+    mScene7ShowTooltip  = true;
+    mScene8LegendToggle = true;
+    mScene9InputState   = 0;
+  }
+
+  // -------------------------------------------------------------------------
+  // Scene 1: Basic Chart Frame
+  // — Tests rendering of empty chart frame (axes, grid, tick labels, titles)
+  // -------------------------------------------------------------------------
+  void CreateBasicFrameScene(Window window)
+  {
+    auto t0 = std::chrono::high_resolution_clock::now();
+
+    mChart = ChartView::New(ChartView::Type::LINE,
+                            Vector2(CHART_WIDTH, CHART_HEIGHT));
+
+    // Axes and titles
+    mChart.SetTitle("Monthly Sales");
+
+    {
+      ChartAxis chartAxis1 = ChartAxis::New();
+      chartAxis1.SetTitle("Month");
+      chartAxis1.SetLabels({"Jan", "Feb", "Mar", "Apr", "May", "Jun"});
+      mChart.SetXAxis(chartAxis1);
+    }
+
+    {
+      ChartAxis chartAxis2 = ChartAxis::New();
+      chartAxis2.SetTitle("Amount");
+      chartAxis2.SetMinLimit(0.0f);
+      chartAxis2.SetMaxLimit(500.0f);
+      mChart.SetYAxis(chartAxis2);
+    }
+
+    // Style properties
+    mChart.SetProperty(ChartView::Property::SHOW_GRID, true);
+    mChart.SetProperty(ChartView::Property::BACKGROUND_COLOR, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+    mChart.SetProperty(ChartView::Property::AXIS_LABEL_SIZE, 8.0f);
+    mChart.SetProperty(ChartView::Property::TITLE_SIZE, 11.0f);
+
+    // Center the chart on screen
+    AddChartToRoot();
+
+    auto t1      = std::chrono::high_resolution_clock::now();
+    auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
+
+    std::ostringstream oss;
+    oss << "RebuildBackground: " << elapsed << " ms  |  "
+        << "Chart: " << CHART_WIDTH << "x" << CHART_HEIGHT;
+    mDebugLabel.SetProperty(Label::Property::TEXT, oss.str().c_str());
+
+    DALI_LOG_DEBUG_INFO("Scene1 CreateBasicFrameScene elapsed: %lldms\n", (long long)elapsed);
+
+exec
+/bin/bash -lc "sed -n '140,320p' repos/dali-ui/dali-ui-components/integration-api/chart/chart-series-impl.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+exec
+/bin/bash -lc 'rg "DataLabelFormat|GetDataLabelFormat|SetDataLabelFormat" repos/dali-ui/dali-ui-components -n' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:99:  void                SetDataLabelFormat(const Dali::String& format);
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:100:  const Dali::String& GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:102:    return mDataLabelFormat;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:126:  using DataLabelFormatterType = Ui::LineSeries::DataLabelFormatterType;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:127:  void                          SetDataLabelFormatter(DataLabelFormatterType formatter);
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:128:  const DataLabelFormatterType& GetDataLabelFormatter() const
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:130:    return mDataLabelFormatter;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:137:  DataLabelFormatterType      mDataLabelFormatter{nullptr};
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:139:  Dali::String                mDataLabelFormat{"%.1f"};
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:131:void LineSeries::SetDataLabelFormat(const Dali::String& format)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:133:  if(mDataLabelFormat != format)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:135:    mDataLabelFormat = format;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:186:void LineSeries::SetDataLabelFormatter(DataLabelFormatterType formatter)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:188:  mDataLabelFormatter = std::move(formatter);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:993:    const auto&         formatter = impl.GetDataLabelFormatter();
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:994:    const Dali::String& formatStr = impl.GetDataLabelFormat();
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1113:        std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1164:          std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1182:          std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.h:63:  void         SetDataLabelFormat(const Dali::String& fmt);
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.h:64:  Dali::String GetDataLabelFormat() const;
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:166:void LineSeries::SetDataLabelFormat(const Dali::String& format)
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:168:  GetImplementation(*this).SetDataLabelFormat(format);
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:170:Dali::String LineSeries::GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:172:  return GetImplementation(*this).GetDataLabelFormat();
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:211:void LineSeries::SetDataLabelFormatter(DataLabelFormatterType formatter)
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:213:  GetImplementation(*this).SetDataLabelFormatter(std::move(formatter));
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:216:const LineSeries::DataLabelFormatterType& LineSeries::GetDataLabelFormatter() const
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.cpp:218:  return GetImplementation(*this).GetDataLabelFormatter();
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.cpp:84:void BarSeries::SetDataLabelFormat(const Dali::String& f)
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.cpp:86:  GetImplementation(*this).SetDataLabelFormat(f);
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.cpp:88:Dali::String BarSeries::GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/public-api/chart/bar-series.cpp:90:  return GetImplementation(*this).GetDataLabelFormat();
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:75:  const Dali::String& GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:77:    return mDataLabelFormat;
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:79:  void SetDataLabelFormat(const Dali::String& f)
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:81:    mDataLabelFormat = f;
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:113:  Dali::String mDataLabelFormat{"%.0f"};
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h:92:  void         SetDataLabelFormat(const Dali::String& format);
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h:93:  Dali::String GetDataLabelFormat() const;
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h:107:  using DataLabelFormatterType = std::function<Dali::String(float value, int pointIndex)>;
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h:108:  void                          SetDataLabelFormatter(DataLabelFormatterType formatter);
+repos/dali-ui/dali-ui-components/public-api/chart/line-series.h:109:  const DataLabelFormatterType& GetDataLabelFormatter() const;
+
+exec
+/bin/bash -lc 'rg "mDataLabelFormat|dataLabelFormat|Format" repos/dali-ui/dali-ui-components/integration-api/chart -n' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:123:  void SetTooltipFormatter(Ui::ChartView::TooltipFormatterType formatter)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:125:    mTooltipFormatter = std::move(formatter);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:356:  // Formatter
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h:357:  Ui::ChartView::TooltipFormatterType mTooltipFormatter{nullptr};
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:993:    const auto&         formatter = impl.GetDataLabelFormatter();
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:994:    const Dali::String& formatStr = impl.GetDataLabelFormat();
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1113:        std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1164:          std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-renderer.cpp:1182:          std::snprintf(buf, sizeof(buf), impl.GetDataLabelFormat().CStr(), pt.second);
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:75:  const Dali::String& GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:77:    return mDataLabelFormat;
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:79:  void SetDataLabelFormat(const Dali::String& f)
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:81:    mDataLabelFormat = f;
+repos/dali-ui/dali-ui-components/integration-api/chart/bar-series-impl.h:113:  Dali::String mDataLabelFormat{"%.0f"};
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.cpp:52:Dali::String ChartLayoutManager::FormatTickValue(float value)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.cpp:182:    float w = EstimateTextWidth(FormatTickValue(v), style.layout.axisLabelSize);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.cpp:201:    tl.text     = FormatTickValue(v);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.cpp:238:      tl.text     = FormatTickValue(v);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-layout-manager.h:85:  static Dali::String FormatTickValue(float value);
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1710:    if(mTooltipFormatter)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1712:      text += mTooltipFormatter(h.seriesName, h.xLabel, h.dataY).CStr();
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1758:  if(mTooltipFormatter)
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp:1760:    text = mTooltipFormatter(hit.seriesName, hit.xLabel, hit.dataY).CStr();
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:131:void LineSeries::SetDataLabelFormat(const Dali::String& format)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:133:  if(mDataLabelFormat != format)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:135:    mDataLabelFormat = format;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:186:void LineSeries::SetDataLabelFormatter(DataLabelFormatterType formatter)
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.cpp:188:  mDataLabelFormatter = std::move(formatter);
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:99:  void                SetDataLabelFormat(const Dali::String& format);
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:100:  const Dali::String& GetDataLabelFormat() const
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:102:    return mDataLabelFormat;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:126:  using DataLabelFormatterType = Ui::LineSeries::DataLabelFormatterType;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:127:  void                          SetDataLabelFormatter(DataLabelFormatterType formatter);
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:128:  const DataLabelFormatterType& GetDataLabelFormatter() const
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:130:    return mDataLabelFormatter;
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:137:  DataLabelFormatterType      mDataLabelFormatter{nullptr};
+repos/dali-ui/dali-ui-components/integration-api/chart/line-series-impl.h:139:  Dali::String                mDataLabelFormat{"%.1f"};
+
+codex
+---
+title: Chart
+sidebar_label: Chart
+category: input-interaction
+---
+
+# Chart
+
+`Dali::Ui::ChartView` displays interactive charts as a `Dali::Ui::View`-based component in dali-ui applications.
+
+## Table of Contents
+
+- [Create a Chart View](#create-a-chart-view)
+- [Configure Axes](#configure-axes)
+- [Build and Update Bar Series](#build-and-update-bar-series)
+- [Highlight Data Regions](#highlight-data-regions)
+- [Handle Chart Interaction](#handle-chart-interaction)
+
+## Create a Chart View
+
+Create a `Dali::Ui::ChartView` with a chart type and size, then configure it with typed dali-ui chart objects such as `Dali::Ui::ChartAxis` and `Dali::Ui::BarSeries`.
+
+```cpp
+Dali::Ui::ChartView chart =
+  Dali::Ui::ChartView::New(Dali::Ui::ChartView::Type::BAR,
+                           Dali::Vector2(640.0f, 360.0f));
+
+chart.SetTitle(Dali::String("Quarterly Revenue"));
+
+Dali::Ui::ChartAxis xAxis = Dali::Ui::ChartAxis::New();
+xAxis.SetTitle(Dali::String("Quarter"));
+xAxis.SetLabels({
+  Dali::String("Q1"),
+  Dali::String("Q2"),
+  Dali::String("Q3"),
+  Dali::String("Q4")
+});
+chart.SetXAxis(xAxis);
+
+Dali::Ui::ChartAxis yAxis = Dali::Ui::ChartAxis::New();
+yAxis.SetTitle(Dali::String("Revenue"));
+yAxis.SetAutoRange(false);
+yAxis.SetMinLimit(0.0f);
+yAxis.SetMaxLimit(500.0f);
+chart.SetYAxis(yAxis);
+
+Dali::Ui::BarSeries revenue = Dali::Ui::BarSeries::New();
+revenue.SetColor(Dali::Vector4(0.18f, 0.45f, 0.95f, 1.0f));
+revenue.AppendValues({120.0f, 240.0f, 310.0f, 420.0f});
+
+chart.AddSeries(revenue);
+```
+
+`Dali::Ui::ChartView::Type` selects the chart family when the view is created. `Dali::Ui::LineSeries`, `Dali::Ui::BarSeries`, `Dali::Ui::PieSeries`, and `Dali::Ui::ScatterSeries` are dali-ui series handles used with chart views.
+
+## Configure Axes
+
+Use `Dali::Ui::ChartAxis` for axis titles, category labels, numeric limits, grid lines, and axis styling. Prefer typed setters and getters such as `SetMinLimit`, `SetMaxLimit`, `SetGridDash`, and `GetGridDash`.
+
+```cpp
+Dali::Ui::ChartAxis valueAxis = Dali::Ui::ChartAxis::New();
+
+valueAxis.SetTitle(Dali::String("Amount"));
+valueAxis.SetAutoRange(false);
+valueAxis.SetMinLimit(0.0f);
+valueAxis.SetMaxLimit(1000.0f);
+valueAxis.SetMinStep(100.0f);
+valueAxis.SetDataPadding(0.05f);
+
+valueAxis.SetShowGridLines(true);
+valueAxis.SetGridColor(Dali::Vector4(0.82f, 0.84f, 0.87f, 1.0f));
+valueAxis.SetGridDash(6.0f, 3.0f);
+
+valueAxis.SetAxisLineColor(Dali::Vector4(0.16f, 0.18f, 0.22f, 1.0f));
+valueAxis.SetAxisLineWidth(2.0f);
+valueAxis.SetLabelSize(10.0f);
+valueAxis.SetLabelsRotation(0.0f);
+
+float dashLength = 0.0f;
+float gapLength  = 0.0f;
+valueAxis.GetGridDash(dashLength, gapLength);
+
+chart.SetYAxis(valueAxis);
+```
+
+For category-style X axes, call `SetLabels` with the visible labels. For numeric axes, use `SetAutoRange`, `SetMinLimit`, `SetMaxLimit`, and `SetMinStep` to control scale selection.
+
+## Build and Update Bar Series
+
+`Dali::Ui::BarSeries` extends `Dali::Ui::ChartSeries` with bar-specific styling. Use `AppendValues` for a batch of Y values, `AppendValue` for one data point, and bar setters for color, grouping, stacking, and data labels.
+
+```cpp
+Dali::Ui::BarSeries sales = Dali::Ui::BarSeries::New();
+
+sales.SetColor(Dali::Vector4(0.05f, 0.55f, 0.43f, 1.0f));
+sales.SetBarGroupWidth(0.72f);
+sales.SetStacked(false);
+
+sales.SetDataLabelsVisible(true);
+sales.SetDataLabelFormat(Dali::String("%.0f"));
+sales.SetDataLabelColor(Dali::Vector4(0.08f, 0.09f, 0.11f, 1.0f));
+sales.SetDataLabelSize(9.0f);
+
+sales.AppendValues({86.0f, 128.0f, 164.0f});
+sales.AppendValue(3.0f, 192.0f);
+
+const bool labelsVisible = sales.IsDataLabelsVisible();
+const float groupWidth   = sales.GetBarGroupWidth();
+
+chart.AddSeries(sales);
+```
+
+`SetDataLabelFormat` accepts the format string used for numeric labels. Use `SetStacked(true)` when multiple bar series should be stacked rather than grouped.
+
+## Highlight Data Regions
+
+Use `Dali::Ui::ChartSection` to mark a rectangular range in chart data coordinates. A section can use fill and stroke styling, and equal min and max values can represent threshold lines.
+
+```cpp
+Dali::Ui::ChartSection targetBand = Dali::Ui::ChartSection::New();
+
+targetBand.SetXMin(1.0f);
+targetBand.SetXMax(3.0f);
+targetBand.SetYMin(250.0f);
+targetBand.SetYMax(400.0f);
+
+targetBand.SetFillColor(Dali::Vector4(0.96f, 0.78f, 0.24f, 0.22f));
+targetBand.SetStrokeColor(Dali::Vector4(0.88f, 0.58f, 0.10f, 1.0f));
+targetBand.SetStrokeWidth(1.5f);
+
+const float lowerLimit = targetBand.GetYMin();
+const float upperLimit = targetBand.GetYMax();
+
+chart.AddSection(targetBand);
+```
+
+For threshold-style overlays, set `SetXMin` and `SetXMax` to the same value for a vertical marker, or set `SetYMin` and `SetYMax` to the same value for a horizontal marker.
+
+## Handle Chart Interaction
+
+`Dali::Ui::ChartView` exposes point and legend signals for input-driven chart behavior. `Dali::Ui::ChartPointEventArgs` provides the selected series index, point index, data coordinates, series name, and X label.
+
+```cpp
+class ChartInteractionController : public Dali::ConnectionTracker
+{
+public:
+  void Connect(Dali::Ui::ChartView chart)
+  {
+    chart.DataPointSelectedSignal().Connect(
+      this,
+      &ChartInteractionController::OnDataPointSelected);
+
+    chart.MultiPointSelectedSignal().Connect(
+      this,
+      &ChartInteractionController::OnMultiPointSelected);
+
+    chart.LegendItemTappedSignal().Connect(
+      this,
+      &ChartInteractionController::OnLegendItemTapped);
+  }
+
+private:
+  void OnDataPointSelected(const Dali::Ui::ChartPointEventArgs& args)
+  {
+    mSelectedSeriesIndex = args.seriesIndex;
+    mSelectedPointIndex  = args.pointIndex;
+    mSelectedX           = args.dataX;
+    mSelectedY           = args.dataY;
+    mSelectedSeriesName  = args.seriesName;
+    mSelectedXLabel      = args.xLabel;
+  }
+
+  void OnMultiPointSelected(const Dali::Ui::ChartPointEventArgs& args)
+  {
+    mSelectedSeriesIndex = args.seriesIndex;
+    mSelectedPointIndex  = args.pointIndex;
+    mSelectedX           = args.dataX;
+    mSelectedY           = args.dataY;
+  }
+
+  void OnLegendItemTapped(int seriesIndex, bool visible)
+  {
+    mLegendSeriesIndex = seriesIndex;
+    mLegendVisible     = visible;
+  }
+
+  int          mSelectedSeriesIndex{-1};
+  int          mSelectedPointIndex{-1};
+  float        mSelectedX{0.0f};
+  float        mSelectedY{0.0f};
+  Dali::String mSelectedSeriesName;
+  Dali::String mSelectedXLabel;
+  int          mLegendSeriesIndex{-1};
+  bool         mLegendVisible{false};
+};
+```
+
+For property-driven configuration paths, chart interaction and display property constants are owned by `Dali::Ui::ChartView::Property`, including `Dali::Ui::ChartView::Property::TOUCH_ENABLED`, `Dali::Ui::ChartView::Property::HOVER_ENABLED`, `Dali::Ui::ChartView::Property::SHOW_TOOLTIP`, `Dali::Ui::ChartView::Property::SHOW_LEGEND`, and `Dali::Ui::ChartView::Property::SHOW_GRID`.
+tokens used
+98,472

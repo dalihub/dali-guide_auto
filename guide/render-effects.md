@@ -6,270 +6,103 @@ category: images-visuals
 
 # Render Effects
 
-Render effects let a dali-ui app blur a view, blur the background behind a view, or mask a `Dali::Ui::View` through typed `Dali::Ui::RenderEffect` handles.
+Render effects let a `Dali::Ui::View` blur, mask, refresh, and animate off-screen visual output in a dali-ui application.
 
 ## Table of Contents
 
-- [Applying a Render Effect to a View](#applying-a-render-effect-to-a-view)
-- [Blurring a View and Its Children](#blurring-a-view-and-its-children)
-- [Blurring What Is Behind a View](#blurring-what-is-behind-a-view)
-- [Masking a View with Another View](#masking-a-view-with-another-view)
-- [Refreshing, Activating, and Deactivating Effects](#refreshing-activating-and-deactivating-effects)
-- [Animating Blur Strength and Opacity](#animating-blur-strength-and-opacity)
+- [Attach and Control a Render Effect](#attach-and-control-a-render-effect)
+- [Blur a View with GaussianBlurEffect](#blur-a-view-with-gaussianblureffect)
+- [Blur the Background Behind a View](#blur-the-background-behind-a-view)
+- [Mask a View with MaskEffect](#mask-a-view-with-maskeffect)
+- [Refresh Cached Effects and Handle Completion](#refresh-cached-effects-and-handle-completion)
+- [Animate Blur Strength and Opacity](#animate-blur-strength-and-opacity)
 
-## Applying a Render Effect to a View
+## Attach and Control a Render Effect
 
-`Dali::Ui::RenderEffect` is the base handle for render effects. In application code, create a concrete effect such as `Dali::Ui::GaussianBlurEffect`, `Dali::Ui::BackgroundBlurEffect`, or `Dali::Ui::MaskEffect`, then assign it to a `Dali::Ui::View`.
+`Dali::Ui::RenderEffect` is the base handle for visual effects that are owned by a single `Dali::Ui::View`. Application code normally creates a concrete effect such as `Dali::Ui::GaussianBlurEffect`, `Dali::Ui::BackgroundBlurEffect`, or `Dali::Ui::MaskEffect`, then applies it to a view with the view render-effect API.
 
-Each effect has a single owner view. Setting a render effect on a view clears the view's previous render effect before assigning the new one.
-
-```cpp
-void ApplyEffect(Dali::Ui::View view)
-{
-  Dali::Ui::GaussianBlurEffect effect = Dali::Ui::GaussianBlurEffect::New(16u);
-  view.SetRenderEffect(effect);
-
-  if(effect.IsActivated())
-  {
-    effect.Refresh();
-  }
-}
-```
-
-To remove the effect from the view, clear the render effect on the `Dali::Ui::View`.
+A view can have one render effect at a time. Setting a new effect clears the previous one, then initializes and activates the new effect; clearing the render effect deactivates it.
 
 ```cpp
-void ClearEffect(Dali::Ui::View view)
-{
-  view.ClearRenderEffect();
-}
-```
-
-## Blurring a View and Its Children
-
-Use `Dali::Ui::GaussianBlurEffect` when the view itself, including its child view subtree, should be blurred. Create it with `Dali::Ui::GaussianBlurEffect::New()` for the default blur radius or `Dali::Ui::GaussianBlurEffect::New(uint32_t blurRadius)` for an explicit radius, then adjust quality and update behavior with typed setters.
-
-`SetBlurRadius()` changes the Gaussian kernel radius. `SetBlurDownscaleFactor()` controls the downscale factor used for the blur input texture; valid values are between `0.0f` and `1.0f`. Lower values can reduce rendering cost but also make the effective blur radius change in larger fixed increments. `SetBlurOnce(true)` renders the blur once, while `SetBlurOnce(false)` keeps it updating every frame.
-
-```cpp
-void BlurPanel(Dali::Ui::View panel)
-{
-  Dali::Ui::GaussianBlurEffect blur = Dali::Ui::GaussianBlurEffect::New(24u);
-
-  blur.SetBlurDownscaleFactor(0.5f);
-  blur.SetBlurOnce(false);
-
-  panel.SetRenderEffect(blur);
-}
-```
-
-You can read the current settings back when you need to preserve or tune the effect state.
-
-```cpp
-void IncreaseBlurRadius(Dali::Ui::GaussianBlurEffect blur)
-{
-  const uint32_t currentRadius = blur.GetBlurRadius();
-  blur.SetBlurRadius(currentRadius + 8u);
-
-  const float downscaleFactor = blur.GetBlurDownscaleFactor();
-  if(downscaleFactor < 0.5f)
-  {
-    blur.SetBlurDownscaleFactor(0.5f);
-  }
-}
-```
-
-When one-shot blur rendering is enabled and the effect is active, connect to `Dali::Ui::GaussianBlurEffect::FinishedSignal()` to be notified after the target actor has been rendered.
-
-```cpp
-class BlurController : public Dali::ConnectionTracker
+class EffectPanel
 {
 public:
-  void Apply(Dali::Ui::View panel)
+  void Apply(Dali::Ui::View panelView)
   {
-    mBlur = Dali::Ui::GaussianBlurEffect::New(20u);
-    mBlur.SetBlurOnce(true);
-    mBlur.FinishedSignal().Connect(this, &BlurController::OnBlurFinished);
+    mBlur = Dali::Ui::GaussianBlurEffect::New(24u);
+    mBlur.SetBlurDownscaleFactor(0.5f);
+    mBlur.SetDitherNoiseStrength(0.08f);
+    mBlur.SetBlurOnce(false);
 
-    panel.SetRenderEffect(mBlur);
+    panelView.SetRenderEffect(mBlur);
+  }
+
+  void Suspend()
+  {
+    if(mBlur.IsActivated())
+    {
+      mBlur.Deactivate();
+    }
+  }
+
+  void Resume()
+  {
+    if(!mBlur.IsActivated())
+    {
+      mBlur.Activate();
+    }
+
+    mBlur.Refresh();
+  }
+
+  void Clear(Dali::Ui::View panelView)
+  {
+    panelView.ClearRenderEffect();
   }
 
 private:
-  void OnBlurFinished()
-  {
-    mBlur.Deactivate();
-  }
-
   Dali::Ui::GaussianBlurEffect mBlur;
 };
 ```
 
-## Blurring What Is Behind a View
+Use `Dali::Ui::RenderEffect::Activate()` when an already attached effect should render again, `Dali::Ui::RenderEffect::Deactivate()` when it should stop, `Dali::Ui::RenderEffect::Refresh()` when its cached output should be regenerated, and `Dali::Ui::RenderEffect::IsActivated()` to query the current activation state.
 
-Use `Dali::Ui::BackgroundBlurEffect` when the owner view should blur its background rather than its own foreground content. This is useful for translucent panels, overlays, dialogs, and other surfaces that should soften the content behind them.
+## Blur a View with GaussianBlurEffect
 
-Tree hierarchy matters for `Dali::Ui::BackgroundBlurEffect`: the view that owns the effect determines what is considered background content. Place the effect on the foreground view that visually sits over the content to be blurred.
+`Dali::Ui::GaussianBlurEffect` blurs the owner view and its children. It is useful for disabled panels, modal content transitions, or image previews where the view itself is the source image.
 
-```cpp
-void ApplyBackgroundBlur(Dali::Ui::View overlay)
-{
-  Dali::Ui::BackgroundBlurEffect blur = Dali::Ui::BackgroundBlurEffect::New(28u);
-
-  blur.SetBlurDownscaleFactor(0.25f);
-  blur.SetBlurOnce(false);
-
-  overlay.SetRenderEffect(blur);
-}
-```
-
-`Dali::Ui::BackgroundBlurEffect` has the same blur tuning API as `Dali::Ui::GaussianBlurEffect`: `New()`, `New(uint32_t blurRadius)`, `SetBlurRadius()`, `GetBlurRadius()`, `SetBlurDownscaleFactor()`, `GetBlurDownscaleFactor()`, `SetBlurOnce()`, and `GetBlurOnce()`.
+Create the effect with `Dali::Ui::GaussianBlurEffect::New(uint32_t blurRadius)`, then tune it with typed setters. The downscale factor is clamped to the supported range of `0.25f` to `1.0f`. Dither noise strength is clamped to `0.0f` to `1.0f`, where `0.0f` disables dithering noise.
 
 ```cpp
-void ConfigureBackgroundBlur(Dali::Ui::BackgroundBlurEffect blur)
-{
-  blur.SetBlurRadius(32u);
-  blur.SetBlurDownscaleFactor(0.5f);
-  blur.SetBlurOnce(true);
-
-  const bool rendersOnce = blur.GetBlurOnce();
-  if(rendersOnce)
-  {
-    blur.Refresh();
-  }
-}
-```
-
-For advanced hierarchy control, `SetSourceActor()` selects a specific source actor for the background blur, and `SetStopperActor()` selects a stopper actor. These functions take `Dali::Actor` because the render pipeline works at actor level. The effect does not keep strong references to those actors, and a source actor that is not a parent of the source view has no effect, so app-facing composition should still be modeled with `Dali::Ui::View`.
-
-```cpp
-void LimitBackgroundBlurSource(
-  Dali::Ui::View overlay,
-  Dali::Actor sourceActor,
-  Dali::Actor stopperActor)
-{
-  Dali::Ui::BackgroundBlurEffect blur = Dali::Ui::BackgroundBlurEffect::New(18u);
-
-  blur.SetSourceActor(sourceActor);
-  blur.SetStopperActor(stopperActor);
-
-  overlay.SetRenderEffect(blur);
-}
-```
-
-`Dali::Ui::BackgroundBlurEffect::FinishedSignal()` uses the same no-argument callback shape as `Dali::Ui::GaussianBlurEffect::FinishedSignal()`.
-
-```cpp
-class BackgroundBlurController : public Dali::ConnectionTracker
+class ContentBlur
 {
 public:
-  void Apply(Dali::Ui::View overlay)
+  void Enable(Dali::Ui::View contentView)
   {
-    mBlur = Dali::Ui::BackgroundBlurEffect::New(20u);
-    mBlur.SetBlurOnce(true);
-    mBlur.FinishedSignal().Connect(this, &BackgroundBlurController::OnFinished);
+    constexpr uint32_t blurRadius = 32u;
 
-    overlay.SetRenderEffect(mBlur);
+    mEffect = Dali::Ui::GaussianBlurEffect::New(blurRadius);
+    mEffect.SetBlurDownscaleFactor(0.25f);
+    mEffect.SetDitherNoiseStrength(0.1f);
+    mEffect.SetBlurOnce(false);
+
+    contentView.SetRenderEffect(mEffect);
   }
 
-private:
-  void OnFinished()
+  void SetExpandedBlur(bool expanded)
   {
-    mBlur.Deactivate();
+    mEffect.SetBlurRadius(expanded ? 48u : 16u);
+    mEffect.Refresh();
   }
 
-  Dali::Ui::BackgroundBlurEffect mBlur;
-};
-```
-
-## Masking a View with Another View
-
-Use `Dali::Ui::MaskEffect` when a target `Dali::Ui::View` should be masked by another `Dali::Ui::View`. The mask source is passed to `Dali::Ui::MaskEffect::New()`.
-
-`Dali::Ui::MaskEffect::New(maskView)` uses `Dali::Ui::MaskEffect::ALPHA`, `Dali::Vector2(0.0f, 0.0f)` for mask position, and `Dali::Vector2(1.0f, 1.0f)` for mask scale. `Dali::Ui::MaskEffect::ALPHA` uses the mask source alpha channel, and `Dali::Ui::MaskEffect::LUMINANCE` uses the mask source luminance.
-
-```cpp
-void ApplyAlphaMask(Dali::Ui::View target, Dali::Ui::View maskSource)
-{
-  Dali::Ui::MaskEffect mask = Dali::Ui::MaskEffect::New(
-    maskSource,
-    Dali::Ui::MaskEffect::ALPHA,
-    Dali::Vector2(0.0f, 0.0f),
-    Dali::Vector2(1.0f, 1.0f));
-
-  mask.SetSourceMaskOnce(true);
-  mask.SetTargetMaskOnce(false);
-
-  target.Add(maskSource);
-  target.SetRenderEffect(mask);
-}
-```
-
-Keep the mask source in the view tree, commonly as a child of the target view. Use `SetSourceMaskOnce()` when the mask source is static. Use `SetTargetMaskOnce()` when the masked target is static. If either side changes visually every frame, keep that side updating.
-
-```cpp
-void ConfigureDynamicMask(Dali::Ui::MaskEffect mask)
-{
-  mask.SetSourceMaskOnce(true);
-  mask.SetTargetMaskOnce(false);
-
-  const bool sourceIsCached = mask.GetSourceMaskOnce();
-  const bool targetIsCached = mask.GetTargetMaskOnce();
-
-  if(sourceIsCached && !targetIsCached)
+  bool UsesSingleRender() const
   {
-    mask.Refresh();
-  }
-}
-```
-
-For a luminance mask, pass `Dali::Ui::MaskEffect::LUMINANCE` when constructing the effect.
-
-```cpp
-void ApplyLuminanceMask(Dali::Ui::View target, Dali::Ui::View maskSource)
-{
-  Dali::Ui::MaskEffect mask = Dali::Ui::MaskEffect::New(
-    maskSource,
-    Dali::Ui::MaskEffect::LUMINANCE,
-    Dali::Vector2(0.0f, 0.0f),
-    Dali::Vector2(1.0f, 1.0f));
-
-  target.Add(maskSource);
-  target.SetRenderEffect(mask);
-}
-```
-
-## Refreshing, Activating, and Deactivating Effects
-
-`Dali::Ui::RenderEffect` provides common control methods for concrete effects. `Activate()` enables the effect when the owner view can be rendered, `Deactivate()` disables it, `Refresh()` requests updated effect rendering, and `IsActivated()` reports whether the effect is active.
-
-These methods are useful when you retain the effect handle in a controller and want to pause, resume, or refresh the effect without rebuilding it.
-
-```cpp
-class EffectController
-{
-public:
-  void Attach(Dali::Ui::View view)
-  {
-    mEffect = Dali::Ui::GaussianBlurEffect::New(12u);
-    view.SetRenderEffect(mEffect);
+    return mEffect.GetBlurOnce();
   }
 
-  void SetPaused(bool paused)
+  uint32_t CurrentRadius() const
   {
-    if(paused)
-    {
-      mEffect.Deactivate();
-    }
-    else
-    {
-      mEffect.Activate();
-      mEffect.Refresh();
-    }
-  }
-
-  bool IsRunning()
-  {
-    return mEffect.IsActivated();
+    return mEffect.GetBlurRadius();
   }
 
 private:
@@ -277,78 +110,222 @@ private:
 };
 ```
 
-Because `Dali::Ui::GaussianBlurEffect`, `Dali::Ui::BackgroundBlurEffect`, and `Dali::Ui::MaskEffect` inherit from `Dali::Ui::RenderEffect`, the common control methods can be used directly on each concrete effect handle.
+The blur radius is the Gaussian kernel radius. Because the effect uses downscaling and kernel optimizations, visual changes occur in fixed increments. With a downscale factor of `0.25f`, the effective blur radius changes in steps of 8 pixels.
+
+## Blur the Background Behind a View
+
+`Dali::Ui::BackgroundBlurEffect` blurs the content behind the owner view instead of blurring the owner view's own children. This makes it suitable for translucent panels, sheets, and floating controls that should preserve readable foreground content while softening what is behind them.
+
+Tree placement matters: the owner `Dali::Ui::View` defines where the background blur is sampled and displayed. If the default tree scope is not enough, use `Dali::Ui::BackgroundBlurEffect::SetSourceActor()` with a parent of the owner view and `Dali::Ui::BackgroundBlurEffect::SetStopperActor()` to limit where background rendering stops; keep those actor handles alive because the effect does not retain them.
 
 ```cpp
-void RefreshAnyBlur(Dali::Ui::BackgroundBlurEffect blur)
+class FrostedPanel
 {
-  if(blur.IsActivated())
+public:
+  void Apply(Dali::Ui::View panelView)
   {
-    blur.Refresh();
+    constexpr uint32_t blurRadius = 40u;
+
+    mBackgroundBlur = Dali::Ui::BackgroundBlurEffect::New(blurRadius);
+    mBackgroundBlur.SetBlurDownscaleFactor(0.25f);
+    mBackgroundBlur.SetDitherNoiseStrength(0.12f);
+    mBackgroundBlur.SetBlurOnce(false);
+
+    panelView.SetRenderEffect(mBackgroundBlur);
   }
-  else
+
+  void UseStaticBackdrop(bool staticBackdrop)
   {
-    blur.Activate();
+    mBackgroundBlur.SetBlurOnce(staticBackdrop);
+    mBackgroundBlur.Refresh();
   }
-}
+
+  void SetNoise(float strength)
+  {
+    mBackgroundBlur.SetDitherNoiseStrength(strength);
+  }
+
+  float Noise() const
+  {
+    return mBackgroundBlur.GetDitherNoiseStrength();
+  }
+
+private:
+  Dali::Ui::BackgroundBlurEffect mBackgroundBlur;
+};
 ```
 
-## Animating Blur Strength and Opacity
+Use `Dali::Ui::BackgroundBlurEffect::SetBlurOnce(true)` when the blurred background can be captured once. Use `Dali::Ui::BackgroundBlurEffect::SetBlurOnce(false)` when content behind the view changes continuously.
 
-`Dali::Ui::GaussianBlurEffect` and `Dali::Ui::BackgroundBlurEffect` can add their own blur animations to a `Dali::Animation`.
+## Mask a View with MaskEffect
 
-Use `AddBlurStrengthAnimation()` to animate from clear to blurred or from blurred to clear. Use `AddBlurOpacityAnimation()` to animate the opacity of the blurred result. Both APIs take an animation, an `AlphaFunction`, a `TimePeriod`, a start value, and an end value. The value range is `0.0f` to `1.0f`.
+`Dali::Ui::MaskEffect` masks the owner `Dali::Ui::View` using another `Dali::Ui::View` as the mask source. The mask source can be interpreted through alpha or luminance by selecting a `Dali::Ui::MaskEffect::MaskMode`.
+
+`Dali::Ui::MaskEffect::ALPHA` uses the mask source alpha channel. `Dali::Ui::MaskEffect::LUMINANCE` converts RGB to grayscale and uses that luminance as the mask value.
 
 ```cpp
-void FadeInGaussianBlur(Dali::Ui::View view)
+class MaskedContent
 {
-  Dali::Ui::GaussianBlurEffect blur = Dali::Ui::GaussianBlurEffect::New(24u);
-  view.SetRenderEffect(blur);
+public:
+  void ApplyAlphaMask(Dali::Ui::View targetView, Dali::Ui::View maskView)
+  {
+    const Dali::Vector2 maskPosition(0.0f, 0.0f);
+    const Dali::Vector2 maskScale(1.0f, 1.0f);
 
-  Dali::Animation animation = Dali::Animation::New(0.3f);
+    mMask = Dali::Ui::MaskEffect::New(
+      maskView,
+      Dali::Ui::MaskEffect::ALPHA,
+      maskPosition,
+      maskScale);
 
-  blur.AddBlurStrengthAnimation(
+    mMask.SetTargetMaskOnce(true);
+    mMask.SetSourceMaskOnce(true);
+
+    targetView.Add(maskView);
+    targetView.SetRenderEffect(mMask);
+  }
+
+  void ApplyLuminanceMask(Dali::Ui::View targetView, Dali::Ui::View maskView)
+  {
+    mMask = Dali::Ui::MaskEffect::New(
+      maskView,
+      Dali::Ui::MaskEffect::LUMINANCE,
+      Dali::Vector2(0.0f, 0.0f),
+      Dali::Vector2(1.0f, 1.0f));
+
+    mMask.SetTargetMaskOnce(false);
+    mMask.SetSourceMaskOnce(false);
+
+    targetView.Add(maskView);
+    targetView.SetRenderEffect(mMask);
+  }
+
+  bool IsSourceCached() const
+  {
+    return mMask.GetSourceMaskOnce();
+  }
+
+private:
+  Dali::Ui::MaskEffect mMask;
+};
+```
+
+Use `Dali::Ui::MaskEffect::SetTargetMaskOnce(true)` when the masked target is static. Use `Dali::Ui::MaskEffect::SetSourceMaskOnce(true)` when the mask source is static. Keep either value `false` when that side changes every frame.
+
+## Refresh Cached Effects and Handle Completion
+
+When a blur effect is configured with `SetBlurOnce(true)`, it renders once and can notify the application when rendering has finished. Connect to `Dali::Ui::GaussianBlurEffect::FinishedSignal()` or `Dali::Ui::BackgroundBlurEffect::FinishedSignal()` before applying the effect, or before calling `Dali::Ui::RenderEffect::Refresh()` to rebuild a cached blur.
+
+```cpp
+class StaticBlurPanel
+{
+public:
+  void Apply(Dali::Ui::View panelView)
+  {
+    mBlur = Dali::Ui::GaussianBlurEffect::New(20u);
+    mBlur.SetBlurOnce(true);
+    mBlur.FinishedSignal().Connect(this, &StaticBlurPanel::OnBlurFinished);
+
+    panelView.SetRenderEffect(mBlur);
+  }
+
+  void RebuildCachedBlur()
+  {
+    mBlur.Refresh();
+  }
+
+private:
+  void OnBlurFinished()
+  {
+    mBlurReady = true;
+  }
+
+private:
+  Dali::Ui::GaussianBlurEffect mBlur;
+  bool                         mBlurReady{false};
+};
+```
+
+The same pattern works for `Dali::Ui::BackgroundBlurEffect::FinishedSignal()`:
+
+```cpp
+class StaticBackdrop
+{
+public:
+  void Apply(Dali::Ui::View backdropView)
+  {
+    mEffect = Dali::Ui::BackgroundBlurEffect::New(36u);
+    mEffect.SetBlurOnce(true);
+    mEffect.FinishedSignal().Connect(this, &StaticBackdrop::OnBackdropReady);
+
+    backdropView.SetRenderEffect(mEffect);
+  }
+
+  void RefreshBackdrop()
+  {
+    mEffect.Refresh();
+  }
+
+private:
+  void OnBackdropReady()
+  {
+    mReady = true;
+  }
+
+private:
+  Dali::Ui::BackgroundBlurEffect mEffect;
+  bool                           mReady{false};
+};
+```
+
+## Animate Blur Strength and Opacity
+
+`Dali::Ui::GaussianBlurEffect` and `Dali::Ui::BackgroundBlurEffect` can add blur-specific animations to an existing `Dali::Animation`. Use `AddBlurStrengthAnimation()` to transition between clear and blurred sampling, and `AddBlurOpacityAnimation()` to transition the opacity of the blurred output.
+
+Both methods take an animation, a `Dali::AlphaFunction`, a `Dali::TimePeriod`, and normalized start and end values in the range `0.0f` to `1.0f`. The effect must render every frame for these animations, so call `SetBlurOnce(false)` before adding blur strength or opacity animations.
+
+```cpp
+void AddGaussianBlurFadeIn(
+  Dali::Ui::GaussianBlurEffect effect,
+  Dali::Animation&             animation)
+{
+  effect.AddBlurStrengthAnimation(
     animation,
-    Dali::AlphaFunction::EASE_IN_OUT,
-    Dali::TimePeriod(0.0f, 0.3f),
+    Dali::AlphaFunction(Dali::AlphaFunction::EASE_IN_OUT),
+    Dali::TimePeriod(0.0f, 0.25f),
     0.0f,
     1.0f);
 
-  blur.AddBlurOpacityAnimation(
+  effect.AddBlurOpacityAnimation(
     animation,
-    Dali::AlphaFunction::EASE_IN_OUT,
-    Dali::TimePeriod(0.0f, 0.3f),
+    Dali::AlphaFunction(Dali::AlphaFunction::LINEAR),
+    Dali::TimePeriod(0.0f, 0.25f),
     0.0f,
     1.0f);
-
-  animation.Play();
 }
 ```
 
-Reversing the `fromValue` and `toValue` produces a blurred-to-clear animation.
+For a background blur panel, use the matching `Dali::Ui::BackgroundBlurEffect` animation methods:
 
 ```cpp
-void FadeOutBackgroundBlur(Dali::Ui::View overlay)
+void AddBackgroundBlurFadeOut(
+  Dali::Ui::BackgroundBlurEffect effect,
+  Dali::Animation&               animation)
 {
-  Dali::Ui::BackgroundBlurEffect blur = Dali::Ui::BackgroundBlurEffect::New(24u);
-  overlay.SetRenderEffect(blur);
-
-  Dali::Animation animation = Dali::Animation::New(0.25f);
-
-  blur.AddBlurStrengthAnimation(
+  effect.AddBlurStrengthAnimation(
     animation,
-    Dali::AlphaFunction::EASE_IN_OUT,
-    Dali::TimePeriod(0.0f, 0.25f),
+    Dali::AlphaFunction(Dali::AlphaFunction::EASE_OUT),
+    Dali::TimePeriod(0.0f, 0.2f),
     1.0f,
     0.0f);
 
-  blur.AddBlurOpacityAnimation(
+  effect.AddBlurOpacityAnimation(
     animation,
-    Dali::AlphaFunction::EASE_IN_OUT,
-    Dali::TimePeriod(0.0f, 0.25f),
+    Dali::AlphaFunction(Dali::AlphaFunction::LINEAR),
+    Dali::TimePeriod(0.0f, 0.2f),
     1.0f,
     0.0f);
-
-  animation.Play();
 }
 ```
+
+If `toValue` is smaller than `fromValue`, the blur animation runs in the reverse direction, moving from blurred toward clear.

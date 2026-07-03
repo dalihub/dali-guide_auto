@@ -1,0 +1,2713 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f2597-03aa-7932-a4ef-92a7dfbeda25
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Application Startup and Lifecycle (application-startup-lifecycle)
+- Category: application-framework
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-adaptor": 180
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Application | scope=primary
+- Dali::Capture | scope=primary
+- Dali::Clipboard | scope=primary
+- Dali::ClipboardData | scope=primary
+- Dali::ClipboardData::Impl | scope=primary
+- Dali::DeviceStatus::Battery | scope=primary
+- Dali::DeviceStatus::Memory | scope=primary
+- Dali::DeviceStatus::Orientation | scope=primary
+- Dali::EncodedImageBuffer | scope=primary
+- Dali::InputMethodContext | scope=primary
+- Dali::Internal::Adaptor::Widget | scope=primary
+- Dali::MouseInOutEvent | scope=primary
+- Dali::MouseInOutEvent::Impl | scope=primary
+- Dali::NativeImage | scope=primary
+- Dali::Timer | scope=primary
+- Dali::UiContext | scope=primary
+- Dali::Widget | scope=primary
+- Dali::WidgetApplication | scope=primary
+- Dali::Window | scope=primary
+- Dali::WindowData | scope=primary
+- Dali::WindowData::Impl | scope=primary
+- Dali::WindowInsetsInfo | scope=primary
+- Dali::WindowInsetsInfo::Impl | scope=primary
+- Dali::Application::AddIdle | bool AddIdle(CallbackBase *callback) | scope=primary_member
+- Dali::Application::AppControlSignal | AppControlSignalType & AppControlSignal() | scope=primary_member
+- Dali::Application::Application | Application(Application &&rhs) noexcept | scope=primary_member
+- Dali::Application::DeviceOrientationChangedSignal | DeviceOrientationChangedSignalType & DeviceOrientationChangedSignal() | scope=primary_member
+- Dali::Application::GetLanguage | Dali::String GetLanguage() const | scope=primary_member
+- Dali::Application::GetObjectRegistry | ObjectRegistry GetObjectRegistry() const | scope=primary_member
+- Dali::Application::GetRegion | Dali::String GetRegion() const | scope=primary_member
+- Dali::Application::GetResourcePath | Dali::String GetResourcePath() | scope=primary_member
+- Dali::Application::GetWindow | Window GetWindow() | scope=primary_member
+- Dali::Application::InitSignal | AppSignalType & InitSignal() | scope=primary_member
+- Dali::Application::LanguageChangedSignal | AppSignalType & LanguageChangedSignal() | scope=primary_member
+- Dali::Application::LowBatterySignal | LowBatterySignalType & LowBatterySignal() | scope=primary_member
+- Dali::Application::LowMemorySignal | LowMemorySignalType & LowMemorySignal() | scope=primary_member
+- Dali::Application::Lower | void Lower() | scope=primary_member
+- Dali::Application::MainLoop | void MainLoop() | scope=primary_member
+- Dali::Application::New | Application New(int *argc, char **argv[], Dali::StringView stylesheet="") | scope=primary_member
+- Dali::Application::PauseSignal | AppSignalType & PauseSignal() | scope=primary_member
+- Dali::Application::Quit | void Quit() | scope=primary_member
+- Dali::Application::RegionChangedSignal | AppSignalType & RegionChangedSignal() | scope=primary_member
+- Dali::Application::ResetSignal | AppSignalType & ResetSignal() | scope=primary_member
+- Dali::Application::ResumeSignal | AppSignalType & ResumeSignal() | scope=primary_member
+- Dali::Application::TaskAppControlSignal | AppControlSignalType & TaskAppControlSignal() | scope=primary_member
+- Dali::Application::TaskDeviceOrientationChangedSignal | DeviceOrientationChangedSignalType & TaskDeviceOrientationChangedSignal() | scope=primary_member
+- Dali::Application::TaskInitSignal | AppSignalType & TaskInitSignal() | scope=primary_member
+- Dali::Application::TaskLanguageChangedSignal | AppSignalType & TaskLanguageChangedSignal() | scope=primary_member
+- Dali::Application::TaskLowBatterySignal | LowBatterySignalType & TaskLowBatterySignal() | scope=primary_member
+- Dali::Application::TaskLowMemorySignal | LowMemorySignalType & TaskLowMemorySignal() | scope=primary_member
+- Dali::Application::TaskRegionChangedSignal | AppSignalType & TaskRegionChangedSignal() | scope=primary_member
+- Dali::Application::TaskTerminateSignal | AppSignalType & TaskTerminateSignal() | scope=primary_member
+- Dali::Application::TerminateSignal | AppSignalType & TerminateSignal() | scope=primary_member
+- Dali::Application::operator= | Application & operator=(const Application &application) | scope=primary_member
+- Dali::Application::~Application | ~Application() | scope=primary_member
+- Dali::Capture::Capture | Capture(Capture &&rhs) noexcept | scope=primary_member
+- Dali::Capture::DownCast | Capture DownCast(BaseHandle handle) | scope=primary_member
+- Dali::Capture::FinishState | scope=primary_member
+- Dali::Capture::FinishedSignal | CaptureFinishedSignalType & FinishedSignal() | scope=primary_member
+- Dali::Capture::GetNativeImage | Dali::NativeImagePtr GetNativeImage() | scope=primary_member
+- Dali::Capture::GetTexture | Dali::Texture GetTexture() const | scope=primary_member
+- Dali::Capture::IsExclusive | bool IsExclusive() const | scope=primary_member
+- Dali::Capture::New | Capture New() | scope=primary_member
+- Dali::Capture::SetExclusive | void SetExclusive(bool exclusive) | scope=primary_member
+- Dali::Capture::SetImageQuality | void SetImageQuality(uint32_t quality) | scope=primary_member
+- Dali::Capture::Start | void Start(Actor source, const Vector2 &size, const Dali::String &path, const Vector4 &clearColor, const uint32_t quality) | scope=primary_member
+- Dali::Capture::operator= | Capture & operator=(Capture &&rhs) noexcept | scope=primary_member
+- Dali::Capture::~Capture | ~Capture() | scope=primary_member
+- Dali::Clipboard::Clipboard | Clipboard() | scope=primary_member
+- Dali::Clipboard::DataOfferedSignal | DataOfferedSignalType & DataOfferedSignal() | scope=primary_member
+- Dali::Clipboard::Get | Clipboard Get() | scope=primary_member
+- Dali::Clipboard::GetData | void GetData(const Dali::String &mimeType, Receiver *receiver, void(Receiver::*callback)(bool, const Dali::ClipboardData &)) | scope=primary_member
+- Dali::Clipboard::HasType | bool HasType(const Dali::String &mimeType) | scope=primary_member
+- Dali::Clipboard::SetData | bool SetData(const ClipboardData &data) | scope=primary_member
+- Dali::Clipboard::~Clipboard | ~Clipboard() | scope=primary_member
+- Dali::ClipboardData::ClipboardData | ClipboardData(const Dali::String &mimeType, const Dali::String &content) | scope=primary_member
+- Dali::ClipboardData::GetContent | Dali::String GetContent() const | scope=primary_member
+- Dali::ClipboardData::GetMimeType | Dali::String GetMimeType() const | scope=primary_member
+- Dali::ClipboardData::Impl::Impl | Impl(const Dali::String &mimeType, const Dali::String &content) | scope=primary_member
+- Dali::ClipboardData::Impl::mContent | scope=primary_member
+- Dali::ClipboardData::Impl::mMimeType | scope=primary_member
+- Dali::ClipboardData::SetContent | void SetContent(const Dali::String &content) | scope=primary_member
+- Dali::ClipboardData::SetMimeType | void SetMimeType(const Dali::String &mimeType) | scope=primary_member
+- Dali::ClipboardData::operator= | ClipboardData & operator=(ClipboardData &&rhs) noexcept | scope=primary_member
+- Dali::ClipboardData::~ClipboardData | ~ClipboardData() | scope=primary_member
+- Dali::DeviceStatus::Battery::Status | scope=primary_member
+- Dali::DeviceStatus::Memory::Status | scope=primary_member
+- Dali::DeviceStatus::Orientation::Status | scope=primary_member
+- Dali::EncodedImageBuffer::EncodedImageBuffer | EncodedImageBuffer(const EncodedImageBuffer &handle) | scope=primary_member
+- Dali::EncodedImageBuffer::GetHash | std::size_t GetHash() const | scope=primary_member
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "application-startup-lifecycle_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Application::New",
+      "Dali::Capture::New",
+      "Dali::EncodedImageBuffer::New",
+      "Dali::Internal::Adaptor::Widget::New",
+      "Dali::Capture::SetExclusive",
+      "Dali::Capture::SetImageQuality",
+      "Dali::Clipboard::SetData",
+      "Dali::ClipboardData::SetContent",
+      "Dali::ClipboardData::SetMimeType",
+      "Dali::EncodedImageBuffer::SetImageType",
+      "Dali::InputMethodContext::SetFullScreenModeEnabled",
+      "Dali::InputMethodContext::SetInputPanelAutoCapitalType",
+      "Dali::InputMethodContext::SetInputPanelAutoShowEnabled",
+      "Dali::InputMethodContext::SetInputPanelLanguageLocale",
+      "Dali::InputMethodContext::SetInputPanelLayout",
+      "Dali::InputMethodContext::SetInputPanelLayoutVariation"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  },
+  {
+    "avoid_symbols": [],
+    "confidence": 0.8,
+    "id": "application-startup-lifecycle_signals",
+    "intent": "React to user or resource events through public signals.",
+    "preferred_symbols": [
+      "Dali::Application::AppControlSignal",
+      "Dali::Application::DeviceOrientationChangedSignal",
+      "Dali::Application::InitSignal",
+      "Dali::Application::LanguageChangedSignal",
+      "Dali::Application::LowBatterySignal",
+      "Dali::Application::LowMemorySignal",
+      "Dali::Application::PauseSignal",
+      "Dali::Application::RegionChangedSignal"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Use signal connection APIs only with their owning trait or class."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [
+    "CRITICAL: For root or full-screen View examples, prefer MATCH_PARENT sizing over arbitrary fixed pixel sizes unless the example specifically demonstrates fixed sizing."
+  ],
+  "forbidden_claims": [
+    "Do not use placeholder helper functions such as UpdateView(result), RebuildTransientState(), ReduceBackgroundWork(), or ReleaseTransientCaches() as the main point of an example.",
+    "IMPORTANT: Do not include EventThreadCallback, ApplicationController, devel-api headers, or integration-api headers in app-tier output. These belong to platform/integration documentation, not the normal app developer path."
+  ],
+  "must_include": [
+    "Include the standard DALi application startup path: Application::New, InitSignal(), GetWindow(), adding a Dali::Ui::View tree, MainLoop(), and the role of argc/argv.",
+    "Include only the core lifecycle signals that are part of normal application startup and shutdown: PauseSignal(), ResumeSignal(), TerminateSignal(), and ResetSignal() when these symbols are present in the allowed context.",
+    "Include a section for leaving or lowering the application using public Dali::Application APIs such as Quit() and Lower() when these symbols are present in the allowed context.",
+    "Keep the app-tier guide focused on normal application startup, window access, lifecycle signals, View tree initialization, and the minimal application shell."
+  ],
+  "must_not_claim": [
+    "Do not use placeholder helper functions such as UpdateView(result), RebuildTransientState(), ReduceBackgroundWork(), or ReleaseTransientCaches() as the main point of an example.",
+    "IMPORTANT: Do not include EventThreadCallback, ApplicationController, devel-api headers, or integration-api headers in app-tier output. These belong to platform/integration documentation, not the normal app developer path."
+  ],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": [
+    "Prefer class-based examples that keep signal connections and View handles alive.",
+    "Prefer examples in the style of the historical Adaptor Framework guide: controller classes, persistent Application/View members, and app-facing View tree construction."
+  ]
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:40 (sample, score=1.0)
+```cpp
+*   - Child Label is WRAP_CONTENT and blue.
+ *   - Child bounds are (0.5, 0.5, -1.0, -1.0) with POSITION_PROPORTIONAL.
+ *
+ * Press Escape or Back to quit.
+ */
+class AbsoluteLayoutWrapContentPositionProportionalLabelController : public ConnectionTracker
+{
+public:
+  AbsoluteLayoutWrapContentPositionProportionalLabelController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::Create);
+  }
+
+  void Create(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    View root = View::New();
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.SetBackgroundColor(Color::GREEN);
+```
+
+- repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:83 (sample, score=1.0)
+```cpp
+};
+
+constexpr unsigned int NUMBER_OF_IMAGES = sizeof(IMAGE_PATHS) / sizeof(IMAGE_PATHS[0]);
+} // namespace
+
+class BackgroundBlurDitherController : public ConnectionTracker
+{
+public:
+  explicit BackgroundBlurDitherController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &BackgroundBlurDitherController::Create);
+  }
+
+  void Create(Application application)
+  {
+    mWindow = application.GetWindow();
+    mWindow.SetBackgroundColor(BACKGROUND_COLORS[0]);
+
+    mRoot = View::New();
+    mRoot.SetBackgroundColor(Color::TRANSPARENT);
+    mRoot.SetRequestedWidth(MATCH_PARENT);
+    mRoot.SetRequestedHeight(MATCH_PARENT);
+    PositionSize windowSize = mWindow.GetPositionSize();
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetPositionSize",
+      "GetWidth",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "ResizedSignal",
+      "SetBackgroundColor",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 119,
+    "snippet_start_line": 40
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetHeight",
+      "GetPositionSize",
+      "GetWidth",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "ResizedSignal",
+      "SetBackgroundColor",
+      "Stop",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 162,
+    "snippet_start_line": 83
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetPositionSize",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "SetBackgroundColor",
+      "Start",
+      "Stop",
+      "TickSignal",
+      "Timer",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/canvas-view/canvas-view-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 140,
+    "snippet_start_line": 61
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetPositionSize",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "SetBackgroundColor",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 155,
+    "snippet_start_line": 76
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetPositionSize",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "Memory",
+      "New",
+      "OnCreate",
+      "Quit",
+      "SetBackgroundColor",
+      "Start",
+      "TickSignal",
+      "Timer",
+      "Type",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-gallery.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 145,
+    "snippet_start_line": 66
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetPositionSize",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "Memory",
+      "New",
+      "OnCreate",
+      "Quit",
+      "SetBackgroundColor",
+      "Start",
+      "Stop",
+      "TickSignal",
+      "Timer",
+      "Type",
+      "Window",
+      "point",
+      "type"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-memory-probe.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 232,
+    "snippet_start_line": 153
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "GetParent",
+      "GetPositionSize",
+      "GetRootLayer",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "SetBackgroundColor",
+      "Start",
+      "State",
+      "Stop",
+      "TickSignal",
+      "Timer",
+      "TouchEventSignal",
+      "Type",
+      "Window",
+      "point"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-view-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 149,
+    "snippet_start_line": 70
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "Application",
+      "Get",
+      "GetWindow",
+      "InitSignal",
+      "KeyEventSignal",
+      "MainLoop",
+      "New",
+      "Quit",
+      "SetBackgroundColor",
+      "Window"
+    ],
+    "path": "repos/dali-ui/samples/color-controls/color-controls-example.cpp",
+    "relevance": "strong",
+    "score": 1.0,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 100,
+    "snippet_start_line": 21
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc "rg -n \"class Application|InitSignal|PauseSignal|ResumeSignal|TerminateSignal|ResetSignal|class View|SetRequestedWidth|MATCH_PARENT|class Window|void Add\\(|Add\\(\" repos/dali-ui/dali-toolkit repos/dali-ui/dali-adaptor repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ exited 2 in 0ms:
+rg: repos/dali-ui/dali-toolkit: No such file or directory (os error 2)
+rg: repos/dali-ui/dali-adaptor: No such file or directory (os error 2)
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:94:    mApplication.InitSignal().Connect(this, &BackgroundBlurDitherController::Create);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:104:    mRoot.SetRequestedWidth(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:105:    mRoot.SetRequestedHeight(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:110:    mWindow.Add(mRoot);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:128:    mImageBoard.SetRequestedWidth(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:129:    mImageBoard.SetRequestedHeight(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:136:    mRoot.Add(mImageBoard);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:152:        image.SetRequestedWidth(IMAGE_SIZE);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:158:        mImageBoard.Add(image);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:171:    mBlurPane.SetRequestedWidth(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:172:    mBlurPane.SetRequestedHeight(MATCH_PARENT);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:181:    mRoot.Add(mBlurPane);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:196:    mStatusLabel.SetRequestedWidth(260.0f);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:206:    mRoot.Add(mStatusLabel);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:217:    mHelpLabel.SetRequestedWidth(static_cast<float>(windowSize.width) - HELP_MARGIN * 2.0f);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:228:    mRoot.Add(mHelpLabel);
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:249:    positions.Add(0.00f, Vector3(-BOARD_MOVE_X, -BOARD_MOVE_Y, 0.0f));
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:250:    positions.Add(0.25f, Vector3(BOARD_MOVE_X, -BOARD_MOVE_Y, 0.0f));
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:251:    positions.Add(0.50f, Vector3(BOARD_MOVE_X, BOARD_MOVE_Y, 0.0f));
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:252:    positions.Add(0.75f, Vector3(-BOARD_MOVE_X, BOARD_MOVE_Y, 0.0f));
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:253:    positions.Add(1.00f, Vector3(-BOARD_MOVE_X, -BOARD_MOVE_Y, 0.0f));
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp:267:    mHelpLabel.SetRequestedWidth(static_cast<float>(windowSize.GetWidth()) - HELP_MARGIN * 2.0f);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:38: *   - Root view is MATCH_PARENT and green.
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:51:    mApplication.InitSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::Create);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:60:    root.SetRequestedWidth(MATCH_PARENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:61:    root.SetRequestedHeight(MATCH_PARENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:65:    mParent.SetRequestedWidth(WRAP_CONTENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:69:    root.Add(mParent);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:72:    child.SetRequestedWidth(WRAP_CONTENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:79:    mParent.Add(child);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:83:    window.Add(root);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:109:    mToggleButton.SetRequestedWidth(TOGGLE_BUTTON_WIDTH);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:117:    mToggleLabel.SetRequestedWidth(MATCH_PARENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:118:    mToggleLabel.SetRequestedHeight(MATCH_PARENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:121:    mToggleButton.Add(mToggleLabel);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:130:        mParent.SetRequestedWidth(FIXED_PARENT_WIDTH);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:136:        mParent.SetRequestedWidth(WRAP_CONTENT);
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:143:    root.Add(mToggleButton);
+
+exec
+/bin/bash -lc "rg --files repos/dali-ui | rg \"(application|window|view).*\\.(h|cpp)"'$|samples/.*/.*example.cpp$"' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.h
+repos/dali-ui/dali-ui-foundation/provider-api/selectable-view-impl.h
+repos/dali-ui/dali-ui-foundation/provider-api/group-selectable-view-impl.h
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/provider-api/selectable-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/provider-api/group-selectable-view-impl.cpp
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view-properties.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/types/view-state.h
+repos/dali-ui/dali-ui-foundation/public-api/types/view-state.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/animated-image-view-impl.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-placeholder.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-load-policy.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-loop.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-view-shadow.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-url.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-view-key-event.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/view-accessible.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/page-scroll-view-impl.h
+repos/dali-ui/dali-ui-foundation/integration-api/lottie-animation-view-impl.h
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.h
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-sampling.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-buffer.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-misc.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-play-control.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-masking.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-source.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-sync-loading.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-color-pixel.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-mask.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-visual.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-npatch.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-fitting.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-speed.cpp
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-load-policy.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/lottie-animation-view-impl.cpp
+repos/dali-ui/dali-ui-components/integration-api/chart/chart-view-impl.h
+repos/dali-ui/dali-ui-foundation/integration-api/image-view-impl.h
+repos/dali-ui/dali-ui-foundation/integration-api/scroll-view-impl.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/test-application.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/image-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/animated-image-view-impl.h
+repos/dali-ui/dali-ui-foundation/integration-api/page-scroll-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/view-accessible.h
+repos/dali-ui/dali-ui-foundation/integration-api/view-depth-index-ranges.h
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.h
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-example.cpp
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-group-name-example.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view-properties.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view-properties.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/image/image-view-properties.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/image-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/view-types.h
+repos/dali-ui/samples/scrollview/scrollview-farfocus-keyscroll.cpp
+repos/dali-ui/samples/scrollview/scrollview-layout-test.cpp
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.h
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-field.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/view-focus-enums.h
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/group-selectable-view.h
+repos/dali-ui/samples/scrollview/scrollview-example.cpp
+repos/dali-ui/samples/scrollview/scrollbar-example.cpp
+repos/dali-ui/samples/scrollview/scrollview-nofocus-keyscroll.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view-properties.h
+repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h
+repos/dali-ui/samples/page-scroller/page-scroll-view-example.cpp
+repos/dali-ui/samples/page-scroller/page-scroll-view-dynamic-example.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-test-application.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window-impl.h
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-test-application.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view-with.h
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/test-application.h
+repos/dali-ui/samples/chart-view/chart-view-example.cpp
+repos/dali-ui/samples/chart-view/chart-gallery.cpp
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view-types.h
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/group-selectable-view.cpp
+repos/dali-ui/dali-ui-foundation/internal/animation/view-animation-spec-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/animation/view-animation-spec-impl.autogen.h
+repos/dali-ui/dali-ui-foundation/integration-api/web-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/integration-api/scroll-view-impl.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/i-page-scrollable.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/page-scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/bounce-edge-effect.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-bar.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/bounce-edge-effect.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scrollable-enum.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/bounce-edge-effect-impl.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/bounce-edge-effect-impl.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-bar.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/page-scroll-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/i-scroll-bar.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/edge-effect-impl.h
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view-accessibility-enums.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-bridge.autogen.cpp
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-bridge.autogen.h
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-spec.autogen.h
+repos/dali-ui/dali-ui-foundation/public-api/animation/view-animation-spec.autogen.cpp
+repos/dali-ui/samples/color-controls/color-controls-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-layout-direction-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-margin-padding-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-example.cpp
+repos/dali-ui/samples/navigator/navigator-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-auto-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-wrapcontent-star-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-span-example.cpp
+repos/dali-ui/samples/gridlayout/gridlayout-star-auto-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/state-effect-target-trait.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/state-effect-target-trait.h
+repos/dali-ui/dali-ui-foundation/internal/views/state-handler-trait.cpp
+repos/dali-ui/samples/my-view/my-view-impl.cpp
+repos/dali-ui/samples/my-view/my-view-example.cpp
+repos/dali-ui/samples/my-view/my-view.cpp
+repos/dali-ui/samples/my-view/my-view-impl.h
+repos/dali-ui/samples/my-view/my-view.h
+repos/dali-ui/samples/ui-config-ext/ui-config-ext-default-example.cpp
+repos/dali-ui/samples/ui-config-ext/ui-config-ext-tv-example.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/shadow-stack.h
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/shadow-stack.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/overlay-effect.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/state-effect.h
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/overlay-effect.h
+repos/dali-ui/dali-ui-foundation/public-api/views/effects/state-effect.cpp
+repos/dali-ui/samples/layoutmodestandalone/absolutelayout-standalone-example.cpp
+repos/dali-ui/samples/layoutmodestandalone/gridlayout-standalone-example.cpp
+repos/dali-ui/samples/layoutmodestandalone/view-standalone-example.cpp
+repos/dali-ui/samples/layoutmodestandalone/stacklayout-standalone-example.cpp
+repos/dali-ui/samples/animation/animation-example.cpp
+repos/dali-ui/samples/layoutmodestandalone/flexlayout-standalone-example.cpp
+repos/dali-ui/samples/text/text-render-scale-example.cpp
+repos/dali-ui/samples/text/text-marquee-example.cpp
+repos/dali-ui/samples/text/text-style-example.cpp
+repos/dali-ui/samples/text/text-example.cpp
+repos/dali-ui/samples/text/text-fit-example.cpp
+repos/dali-ui/samples/text/text-style-bevel-example.cpp
+repos/dali-ui/samples/text/text-gradient-simple-example.cpp
+repos/dali-ui/samples/text/text-scale-example.cpp
+repos/dali-ui/samples/text/text-gradient-perf-example.cpp
+repos/dali-ui/samples/text/text-style-clear-example.cpp
+repos/dali-ui/samples/text/text-input-method-context-example.cpp
+repos/dali-ui/samples/text/text-layout-direction-example.cpp
+repos/dali-ui/samples/text/text-localization-po-example.cpp
+repos/dali-ui/samples/text/text-emoji-example.cpp
+repos/dali-ui/samples/text/text-fit-candidate-example.cpp
+repos/dali-ui/samples/text/text-colrv1-example.cpp
+repos/dali-ui/samples/text/text-effect-example.cpp
+repos/dali-ui/samples/text/text-markup-example.cpp
+repos/dali-ui/samples/viewlayout/view-wrapcontent-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/gles-addon/generated/gl-view-vert.h
+repos/dali-ui/samples/viewlayout/view-matchparent-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/gles-addon/generated/gl-view-frag.h
+repos/dali-ui/samples/viewlayout/view-wrapcontent-matchparent-example.cpp
+repos/dali-ui/samples/viewlayout/view-padding-example.cpp
+repos/dali-ui/samples/viewlayout/view-margin-example.cpp
+repos/dali-ui/samples/viewlayout/view-layout-direction-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-renderers.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/visual-constraint-functions.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/core-interaction-object.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-renderers.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-visual-data.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/visual-constraint-functions.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/core-interaction-object.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-accessibility-data.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-decoration-data.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.h
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-rasterize-task.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-debug.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-debug.cpp
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-visual-data.cpp
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp
+repos/dali-ui/dali-ui-foundation/internal/canvas-view/canvas-view-rasterize-task.cpp
+repos/dali-ui/dali-ui-foundation/internal/views/state-handler-trait.h
+repos/dali-ui/samples/text/text-clipboard-example.cpp
+repos/dali-ui/samples/text/text-localization-custom-component-example.cpp
+repos/dali-ui/samples/text/text-localization-example.cpp
+repos/dali-ui/samples/text/text-input-field-example.cpp
+repos/dali-ui/samples/text/text-typing-style-example.cpp
+repos/dali-ui/samples/text/text-font-variation-example.cpp
+repos/dali-ui/samples/text/text-input-editor-example.cpp
+repos/dali-ui/samples/text/text-gradient-example.cpp
+repos/dali-ui/samples/text/text-cutout-mask-example.cpp
+repos/dali-ui/samples/visual-base/text-visual-example.cpp
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp
+repos/dali-ui/samples/visual-base/color-visual-example.cpp
+repos/dali-ui/samples/visual-base/image-visual-example.cpp
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp
+repos/dali-ui/samples/invoke-method/invoke-method-example.cpp
+repos/dali-ui/samples/canvas-view/canvas-view-example.cpp
+repos/dali-ui/samples/canvas-view/tooltip-shadow-example.cpp
+repos/dali-ui/samples/tv-extension/flux-image-view-data.h
+repos/dali-ui/samples/tv-extension/flux-view-data.h
+repos/dali-ui/samples/tv-extension/tv-extension-example.cpp
+repos/dali-ui/samples/tv-extension/flux-image-view-data.cpp
+repos/dali-ui/samples/tv-extension/flux-view-data.cpp
+repos/dali-ui/samples/background-blur-dither/background-blur-dither-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-margin-padding-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-justify-align-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-wrapcontent-grow-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-justify-content-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-wrap-grow-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-example.cpp
+repos/dali-ui/samples/attachment/label-button-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-layout-direction-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-shrink-example.cpp
+repos/dali-ui/samples/flexlayout/flexlayout-direction-reverse-example.cpp
+repos/dali-ui/samples/web-view/web-browser-example.cpp
+repos/dali-ui/samples/web-view/web-view-example.cpp
+repos/dali-ui/samples/hello-world/hello-world-example.cpp
+repos/dali-ui/samples/group-selectable-view/group-selectable-view-example.cpp
+repos/dali-ui/samples/group-selectable-view/group-selectable-view-group-name-example.cpp
+repos/dali-ui/samples/customlayout/customlayout-diagonal-example.cpp
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp
+repos/dali-ui/samples/image-view/image-view-sizing-example.cpp
+repos/dali-ui/samples/image-view/image-view-npatch-example.cpp
+repos/dali-ui/samples/image-view/image-color-example.cpp
+repos/dali-ui/samples/image-view/image-placeholder-example.cpp
+repos/dali-ui/samples/image-view/image-view-svg-example.cpp
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp
+repos/dali-ui/samples/image-view/image-pixel-area-example.cpp
+repos/dali-ui/samples/image-view/image-fitting-mode-example.cpp
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp
+repos/dali-ui/samples/image-view/image-alpha-mask-example.cpp
+repos/dali-ui/samples/attachment/attachment-example.cpp
+repos/dali-ui/samples/image-view/image-view-with-layout-example.cpp
+repos/dali-ui/samples/image-view/image-corner-radius-example.cpp
+repos/dali-ui/samples/attachment/my-button-example.cpp
+repos/dali-ui/samples/image-view/image-sampling-desired-size-example.cpp
+repos/dali-ui/samples/image-view/image-view-fit-size-to-image-example.cpp
+repos/dali-ui/samples/image-view/image-view-example.cpp
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/text-view.h
+repos/dali-ui/samples/layout-transition/layout-transition-grid-reorder-example.cpp
+repos/dali-ui/samples/layout-transition/layout-transition-reorder-example.cpp
+repos/dali-ui/samples/layout-transition/layout-transition-spec-example.cpp
+repos/dali-ui/samples/dialog/dialog-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-proportional-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-proportional-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-margin-padding-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-per-axis-proportional-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-overlap-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-layout-direction-example.cpp
+repos/dali-ui/samples/absolutelayout/absolutelayout-example.cpp
+repos/dali-ui/samples/layout-transition/layout-transition-subtree-example.cpp
+repos/dali-ui/samples/layout-transition/layout-transition-animator-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/view-model.h
+repos/dali-ui/samples/stacklayout/stacklayout-horizontal-example.cpp
+repos/dali-ui/samples/stacklayout/stacklayout-alignment-example.cpp
+repos/dali-ui/samples/stacklayout/stacklayout-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/rendering/view-model.cpp
+repos/dali-ui/samples/stacklayout/stacklayout-layout-direction-example.cpp
+repos/dali-ui/samples/stacklayout/stacklayout-margin-padding-nested-example.cpp
+repos/dali-ui/samples/stacklayout/stacklayout-wrapcontent-weight-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/text-view.cpp
+repos/dali-ui/samples/custom-layout-manager/custom-layout-manager-example.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/text-view-interface.cpp
+repos/dali-ui/dali-ui-foundation/internal/text/text-view-interface.h
+
+exec
+/bin/bash -lc ls in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+AGENTS.md
+README.md
+cache
+config
+docs
+output
+pipeline.py
+repos
+requirements.txt
+src
+venv
+
+exec
+/bin/bash -lc "rg --files repos | rg \"application\\.h"'$|window'"\\.h"'$|application'"\\.cpp"'$|view'"\\.h"'$|connection-tracker'"\\.h"'$|hello-world-example.cpp$"' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-core/automated-tests/src/dali/dali-test-suite-utils/test-application.h
+repos/dali-core/automated-tests/src/dali/dali-test-suite-utils/test-application.cpp
+repos/dali-adaptor/dali/devel-api/atspi-interfaces/application.h
+repos/dali-core/dali/public-api/common/dali-string-view.h
+repos/dali-adaptor/dali/integration-api/adaptor-framework/round-robin-container-view.h
+repos/dali-core/dali/internal/render/renderers/uniform-buffer-view.h
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp
+repos/dali-adaptor/dali/public-api/adaptor-framework/window.h
+repos/dali-adaptor/dali/public-api/adaptor-framework/widget-application.h
+repos/dali-core/dali/public-api/signals/connection-tracker.h
+repos/dali-adaptor/dali/public-api/adaptor-framework/widget-application.cpp
+repos/dali-adaptor/dali/devel-api/adaptor-framework/offscreen-window.h
+repos/dali-adaptor/dali/devel-api/adaptor-framework/offscreen-application.cpp
+repos/dali-adaptor/dali/devel-api/adaptor-framework/offscreen-application.h
+repos/dali-adaptor/dali/devel-api/adaptor-framework/component-application.h
+repos/dali-adaptor/dali/devel-api/adaptor-framework/gl-window.h
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-graphics-vk-application.cpp
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-graphics-vk-application.h
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/adaptor-test-application.h
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-graphics-egl-application.cpp
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-graphics-egl-application.h
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-application.h
+repos/dali-adaptor/automated-tests/src/dali-adaptor/dali-test-suite-utils/test-application.cpp
+repos/dali-ui/dali-ui-foundation/public-api/views/image/animated-image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/image-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/image/lottie-animation-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/canvas/canvas-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/web/web-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/page-scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/scroll/scroll-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h
+repos/dali-ui/dali-ui-foundation/public-api/views/group-selectable-view.h
+repos/dali-adaptor/dali/internal/adaptor/tizen/component-application.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/test-application.h
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/test-application.cpp
+repos/dali-adaptor/dali/internal/accessibility/bridge/bridge-application.cpp
+repos/dali-adaptor/dali/internal/accessibility/bridge/bridge-application.h
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-window.h
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-test-application.cpp
+repos/dali-ui/automated-tests/src/dali-test-suite-utils/dali-ui/ui-test-application.h
+repos/dali-ui/dali-ui-components/public-api/chart/chart-view.h
+repos/dali-ui/samples/my-view/my-view.h
+repos/dali-ui/dali-ui-foundation/internal/text/text-view.h
+repos/dali-ui/samples/hello-world/hello-world-example.cpp
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-adaptor/dali/public-api/adaptor-framework/window.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_WINDOW_H
+#define DALI_WINDOW_H
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/common/dali-vector.h>
+#include <dali/public-api/common/extents.h>
+#include <dali/public-api/events/gesture-enumerations.h>
+#include <dali/public-api/events/wheel-event.h>
+#include <dali/public-api/math/int-pair.h>
+#include <dali/public-api/math/rect.h>
+#include <dali/public-api/math/vector4.h>
+#include <dali/public-api/object/any.h>
+#include <dali/public-api/object/base-handle.h>
+#include <dali/public-api/signals/callback.h>
+#include <dali/public-api/signals/dali-signal.h>
+
+// INTERNAL INCLUDES
+#include <dali/public-api/adaptor-framework/mouse-in-out-event.h>
+#include <dali/public-api/adaptor-framework/window-data.h>
+#include <dali/public-api/adaptor-framework/window-definitions.h>
+#include <dali/public-api/dali-adaptor-common.h>
+
+namespace Dali
+{
+/**
+ * @addtogroup dali_adaptor_framework
+ * @{
+ */
+
+using PositionSize = Dali::BoundsInteger;
+
+namespace Internal DALI_INTERNAL
+{
+namespace Adaptor
+{
+class Window;
+}
+} //namespace Internal DALI_INTERNAL
+
+class Actor;
+class Layer;
+class RenderTaskList;
+class TouchEvent;
+class KeyEvent;
+class HoverEvent;
+
+/**
+ * @brief The window class is used internally for drawing.
+ *
+ * A Window has an orientation and indicator properties.
+ * You can get a valid Window handle by calling Dali::Application::GetWindow().
+ * @SINCE_1_0.0
+ */
+class DALI_ADAPTOR_API Window : public BaseHandle
+{
+public:
+  using WindowSize     = Int32Pair; ///< Window size type @SINCE_1_2.60
+  using WindowPosition = Int32Pair; ///< Window position type @SINCE_2_1.45
+
+  using FocusChangedSignalType      = Signal<void(Window, bool)>; ///< Window focus changed signal type @SINCE_1_4.35
+  using VisibilityChangedSignalType = Signal<void(Window, bool)>; ///< Window visibility changed signal type @SINCE_2_5.28
+
+  using ResizedSignalType            = Signal<void(Window, WindowSize)>;        ///< Window resized signal type @SINCE_1_4.35
+  using MovedSignalType              = Signal<void(Window, WindowPosition)>;    ///< Window moved signal type @SINCE_2_5.28
+  using OrientationChangedSignalType = Signal<void(Window, WindowOrientation)>; ///< Window orientation changed signal type @SINCE_2_5.28
+
+  using KeyEventSignalType        = Signal<void(Window, KeyEvent)>;               ///< Key event signal type @SINCE_1_9.21
+  using TouchEventSignalType      = Signal<void(Window, TouchEvent)>;             ///< Touch signal type @SINCE_1_9.28
+  using WheelEventSignalType      = Signal<void(Window, WheelEvent)>;             ///< Wheel signal type @SINCE_2_5.28
+  using MouseInOutEventSignalType = Signal<void(Window, const MouseInOutEvent&)>; ///< Mouse in/out event signal type @SINCE_2_5.28
+
+  using InsetsChangedSignalType = Signal<void(Window, const WindowInsetsInfo&)>; ///< Insets changed signal type @SINCE_2_5.28
+
+public:
+  // Methods
+
+  /**
+   * @brief Creates an initialized handle to a new Window.
+   * @SINCE_1_0.0
+   * @param[in] windowPosition The position and size of the Window
+   * @param[in] name The Window title
+   * @param[in] isTransparent Whether Window is transparent
+   * @return A new window
+   * @note This creates an extra window in addition to the default main window
+   */
+  static Window New(PositionSize windowPosition, const Dali::String& name, bool isTransparent = false);
+
+  /**
+   * @brief Creates an initialized handle to a new Window.
+   * @SINCE_2_2.33
+   * @param[in] name The Window title
+   * @param[in] className The Window class name
+   * @param[in] windowData The window data
+   * @note This creates an extra window in addition to the default main window
+   * @return A new Window
+   */
+  static Window New(const Dali::String& name, const Dali::String& className, const WindowData& windowData);
+
+  /**
+   * @brief Creates an uninitialized handle.
+   *
+   * This can be initialized using Dali::Application::GetWindow() or
+   * Dali::Window::New().
+   * @SINCE_1_0.0
+   */
+  Window();
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   * @SINCE_1_0.0
+   */
+  ~Window();
+
+  /**
+   * @brief This copy constructor is required for (smart) pointer semantics.
+   *
+   * @SINCE_1_0.0
+   * @param[in] handle A reference to the copied handle
+   */
+  Window(const Window& handle);
+
+  /**
+   * @brief This assignment operator is required for (smart) pointer semantics.
+   *
+   * @SINCE_1_0.0
+   * @param[in] rhs A reference to the copied handle
+   * @return A reference to this
+   */
+  Window& operator=(const Window& rhs);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @SINCE_1_9.24
+   * @param[in] rhs A reference to the moved handle
+   */
+  Window(Window&& rhs) noexcept;
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @SINCE_1_9.24
+   * @param[in] rhs A reference to the moved handle
+   * @return A reference to this handle
+   */
+  Window& operator=(Window&& rhs) noexcept;
+
+  /**
+   * @brief Downcast sceneHolder to window
+   *
+   * @SINCE_2_1.46
+   * @param[in] handle The handle need to downcast
+   * @return Whether it's a valid window or not
+   */
+  static Window DownCast(BaseHandle handle);
+
+  /**
+   * @brief Retrieves the window that the given actor is added to.
+   *
+   * @SINCE_2_5.29
+   * @param[in] actor The actor
+   * @return The window the actor is added to, or an empty handle if the actor is not added to any window
+   */
+  static Window Get(Actor actor);
+
+  /**
+   * @brief Adds a child Actor to the Window.
+   *
+   * The child will be referenced.
+   *
+   * @SINCE_1_4.19
+   * @param[in] actor The child
+   * @pre The actor has been initialized.
+   * @pre The actor does not have a parent.
+   */
+  void Add(Actor actor);
+
+  /**
+   * @brief Removes a child Actor from the Window.
+   *
+   * The child will be unreferenced.
+   *
+   * @SINCE_1_4.19
+   * @param[in] actor The child
+   * @pre The actor has been added to the stage.
+   */
+  void Remove(Actor actor);
+
+  /**
+   * @brief Sets the background color of the Window.
+   *
+   * @SINCE_1_4.19
+   * @param[in] color The new background color
+   * @note If this window is transparent, the color is converted premultiplied alpha format internally.
+   */
+  void SetBackgroundColor(const Vector4& color);
+
+  /**
+   * @brief Gets the background color of the Window.
+   *
+   * @SINCE_1_4.19
+
+exec
+/bin/bash -lc "sed -n '1,260p' repos/dali-adaptor/dali/public-api/adaptor-framework/application.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#ifndef DALI_APPLICATION_H
+#define DALI_APPLICATION_H
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/base-handle.h>
+#include <dali/public-api/signals/callback.h>
+
+// INTERNAL INCLUDES
+#include <dali/public-api/adaptor-framework/device-status.h>
+#include <dali/public-api/adaptor-framework/window-data.h>
+#include <dali/public-api/adaptor-framework/window.h>
+
+namespace Dali
+{
+class ObjectRegistry;
+
+/**
+ * @addtogroup dali_adaptor_framework
+ * @{
+ */
+
+namespace Internal DALI_INTERNAL
+{
+namespace Adaptor
+{
+class Application;
+}
+} //namespace Internal DALI_INTERNAL
+/**
+ * @brief An Application class object should be created by every application
+ * that wishes to use Dali.
+ *
+ * It provides a means for initializing the
+ * resources required by the Dali::Core.
+ *
+ * The Application class emits several signals which the user can
+ * connect to.  The user should not create any Dali objects in the main
+ * function and instead should connect to the Init signal of the
+ * Application and create the Dali objects in the connected callback.
+ *
+ * Applications should follow the example below:
+ *
+ * @code
+ * class ExampleController: public ConnectionTracker
+ * {
+ * public:
+ *   ExampleController( Application& application )
+ *   : mApplication( application )
+ *   {
+ *     mApplication.InitSignal().Connect( this, &ExampleController::Create );
+ *   }
+ *
+ *   void Create( Application& application )
+ *   {
+ *     // Create Dali components...
+ *   }
+ *  ...
+ * private:
+ *   Application& mApplication;
+ * };
+ *
+ * int main (int argc, char **argv)
+ * {
+ *   Application app = Application::New(&argc, &argv);
+ *   ExampleController example( app );
+ *   app.MainLoop();
+ * }
+ * @endcode
+ *
+ * If required, you can also connect class member functions to a signal:
+ *
+ * @code
+ * MyApplication app;
+ * app.ResumeSignal().Connect(&app, &MyApplication::Resume);
+ * @endcode
+ *
+ *
+ * #### UI thread
+ * There is the UI thread feature.
+ * UI thread is an additional thread that an Application object creates. The thread is for UI events.
+ *
+ * When the UI thread feature is enabled, you can use the task signals(TaskInit, TaskTerminate, TaskAppControl, TaskLanguageChanged, TaskLowBattery, and TaskLowMemory).
+ * The task signals are emitted on the main thread,
+ * and the normal signals(Init, Terminate, Pause, Resume, Reset, AppControl, LanguageChanged, Region, LowBattery, and LowMemory) are emitted on the UI thread.
+ *
+ * If you want to handle windows or actors in cases like when the memory level of the device is low, you have to use the normal signals, not the task signals.
+ * Callbacks of all signals in DALi except the task signals are emitted on the UI thread. (e.g., Timer callbacks are emitted on the UI thread.)
+ *
+ * To enable the UI Thread, you can use this method. you have to set True to the useUiThread.
+ * Dali::Application::New(int *argc, char **argv[], Dali::StringView stylesheet, bool useUiThread, WindowData& windowData)
+ *
+ *
+ * This class accepts command line arguments as well. The following options are supported:
+ *
+ * @code
+ *  -w|--width          Default Window Width
+ *  -h|--height         Default Window Height
+ *  -d|--dpi            Emulated DPI
+ *     --help           Help
+ * @endcode
+ *
+ * When the above options are found, they are stripped from argv, and argc is updated appropriately.
+ * @SINCE_1_0.0
+ */
+class DALI_ADAPTOR_API Application : public BaseHandle
+{
+public:
+  typedef Signal<void(DeviceStatus::Battery::Status)>     LowBatterySignalType;               ///< Application device signal type @SINCE_1_2.62
+  typedef Signal<void(DeviceStatus::Memory::Status)>      LowMemorySignalType;                ///< Application device signal type @SINCE_1_2.62
+  typedef Signal<void(DeviceStatus::Orientation::Status)> DeviceOrientationChangedSignalType; ///< Application device orientation changed signal type @SINCE_2_2.1
+  typedef Signal<void(Application)>                       AppSignalType;                      ///< Application lifecycle signal and system signal callback type @SINCE_1_0.0
+  typedef Signal<void(Application, void*)>                AppControlSignalType;               ///< Application control signal callback type @SINCE_1_0.0
+
+public:
+  /**
+   * @brief This is the constructor for applications.
+   *
+   * @SINCE_1_0.0
+   * @PRIVLEVEL_PUBLIC
+   * @PRIVILEGE_DISPLAY
+   * @param[in,out]  argc        A pointer to the number of arguments
+   * @param[in,out]  argv        A pointer to the argument list
+   * @param[in]      stylesheet  The path to user defined theme file (optional)
+   * @return A handle to the Application
+   * @note If the stylesheet is not specified, then the library's default stylesheet will not be overridden.
+   */
+  static Application New(int* argc, char** argv[], Dali::StringView stylesheet = "");
+
+  /**
+   * @brief This is the constructor for applications with full window control.
+   *
+   * @SINCE_2_2.23
+   * @PRIVLEVEL_PUBLIC
+   * @PRIVILEGE_DISPLAY
+   * @param[in,out]  argc         A pointer to the number of arguments
+   * @param[in,out]  argv         A pointer to the argument list
+   * @param[in]      stylesheet   The path to user defined theme file
+   * @param[in]      useUiThread  True if the application would create a UI thread
+   * @param[in]      windowData   The window data for the application
+   * @return A handle to the Application
+   * @note If the stylesheet is not specified, then the library's default stylesheet will not be overridden.<BR>
+   * UI thread is an additional thread that DALi creates for UI events.
+   * The UI thread isn't blocked from the system events(AppControl, LanguageChanged, RegionChanged, LowMemory, LowBattery task signals).
+   */
+  static Application New(int* argc, char** argv[], Dali::StringView stylesheet, bool useUiThread, WindowData& windowData);
+
+  /**
+   * @brief Constructs an empty handle.
+   * @SINCE_1_0.0
+   */
+  Application();
+
+  /**
+   * @brief Copy Constructor.
+   * @SINCE_1_0.0
+   * @param[in] application Handle to an object
+   */
+  Application(const Application& application);
+
+  /**
+   * @brief Assignment operator.
+   * @SINCE_1_0.0
+   * @param[in] application Handle to an object
+   * @return A reference to this
+   */
+  Application& operator=(const Application& application);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @SINCE_1_9.24
+   * @param[in] rhs A reference to the moved handle
+   */
+  Application(Application&& rhs) noexcept;
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @SINCE_1_9.24
+   * @param[in] rhs A reference to the moved handle
+   * @return A reference to this handle
+   */
+  Application& operator=(Application&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   * @SINCE_1_0.0
+   */
+  ~Application();
+
+public:
+  /**
+   * @brief This starts the application.
+   * @SINCE_1_0.0
+   */
+  void MainLoop();
+
+  /**
+   * @brief This lowers the application to bottom without actually quitting it.
+   * @SINCE_1_0.0
+   */
+  void Lower();
+
+  /**
+   * @brief This quits the application.  Tizen applications should use Lower to improve re-start performance unless they need to Quit completely.
+   * @SINCE_1_0.0
+   */
+  void Quit();
+
+  /**
+   * @brief Ensures that the function passed in is called from the main loop when it is idle.
+   * @SINCE_1_0.0
+   * @param[in] callback The function to call
+   * @return @c true if added successfully, @c false otherwise
+   *
+   * @note Function must be called from main event thread only
+   *
+   * A callback of the following type may be used:
+   * @code
+   *   void MyFunction();
+   * @endcode
+   * This callback will be deleted once it is called.
+   *
+   * @note Ownership of the callback is passed onto this class.
+   */
+  bool AddIdle(CallbackBase* callback);
+
+  /**
+   * @brief Retrieves the main window used by the Application class.
+   *
+   * The application writer can use the window to change indicator and orientation
+   * properties.
+   * @SINCE_1_0.0
+   * @return A handle to the window
+   */
+  Window GetWindow();
+
+  /**
+   * @brief Get path application resources are stored at
+   *
+   * @SINCE_1_2.2
+
+exec
+/bin/bash -lc "sed -n '1,220p' repos/dali-ui/dali-ui-foundation/public-api/views/view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/actors/custom-actor.h>
+#include <dali/public-api/animation/animation.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/common/unique-ptr.h>
+#include <dali/public-api/object/base-handle.h>
+#include <functional>
+#include <initializer_list>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/configuration/ui-scale-policy.h>
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/layouts/layout-params.h>
+#include <dali-ui-foundation/public-api/layouts/layout-types.h>
+#include <dali-ui-foundation/public-api/traits/attachment-id.h>
+#include <dali-ui-foundation/public-api/traits/group-selectable-trait.h>
+#include <dali-ui-foundation/public-api/traits/interactive-trait.h>
+#include <dali-ui-foundation/public-api/traits/selectable-trait.h>
+#include <dali-ui-foundation/public-api/traits/trait-object.h>
+#include <dali-ui-foundation/public-api/types/callback.h>
+#include <dali-ui-foundation/public-api/types/shadow.h>
+#include <dali-ui-foundation/public-api/types/ui-property-index-ranges.h>
+#include <dali-ui-foundation/public-api/types/unique-any.h>
+#include <dali-ui-foundation/public-api/types/view-state.h>
+#include <dali-ui-foundation/public-api/views/effects/shadow-stack.h>
+#include <dali-ui-foundation/public-api/views/effects/state-effect.h>
+#include <dali-ui-foundation/public-api/views/state-event.h>
+#include <dali-ui-foundation/public-api/views/view-focus-enums.h>
+#include <dali-ui-foundation/public-api/views/view-types.h>
+#include <dali-ui-foundation/public-api/views/view-with.h>
+#include <dali-ui-foundation/public-api/visuals/visual-base.h>
+#include <dali-ui-foundation/public-api/visuals/visual-properties.h>
+#include <dali/public-api/actors/custom-actor.h>
+#include <dali/public-api/animation/animation.h>
+#include <dali/public-api/common/dali-string.h>
+#include <dali/public-api/object/base-handle.h>
+#include <functional>
+#include <initializer_list>
+
+namespace Dali
+{
+namespace Ui
+{
+
+// Forward declarations
+class LayoutManager;
+class LayoutTransition;
+class RenderEffect;
+class UiColor;
+class ViewAnimationBridge;
+class ViewAnimationSpec;
+
+class ViewImpl;
+
+/**
+ * @brief Move-only callback for custom focus navigation.
+ *
+ * @code
+ * // Member function:
+ * view.SetFocusNavigationCallback(FocusNavigationCallback::New(this, &MyClass::OnFocusNavigation));
+ *
+ * // Static function:
+ * view.SetFocusNavigationCallback(FocusNavigationCallback::New(&MyFocusNavigationFunc));
+ * @endcode
+ *
+ * @note Signature: View(View currentFocusedView, FocusDirection direction)
+ */
+using FocusNavigationCallback = Callback<View(View, FocusDirection)>;
+
+// @ANIMATION_CONFIG(View)
+/**
+ * @brief View is a base UI component class that extends CustomActor.
+ *
+ * View provides basic UI functionality and can be used as a foundation
+ * for creating custom UI components. It inherits all the capabilities
+ *
+ * View implements the layout system with Measure/Arrange passes.
+ */
+class DALI_UI_API View : public CustomActor
+{
+public:
+public: // Creation & Destruction
+  /**
+   * @brief Creates an uninitialized View handle.
+   *
+   * Only derived versions can be instantiated. Calling member
+   * functions with an uninitialized Dali::Object is not allowed.
+   */
+  View();
+
+  /**
+   * @brief Creates an initialized View.
+   *
+   * @return A handle to a newly allocated Dali resource
+   */
+  static View New();
+
+  /**
+   * @brief Copy constructor.
+   *
+   * Creates another handle that points to the same real object.
+   * @param[in] view Handle to copy
+   */
+  View(const View& view);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @param[in] rhs Handle to move
+   */
+  View(View&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   */
+  ~View();
+
+public: // Operators
+  /**
+   * @brief Copy assignment operator.
+   *
+   * Changes this handle to point to another real object.
+   * @param[in] handle Object to assign this to
+   * @return Reference to this
+   */
+  View& operator=(const View& handle) = default;
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @param[in] rhs Object to assign this to
+   * @return Reference to this
+   */
+  View& operator=(View&& rhs) noexcept = default;
+
+public: // Static Methods
+  /**
+   * @brief Downcasts a handle to View handle.
+   *
+   * If handle points to a View, the downcast produces valid handle.
+   * If not, the returned handle is left uninitialized.
+   *
+   * @param[in] handle Handle to an object
+   * @return A handle to a View or an uninitialized handle
+   */
+  static View DownCast(BaseHandle handle);
+
+public: // Measure / Arrange API
+  /**
+   * @brief Measures the view with the given constraints.
+   *
+   * This method implements caching to avoid redundant calculations.
+   * It calls OnMeasure internally (Template Method pattern).
+   *
+   * @param[in] widthConstraint The width constraint for measurement
+   * @param[in] heightConstraint The height constraint for measurement
+   * @return The measured size
+   */
+  MeasuredSize Measure(float widthConstraint, float heightConstraint);
+
+  /**
+   * @brief Arranges the view within the given bounds.
+   *
+   * This method calls OnArrange internally (Template Method pattern).
+   *
+   * @param[in] bounds The bounds to arrange the view in
+   * @return The final arranged size
+   */
+  MeasuredSize Arrange(const LayoutRect& bounds);
+
+  /**
+   * @brief Invalidates the measure of this view.
+   *
+   * This propagates to the parent layout while one exists,
+   * until the layout root is reached (no parent Layout).
+   */
+  void InvalidateMeasure();
+
+  /**
+   * @brief Invalidates the arrange of this view.
+   */
+  void InvalidateArrange();
+
+  /**
+   * @brief Gets the measured size from the last Measure() pass.
+   *
+   * @return The measured size
+   */
+  MeasuredSize GetMeasuredSize() const;
+
+  /**
+   * @brief Sets a custom measure callback for this View.
+   *
+   * When set, the callback replaces the default measurement behavior
+   * during the layout pass. Pass a default-constructed callback to remove.
+   *
+   * @param[in] callback The measure callback (ownership transferred)
+   *
+   * @code
+
+exec
+/bin/bash -lc "sed -n '1,140p' repos/dali-ui/samples/hello-world/hello-world-example.cpp && sed -n '1,120p' repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/* Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+using Dali::Ui::View;
+
+// This example shows how to create and display Hello World! using a simple TextActor
+class HelloWorldController : public ConnectionTracker
+{
+public:
+
+  HelloWorldController(Application& application)
+    : mApplication(application)
+  {
+    // Connect to the Application's Init signal
+    mApplication.InitSignal().Connect(this, &HelloWorldController::Create);
+  }
+
+  ~HelloWorldController() = default; // Nothing to do in destructor
+
+  // The Init signal is received once (only) during the Application lifetime
+  void Create(Application application)
+  {
+    // Get a handle to the window
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    Layout parent = Layout::New();
+    parent.SetBackgroundColor(UiColor(0xFFFF00));
+    parent.SetRequestedWidth(200_spx);
+    parent.SetRequestedHeight(200_spx);
+
+    InteractiveView redChild = InteractiveView::New();
+    redChild.SetBackgroundColor(UiColor(0xFF0000));
+    redChild.SetRequestedWidth(100_spx);
+    redChild.SetRequestedHeight(100_spx);
+    redChild.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+      mSecondChild.SetBackgroundColor(UiColor(0x00FF00));
+      return true;
+    });
+
+    mSecondChild = View::New();
+    mSecondChild.SetBackgroundColor(UiColor(0x0000FF));
+    mSecondChild.SetRequestedWidth(100_spx);
+    mSecondChild.SetRequestedHeight(100_spx);
+//    mSecondChild.SetRequestedPositionX(100_spx);
+//    mSecondChild.SetRequestedPositionY(100_spx);
+
+    parent.Add(mSecondChild);
+    parent.Add(redChild);
+    redChild.Raise();
+    mSecondChild.Raise();
+//    parent.Insert(0, redChild);
+//    parent.AddChildren({redChild, mSecondChild});
+    window.Add(parent);
+  }
+
+private:
+  Application& mApplication;
+  View mSecondChild;
+};
+
+int DALI_EXPORT_API main(int argc, char** argv)
+{
+  Application application = Application::New(&argc, &argv);
+  UiConfig config = UiConfig::New();
+  config.Apply();
+  HelloWorldController test(application);
+  application.MainLoop();
+  return 0;
+}
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+using namespace Dali;
+using namespace Dali::Ui;
+
+namespace
+{
+constexpr float TOGGLE_BUTTON_WIDTH  = 220.0f;
+constexpr float TOGGLE_BUTTON_HEIGHT = 50.0f;
+constexpr float FIXED_PARENT_WIDTH   = 400.0f;
+constexpr float FIXED_PARENT_HEIGHT  = 200.0f;
+} // namespace
+
+/**
+ * AbsoluteLayout sample: WRAP_CONTENT parent with a position-proportional label.
+ *
+ * Demonstrates that a WRAP_CONTENT AbsoluteLayout parent sizes to a WRAP_CONTENT
+ * Label child when the child's bounds use a proportional x/y position and
+ * WRAP_CONTENT width/height.
+ *
+ *   - Root view is MATCH_PARENT and green.
+ *   - Parent AbsoluteLayout is WRAP_CONTENT and red.
+ *   - Child Label is WRAP_CONTENT and blue.
+ *   - Child bounds are (0.5, 0.5, -1.0, -1.0) with POSITION_PROPORTIONAL.
+ *
+ * Press Escape or Back to quit.
+ */
+class AbsoluteLayoutWrapContentPositionProportionalLabelController : public ConnectionTracker
+{
+public:
+  AbsoluteLayoutWrapContentPositionProportionalLabelController(Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::Create);
+  }
+
+  void Create(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    View root = View::New();
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.SetBackgroundColor(Color::GREEN);
+
+    mParent = AbsoluteLayout::New();
+    mParent.SetRequestedWidth(WRAP_CONTENT);
+    mParent.SetRequestedHeight(WRAP_CONTENT);
+    mParent.SetPadding(Extents(50, 50, 50, 50));
+    mParent.SetBackgroundColor(Color::RED);
+    root.Add(mParent);
+
+    Label child = Label::New("WRAP Label");
+    child.SetRequestedWidth(WRAP_CONTENT);
+    child.SetRequestedHeight(WRAP_CONTENT);
+    child.SetBackgroundColor(Color::BLUE);
+    child.SetTextColor(UiColor(1.0f, 1.0f, 1.0f, 1.0f));
+    child.SetLayoutParams(AbsoluteLayoutParams::New()
+                            .SetBounds(LayoutRect(0.5f, 0.5f, -1.0f, -1.0f))
+                            .SetFlags(AbsoluteLayoutFlags::POSITION_PROPORTIONAL));
+    mParent.Add(child);
+
+    CreateToggleButton(window, root);
+
+    window.Add(root);
+    window.KeyEventSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::OnKeyEvent);
+    window.ResizedSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::OnWindowResized);
+  }
+
+  void OnKeyEvent(Window window, KeyEvent event)
+  {
+    if(event.GetState() == KeyEvent::DOWN)
+    {
+      if(IsKey(event, Dali::DALI_KEY_ESCAPE) || IsKey(event, Dali::DALI_KEY_BACK))
+      {
+        mApplication.Quit();
+      }
+    }
+  }
+
+  void OnWindowResized(Window, Window::WindowSize windowSize)
+  {
+    PositionToggleButton(windowSize);
+  }
+
+private:
+  void CreateToggleButton(Window window, View root)
+  {
+    mToggleButton = InteractiveView::New();
+    mToggleButton.SetBackgroundColor(Vector4(0.0f, 0.0f, 0.0f, 0.65f));
+    mToggleButton.SetRequestedWidth(TOGGLE_BUTTON_WIDTH);
+    mToggleButton.SetRequestedHeight(TOGGLE_BUTTON_HEIGHT);
+    mToggleButton.SetRequestedPositionY(0.0f);
+    mToggleButton.SetLayoutMode(LayoutMode::STANDALONE);
+    mToggleButton.SetLayoutDirection(Dali::LayoutDirection::LEFT_TO_RIGHT);
+
+    mToggleLabel = Label::New("Click to set size");
+    mToggleLabel.SetTextColor(UiColor(1.0f, 1.0f, 1.0f, 1.0f));
+    mToggleLabel.SetRequestedWidth(MATCH_PARENT);
+    mToggleLabel.SetRequestedHeight(MATCH_PARENT);
+    mToggleLabel.SetHorizontalTextAlignment(Text::Alignment::CENTER);
+    mToggleLabel.SetVerticalTextAlignment(Text::Alignment::CENTER);
+
+exec
+/bin/bash -lc "sed -n '260,520p' repos/dali-adaptor/dali/public-api/adaptor-framework/application.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "rg -n \"SetRequestedWidth|SetRequestedHeight|SetBackgroundColor|Add\\(|GetChildCount|GetChildAt\" repos/dali-ui/dali-ui-foundation/public-api/views/view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * @SINCE_1_2.2
+   * @return the full path of the resources
+   */
+  static Dali::String GetResourcePath();
+
+  /**
+   * @brief This is used to get region information from device.
+   *
+   * @SINCE_1_2.62
+   * @return Region information
+   */
+  Dali::String GetRegion() const;
+
+  /**
+   * @brief This is used to get language information from device.
+   *
+   * @SINCE_1_2.62
+   * @return Language information
+   */
+  Dali::String GetLanguage() const;
+
+  /**
+   * @brief Gets the Object registry.
+   *
+   * @SINCE_1_9.21
+   * @return The object registry
+   * @note This will only be a valid handle after the InitSignal has been emitted.
+   */
+  ObjectRegistry GetObjectRegistry() const;
+
+public: // Signals
+  /**
+   * @brief The user should connect to this signal to determine when they should initialize
+   * their application.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& InitSignal();
+
+  /**
+   * @brief The user should connect to this signal to determine when they should terminate
+   * their application.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& TerminateSignal();
+
+  /**
+   * @brief The user should connect to this signal if they need to perform any special
+   * activities when the application is about to be paused.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& PauseSignal();
+
+  /**
+   * @brief The user should connect to this signal if they need to perform any special
+   * activities when the application has resumed.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& ResumeSignal();
+
+  /**
+   * @brief This signal is sent when the system requires the user to reinitialize itself.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& ResetSignal();
+
+  /**
+   * @brief This signal is emitted when another application sends a launch request to the application.
+   *
+   * When the application is launched, this signal is emitted after the main loop of the application starts up.
+   * The passed parameter describes the launch request and contains the information about why the application is launched.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppControlSignalType& AppControlSignal();
+
+  /**
+   * @brief This signal is emitted when the language is changed on the device.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& LanguageChangedSignal();
+
+  /**
+   * @brief This signal is emitted when the region of the device is changed.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_0.0
+   * @return The signal to connect to
+   */
+  AppSignalType& RegionChangedSignal();
+
+  /**
+   * @brief This signal is emitted when the battery level of the device is low.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_2.62
+   * @return The signal to connect to
+   */
+  LowBatterySignalType& LowBatterySignal();
+
+  /**
+   * @brief This signal is emitted when the memory level of the device is low.
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   * @SINCE_1_2.62
+   * @return The signal to connect to
+   */
+  LowMemorySignalType& LowMemorySignal();
+
+  /**
+   * @brief This signal is emitted when the device orientation is changed
+   * Only when the user uses the UI thread, this signal is emitted on the UI thread.
+   * Otherwise, it is emitted on the main thread.
+   *
+   * This signal is only used in Application, it is different to Window's orientation signal.
+   * @SINCE_2_2.1
+   * @return The signal to connect to
+   */
+  DeviceOrientationChangedSignalType& DeviceOrientationChangedSignal();
+
+  // TaskSignal
+  /**
+   * @brief The user should connect to this signal to determine when they should initialize
+   * their application.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  AppSignalType& TaskInitSignal();
+
+  /**
+   * @brief The user should connect to this signal to determine when they should terminate
+   * their application.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  AppSignalType& TaskTerminateSignal();
+
+  /**
+   * @brief This signal is emitted when another application sends a launch request to the application.
+   *
+   * When the application is launched, this signal is emitted after the main loop of the application starts up.
+   * The passed parameter describes the launch request and contains the information about why the application is launched.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  AppControlSignalType& TaskAppControlSignal();
+
+  /**
+   * @brief This signal is emitted when the language is changed on the device.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  AppSignalType& TaskLanguageChangedSignal();
+
+  /**
+   * @brief This signal is emitted when the region of the device is changed.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  AppSignalType& TaskRegionChangedSignal();
+
+  /**
+   * @brief This signal is emitted when the battery level of the device is low.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  LowBatterySignalType& TaskLowBatterySignal();
+
+  /**
+   * @brief This signal is emitted when the memory level of the device is low.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @return The signal to connect to
+   */
+  LowMemorySignalType& TaskLowMemorySignal();
+
+  /**
+   * @brief This signal is emitted when the device orientation is changed.
+   * Only when the user uses the UI thread, this signal is emitted on the main thread.
+   * Otherwise, it is not emitted at all.
+   * @SINCE_2_2.1
+   * @return The signal to connect to
+   */
+  DeviceOrientationChangedSignalType& TaskDeviceOrientationChangedSignal();
+
+public: // Not intended for application developers
+  /// @cond internal
+  /**
+   * @brief Internal constructor.
+   * @SINCE_1_0.0
+   */
+  explicit DALI_INTERNAL Application(Internal::Adaptor::Application* application);
+  /// @endcond
+};
+
+/**
+ * @}
+ */
+} // namespace Dali
+
+#endif // DALI_APPLICATION_H
+
+ succeeded in 0ms:
+438:   * To set the desired size, use SetRequestedWidth() / SetRequestedHeight().
+558:  void SetRequestedWidth(float width);
+576:  void SetRequestedHeight(float height);
+847:  void SetBackgroundColor(const UiColor& color);
+1191:      Add(child);
+1365:   * this view's child list (@c GetChildCount / @c GetChildAt skip it)
+1389:  uint32_t GetChildCount() const;
+1397:  View GetChildAt(uint32_t index) const;
+
+exec
+/bin/bash -lc 'rg -n "MATCH_PARENT|WRAP_CONTENT" repos/dali-ui/dali-ui-foundation/public-api repos/dali-ui/dali-ui-foundation/public-api/layouts' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:42: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:43: *   MATCH_PARENT (-2) fills the parent.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:45: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:46: *   MATCH_PARENT (-2) fills the cross-axis.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:425:   * - WRAP_CONTENT / MATCH_PARENT: RequestedWidth/Height < 0 → fall through
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:476:    // MATCH_PARENT roots fill the available constraint rather than using
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:481:    bounds.width  = (layoutWidth == MATCH_PARENT) ? widthConstraint : measuredSize.width;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:482:    bounds.height = (layoutHeight == MATCH_PARENT) ? heightConstraint : measuredSize.height;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:485:    // own min/max here. For MATCH_PARENT axes, the measured value was
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:66:constexpr float WRAP_CONTENT = -1.0f;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:74:constexpr float MATCH_PARENT = -2.0f;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:98: * index calculations. The View's size is still measured normally (so MATCH_PARENT,
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:99: * WRAP_CONTENT and explicit RequestedWidth/Height work as usual), but its position is
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-params.h:133:   * @param[in] basis The flex basis value (use WRAP_CONTENT for auto)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:85:// MATCH_PARENT children also work), matching a single star cell.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:475:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:593:  if(requestedWidth != MATCH_PARENT && requestedWidth < 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:609:  if(requestedHeight != MATCH_PARENT && requestedHeight < 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:94:  // Size circularity guard. When the container axis is WRAP_CONTENT,
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:100:  const bool containerWrapW = (view->GetRequestedWidth() == WRAP_CONTENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:101:  const bool containerWrapH = (view->GetRequestedHeight() == WRAP_CONTENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:154:    // on an axis (WRAP_CONTENT / MATCH_PARENT), the constraint is the available
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:299:      // For MATCH_PARENT axes we recompute from available space here; for
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:300:      // WRAP_CONTENT axes we reuse the natural size already recorded on the
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:305:        if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:317:        if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:355:    // Re-measure MATCH_PARENT children with their final (scaled) size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:356:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:78:    bool widthIsMatchParent  = (childImpl.GetRequestedWidth() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:79:    bool heightIsMatchParent = (childImpl.GetRequestedHeight() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:128:    if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:132:    if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:137:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:59:  return params ? params->GetFlexBasis() : WRAP_CONTENT;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:265:    bool crossIsMatchParent = isMainAxisHorizontal ? (childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:266:                                                   : (childImpl.GetRequestedWidth() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:272:    bool mainIsMatchParent = isMainAxisHorizontal ? (childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:273:                                                  : (childImpl.GetRequestedHeight() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:274:    // A main-axis MATCH_PARENT child only fills the whole line when it does not
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:352:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout.h:43: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout.h:44: *   MATCH_PARENT (-2) fills the parent.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:239:    bool  isMainAxisWrap = (requestedMain != MATCH_PARENT && requestedMain < 0.0f);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:464:      if(childImpl.GetRequestedHeight() == MATCH_PARENT && GetChildWeight(childImpl) <= 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:470:      if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:481:          if(childImpl.GetRequestedWidth() == WRAP_CONTENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:502:      if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:514:      if(childImpl.GetRequestedWidth() == MATCH_PARENT && GetChildWeight(childImpl) <= 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:520:      if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:531:          if(childImpl.GetRequestedHeight() == WRAP_CONTENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:552:      if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:425:   * - WRAP_CONTENT / MATCH_PARENT: RequestedWidth/Height < 0 → fall through
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:476:    // MATCH_PARENT roots fill the available constraint rather than using
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:481:    bounds.width  = (layoutWidth == MATCH_PARENT) ? widthConstraint : measuredSize.width;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:482:    bounds.height = (layoutHeight == MATCH_PARENT) ? heightConstraint : measuredSize.height;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-controller.cpp:485:    // own min/max here. For MATCH_PARENT axes, the measured value was
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-params.h:133:   * @param[in] basis The flex basis value (use WRAP_CONTENT for auto)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:317:// Arranges a standalone MATCH_PARENT child within its parent.
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:318:// Standalone children ignore parent padding. MATCH_PARENT axes are
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:332:  if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:336:  if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:340:  if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:900:    // InvalidateMeasure (not InvalidateArrange): a WRAP_CONTENT parent's
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1214:    else if(mImpl->mRequestedWidth == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1234:    else if(mImpl->mRequestedHeight == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1255:  else if(mImpl->mRequestedWidth == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1283:  else if(mImpl->mRequestedHeight == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1392:      // MATCH_PARENT: fills parent content area minus own margin (in visual units).
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1393:      if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1397:      if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1404:      // MATCH_PARENT children: re-measure with the actual final visual size so
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1408:      // for a MATCH_PARENT child, so adopting the return would collapse it.
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:1409:      if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:2734:  else if(requestedWidth == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:2742:  else if(requestedHeight == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:42: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:43: *   MATCH_PARENT (-2) fills the parent.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:45: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout.h:46: *   MATCH_PARENT (-2) fills the cross-axis.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:94:  // Size circularity guard. When the container axis is WRAP_CONTENT,
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:100:  const bool containerWrapW = (view->GetRequestedWidth() == WRAP_CONTENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:101:  const bool containerWrapH = (view->GetRequestedHeight() == WRAP_CONTENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:154:    // on an axis (WRAP_CONTENT / MATCH_PARENT), the constraint is the available
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:299:      // For MATCH_PARENT axes we recompute from available space here; for
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:300:      // WRAP_CONTENT axes we reuse the natural size already recorded on the
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:305:        if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:317:        if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:355:    // Re-measure MATCH_PARENT children with their final (scaled) size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/absolute-layout-manager.cpp:356:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout.h:43: *   WRAP_CONTENT (-1) uses the child's natural size.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout.h:44: *   MATCH_PARENT (-2) fills the parent.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:66:constexpr float WRAP_CONTENT = -1.0f;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:74:constexpr float MATCH_PARENT = -2.0f;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:98: * index calculations. The View's size is still measured normally (so MATCH_PARENT,
+repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h:99: * WRAP_CONTENT and explicit RequestedWidth/Height work as usual), but its position is
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:1053:   * @param[in] widthConstraint  Available visual (scale-applied) width, or WRAP_CONTENT / MATCH_PARENT.
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.h:1054:   * @param[in] heightConstraint Available visual (scale-applied) height, or WRAP_CONTENT / MATCH_PARENT.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:59:  return params ? params->GetFlexBasis() : WRAP_CONTENT;
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:265:    bool crossIsMatchParent = isMainAxisHorizontal ? (childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:266:                                                   : (childImpl.GetRequestedWidth() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:272:    bool mainIsMatchParent = isMainAxisHorizontal ? (childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:273:                                                  : (childImpl.GetRequestedHeight() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:274:    // A main-axis MATCH_PARENT child only fills the whole line when it does not
+repos/dali-ui/dali-ui-foundation/public-api/layouts/flex-layout-manager.cpp:352:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:553:   * WRAP_CONTENT (-1): sizes to content (default).
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:554:   * MATCH_PARENT (-2): fills the parent container.
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:571:   * WRAP_CONTENT (-1): sizes to content (default).
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:572:   * MATCH_PARENT (-2): fills the parent container.
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:683:   * (so MATCH_PARENT, WRAP_CONTENT and explicit RequestedWidth/Height all work),
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:692:   * consistent: a Standalone child with MATCH_PARENT fills the parent edge
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1826:       * @note WRAP_CONTENT (-1.0f) and MATCH_PARENT (-2.0f) are valid special values.
+repos/dali-ui/dali-ui-foundation/public-api/views/view.h:1833:       * @note WRAP_CONTENT (-1.0f) and MATCH_PARENT (-2.0f) are valid special values.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:85:// MATCH_PARENT children also work), matching a single star cell.
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:475:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:593:  if(requestedWidth != MATCH_PARENT && requestedWidth < 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/grid-layout-manager.cpp:609:  if(requestedHeight != MATCH_PARENT && requestedHeight < 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:78:    bool widthIsMatchParent  = (childImpl.GetRequestedWidth() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:79:    bool heightIsMatchParent = (childImpl.GetRequestedHeight() == MATCH_PARENT);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:128:    if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:132:    if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/scroll-view-layout-manager.cpp:137:    if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:239:    bool  isMainAxisWrap = (requestedMain != MATCH_PARENT && requestedMain < 0.0f);
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:464:      if(childImpl.GetRequestedHeight() == MATCH_PARENT && GetChildWeight(childImpl) <= 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:470:      if(childImpl.GetRequestedWidth() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:481:          if(childImpl.GetRequestedWidth() == WRAP_CONTENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:502:      if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:514:      if(childImpl.GetRequestedWidth() == MATCH_PARENT && GetChildWeight(childImpl) <= 0.0f)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:520:      if(childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:531:          if(childImpl.GetRequestedHeight() == WRAP_CONTENT)
+repos/dali-ui/dali-ui-foundation/public-api/layouts/stack-layout-manager.cpp:552:      if(childImpl.GetRequestedWidth() == MATCH_PARENT || childImpl.GetRequestedHeight() == MATCH_PARENT)
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:777:   * When width or height is WRAP_CONTENT, measurement is performed using the
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/label.h:798:   * When width or height is WRAP_CONTENT, measurement uses the maximum fit
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:929:   * Only dimensions using WRAP_CONTENT are affected.
+repos/dali-ui/dali-ui-foundation/public-api/views/text-controls/input-editor.h:930:   * Fixed-size and MATCH_PARENT dimensions keep their normal layout behavior.
+
+exec
+/bin/bash -lc "sed -n '540,590p' repos/dali-ui/dali-ui-foundation/public-api/views/view.h && sed -n '1160,1210p' repos/dali-ui/dali-ui-foundation/public-api/views/view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+  void SetPivot(const Vector3& point);
+
+  /**
+   * @brief Gets the pivot of the View.
+   *
+   * @return The pivot of the View
+   */
+  Vector3 GetPivot() const;
+
+  /**
+   * @brief Sets the requested width.
+   *
+   * A positive value sets a fixed width.
+   * WRAP_CONTENT (-1): sizes to content (default).
+   * MATCH_PARENT (-2): fills the parent container.
+   *
+   * @param[in] width The requested width
+   */
+  void SetRequestedWidth(float width);
+
+  /**
+   * @brief Gets the requested width.
+   *
+   * @return The requested width
+   */
+  float GetRequestedWidth() const;
+
+  /**
+   * @brief Sets the requested height.
+   *
+   * A positive value sets a fixed height.
+   * WRAP_CONTENT (-1): sizes to content (default).
+   * MATCH_PARENT (-2): fills the parent container.
+   *
+   * @param[in] height The requested height
+   */
+  void SetRequestedHeight(float height);
+
+  /**
+   * @brief Gets the requested height.
+   *
+   * @return The requested height
+   */
+  float GetRequestedHeight() const;
+
+  /**
+   * @brief Sets the minimum width.
+   *
+   * @param[in] width The minimum width
+   */
+  void SetMinimumWidth(float width);
+   * group, or GroupSelectableTrait::SetGroupName(name) joins a named group.
+   *
+   * @return GroupSelectableTrait handle
+   */
+  GroupSelectableTrait AsGroupSelectable();
+
+  /**
+   * @brief Sets layout parameters on this View.
+   *
+   * The params handle is stored on the View as-is, and the View's
+   * measure cache is invalidated.
+   *
+   * @param[in] params The layout parameters to attach to this View
+   * @code
+   * auto params = AbsoluteLayoutParams::New();
+   * params.SetBounds(LayoutRect(10, 20, 100, 200));
+   * params.SetFlags(AbsoluteLayoutFlags::POSITION_PROPORTIONAL);
+   * child.SetLayoutParams(params);
+   * @endcode
+   */
+  void SetLayoutParams(LayoutParams params);
+  /**
+   * @brief Adds a list of children to this View in a declarative way.
+   * This method allows for a hierarchical UI tree construction by passing
+   * a brace-enclosed initializer list of View objects.
+   * @param[in] children The initializer list containing child View handles to be added.
+   */
+  void AddChildren(std::initializer_list<View> children)
+  {
+    for(const auto& child : children)
+    {
+      Add(child);
+    }
+  }
+  /**
+   * @brief Adds a list of visuals to this View in a declarative way.
+   * This method allows for append visuals construction by passing
+   * a brace-enclosed initializer list of VisualBase objects.
+   *
+   * Assert if too many visuals are added, or duplicated VisualBase added.
+   * Please use AddVisual() API if you need to control error cases.
+   *
+   * @param[in] containerRangeType The range of visuals to be added.
+   * @param[in] visuals The initializer list containing VisualBase handles to be added.
+   */
+  void AddVisuals(Dali::Ui::Visual::ContainerRangeType containerRangeType, std::initializer_list<Dali::Ui::VisualBase> visuals)
+  {
+    for(const auto& visual : visuals)
+    {
+      bool added = AddVisual(visual, containerRangeType);
+      DALI_ASSERT_ALWAYS(added && "Too many visuals are added by declarative method, or try to add duplicated VisualBase!");
+
+exec
+/bin/bash -lc "sed -n '60,90p' repos/dali-ui/dali-ui-foundation/public-api/layouts/layout-types.h && sed -n '830,860p' repos/dali-ui/dali-ui-foundation/public-api/views/view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+/**
+ * @brief Constant representing wrap-content sizing.
+ *
+ * When RequestedWidth or RequestedHeight is set to this value (the default),
+ * the View sizes to fit its content (natural size or children bounding box).
+ */
+constexpr float WRAP_CONTENT = -1.0f;
+
+/**
+ * @brief Constant representing match-parent sizing.
+ *
+ * When RequestedWidth or RequestedHeight is set to this value,
+ * the View fills the parent container's available space on that axis.
+ */
+constexpr float MATCH_PARENT = -2.0f;
+
+/**
+ * @brief Constant representing no minimum size constraint.
+ *
+ * Use this with minimum width or height APIs to remove the lower size bound.
+ */
+constexpr float UNCONSTRAINED_MIN_SIZE = 0.0f;
+
+/**
+ * @brief Constant representing no maximum size constraint.
+ *
+ * Use this with maximum width or height APIs to remove the upper size bound.
+ */
+constexpr float UNCONSTRAINED_MAX_SIZE = FLT_MAX;
+
+/**
+   *
+   * @return The background color
+   */
+  UiColor GetBackgroundColor();
+
+  /**
+   * @brief Sets the background color.
+   *
+   * If the UiColor has a color ID, it is resolved from the current
+   * theme and a binding is registered so the color is automatically
+   * refreshed when the theme changes.
+   *
+   * If the UiColor has direct RGBA values, it is applied immediately
+   * and any previous ID-based binding for this property is removed.
+   *
+   * @param[in] color The UiColor to apply
+   */
+  void SetBackgroundColor(const UiColor& color);
+
+  /**
+   * @brief Sets a single shadow for this View.
+   *
+   * This replaces all shadows previously set by SetShadow(). Pass
+   * Shadow::None() to clear all shadows from this View.
+   *
+   * @param[in] shadow The shadow value to apply
+   */
+  void SetShadow(const Shadow& shadow);
+
+  /**
+   * @brief Replaces all shadows for this View.
+
+exec
+/bin/bash -lc "rg -n \"typedef.*AppSignalType|PauseSignal\\(\\)|ResumeSignal\\(\\)|TerminateSignal\\(\\)|ResetSignal\\(\\)|Quit\\(\\)|Lower\\(\\)|GetWindow\\(\\)|MainLoop\\(\\)|New\\(int\" repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp repos/dali-adaptor/dali/public-api/adaptor-framework/application.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:83: *   app.MainLoop();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:91: * app.ResumeSignal().Connect(&app, &MyApplication::Resume);
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:107: * Dali::Application::New(int *argc, char **argv[], Dali::StringView stylesheet, bool useUiThread, WindowData& windowData)
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:128:  typedef Signal<void(Application)>                       AppSignalType;                      ///< Application lifecycle signal and system signal callback type @SINCE_1_0.0
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:144:  static Application New(int* argc, char** argv[], Dali::StringView stylesheet = "");
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:162:  static Application New(int* argc, char** argv[], Dali::StringView stylesheet, bool useUiThread, WindowData& windowData);
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:215:  void MainLoop();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:221:  void Lower();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:227:  void Quit();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:255:  Window GetWindow();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:309:  AppSignalType& TerminateSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:319:  AppSignalType& PauseSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:329:  AppSignalType& ResumeSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:338:  AppSignalType& ResetSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.h:416:  AppSignalType& TaskTerminateSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:34:Application Application::New(int* argc, char** argv[], Dali::StringView stylesheet)
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:42:Application Application::New(int* argc, char** argv[], Dali::StringView stylesheet, bool useUiThread, WindowData& windowData)
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:64:void Application::MainLoop()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:66:  Internal::Adaptor::GetImplementation(*this).MainLoop();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:69:void Application::Lower()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:71:  Internal::Adaptor::GetImplementation(*this).Lower();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:74:void Application::Quit()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:76:  Internal::Adaptor::GetImplementation(*this).Quit();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:84:Window Application::GetWindow()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:86:  return Internal::Adaptor::GetImplementation(*this).GetWindow();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:114:Application::AppSignalType& Application::TerminateSignal()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:116:  return Internal::Adaptor::GetImplementation(*this).TerminateSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:119:Application::AppSignalType& Application::PauseSignal()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:121:  return Internal::Adaptor::GetImplementation(*this).PauseSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:124:Application::AppSignalType& Application::ResumeSignal()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:126:  return Internal::Adaptor::GetImplementation(*this).ResumeSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:129:Application::AppSignalType& Application::ResetSignal()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:131:  return Internal::Adaptor::GetImplementation(*this).ResetSignal();
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:169:Application::AppSignalType& Application::TaskTerminateSignal()
+repos/dali-adaptor/dali/public-api/adaptor-framework/application.cpp:171:  return Internal::Adaptor::GetImplementation(*this).TaskTerminateSignal();
+
+exec
+/bin/bash -lc "rg -n \"void Add\\(View|Add\\(View|Add\\(\" repos/dali-ui/dali-ui-foundation/public-api/views/view.h | head -40" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+1191:      Add(child);
+
+codex
+---
+title: Application Startup and Lifecycle
+sidebar_label: Application Startup and Lifecycle
+category: application-framework
+---
+
+# Application Startup and Lifecycle
+
+Create the DALi application shell, initialize the first `Dali::Ui::View` tree, respond to lifecycle changes, and leave the application through public `Dali::Application` APIs.
+
+## Table of Contents
+
+- [Create the Application Shell](#create-the-application-shell)
+- [Initialize the Window and Root View](#initialize-the-window-and-root-view)
+- [Handle Core Lifecycle Signals](#handle-core-lifecycle-signals)
+- [Leave or Lower the Application](#leave-or-lower-the-application)
+
+## Create the Application Shell
+
+A DALi application starts by creating `Dali::Application` with `Dali::Application::New()`, connecting startup callbacks, and then calling `Dali::Application::MainLoop()`.
+
+Pass `argc` and `argv` by address so DALi can inspect application startup arguments and update them when DALi-specific options are consumed.
+
+```cpp
+#include <dali-ui-foundation/dali-ui-foundation.h>
+
+class StartupController
+{
+public:
+  explicit StartupController(Dali::Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &StartupController::OnInit);
+  }
+
+  void OnInit(Dali::Application application)
+  {
+    Dali::Window window = application.GetWindow();
+
+    mRoot = Dali::Ui::View::New();
+    mRoot.SetRequestedWidth(Dali::Ui::MATCH_PARENT);
+    mRoot.SetRequestedHeight(Dali::Ui::MATCH_PARENT);
+
+    window.Add(mRoot);
+  }
+
+private:
+  Dali::Application& mApplication;
+  Dali::Ui::View     mRoot;
+};
+
+int main(int argc, char** argv)
+{
+  Dali::Application application = Dali::Application::New(&argc, &argv);
+
+  StartupController controller(application);
+
+  application.MainLoop();
+
+  return 0;
+}
+```
+
+Create application UI from `Dali::Application::InitSignal()`. This keeps `main()` focused on startup wiring and ensures the `Dali::Window` is available before the app builds its first `Dali::Ui::View` tree.
+
+## Initialize the Window and Root View
+
+Use `Dali::Application::GetWindow()` inside the init callback to obtain the application window. For a full-window root, create a `Dali::Ui::View`, set its requested width and height to `Dali::Ui::MATCH_PARENT`, and add child views to that root.
+
+```cpp
+class MainViewController
+{
+public:
+  explicit MainViewController(Dali::Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &MainViewController::Create);
+  }
+
+  void Create(Dali::Application application)
+  {
+    Dali::Window window = application.GetWindow();
+
+    mRoot = Dali::Ui::View::New();
+    mRoot.SetRequestedWidth(Dali::Ui::MATCH_PARENT);
+    mRoot.SetRequestedHeight(Dali::Ui::MATCH_PARENT);
+
+    mContent = Dali::Ui::View::New();
+    mContent.SetRequestedWidth(Dali::Ui::MATCH_PARENT);
+    mContent.SetRequestedHeight(Dali::Ui::MATCH_PARENT);
+
+    mRoot.Add(mContent);
+    window.Add(mRoot);
+  }
+
+private:
+  Dali::Application& mApplication;
+  Dali::Ui::View     mRoot;
+  Dali::Ui::View     mContent;
+};
+```
+
+`Dali::Ui::View` is the app-facing object model for dali-ui applications. Build your UI as a tree of views, keep important view handles as members, and attach the root view to `Dali::Window` after it has been configured.
+
+## Handle Core Lifecycle Signals
+
+Connect lifecycle callbacks on `Dali::Application` when the controller is constructed. The normal app lifecycle signals use the `Dali::Application` callback argument type, so member callbacks should accept `Dali::Application`.
+
+Use `Dali::Application::PauseSignal()` for pause work, `Dali::Application::ResumeSignal()` for resume work, `Dali::Application::TerminateSignal()` for shutdown work, and `Dali::Application::ResetSignal()` when the application must prepare to initialize itself again.
+
+```cpp
+class LifecycleController
+{
+public:
+  explicit LifecycleController(Dali::Application& application)
+  : mApplication(application)
+  {
+    mApplication.InitSignal().Connect(this, &LifecycleController::OnInit);
+    mApplication.PauseSignal().Connect(this, &LifecycleController::OnPause);
+    mApplication.ResumeSignal().Connect(this, &LifecycleController::OnResume);
+    mApplication.TerminateSignal().Connect(this, &LifecycleController::OnTerminate);
+    mApplication.ResetSignal().Connect(this, &LifecycleController::OnReset);
+  }
+
+  void OnInit(Dali::Application application)
+  {
+    Dali::Window window = application.GetWindow();
+
+    mRoot = Dali::Ui::View::New();
+    mRoot.SetRequestedWidth(Dali::Ui::MATCH_PARENT);
+    mRoot.SetRequestedHeight(Dali::Ui::MATCH_PARENT);
+
+    window.Add(mRoot);
+    mPaused = false;
+  }
+
+  void OnPause(Dali::Application)
+  {
+    mPaused = true;
+  }
+
+  void OnResume(Dali::Application)
+  {
+    mPaused = false;
+  }
+
+  void OnTerminate(Dali::Application)
+  {
+    mRoot = Dali::Ui::View();
+  }
+
+  void OnReset(Dali::Application application)
+  {
+    Dali::Window window = application.GetWindow();
+
+    mRoot = Dali::Ui::View::New();
+    mRoot.SetRequestedWidth(Dali::Ui::MATCH_PARENT);
+    mRoot.SetRequestedHeight(Dali::Ui::MATCH_PARENT);
+
+    window.Add(mRoot);
+    mPaused = false;
+  }
+
+private:
+  Dali::Application& mApplication;
+  Dali::Ui::View     mRoot;
+  bool               mPaused{false};
+};
+```
+
+Keep lifecycle state in your controller rather than in local variables inside `main()`. This makes signal callbacks simple and keeps `Dali::Ui::View` handles alive for as long as the application needs them.
+
+## Leave or Lower the Application
+
+Use `Dali::Application::Quit()` when the application should exit. Use `Dali::Application::Lower()` when the application should move behind other applications without quitting.
+
+```cpp
+class LeaveController
+{
+public:
+  explicit LeaveController(Dali::Application& application)
+  : mApplication(application)
+  {
+  }
+
+  void ExitApplication()
+  {
+    mApplication.Quit();
+  }
+
+  void MoveApplicationToBackground()
+  {
+    mApplication.Lower();
+  }
+
+private:
+  Dali::Application& mApplication;
+};
+```
+
+`Dali::Application::Quit()` ends the application. `Dali::Application::Lower()` keeps the application alive while lowering it, which is useful when the app should preserve its existing `Dali::Ui::View` tree for a faster return.
+tokens used
+78,756

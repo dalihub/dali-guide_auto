@@ -6,255 +6,235 @@ category: images-visuals
 
 # Image Loader
 
-`Dali::Ui::AsyncImageLoader` loads image pixel data without blocking the dali-ui application thread, and `Dali::Ui::ImageUrl` lets image data backed by an encoded buffer be exposed as a URL string for dali-ui image presentation paths.
+`Dali::Ui::AsyncImageLoader` loads image pixel data asynchronously for `Dali::Ui::View`-based dali-ui applications, while `Dali::Ui::ImageUrl` wraps externally supplied image resources, including encoded image buffers.
 
 ## Table of Contents
 
-- [Load Images Asynchronously](#load-images-asynchronously)
-- [Handle Completion and Failed Loads](#handle-completion-and-failed-loads)
-- [Cancel Work That Is No Longer Needed](#cancel-work-that-is-no-longer-needed)
-- [Use `ImageUrl` for Encoded Buffers](#use-imageurl-for-encoded-buffers)
-- [Pass Loader Handles Through Application Code](#pass-loader-handles-through-application-code)
+- [Loading Images Asynchronously](#loading-images-asynchronously)
+- [Connecting Completion Handling Before Loading](#connecting-completion-handling-before-loading)
+- [Tracking Requests for View State](#tracking-requests-for-view-state)
+- [Cancelling Obsolete Loads](#cancelling-obsolete-loads)
+- [Loading from Encoded Image Buffers](#loading-from-encoded-image-buffers)
+- [Moving and Downcasting Handles](#moving-and-downcasting-handles)
 
-## Load Images Asynchronously
+## Loading Images Asynchronously
 
-Create a loader with `Dali::Ui::AsyncImageLoader::New`, connect `Dali::Ui::AsyncImageLoader::ImageLoadedSignal`, then start work with `Dali::Ui::AsyncImageLoader::Load`. Each load returns a task ID that you can store and compare when the signal is emitted.
+Create one `Dali::Ui::AsyncImageLoader` for the part of your dali-ui app that owns image requests. `Dali::Ui::AsyncImageLoader::Load` starts an asynchronous load and returns a task id. Use the overload with `Dali::ImageDimensions` when the loaded pixel data should be fitted to a target size.
 
 ```cpp
 #include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/views/view.h>
 
-class GalleryImageLoader : public Dali::ConnectionTracker
+class ThumbnailLoader
 {
 public:
-  GalleryImageLoader()
-  : mImageLoader(Dali::Ui::AsyncImageLoader::New())
+  ThumbnailLoader()
+  : mLoader(Dali::Ui::AsyncImageLoader::New())
   {
-    mImageLoader.ImageLoadedSignal().Connect(this, &GalleryImageLoader::OnImageLoaded);
   }
 
-  void LoadPreview(const Dali::String& url, Dali::ImageDimensions targetSize)
+  uint32_t LoadThumbnail(const Dali::String& imageUrl)
   {
-    mPreviewTaskId = mImageLoader.Load(url, targetSize);
+    const Dali::ImageDimensions thumbnailSize(128, 128);
+    return mLoader.Load(imageUrl, thumbnailSize);
   }
 
 private:
-  void OnImageLoaded(uint32_t taskId, Dali::PixelData pixelData)
-  {
-    if(taskId != mPreviewTaskId)
-    {
-      return;
-    }
-
-    if(pixelData)
-    {
-      // Use the decoded pixels in your dali-ui view or visual update path.
-    }
-  }
-
-  Dali::Ui::AsyncImageLoader mImageLoader;
-  uint32_t                   mPreviewTaskId{0u};
+  Dali::Ui::AsyncImageLoader mLoader;
 };
 ```
 
-Connect the signal before calling `Dali::Ui::AsyncImageLoader::Load`, because the public API allows completion to be emitted immediately after a load request has a result.
+`Dali::Ui::AsyncImageLoader::Load(const Dali::String&, Dali::ImageDimensions)` uses `Dali::SamplingMode::BOX_THEN_LINEAR` and enables orientation correction. Keep the returned task id when you need to match a later completion callback to the view state that requested it.
 
-## Handle Completion and Failed Loads
+## Connecting Completion Handling Before Loading
 
-`Dali::Ui::AsyncImageLoader::ImageLoadedSignal` provides the task ID and a `Dali::PixelData` handle. Treat a valid `Dali::PixelData` as the successful path, and treat an empty handle as a failed load.
+Connect `Dali::Ui::AsyncImageLoader::ImageLoadedSignal` before calling `Dali::Ui::AsyncImageLoader::Load`. The completion signal uses the task id and loaded `Dali::PixelData`; an invalid `Dali::PixelData` indicates that loading did not produce usable pixel data.
 
 ```cpp
 #include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
 
-class AvatarLoader : public Dali::ConnectionTracker
+class ImageLoadController
 {
 public:
-  AvatarLoader()
+  ImageLoadController()
   : mLoader(Dali::Ui::AsyncImageLoader::New())
   {
-    mLoader.ImageLoadedSignal().Connect(this, &AvatarLoader::OnLoaded);
+    mLoader.ImageLoadedSignal().Connect(this, &ImageLoadController::OnImageLoaded);
   }
 
-  void RequestAvatar(const Dali::String& url, Dali::ImageDimensions size)
+  void RequestImage(const Dali::String& imageUrl)
   {
-    mCurrentTaskId = mLoader.Load(url, size);
+    mCurrentTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(320, 180));
   }
 
 private:
-  void OnLoaded(uint32_t taskId, Dali::PixelData pixels)
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
   {
-    if(taskId != mCurrentTaskId)
+    if(loadedTaskId == mCurrentTaskId && pixelData)
     {
-      return;
+      mLastCompletedTaskId = loadedTaskId;
     }
-
-    if(!pixels)
-    {
-      // Keep the current dali-ui view state, or switch to your fallback image path.
-      return;
-    }
-
-    // Apply the loaded pixel data through your dali-ui image presentation code.
   }
 
   Dali::Ui::AsyncImageLoader mLoader;
   uint32_t                   mCurrentTaskId{0u};
+  uint32_t                   mLastCompletedTaskId{0u};
 };
 ```
 
-Use the returned task ID rather than the URL as your completion key. This is safer when a view starts a second request for the same image slot before the first request completes.
+Use the task id rather than only the URL when a `Dali::Ui::View` can be rebound to a different image while an older request is still in flight.
 
-## Cancel Work That Is No Longer Needed
+## Tracking Requests for View State
 
-Use `Dali::Ui::AsyncImageLoader::Cancel` when a specific request is no longer relevant. Use `Dali::Ui::AsyncImageLoader::CancelAll` when the owning view model or screen is being cleared and no pending image request should continue.
+In a dali-ui app, keep the image request state beside the `Dali::Ui::View` that will consume the result. This avoids applying stale image data to a view that has been reused for another item.
+
+```cpp
+#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+class ViewImageState
+{
+public:
+  explicit ViewImageState(Dali::Ui::View view)
+  : mView(view),
+    mLoader(Dali::Ui::AsyncImageLoader::New())
+  {
+    mLoader.ImageLoadedSignal().Connect(this, &ViewImageState::OnImageLoaded);
+  }
+
+  void LoadForView(const Dali::String& imageUrl)
+  {
+    mPendingTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(240, 240));
+    mImageReady    = false;
+  }
+
+private:
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
+  {
+    if(loadedTaskId == mPendingTaskId && pixelData)
+    {
+      mImageReady = true;
+    }
+  }
+
+  Dali::Ui::View             mView;
+  Dali::Ui::AsyncImageLoader mLoader;
+  uint32_t                   mPendingTaskId{0u};
+  bool                       mImageReady{false};
+};
+```
+
+`Dali::Ui::AsyncImageLoader` only produces pixel data; it does not attach that data to a view. The view-specific decision about how to use successful `Dali::PixelData` should stay in your view or view-model layer.
+
+## Cancelling Obsolete Loads
+
+Use `Dali::Ui::AsyncImageLoader::Cancel` when a known task is no longer needed. Use `Dali::Ui::AsyncImageLoader::CancelAll` when the owner is being cleared and every queued request from that loader is obsolete.
 
 ```cpp
 #include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
 
-class ThumbnailRequest : public Dali::ConnectionTracker
+class ReusableImageSlot
 {
 public:
-  ThumbnailRequest()
+  ReusableImageSlot()
   : mLoader(Dali::Ui::AsyncImageLoader::New())
   {
-    mLoader.ImageLoadedSignal().Connect(this, &ThumbnailRequest::OnLoaded);
+    mLoader.ImageLoadedSignal().Connect(this, &ReusableImageSlot::OnImageLoaded);
   }
 
-  void Start(const Dali::String& url, Dali::ImageDimensions size)
-  {
-    CancelCurrent();
-    mTaskId = mLoader.Load(url, size);
-  }
-
-  void CancelCurrent()
+  void SetImageUrl(const Dali::String& imageUrl)
   {
     if(mTaskId != 0u)
     {
       const bool removedFromQueue = mLoader.Cancel(mTaskId);
-      mTaskId = 0u;
-
-      if(!removedFromQueue)
+      if(removedFromQueue)
       {
-        // The request may already be running or completed; ignore stale callbacks by task ID.
+        mTaskId = 0u;
       }
     }
+
+    mTaskId = mLoader.Load(imageUrl, Dali::ImageDimensions(320, 180));
   }
 
-  void CancelEverything()
+  void Clear()
   {
     mLoader.CancelAll();
     mTaskId = 0u;
   }
 
 private:
-  void OnLoaded(uint32_t taskId, Dali::PixelData pixels)
+  void OnImageLoaded(uint32_t loadedTaskId, Dali::PixelData pixelData)
   {
-    if(taskId != mTaskId || !pixels)
+    if(loadedTaskId == mTaskId && pixelData)
     {
-      return;
+      mCompletedTaskId = loadedTaskId;
     }
-
-    // Consume pixels for the active request.
   }
 
   Dali::Ui::AsyncImageLoader mLoader;
   uint32_t                   mTaskId{0u};
+  uint32_t                   mCompletedTaskId{0u};
 };
 ```
 
-`Dali::Ui::AsyncImageLoader::Cancel` returns `true` only when the task was still queued and could be removed. Always keep the task ID check in the callback, because cancellation can be too late for work that has already started.
+`Dali::Ui::AsyncImageLoader::Cancel` returns whether the queued task was removed. A task that could not be cancelled may still emit `Dali::Ui::AsyncImageLoader::ImageLoadedSignal`, so keep the task-id check in the callback.
 
-## Use `ImageUrl` for Encoded Buffers
+## Loading from Encoded Image Buffers
 
-`Dali::Ui::ImageUrl` wraps an encoded image buffer and exposes a URL string through `Dali::Ui::ImageUrl::GetUrl`. Use that string in dali-ui image presentation code that accepts image URL values.
+Use `Dali::Ui::ImageUrl::New` when your app already has a `Dali::EncodedImageBuffer`. `Dali::Ui::ImageUrl::GetUrl` returns the generated URL string that `Dali::Ui::ImageView` and other dali-ui visual APIs can use as an image resource URL.
+
+Keep the `Dali::Ui::ImageUrl` handle alive while the external buffer-backed URL is still needed.
 
 ```cpp
 #include <dali-ui-foundation/public-api/image-loader/image-url.h>
+#include <dali-ui-foundation/public-api/views/image/image-view.h>
 
-class EncodedPreviewUrl
+class EncodedImageResource
 {
 public:
-  void SetEncodedPreview(const Dali::EncodedImageBuffer& encodedBuffer)
+  explicit EncodedImageResource(Dali::Ui::ImageView imageView)
+  : mImageView(imageView)
   {
-    mImageUrl       = Dali::Ui::ImageUrl::New(encodedBuffer);
-    mImageVisualUrl = mImageUrl.GetUrl();
-
-    // Pass mImageVisualUrl to your dali-ui image visual setup.
   }
 
-  const Dali::String& GetUrl() const
+  void SetEncodedImage(const Dali::EncodedImageBuffer& encodedImageBuffer)
   {
-    return mImageVisualUrl;
+    mImageUrl = Dali::Ui::ImageUrl::New(encodedImageBuffer);
+    mImageView.SetResourceUrl(mImageUrl.GetUrl());
   }
 
 private:
-  Dali::Ui::ImageUrl mImageUrl;
-  Dali::String       mImageVisualUrl;
+  Dali::Ui::ImageView mImageView;
+  Dali::Ui::ImageUrl  mImageUrl;
 };
 ```
 
-Keep the `Dali::Ui::ImageUrl` handle alive while its URL is still in use by your image presentation flow. When the application no longer holds the `Dali::Ui::ImageUrl`, the wrapped buffer is requested for removal; visual references can keep the resource alive until the visual is also released.
+`Dali::Ui::ImageUrl` is an owning dali-ui handle for a texture-manager URL that refers to an external image resource. When the handle and any visual references are no longer used, the underlying external resource can be released by the texture manager.
 
-## Pass Loader Handles Through Application Code
+## Moving and Downcasting Handles
 
-`Dali::Ui::AsyncImageLoader` and `Dali::Ui::ImageUrl` are handle types. They can be copied or moved with normal handle semantics when ownership of a loader or generated URL moves between app objects.
+`Dali::Ui::AsyncImageLoader` and `Dali::Ui::ImageUrl` are handle types. You can move them when transferring ownership between small helper objects, and you can use `Dali::Ui::AsyncImageLoader::DownCast` or `Dali::Ui::ImageUrl::DownCast` when a generic `Dali::BaseHandle` is expected to refer to one of these resources.
 
 ```cpp
-#include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
-#include <dali-ui-foundation/public-api/image-loader/image-url.h>
-
 #include <utility>
-
-class ImageLoadingState
-{
-public:
-  explicit ImageLoadingState(Dali::Ui::AsyncImageLoader loader)
-  : mLoader(std::move(loader))
-  {
-  }
-
-  void ReplaceLoader(Dali::Ui::AsyncImageLoader loader)
-  {
-    mLoader = std::move(loader);
-  }
-
-  void StoreEncodedUrl(Dali::Ui::ImageUrl imageUrl)
-  {
-    mImageUrl = imageUrl;
-  }
-
-private:
-  Dali::Ui::AsyncImageLoader mLoader;
-  Dali::Ui::ImageUrl         mImageUrl;
-};
-```
-
-When a loader or URL has been stored as a generic handle, recover the typed handle with `Dali::Ui::AsyncImageLoader::DownCast` or `Dali::Ui::ImageUrl::DownCast`.
-
-```cpp
 #include <dali-ui-foundation/public-api/image-loader/async-image-loader.h>
 #include <dali-ui-foundation/public-api/image-loader/image-url.h>
 
-void UseStoredLoader(Dali::BaseHandle handle,
-                     const Dali::String& url,
-                     Dali::ImageDimensions size)
+Dali::Ui::AsyncImageLoader AdoptLoader(Dali::Ui::AsyncImageLoader loader)
 {
-  Dali::Ui::AsyncImageLoader loader = Dali::Ui::AsyncImageLoader::DownCast(handle);
-
-  if(loader)
-  {
-    loader.Load(url, size);
-  }
+  Dali::Ui::AsyncImageLoader adopted = std::move(loader);
+  return adopted;
 }
 
-Dali::String ResolveStoredImageUrl(Dali::BaseHandle handle)
+Dali::Ui::AsyncImageLoader AsAsyncImageLoader(Dali::BaseHandle handle)
 {
-  Dali::Ui::ImageUrl imageUrl = Dali::Ui::ImageUrl::DownCast(handle);
+  return Dali::Ui::AsyncImageLoader::DownCast(handle);
+}
 
-  if(imageUrl)
-  {
-    return imageUrl.GetUrl();
-  }
-
-  return Dali::String();
+Dali::Ui::ImageUrl AsImageUrl(Dali::BaseHandle handle)
+{
+  return Dali::Ui::ImageUrl::DownCast(handle);
 }
 ```
+
+A failed downcast returns an uninitialized handle. Check the returned handle before calling member functions such as `Dali::Ui::ImageUrl::GetUrl` or `Dali::Ui::AsyncImageLoader::Load`.

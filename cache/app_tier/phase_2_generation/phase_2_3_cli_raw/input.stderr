@@ -1,0 +1,2044 @@
+OpenAI Codex v0.142.3
+--------
+workdir: /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 019f25c4-6dd2-7c42-b1b4-590f93f2e379
+--------
+user
+You are generating a DALi dali-ui application developer guide.
+Return only the complete Markdown document. Do not include commentary outside Markdown.
+Do not wrap the Markdown document in a code fence.
+Do not include status commentary, execution notes, summaries, or file-write messages.
+The first non-frontmatter content must be the top-level document title heading.
+
+Hard requirements:
+- Write the final user-facing guide in en only.
+- Do not include Korean, Japanese, Chinese, or other non-English prose in the final guide.
+- Assume dali-ui is the default application layer.
+- Use Dali::Ui::View as the app-facing object model instead of raw Dali::Actor.
+- Use only API symbols from the provided Allowed symbols, Property owners, and Usage patterns.
+- Explain primary/supporting symbols as owned content when their usage scope says so.
+- Use context/reference symbols only for setup, examples, or background lookup.
+- Do not invent DALi APIs.
+- Use typed setter/getter methods in examples when they exist.
+- Do not use raw Actor/SetProperty/GetProperty idioms unless the context pack allows it.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings.
+- If you are uncertain about an API, omit that example or use another provided symbol. Do not write unresolved placeholders.
+- Do not expose prompt instructions, schema names, uncertainty notes, or validation comments in the user document.
+- Start with a feature title, then a very short overview, then a table of contents.
+- Create feature-specific topic sections rather than a fixed template.
+- Include rich C++ API usage examples and use backticks for API names.
+- Prefer concise, compilable-looking snippets over long sample copies.
+
+Source grounding and API verification:
+- Write enough practical detail for application developers to use the feature in a dali-ui app.
+- Use typed setter/getter methods in examples instead of SetProperty/GetProperty when equivalent typed APIs exist.
+- Do not add '(void)name;' no-op lines only to silence unused parameter or variable warnings; keep the parameter name and simply omit no-op usage when the value is not needed.
+- Ground natural-language behavior claims in the actual public headers, implementation files, samples, or UTCs when the context pack is not enough.
+- Before writing examples, inspect the referenced public headers and relevant sample files when needed.
+- Prefer examples copied or adapted from existing samples when they match the feature; otherwise keep examples small and verify every API use.
+- After drafting, review the completed Markdown line by line against repository evidence and fix inaccurate explanations or code before returning.
+- For every C++ code block, inline API statement, and backticked API name, verify:
+  - receiver method exists on the receiver type
+  - static methods are called statically and member methods are called on valid instances
+  - assignment target is compatible with the method return type
+  - argument count, argument type, and overload shape match the public API
+  - enum owner and enum value both exist
+  - property constants use the correct owner and value type
+  - signal callback signatures match the public signal typedef
+  - code blocks do not rely on inferred namespaces or overloads from naming alone
+
+Document target:
+- Feature: Input (input)
+- Category: input-interaction
+- Guide profile: dali-ui-app
+- Audience: application developers using dali-ui public APIs
+
+Structure policy:
+{
+  "required_shell": [
+    "title",
+    "overview",
+    "table_of_contents"
+  ],
+  "section_policy": {
+    "fixed_sections": false,
+    "guidance": "After the title, overview, and table of contents, choose feature-specific topic sections. Do not use a fixed section template for every feature. Sections should explain meaningful usage themes rather than list APIs mechanically.\n",
+    "max_topic_sections": 8,
+    "min_topic_sections": 2,
+    "require_api_examples_per_topic": true,
+    "require_backticked_api_names": true
+  },
+  "markdown": {
+    "frontmatter": {
+      "enabled": true,
+      "fields": {
+        "title": "{display_name}",
+        "sidebar_label": "{display_name}",
+        "category": "{category}"
+      }
+    },
+    "heading_style": "atx",
+    "code_fence_language": "cpp"
+  },
+  "content_quality": {
+    "overview_style": "very_short",
+    "require_table_of_contents": true,
+    "require_rich_api_examples": true,
+    "require_backticks_for_api_names": true,
+    "topic_sections_must_be_feature_specific": true,
+    "avoid_mechanical_api_listing": true,
+    "default_object_model": "Use Dali::Ui::View rather than Dali::Actor for app-facing object examples.",
+    "guide_assumption": "The reader is using dali-ui to build applications."
+  }
+}
+
+Surface and usage rules:
+{
+  "primary_surface": "dali-ui",
+  "rules": [
+    "Use dali-ui symbols as the app-facing API surface.",
+    "Use dali-core and dali-adaptor symbols only as setup/background unless the usage pattern explicitly marks them preferred.",
+    "Prefer View-based examples over raw Actor object-model examples."
+  ],
+  "symbol_counts": {
+    "dali-ui": 15
+  }
+}
+
+Allowed symbols for code examples:
+- Dali::Ui::InputEvent | scope=primary
+- Dali::Ui::InputEvent::GetInputEventType | InputEventType GetInputEventType() const | scope=primary_member
+- Dali::Ui::InputEvent::GetKeyEvent | const KeyEvent & GetKeyEvent() const | scope=primary_member
+- Dali::Ui::InputEvent::GetLongPressGesture | const LongPressGesture & GetLongPressGesture() const | scope=primary_member
+- Dali::Ui::InputEvent::GetTapGesture | const TapGesture & GetTapGesture() const | scope=primary_member
+- Dali::Ui::InputEvent::GetTouchEvent | const TouchEvent & GetTouchEvent() const | scope=primary_member
+- Dali::Ui::InputEvent::GetWheelEvent | const WheelEvent & GetWheelEvent() const | scope=primary_member
+- Dali::Ui::InputEvent::InputEvent | InputEvent(Internal::InputEventImpl *impl) | scope=primary_member
+- Dali::Ui::InputEvent::IsCancellation | bool IsCancellation() const | scope=primary_member
+- Dali::Ui::InputEvent::IsProgrammatic | bool IsProgrammatic() const | scope=primary_member
+- Dali::Ui::InputEvent::New | InputEvent New(const WheelEvent &originEvent) | scope=primary_member
+- Dali::Ui::InputEvent::Programmatic | const InputEvent & Programmatic() | scope=primary_member
+- Dali::Ui::InputEvent::WithCancellation | InputEvent WithCancellation() const | scope=primary_member
+- Dali::Ui::InputEvent::operator= | InputEvent & operator=(const InputEvent &handle)=default | scope=primary_member
+- Dali::Ui::InputEvent::~InputEvent | ~InputEvent()=default | scope=primary_member
+
+Property owner table:
+- (none)
+
+Preferred usage patterns:
+[
+  {
+    "avoid_symbols": [],
+    "confidence": 0.85,
+    "id": "input_basic_setup",
+    "intent": "Create and configure the primary object using public dali-ui APIs.",
+    "preferred_symbols": [
+      "Dali::Ui::InputEvent::New"
+    ],
+    "property_values": [],
+    "source": "feature_owned_public_api",
+    "usage_note": "Prefer typed constructors and setters when available."
+  }
+]
+
+Constraints:
+{
+  "avoid_idioms_unless_needed": [
+    "raw_actor_set_property",
+    "raw_property_get_set"
+  ],
+  "code_example_rules": [],
+  "forbidden_claims": [],
+  "must_include": [],
+  "must_not_claim": [],
+  "prefer_idioms": [
+    "typed_getters",
+    "typed_setters",
+    "view_tree"
+  ],
+  "preferred_terms": []
+}
+
+Short verified evidence snippets:
+- repos/dali-ui/samples/absolutelayout/absolutelayout-layout-direction-example.cpp:39 (sample, score=0.6)
+```cpp
+}
+
+  void Create(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    // Root: AbsoluteLayout filling the window
+    mRoot = AbsoluteLayout::New();
+    mRoot.SetRequestedWidth(MATCH_PARENT);
+    mRoot.SetRequestedHeight(MATCH_PARENT);
+    // Red box: top-left corner, absolute position and size
+    View redBox = View::New();
+    redBox.SetBackgroundColor(Color::RED);
+    redBox.SetLayoutParams(AbsoluteLayoutParams::New()
+      .SetBounds(LayoutRect(50.0f, 50.0f, 50.0f, 50.0f)));
+    mRoot.Add(redBox);
+
+    // Green box: center area
+    View greenBox = View::New();
+    greenBox.SetBackgroundColor(Color::GREEN);
+    greenBox.SetLayoutParams(AbsoluteLayoutParams::New()
+      .SetBounds(LayoutRect(100.0f, 100.0f, 100.0f, 100.0f)));
+    mRoot.Add(greenBox);
+```
+
+- repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:51 (sample, score=0.6)
+```cpp
+mApplication.InitSignal().Connect(this, &AbsoluteLayoutWrapContentPositionProportionalLabelController::Create);
+  }
+
+  void Create(Application application)
+  {
+    Window window = application.GetWindow();
+    window.SetBackgroundColor(Color::WHITE);
+
+    View root = View::New();
+    root.SetRequestedWidth(MATCH_PARENT);
+    root.SetRequestedHeight(MATCH_PARENT);
+    root.SetBackgroundColor(Color::GREEN);
+
+    mParent = AbsoluteLayout::New();
+    mParent.SetRequestedWidth(WRAP_CONTENT);
+    mParent.SetRequestedHeight(WRAP_CONTENT);
+    mParent.SetPadding(Extents(50, 50, 50, 50));
+    mParent.SetBackgroundColor(Color::RED);
+    root.Add(mParent);
+
+    Label child = Label::New("WRAP Label");
+    child.SetRequestedWidth(WRAP_CONTENT);
+    child.SetRequestedHeight(WRAP_CONTENT);
+    child.SetBackgroundColor(Color::BLUE);
+```
+
+Optional source files to inspect if needed:
+[
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/absolutelayout/absolutelayout-layout-direction-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 118,
+    "snippet_start_line": 39
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 130,
+    "snippet_start_line": 51
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/animation/animation-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 103,
+    "snippet_start_line": 40
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/attachment/attachment-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 135,
+    "snippet_start_line": 56
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/attachment/my-button-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 124,
+    "snippet_start_line": 45
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/canvas-view/canvas-view-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 140,
+    "snippet_start_line": 61
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-memory-probe.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 352,
+    "snippet_start_line": 273
+  },
+  {
+    "kind": "sample",
+    "lookup_instruction": "Open this file only if more concrete usage evidence is needed.",
+    "matched_symbols": [
+      "InputEvent",
+      "New"
+    ],
+    "path": "repos/dali-ui/samples/chart-view/chart-view-example.cpp",
+    "relevance": "medium",
+    "score": 0.6,
+    "selection_reason": "symbol_and_path_match",
+    "snippet_end_line": 202,
+    "snippet_start_line": 123
+  }
+]
+
+Uncertainty notes for you, not for the final document:
+[
+  {
+    "kind": "missing_property_owners",
+    "message": "No property owner table was available for this feature."
+  }
+]
+exec
+/bin/bash -lc 'rg -n "InputEvent" repos/dali-ui -g "*.h" -g "*.cpp" -S' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.h:67:  Signal<void(View, bool, InputEvent)>& PressedChangedSignal();
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.h:77:  Signal<void(View, InputEvent)>& ClickedSignal();
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.h:82:  Signal<bool(View, InputEvent)>& LongPressedSignal();
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-example.cpp:141:      this, [this](View previous, View current, InputEvent /*event*/)
+repos/dali-ui/dali-ui-foundation/provider-api/selectable-view-impl.h:67:  Signal<void(View, bool, InputEvent)>& SelectionChangedSignal();
+repos/dali-ui/samples/group-selectable-trait/group-selectable-trait-group-name-example.cpp:149:      this, [this](View previous, View current, InputEvent /*event*/)
+repos/dali-ui/samples/animation/animation-example.cpp:69:  void OnRedClicked(View view, InputEvent e)
+repos/dali-ui/samples/animation/animation-example.cpp:80:  void OnBlueClicked(View view, InputEvent e)
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp:175:      [item, normalColor](View, bool isPressed, InputEvent) mutable {
+repos/dali-ui/samples/scrollview/scrollview-interactive-children.cpp:181:      [this, index](View, InputEvent) {
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.cpp:60:Signal<void(View, bool, InputEvent)>& InteractiveViewImpl::PressedChangedSignal()
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.cpp:70:Signal<void(View, InputEvent)>& InteractiveViewImpl::ClickedSignal()
+repos/dali-ui/dali-ui-foundation/provider-api/interactive-view-impl.cpp:75:Signal<bool(View, InputEvent)>& InteractiveViewImpl::LongPressedSignal()
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-sampling.cpp:189:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/dali-ui-foundation/provider-api/selectable-view-impl.cpp:61:Signal<void(View, bool, InputEvent)>& SelectableViewImpl::SelectionChangedSignal()
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-buffer.cpp:220:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-loading.cpp:228:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-loop.cpp:226:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:241:    addInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/gradient-visual-example.cpp:264:    removeInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:236:    addInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/color-visual-example.cpp:259:    removeInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/stacklayout/stacklayout-layout-direction-example.cpp:91:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:247:    addInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/image-visual-example.cpp:270:    removeInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:164:    mPrevButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/chart-view/chart-view-example.cpp:186:    mNextButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/color-controls/color-controls-example.cpp:55:    redChild.AsInteractive().ClickedSignal().Connect(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:264:    addInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/animated-image-visual-example.cpp:287:    removeInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:247:    addInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/visual-base/text-visual-example.cpp:270:    removeInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:349:  // ClickedSignal signature: Signal<void(View, InputEvent)>
+repos/dali-ui/samples/chart-view/chart-memory-probe.cpp:360:    btn.AsInteractive().ClickedSignal().Connect(this, [cb](View, InputEvent) -> bool {
+repos/dali-ui/samples/group-selectable-view/group-selectable-view-example.cpp:140:      this, [this](View previous, View current, InputEvent /*event*/)
+repos/dali-ui/samples/group-selectable-view/group-selectable-view-group-name-example.cpp:149:      this, [this](View previous, View current, InputEvent /*event*/)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-misc.cpp:216:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/gridlayout/gridlayout-layout-direction-example.cpp:114:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/dali-ui-foundation/public-api/traits/selectable-trait.cpp:92:Signal<void(View, bool, InputEvent)>& SelectableTrait::SelectionChangedSignal()
+repos/dali-ui/samples/navigator/navigator-example.cpp:179:    button.ConnectClickedSignal(this, [onClicked](View, InputEvent) { onClicked(); });
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-play-control.cpp:191:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/text/text-gradient-perf-example.cpp:716:    mHeapBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-perf-example.cpp:721:    mMemoryBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/absolutelayout/absolutelayout-wrapcontent-position-proportional-label-example.cpp:125:    mToggleButton.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-visual.cpp:181:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.cpp:92:Signal<void(View, bool, InputEvent)>& InteractiveTrait::PressedChangedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.cpp:102:Signal<void(View, InputEvent)>& InteractiveTrait::ClickedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.cpp:107:Signal<bool(View, InputEvent)>& InteractiveTrait::LongPressedSignal()
+repos/dali-ui/samples/flexlayout/flexlayout-layout-direction-example.cpp:90:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/samples/absolutelayout/absolutelayout-layout-direction-example.cpp:88:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:104:  Signal<void(View, bool, InputEvent)>& PressedChangedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:127:  Signal<void(View, InputEvent)>& ClickedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:140:  Signal<bool(View, InputEvent)>& LongPressedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:206:   * view.ConnectClickedSignal(this, [](View v, InputEvent e) { ... });
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:210:   * @param[in] func Member function pointer or functor with signature void(View, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:226:   * @param[in] func Member function pointer or functor with signature void(View, bool, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/traits/interactive-trait.h:247:   * @param[in] func Member function pointer or functor with signature bool(View, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/traits/selectable-trait.h:111:  Signal<void(View, bool, InputEvent)>& SelectionChangedSignal();
+repos/dali-ui/samples/attachment/attachment-example.cpp:104:  void OnCounterClicked(View view, InputEvent event)
+repos/dali-ui/samples/attachment/attachment-example.cpp:115:  void OnResetClicked(View view, InputEvent event)
+repos/dali-ui/samples/viewlayout/view-layout-direction-example.cpp:108:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/samples/attachment/my-button-example.cpp:131:  void OnClicked(View view, InputEvent event)
+repos/dali-ui/samples/canvas-view/canvas-view-example.cpp:134:    prevButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/canvas-view/canvas-view-example.cpp:152:    nextButton.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-pixel-area.cpp:274:    interactive.ClickedSignal().Connect(this, [this, index](View, const InputEvent&) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-pixel-area.cpp:312:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, const InputEvent&) -> bool {
+repos/dali-ui/samples/image-view/image-corner-radius-example.cpp:246:  void OnTypeButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-corner-radius-example.cpp:253:  void OnSwapButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/text/text-gradient-example.cpp:828:    mCaseBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:832:    mGradientTypeBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:836:    mSpreadBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:840:    mBoundsBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:844:    mSizeBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:848:    mHAlignBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:852:    mVAlignBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:856:    mMarqueeBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:860:    mMatrixBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:871:    mAnimationBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:875:    mResetBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/samples/text/text-gradient-example.cpp:879:    mClearBadge.AsInteractive().ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-play-control.cpp:202:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:581:  interactive.ClickedSignal().Connect(&application, [&clickedCalled](View, InputEvent) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:586:  selectable.SelectionChangedSignal().Connect(&application, [&selectionCalled](View, bool, InputEvent) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:616:  b.AsSelectable().SelectionChangedSignal().Connect(&application, [&](View, bool selected, InputEvent) {
+repos/dali-ui/samples/image-view/image-sampling-desired-size-example.cpp:382:  void OnSamplingImageTypeClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-sampling-desired-size-example.cpp:392:  void OnDesiredSizeImageTypeClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-sampling-desired-size-example.cpp:402:  void OnSamplingButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-sampling-desired-size-example.cpp:419:  void OnDesiredSizeButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/hello-world/hello-world-example.cpp:52:    redChild.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:40:class InputEventImpl;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:46:class DALI_UI_API InputEvent : public BaseHandle
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:50:   * @brief Creates an uninitialized InputEvent handle.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:52:  InputEvent() = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:57:  ~InputEvent() = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:64:  InputEvent(const InputEvent& handle) = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:71:  InputEvent(InputEvent&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:79:  InputEvent& operator=(const InputEvent& handle) = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:87:  InputEvent& operator=(InputEvent&& rhs) noexcept = default;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:90:   * @brief Returns a shared InputEvent for programmatic changes.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:92:   * The returned event has InputEventType::NONE. Use this when emitting signals
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:96:   * @return A const reference to the shared programmatic InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:98:  static const InputEvent& Programmatic();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:101:   * @brief Creates a new InputEvent from a touch event.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:104:   * @return A handle to the new InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:106:  static InputEvent New(const TouchEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:109:   * @brief Creates a new InputEvent from a key event.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:112:   * @return A handle to the new InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:114:  static InputEvent New(const KeyEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:117:   * @brief Creates a new InputEvent from a tap gesture.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:120:   * @return A handle to the new InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:122:  static InputEvent New(const TapGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:125:   * @brief Creates a new InputEvent from a long-press gesture.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:128:   * @return A handle to the new InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:130:  static InputEvent New(const LongPressGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:133:   * @brief Creates a new InputEvent from a wheel event.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:136:   * @return A handle to the new InputEvent
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:138:  static InputEvent New(const WheelEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:145:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:175:  InputEvent WithCancellation() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:204:   * @brief This constructor is used by InputEvent factory methods.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:208:  explicit InputEvent(Internal::InputEventImpl* impl);
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-masking.cpp:260:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/image-view-fit-size-to-image-example.cpp:143:  void OnFitSizeToggleClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-source.cpp:218:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:28:const InputEvent& InputEvent::Programmatic()
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:30:  static const InputEvent instance(Internal::InputEventImpl::New(true, false).Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:34:InputEvent InputEvent::New(const TouchEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:36:  Internal::InputEventImplPtr impl = Internal::InputEventImpl::New(originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:39:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:42:InputEvent InputEvent::New(const KeyEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:44:  Internal::InputEventImplPtr impl = Internal::InputEventImpl::New(originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:47:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:50:InputEvent InputEvent::New(const TapGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:52:  Internal::InputEventImplPtr impl = Internal::InputEventImpl::New(originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:55:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:58:InputEvent InputEvent::New(const LongPressGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:60:  Internal::InputEventImplPtr impl = Internal::InputEventImpl::New(originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:63:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:66:InputEvent InputEvent::New(const WheelEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:68:  Internal::InputEventImplPtr impl = Internal::InputEventImpl::New(originEvent);
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:71:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:74:InputEvent::InputEvent(Internal::InputEventImpl* impl)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:79:InputEventType InputEvent::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:81:  return GetImpl(*this).GetInputEventType();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:84:bool InputEvent::IsProgrammatic() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:89:bool InputEvent::IsCancellation() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:94:InputEvent InputEvent::WithCancellation() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:96:  Internal::InputEventImplPtr impl = GetImpl(*this).WithCancellation();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:97:  return InputEvent(impl.Get());
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:100:const TouchEvent& InputEvent::GetTouchEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:105:const KeyEvent& InputEvent::GetKeyEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:110:const TapGesture& InputEvent::GetTapGesture() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:115:const LongPressGesture& InputEvent::GetLongPressGesture() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:120:const WheelEvent& InputEvent::GetWheelEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:27:enum class InputEventType : uint32_t
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:30:   * @brief The InputEvent does not contain a concrete input event payload.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:32:   * Use InputEvent::IsProgrammatic() to distinguish programmatic changes.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:33:   * InputEvent::IsCancellation() can also be true for concrete input events
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:148:      CreateButton("PLAY",   [this](View, InputEvent) { OnPlay(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:149:      CreateButton("PAUSE",  [this](View, InputEvent) { OnPause(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:150:      CreateButton("STOP",   [this](View, InputEvent) { OnStop(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:151:      CreateButton("JUMP→5", [this](View, InputEvent) { OnJumpTo(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:158:      CreateButton("◀ PREV", [this](View, InputEvent) { OnPrevImage(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:159:      CreateButton("NEXT ▶", [this](View, InputEvent) { OnNextImage(); }),
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:175:    row.AddChildren({label, CreateToggleButton(LOOP_LABELS[mLoopIndex], [this](View, InputEvent) { OnLoopToggle(); }, mLoopButton)});
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:191:    row.AddChildren({label, CreateToggleButton(SPEED_LABELS[mSpeedIndex], [this](View, InputEvent) { OnSpeedToggle(); }, mSpeedButton)});
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:207:    row.AddChildren({label, CreateToggleButton(STOP_BEHAVIOR_LABELS[mStopBehaviorIndex], [this](View, InputEvent) { OnStopBehaviorToggle(); }, mStopBehaviorButton)});
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:223:    row.AddChildren({label, CreateToggleButton(FRAME_DELAY_LABELS[mFrameDelayIndex], [this](View, InputEvent) { OnFrameDelayToggle(); }, mFrameDelayButton)});
+repos/dali-ui/samples/image-view/animated-image-view-example.cpp:229:  using ClickCallback = std::function<void(View, InputEvent)>;
+repos/dali-ui/samples/dialog/dialog-example.cpp:163:    button.ConnectClickedSignal(this, [onClicked](View, InputEvent) { onClicked(); });
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveView.cpp:70:  void operator()(View view, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveView.cpp:106:  void operator()(View view, bool pressed, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveView.cpp:174:  bool operator()(View view, InputEvent event)
+repos/dali-ui/samples/image-view/image-alpha-mask-example.cpp:238:  void OnMaskButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-alpha-mask-example.cpp:256:  void OnImageTypeToggleClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-alpha-mask-example.cpp:280:  void OnModeToggleClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:45:  InputEvent    cause;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:130:  InputEvent receivedCause;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:47:    event    = InputEvent();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:54:  InputEvent event;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:64:  void operator()(View previous, View current, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:731:  a.AsSelectable().SelectionChangedSignal().Connect(&application, [&](View, bool selected, InputEvent) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:743:  group.SelectedMemberChangedSignal().Connect(&application, [&](View, View current, InputEvent) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:891:  group.SelectedMemberChangedSignal().Connect(&application, [&](View previous, View, InputEvent) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:924:  group.SelectedMemberChangedSignal().Connect(&application, [&](View previous, View, InputEvent) {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-speed.cpp:193:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:67:  bool operator()(View view, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:90:    event   = InputEvent();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:96:  InputEvent event;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:106:  void operator()(View view, bool pressed, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:145:  bool operator()(View view, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:560:  interactive.ClickedSignal().Connect(&application, [&clicked](View v, InputEvent e) -> bool {
+repos/dali-ui/samples/image-view/image-view-npatch-example.cpp:158:  void OnSizeButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-npatch-example.cpp:179:  void OnBorderOnlyClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:34:InputEventImpl::InputEventImpl(bool programmatic, bool cancellation)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:36:  mEventType(InputEventType::NONE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:43:InputEventImpl::InputEventImpl(const TouchEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:45:  mEventType(InputEventType::TOUCH_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:52:InputEventImpl::InputEventImpl(const KeyEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:54:  mEventType(InputEventType::KEY_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:61:InputEventImpl::InputEventImpl(const TapGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:63:  mEventType(InputEventType::TAP_GESTURE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:70:InputEventImpl::InputEventImpl(const LongPressGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:72:  mEventType(InputEventType::LONG_PRESS_GESTURE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:79:InputEventImpl::InputEventImpl(const WheelEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:81:  mEventType(InputEventType::WHEEL_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:88:InputEventImpl::~InputEventImpl()
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:92:InputEventImplPtr InputEventImpl::New(bool programmatic, bool cancellation)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:94:  return InputEventImplPtr(new InputEventImpl(programmatic, cancellation));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:97:InputEventImplPtr InputEventImpl::New(const TouchEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:99:  return InputEventImplPtr(new InputEventImpl(originEvent));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:102:InputEventImplPtr InputEventImpl::New(const KeyEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:104:  return InputEventImplPtr(new InputEventImpl(originEvent));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:107:InputEventImplPtr InputEventImpl::New(const TapGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:109:  return InputEventImplPtr(new InputEventImpl(originEvent));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:112:InputEventImplPtr InputEventImpl::New(const LongPressGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:114:  return InputEventImplPtr(new InputEventImpl(originEvent));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:117:InputEventImplPtr InputEventImpl::New(const WheelEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:119:  return InputEventImplPtr(new InputEventImpl(originEvent));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:122:InputEventImplPtr InputEventImpl::WithCancellation() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:124:  InputEventImplPtr clone(new InputEventImpl(mProgrammatic, true));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:130:InputEventType InputEventImpl::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:135:bool InputEventImpl::IsProgrammatic() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:140:bool InputEventImpl::IsCancellation() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:145:const TouchEvent& InputEventImpl::GetTouchEvent() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:147:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::TOUCH_EVENT);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:151:const KeyEvent& InputEventImpl::GetKeyEvent() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:153:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::KEY_EVENT);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:157:const TapGesture& InputEventImpl::GetTapGesture() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:159:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::TAP_GESTURE);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:163:const LongPressGesture& InputEventImpl::GetLongPressGesture() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:165:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::LONG_PRESS_GESTURE);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:169:const WheelEvent& InputEventImpl::GetWheelEvent() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:171:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::WHEEL_EVENT);
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:213:    typedef void (ImageLoadingPolicyController::*Cb)(View, InputEvent);
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:238:    typedef void (ImageLoadingPolicyController::*Cb)(View, InputEvent);
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:297:  typedef void (ImageLoadingPolicyController::*Cb)(View, InputEvent);
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:402:  void OnTypeClicked(View clicked, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:420:  void OnChangeClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:426:  void OnPlayClicked(View, InputEvent)  { PlayView(mCurrentView); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:427:  void OnStopClicked(View, InputEvent)  { StopAnimView(mCurrentView); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:428:  void OnReloadClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:433:  void OnSyncClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:443:  void OnFastTrackClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:454:  void OnRelDetachedClicked(View, InputEvent)  { SetReleasePolicy(0); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:455:  void OnRelDestroyedClicked(View, InputEvent) { SetReleasePolicy(1); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:456:  void OnRelNeverClicked(View, InputEvent)     { SetReleasePolicy(2); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:467:  void OnHideClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:507:  void OnLoadAttachedClicked(View, InputEvent)  { SetLoadPolicy(0); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:508:  void OnLoadImmediateClicked(View, InputEvent) { SetLoadPolicy(1); }
+repos/dali-ui/samples/image-view/image-loading-policy-example.cpp:518:  void OnLoadTestClicked(View, InputEvent)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-load-policy.cpp:216:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:132:      CreateButton("PLAY",    [this](View, InputEvent) { OnPlay(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:133:      CreateButton("PAUSE",   [this](View, InputEvent) { OnPause(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:134:      CreateButton("STOP",    [this](View, InputEvent) { OnStop(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:135:      CreateButton("JUMP→10", [this](View, InputEvent) { OnJumpTo(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:151:    row.AddChildren({label, CreateToggleButton(LOOP_LABELS[mLoopIndex], [this](View, InputEvent) { OnLoopToggle(); }, mLoopButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:167:    row.AddChildren({label, CreateToggleButton(LOOPING_MODE_LABELS[mLoopingModeIndex], [this](View, InputEvent) { OnLoopingModeToggle(); }, mLoopingModeButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:183:    row.AddChildren({label, CreateToggleButton(SPEED_LABELS[mSpeedIndex], [this](View, InputEvent) { OnSpeedToggle(); }, mSpeedButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:199:    row.AddChildren({label, CreateToggleButton(STOP_BEHAVIOR_LABELS[mStopBehaviorIndex], [this](View, InputEvent) { OnStopBehaviorToggle(); }, mStopBehaviorButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:215:    row.AddChildren({label, CreateToggleButton(FRAME_RANGE_LABELS[mFrameRangeIndex], [this](View, InputEvent) { OnFrameRangeToggle(); }, mFrameRangeButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:231:    row.AddChildren({label, CreateToggleButton(RENDER_SCALE_LABELS[mRenderScaleIndex], [this](View, InputEvent) { OnRenderScaleToggle(); }, mRenderScaleButton)});
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:249:      CreateButton("Set Placeholder", [this](View, const InputEvent&) { OnSetPlaceholder(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:250:      CreateButton("Clear URL", [this](View, const InputEvent&) { OnClearUrl(); }),
+repos/dali-ui/samples/image-view/lottie-animation-view-example.cpp:257:  using ClickCallback = std::function<void(View, InputEvent)>;
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-sync-loading.cpp:196:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-disabled-clears-pressed.cpp:83:    mResetButton.ConnectClickedSignal(this, [this](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-disabled-clears-pressed.cpp:123:  void OnPressedChanged(View, bool pressed, InputEvent)
+repos/dali-ui/samples/image-view/image-pixel-area-example.cpp:154:      this, [this](View, InputEvent) { OnGifButtonClicked(); });
+repos/dali-ui/samples/image-view/image-pixel-area-example.cpp:173:      this, [this](View, InputEvent) { OnAnimateButtonClicked(); });
+repos/dali-ui/samples/image-view/image-pixel-area-example.cpp:205:  void OnAreaButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-fitting-placeholder.cpp:188:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, const InputEvent&) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-placeholder.cpp:171:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/image-fitting-mode-example.cpp:251:  void OnModeButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-fitting-mode-example.cpp:263:  void OnSwapButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-info.cpp:198:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-load-policy.cpp:217:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/image-view-sizing-example.cpp:241:  void OnSyncSizeToggleClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-sizing-example.cpp:251:  void OnSyncReloadClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-sizing-example.cpp:275:  void OnOrientationToggleClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ScrollView.cpp:109:  void operator()(View view, bool pressed, InputEvent event)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-color-pixel.cpp:172:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-loop.cpp:221:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-mask.cpp:182:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:62:  void operator()(View view, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:84:    event    = InputEvent();
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:90:  InputEvent event;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:100:  void operator()(View view, bool selected, InputEvent event)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:359:    [&signalCalled, &signalSelected](View v, bool selected, InputEvent e) {
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:406:  InputEvent stateCause;
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:428:  DALI_TEST_CHECK(stateCause.GetInputEventType() == InputEventType::TAP_GESTURE);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:443:  DALI_TEST_CHECK(stateCause.GetInputEventType() == InputEventType::TAP_GESTURE);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:524:    [&appClickedCalled](View v, InputEvent e) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-url.cpp:175:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.h:54:    Ui::InputEvent  inputEvent;
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.h:104:  void ClearFocusIndication(InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.h:343:  void SetFocusIndicated(View view, bool indicated, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-animated-image-view-visual.cpp:205:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/image-color-example.cpp:211:  void OnImageTypeClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-color-example.cpp:222:  void OnColorButtonClicked(View clickedView, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-svg-example.cpp:170:  void OnSvgButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-svg-example.cpp:180:  void OnSizeButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/samples/image-view/image-view-svg-example.cpp:189:  void OnTintButtonClicked(View /*clickedView*/, InputEvent /*event*/)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-frame-range.cpp:192:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/image-view/image-placeholder-example.cpp:208:  void OnTypeToggleClicked(View, InputEvent)
+repos/dali-ui/samples/image-view/image-placeholder-example.cpp:214:  void OnReloadClicked(View, InputEvent) { ResetImage(); }
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:660:void FocusManager::SetFocusIndicated(View view, bool indicated, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:698:void FocusManager::ClearFocusIndication(InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:775:  FocusChangeContext  context        = {device, event.GetDeviceName(), Ui::InputEvent::New(event)};
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:894:      SetFocusIndicated(focusedView, true, Ui::InputEvent::New(event));
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:928:        ClearFocusIndication(Ui::InputEvent::New(touch));
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:953:          DoSetCurrentFocusView(candidate, {device, touch.GetDeviceName(0), Ui::InputEvent::New(touch)});
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:1006:    MoveFocus(direction, {Ui::FocusDevice::WHEEL, "", Ui::InputEvent::New(event)});
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:235:      btn.ConnectClickedSignal(this, [this, capturedScale](View, const InputEvent&) {
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:264:    applyBtn.ConnectClickedSignal(this, [this](View, const InputEvent&) {
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:1283:    toInheritBtn.ConnectClickedSignal(this, [this](View, const InputEvent&) {
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:1294:    toDisabledBtn.ConnectClickedSignal(this, [this](View, const InputEvent&) {
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:1367:    unparentBtn.ConnectClickedSignal(this, [this](View, const InputEvent&) {
+repos/dali-ui/samples/ui-scale/ui-scale-example.cpp:1378:    readdBtn.ConnectClickedSignal(this, [this](View, const InputEvent&) {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-dynamic-property.cpp:195:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/samples/customlayout/customlayout-diagonal-layout-direction-example.cpp:137:    toggleBtn.ConnectClickedSignal(this, [this](View view, InputEvent event) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-lottie-render-quality.cpp:196:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/main.cpp:167:    interactive.ClickedSignal().Connect(this, [this, index](View, InputEvent) -> bool
+repos/dali-ui/manual-tests/dali-ui-foundation/main.cpp:210:    backInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-overlay-effect.cpp:188:    toggle.ClickedSignal().Connect(this, [this](View, InputEvent)
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-npatch.cpp:249:    interactive.ClickedSignal().Connect(this, [onClick = std::move(onClick)](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-foundation/tc/tc-image-view-fitting.cpp:122:      interactive.ClickedSignal().Connect(this, [this, idx](View, InputEvent) -> bool {
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:206:    control.ClickedSignal().Connect(this, [demo, state, alignment](View, InputEvent) mutable
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:242:    control.ClickedSignal().Connect(this, [demo, state, longText](View, InputEvent) mutable
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:277:    control.ClickedSignal().Connect(this, [demo, state, requestedGuide, requestedLabel, mode](View, InputEvent) mutable
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:311:    textControl.ClickedSignal().Connect(this, [demo, textState, longText](View, InputEvent) mutable
+repos/dali-ui/manual-tests/dali-ui-components/tc/tc-text-button-basics.cpp:350:    control.ClickedSignal().Connect(this, [demo, state, longText](View, InputEvent) mutable
+repos/dali-ui/manual-tests/dali-ui-components/main.cpp:147:    interactive.ClickedSignal().Connect(this, [this, index](View, InputEvent) -> bool
+repos/dali-ui/manual-tests/dali-ui-components/main.cpp:185:    backInteractive.ClickedSignal().Connect(this, [this](View, InputEvent) -> bool
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.h:54:  StateEventImpl(ViewState prev, ViewState current, InputEvent cause);
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.h:59:  static StateEventImplPtr New(ViewState prev, ViewState current, InputEvent cause);
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.h:74:  const InputEvent& GetCause() const;
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.h:87:  InputEvent mCause;
+repos/dali-ui/dali-ui-components/integration-api/dialog/dialog-container-impl.h:60:  void OnScrimClicked(Ui::View view, Ui::InputEvent event);
+repos/dali-ui/dali-ui-components/integration-api/dialog/alert-dialog-impl.h:60:  void OnActionClicked(Ui::View view, Ui::InputEvent event);
+repos/dali-ui/dali-ui-components/integration-api/dialog/alert-dialog-impl.cpp:147:void AlertDialogImpl::OnActionClicked(Ui::View view, Ui::InputEvent /*event*/)
+repos/dali-ui/dali-ui-components/integration-api/dialog/dialog-container-impl.cpp:148:void DialogContainerImpl::OnScrimClicked(Ui::View /*view*/, Ui::InputEvent /*event*/)
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:42:  void AddPendingPress(InteractiveTraitImpl& trait, InputEvent pressEvent, uint32_t deviceId);
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:43:  bool FinishPendingPress(InteractiveTraitImpl& trait, uint32_t deviceId, InputEvent releaseEvent);
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:44:  bool CompletePendingPressWithDuration(InteractiveTraitImpl& trait, InputEvent releaseEvent);
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:64:  void SchedulePendingRelease(InteractiveTraitImpl& trait, InputEvent releaseEvent);
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:71:  InputEvent            mPendingPressEvent;
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.h:75:  InputEvent            mPendingReleaseEvent;
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:58:void PendingPressManager::AddPendingPress(Internal::InteractiveTraitImpl& trait, InputEvent pressEvent, uint32_t deviceId)
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:69:bool PendingPressManager::FinishPendingPress(Internal::InteractiveTraitImpl& trait, uint32_t deviceId, InputEvent releaseEvent)
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:90:bool PendingPressManager::CompletePendingPressWithDuration(Internal::InteractiveTraitImpl& trait, InputEvent releaseEvent)
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:238:    mPendingPressTrait->SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:247:  mPendingPressEvent    = InputEvent();
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:252:void PendingPressManager::SchedulePendingRelease(Internal::InteractiveTraitImpl& trait, InputEvent releaseEvent)
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:273:  mPendingReleaseEvent = InputEvent();
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:280:    mPendingReleaseTrait->SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.cpp:30:StateEventImpl::StateEventImpl(ViewState prev, ViewState current, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.cpp:42:StateEventImplPtr StateEventImpl::New(ViewState prev, ViewState current, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.cpp:57:const InputEvent& StateEventImpl::GetCause() const
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.cpp:59:  return mCause ? mCause : InputEvent::Programmatic();
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:37:class InputEventImpl;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:38:using InputEventImplPtr = IntrusivePtr<InputEventImpl>;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:41: * @brief Internal implementation of InputEvent.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:43:class DALI_UI_API InputEventImpl : public BaseObject
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:47:   * @brief Create a new InputEvent with NONE type.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:49:  InputEventImpl(bool programmatic, bool cancellation);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:51:  InputEventImpl(const TouchEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:54:   * @brief Create a new InputEvent.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:57:   * @return An InputEvent handle
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:59:  InputEventImpl(const KeyEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:62:   * @brief Create a new InputEvent.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:65:   * @return An InputEvent handle
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:67:  InputEventImpl(const TapGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:70:   * @brief Create a new InputEvent.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:73:   * @return An InputEvent handle
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:75:  InputEventImpl(const LongPressGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:77:  InputEventImpl(const WheelEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:80:   * @brief Create a new InputEvent with NONE type.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:82:  static InputEventImplPtr New(bool programmatic, bool cancellation);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:84:  static InputEventImplPtr New(const TouchEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:87:   * @brief Create a new InputEvent implementation.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:90:   * @return An IntrusivePtr to the new InputEventImpl
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:92:  static InputEventImplPtr New(const KeyEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:95:   * @brief Create a new InputEvent implementation.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:98:   * @return An IntrusivePtr to the new InputEventImpl
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:100:  static InputEventImplPtr New(const TapGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:103:   * @brief Create a new InputEvent implementation.
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:106:   * @return An IntrusivePtr to the new InputEventImpl
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:108:  static InputEventImplPtr New(const LongPressGesture& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:110:  static InputEventImplPtr New(const WheelEvent& originEvent);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:112:  InputEventImplPtr WithCancellation() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:115:   * @copydoc Dali::Ui::InputEvent::GetInputEventType
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:117:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:120:   * @copydoc Dali::Ui::InputEvent::IsProgrammatic
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:125:   * @copydoc Dali::Ui::InputEvent::IsCancellation
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:130:   * @copydoc Dali::Ui::InputEvent::GetTouchEvent
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:135:   * @copydoc Dali::Ui::InputEvent::GetKeyEvent
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:140:   * @copydoc Dali::Ui::InputEvent::GetTapGesture
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:145:   * @copydoc Dali::Ui::InputEvent::GetLongPressedGesture
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:155:  virtual ~InputEventImpl() override;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:157:  InputEventImpl(const InputEventImpl& rhs)            = delete; ///< Deleted copy constructor
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:158:  InputEventImpl(InputEventImpl&& rhs)                 = delete; ///< Deleted move constructor
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:159:  InputEventImpl& operator=(const InputEventImpl& rhs) = delete; ///< Deleted copy assignment operator
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:160:  InputEventImpl& operator=(InputEventImpl&& rhs)      = delete; ///< Deleted move assignment operator
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:163:  InputEventType                                                                               mEventType;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:171:inline Internal::InputEventImpl& GetImpl(InputEvent& obj)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:174:  return static_cast<Internal::InputEventImpl&>(handle);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:177:inline const Internal::InputEventImpl& GetImpl(const InputEvent& obj)
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:180:  return static_cast<const Internal::InputEventImpl&>(handle);
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl-event-handler.cpp:46:bool ControllerImplEventHandler::ProcessInputEvents(Controller::Impl& impl)
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl-event-handler.cpp:48:  DALI_LOG_INFO(gLogFilter, Debug::Verbose, "-->Controller::ProcessInputEvents\n");
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl-event-handler.cpp:54:    DALI_LOG_INFO(gLogFilter, Debug::Verbose, "<--Controller::ProcessInputEvents no event data\n");
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl-event-handler.cpp:277:  DALI_LOG_INFO(gLogFilter, Debug::Verbose, "<--Controller::ProcessInputEvents\n");
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h:71:  void NotifyStateChanged(Ui::View view, ViewState prev, ViewState next, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h:97:    InputEvent cause; ///< Invalid handle if not triggered by user input
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl.h:530:  bool ProcessInputEvents();
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-relayouter.cpp:883:    if(impl.ProcessInputEvents())
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.cpp:51:void ViewStateManager::NotifyStateChanged(Ui::View view, ViewState prev, ViewState next, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl-event-handler.h:41:  static bool ProcessInputEvents(Controller::Impl& impl);
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:112:   * Always returns a valid InputEvent. Causes without a concrete input event
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:113:   * return an InputEvent with InputEventType::NONE. Use
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:114:   * InputEvent::IsProgrammatic() and InputEvent::IsCancellation() to inspect
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:117:  const InputEvent& GetCause() const;
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:122:   * Convenience shortcut for GetCause().GetInputEventType().
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:123:   * Returns InputEventType::NONE if the cause has no concrete input event payload.
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:125:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:130:   * @pre GetInputEventType() == InputEventType::TOUCH_EVENT
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:137:   * @pre GetInputEventType() == InputEventType::KEY_EVENT
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:144:   * @pre GetInputEventType() == InputEventType::TAP_GESTURE
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:151:   * @pre GetInputEventType() == InputEventType::LONG_PRESS_GESTURE
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:158:   * @pre GetInputEventType() == InputEventType::WHEEL_EVENT
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:68:void SetState(ViewImpl& viewImpl, ViewState state, bool on, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.cpp:90:void SetState(Ui::View view, ViewState state, bool on, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl.cpp:450:bool Controller::Impl::ProcessInputEvents()
+repos/dali-ui/dali-ui-foundation/internal/text/controller/text-controller-impl.cpp:452:  return ControllerImplEventHandler::ProcessInputEvents(*this);
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:144:DALI_UI_API void SetState(ViewImpl& viewImpl, ViewState state, bool on, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:197: * @copydoc SetState(ViewImpl&, ViewState, bool, InputEvent)
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:199:DALI_UI_API void SetState(Ui::View view, ViewState state, bool on, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp:45:const InputEvent& StateEvent::GetCause() const
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp:50:InputEventType StateEvent::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp:52:  return GetImpl(*this).GetCause().GetInputEventType();
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:38:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:69:  Signal<void(View, bool, InputEvent)>& PressedChangedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:79:  Signal<void(View, InputEvent)>& ClickedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:84:  Signal<bool(View, InputEvent)>& LongPressedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:180:  virtual void OnPressedChanged(View view, InputEvent inputEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:185:  virtual void OnClicked(View view, InputEvent inputEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:190:  virtual bool OnLongPressed(View view, InputEvent inputEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:206:  void SetPressedInternal(bool value, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:211:  bool HandleKeyPressed(View view, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:212:  bool HandleKeyReleased(View view, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:218:  Signal<void(View, bool, InputEvent)> mPressedChangedSignal;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:220:  Signal<void(View, InputEvent)>       mClickedSignal;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:221:  Signal<bool(View, InputEvent)>       mLongPressedSignal;
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.cpp:65:Signal<void(View, bool, InputEvent)>& InteractiveView::PressedChangedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.cpp:75:Signal<void(View, InputEvent)>& InteractiveView::ClickedSignal()
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.cpp:80:Signal<bool(View, InputEvent)>& InteractiveView::LongPressedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.cpp:50:Signal<void(View, View, InputEvent)>& SelectionGroupImpl::SelectedMemberChangedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.cpp:164:void SelectionGroupImpl::EmitSelectedMemberChanged(View previous, View current, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.cpp:169:void SelectionGroupImpl::OnMemberSelected(GroupSelectableTraitImpl* member, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.cpp:216:void SelectionGroupImpl::OnMemberUnselected(GroupSelectableTraitImpl* member, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h:78:  Signal<void(View, View, InputEvent)>& SelectedMemberChangedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h:140:  void EmitSelectedMemberChanged(View previous, View current, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h:152:  void OnMemberSelected(GroupSelectableTraitImpl* member, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h:164:  void OnMemberUnselected(GroupSelectableTraitImpl* member, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selection-group-impl.h:196:  Signal<void(View, View, InputEvent)>   mSelectedMemberChangedSignal;
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:613:void ViewDataImpl::SetState(ViewState state, bool on, InputEvent cause)
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:661:      cause = cause ? cause.WithCancellation() : InputEvent::Programmatic().WithCancellation();
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.cpp:66:Signal<void(View, bool, InputEvent)>& SelectableView::SelectionChangedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp:298:    group->EmitSelectedMemberChanged(previous, View(), InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp:462:void GroupSelectableTraitImpl::DispatchCommit(View view, bool selected, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp:479:void GroupSelectableTraitImpl::OnSelectionChanged(View view, bool selected, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.h:200:  void SetState(ViewState state, bool on, InputEvent cause);
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h:176:   * The callback signature is: void YourCallbackName(View previous, View current, InputEvent event)
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h:181:   * input cause, or InputEvent::Programmatic() for API-driven changes.
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h:185:  Signal<void(View, View, InputEvent)>& SelectedMemberChangedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.h:40:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.h:252:  static void DispatchCommit(View view, bool selected, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.h:259:  void OnSelectionChanged(View view, bool selected, InputEvent event);
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:120:  Signal<void(View, bool, InputEvent)>& PressedChangedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:136:  Signal<void(View, InputEvent)>& ClickedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:144:  Signal<bool(View, InputEvent)>& LongPressedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:214:   * view.ConnectClickedSignal(this, [](View v, InputEvent e) { ... });
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:218:   * @param[in] func Member function pointer or functor with signature void(View, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:233:   * @param[in] func Member function pointer or functor with signature void(View, bool, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h:253:   * @param[in] func Member function pointer or functor with signature bool(View, InputEvent)
+repos/dali-ui/dali-ui-foundation/public-api/views/selectable-view.h:120:  Signal<void(View, bool, InputEvent)>& SelectionChangedSignal();
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.cpp:169:Signal<void(View, View, InputEvent)>& SelectionGroup::SelectedMemberChangedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:35:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:61:  Signal<void(View, bool, InputEvent)>& SelectionChangedSignal();
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:70:  using SelectionCommitObserver = void (*)(View view, bool selected, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:101:   * instead of substituting InputEvent::Programmatic().
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:106:  void SetSelected(bool selected, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:160:  void SetSelectedInternal(bool selected, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:161:  void OnClickedForToggle(View view, InputEvent event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:165:  Signal<void(View, bool, InputEvent)> mSelectionChangedSignal;
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:57:Signal<void(View, bool, InputEvent)>& SelectableTraitImpl::SelectionChangedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:74:  SetSelectedInternal(selected, InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:77:void SelectableTraitImpl::SetSelected(bool selected, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:82:void SelectableTraitImpl::SetSelectedInternal(bool selected, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:208:void SelectableTraitImpl::OnClickedForToggle(View view, InputEvent event)
+repos/dali-ui/dali-ui-foundation/public-api/views/view-impl.cpp:709:  InputEvent cause;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:75:Signal<void(View, bool, InputEvent)>& InteractiveTraitImpl::PressedChangedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:85:Signal<void(View, InputEvent)>& InteractiveTraitImpl::ClickedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:90:Signal<bool(View, InputEvent)>& InteractiveTraitImpl::LongPressedSignal()
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:122:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:162:      SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:176:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:193:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:199:  InputEvent inputEvent = InputEvent::New(event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:217:bool InteractiveTraitImpl::HandleKeyPressed(View view, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:239:bool InteractiveTraitImpl::HandleKeyReleased(View view, InputEvent event)
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:301:      InputEvent inputEvent = InputEvent::New(touchEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:322:      InputEvent releaseEvent = InputEvent::New(touchEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:340:      SetPressedInternal(false, InputEvent::New(touchEvent));
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:358:    InputEvent inputEvent = InputEvent::New(tap);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:364:void InteractiveTraitImpl::OnPressedChanged(View view, InputEvent inputEvent)
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:369:void InteractiveTraitImpl::OnClicked(View view, InputEvent inputEvent)
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:374:bool InteractiveTraitImpl::OnLongPressed(View view, InputEvent inputEvent)
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:391:  Internal::PendingPressManager::Get().CompletePendingPressWithDuration(*this, InputEvent::New(event));
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:402:    InputEvent inputEvent = InputEvent::New(event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:429:void InteractiveTraitImpl::SetPressedInternal(bool value, InputEvent event)
+
+exec
+/bin/bash -lc 'rg -n "class InputEvent|InputEvent::|enum.*InputEvent|InputEventType|GetInputEventType|Programmatic|WithCancellation|IsCancellation|IsProgrammatic" repos/dali-ui -S' in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+repos/dali-ui/wiki/Focus-&-Key.md:53:### Programmatic Focus
+repos/dali-ui/wiki/ScrollView.md:20:5. [Programmatic Scrolling](#5-programmatic-scrolling)
+repos/dali-ui/wiki/ScrollView.md:259:## 5. Programmatic Scrolling
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:144:DALI_UI_API void SetState(ViewImpl& viewImpl, ViewState state, bool on, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/integration-api/view-integ.h:199:DALI_UI_API void SetState(Ui::View view, ViewState state, bool on, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/samples/group-selectable-trait/README.md:31:## Programmatic control
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:36:  mEventType(InputEventType::NONE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:37:  mProgrammatic(programmatic),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:45:  mEventType(InputEventType::TOUCH_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:46:  mProgrammatic(false),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:54:  mEventType(InputEventType::KEY_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:55:  mProgrammatic(false),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:63:  mEventType(InputEventType::TAP_GESTURE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:64:  mProgrammatic(false),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:72:  mEventType(InputEventType::LONG_PRESS_GESTURE),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:73:  mProgrammatic(false),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:81:  mEventType(InputEventType::WHEEL_EVENT),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:82:  mProgrammatic(false),
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:122:InputEventImplPtr InputEventImpl::WithCancellation() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:124:  InputEventImplPtr clone(new InputEventImpl(mProgrammatic, true));
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:130:InputEventType InputEventImpl::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:135:bool InputEventImpl::IsProgrammatic() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:137:  return mProgrammatic;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:140:bool InputEventImpl::IsCancellation() const
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:147:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::TOUCH_EVENT);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:153:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::KEY_EVENT);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:159:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::TAP_GESTURE);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:165:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::LONG_PRESS_GESTURE);
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.cpp:171:  DALI_ASSERT_ALWAYS(mEventType == InputEventType::WHEEL_EVENT);
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:113:   * return an InputEvent with InputEventType::NONE. Use
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:114:   * InputEvent::IsProgrammatic() and InputEvent::IsCancellation() to inspect
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:122:   * Convenience shortcut for GetCause().GetInputEventType().
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:123:   * Returns InputEventType::NONE if the cause has no concrete input event payload.
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:125:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:130:   * @pre GetInputEventType() == InputEventType::TOUCH_EVENT
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:137:   * @pre GetInputEventType() == InputEventType::KEY_EVENT
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:144:   * @pre GetInputEventType() == InputEventType::TAP_GESTURE
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:151:   * @pre GetInputEventType() == InputEventType::LONG_PRESS_GESTURE
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h:158:   * @pre GetInputEventType() == InputEventType::WHEEL_EVENT
+repos/dali-ui/automated-tests/src/dali-ui-foundation-internal/utc-Dali-SelectableTrait-internal.cpp:139:  // Programmatic SetSelected(false) is unaffected by the flag: it unselects.
+repos/dali-ui/dali-ui-foundation/public-api/views/selection-group.h:181:   * input cause, or InputEvent::Programmatic() for API-driven changes.
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:145:  DALI_TEST_CHECK(receivedCause.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:146:  DALI_TEST_CHECK(!receivedCause.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:429:  DALI_TEST_CHECK(log[0].cause.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:430:  DALI_TEST_CHECK(log[0].cause.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-ViewState.cpp:711:int UtcDaliViewStateFocusIndicatedProgrammaticCarryP(void)
+repos/dali-ui/samples/group-selectable-view/README.md:35:## Programmatic control
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:330:// Programmatically selecting a second member unselects the first (radio).
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:484:// The originating cause is propagated: a programmatic unselect is Programmatic.
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:485:int UtcDaliSelectionGroupSignalCauseProgrammaticP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectionGroup.cpp:500:  DALI_TEST_CHECK(data.event.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:357:  DALI_TEST_CHECK(!data.event.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:375:  DALI_TEST_CHECK(!data.event.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-InteractiveTrait.cpp:412:  DALI_TEST_CHECK(data.event.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:316:// Programmatic clear / empty (allowed only via explicit API)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:319:// Programmatic SetSelected(false) on the winner empties the group.
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:320:int UtcDaliGroupSelectableTraitProgrammaticUnselectEmptiesGroupP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:339:int UtcDaliGroupSelectableTraitProgrammaticUnselectStillWorksWhileClickCannotP(void)
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-GroupSelectableTrait.cpp:790:  // Programmatic selection still works and IS arbitrated by the group.
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:238:    mPendingPressTrait->SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/interactive-trait/pending-press-manager.cpp:280:    mPendingReleaseTrait->SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.h:104:  void ClearFocusIndication(InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.h:343:  void SetFocusIndicated(View view, bool indicated, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:424:  DALI_TEST_CHECK(!data.event.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:425:  DALI_TEST_CHECK(!data.event.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:428:  DALI_TEST_CHECK(stateCause.GetInputEventType() == InputEventType::TAP_GESTURE);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:429:  DALI_TEST_CHECK(!stateCause.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:430:  DALI_TEST_CHECK(!stateCause.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:439:  DALI_TEST_CHECK(!data.event.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:440:  DALI_TEST_CHECK(!data.event.IsCancellation());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:443:  DALI_TEST_CHECK(stateCause.GetInputEventType() == InputEventType::TAP_GESTURE);
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:444:  DALI_TEST_CHECK(!stateCause.IsProgrammatic());
+repos/dali-ui/automated-tests/src/dali-ui-foundation/utc-Dali-SelectableTrait.cpp:445:  DALI_TEST_CHECK(!stateCause.IsCancellation());
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:775:  FocusChangeContext  context        = {device, event.GetDeviceName(), Ui::InputEvent::New(event)};
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:894:      SetFocusIndicated(focusedView, true, Ui::InputEvent::New(event));
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:928:        ClearFocusIndication(Ui::InputEvent::New(touch));
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:953:          DoSetCurrentFocusView(candidate, {device, touch.GetDeviceName(0), Ui::InputEvent::New(touch)});
+repos/dali-ui/dali-ui-foundation/internal/focus-manager/focus-manager-impl.cpp:1006:    MoveFocus(direction, {Ui::FocusDevice::WHEEL, "", Ui::InputEvent::New(event)});
+repos/dali-ui/dali-ui-foundation/internal/state-effects/overlay-effect-impl.cpp:335:  const bool isCancellation = event.Removed(ViewState::PRESSED) && event.GetCause().IsCancellation();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:40:class InputEventImpl;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:92:   * The returned event has InputEventType::NONE. Use this when emitting signals
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:98:  static const InputEvent& Programmatic();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:145:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:150:   * Programmatic changes are not caused by a concrete input event. This can be
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:151:   * true together with IsCancellation().
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:155:  bool IsProgrammatic() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:162:   * can be true together with IsProgrammatic().
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:166:  bool IsCancellation() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h:175:  InputEvent WithCancellation() const;
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:28:const InputEvent& InputEvent::Programmatic()
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:34:InputEvent InputEvent::New(const TouchEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:42:InputEvent InputEvent::New(const KeyEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:50:InputEvent InputEvent::New(const TapGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:58:InputEvent InputEvent::New(const LongPressGesture& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:66:InputEvent InputEvent::New(const WheelEvent& originEvent)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:74:InputEvent::InputEvent(Internal::InputEventImpl* impl)
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:79:InputEventType InputEvent::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:81:  return GetImpl(*this).GetInputEventType();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:84:bool InputEvent::IsProgrammatic() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:86:  return GetImpl(*this).IsProgrammatic();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:89:bool InputEvent::IsCancellation() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:91:  return GetImpl(*this).IsCancellation();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:94:InputEvent InputEvent::WithCancellation() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:96:  Internal::InputEventImplPtr impl = GetImpl(*this).WithCancellation();
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:100:const TouchEvent& InputEvent::GetTouchEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:105:const KeyEvent& InputEvent::GetKeyEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:110:const TapGesture& InputEvent::GetTapGesture() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:115:const LongPressGesture& InputEvent::GetLongPressGesture() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event.cpp:120:const WheelEvent& InputEvent::GetWheelEvent() const
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:27:enum class InputEventType : uint32_t
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:32:   * Use InputEvent::IsProgrammatic() to distinguish programmatic changes.
+repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h:33:   * InputEvent::IsCancellation() can also be true for concrete input events
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp:50:InputEventType StateEvent::GetInputEventType() const
+repos/dali-ui/dali-ui-foundation/public-api/views/state-event.cpp:52:  return GetImpl(*this).GetCause().GetInputEventType();
+repos/dali-ui/dali-ui-foundation/internal/views/view-state-manager.h:71:  void NotifyStateChanged(Ui::View view, ViewState prev, ViewState next, InputEvent cause = InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/state-event-impl.cpp:59:  return mCause ? mCause : InputEvent::Programmatic();
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:37:class InputEventImpl;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:112:  InputEventImplPtr WithCancellation() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:115:   * @copydoc Dali::Ui::InputEvent::GetInputEventType
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:117:  InputEventType GetInputEventType() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:120:   * @copydoc Dali::Ui::InputEvent::IsProgrammatic
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:122:  bool IsProgrammatic() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:125:   * @copydoc Dali::Ui::InputEvent::IsCancellation
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:127:  bool IsCancellation() const;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:130:   * @copydoc Dali::Ui::InputEvent::GetTouchEvent
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:135:   * @copydoc Dali::Ui::InputEvent::GetKeyEvent
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:140:   * @copydoc Dali::Ui::InputEvent::GetTapGesture
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:145:   * @copydoc Dali::Ui::InputEvent::GetLongPressedGesture
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:163:  InputEventType                                                                               mEventType;
+repos/dali-ui/dali-ui-foundation/internal/input-event-impl.h:164:  bool                                                                                         mProgrammatic : 1;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.h:38:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.cpp:74:  SetSelectedInternal(selected, InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:35:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:101:   * instead of substituting InputEvent::Programmatic().
+repos/dali-ui/dali-ui-foundation/internal/views/view/selectable-trait-impl.h:131:   * Programmatic SetSelected(false) and SelectionGroupImpl::ClearSelection() are unaffected
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp:297:    // Programmatic because the removal is an API/structural action, not a gesture.
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.cpp:298:    group->EmitSelectedMemberChanged(previous, View(), InputEvent::Programmatic());
+repos/dali-ui/dali-ui-foundation/internal/views/view/view-data-impl.cpp:661:      cause = cause ? cause.WithCancellation() : InputEvent::Programmatic().WithCancellation();
+repos/dali-ui/dali-ui-foundation/internal/views/view/group-selectable-trait-impl.h:40:class InputEvent;
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:122:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:162:      SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:176:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:193:    SetPressedInternal(false, InputEvent::Programmatic().WithCancellation());
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:199:  InputEvent inputEvent = InputEvent::New(event);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:301:      InputEvent inputEvent = InputEvent::New(touchEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:322:      InputEvent releaseEvent = InputEvent::New(touchEvent);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:340:      SetPressedInternal(false, InputEvent::New(touchEvent));
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:358:    InputEvent inputEvent = InputEvent::New(tap);
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:391:  Internal::PendingPressManager::Get().CompletePendingPressWithDuration(*this, InputEvent::New(event));
+repos/dali-ui/dali-ui-foundation/internal/views/view/interactive-trait-impl.cpp:402:    InputEvent inputEvent = InputEvent::New(event);
+
+exec
+/bin/bash -lc "sed -n '1,120p' repos/dali-ui/dali-ui-foundation/public-api/input/input-event-type.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+#include <cstdint>
+
+namespace Dali::Ui
+{
+/**
+ * @brief Defines the type of input events.
+ */
+enum class InputEventType : uint32_t
+{
+  /**
+   * @brief The InputEvent does not contain a concrete input event payload.
+   *
+   * Use InputEvent::IsProgrammatic() to distinguish programmatic changes.
+   * InputEvent::IsCancellation() can also be true for concrete input events
+   * whose sequence was cancelled.
+   */
+  NONE = 0,
+
+  /**
+   * @brief The input event is from touch event.
+   */
+  TOUCH_EVENT = 1,
+
+  /**
+   * @brief The input event is from key event.
+   */
+  KEY_EVENT = 2,
+
+  /**
+   * @brief The input event is from tap gesture.
+   */
+  TAP_GESTURE = 3,
+
+  /**
+   * @brief The input event is from long press gesture.
+   */
+  LONG_PRESS_GESTURE = 4,
+
+  /**
+   * @brief The input event is from wheel event.
+   */
+  WHEEL_EVENT = 5,
+
+  /**
+   * @brief Reserved for future expansion.
+   */
+  RESERVED = 99
+};
+} // namespace Dali::Ui
+
+exec
+/bin/bash -lc "sed -n '1,230p' repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+exec
+/bin/bash -lc "sed -n '1,240p' repos/dali-ui/dali-ui-foundation/public-api/input/input-event.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/events/key-event.h>
+#include <dali/public-api/events/long-press-gesture.h>
+#include <dali/public-api/events/tap-gesture.h>
+#include <dali/public-api/events/touch-event.h>
+#include <dali/public-api/events/wheel-event.h>
+#include <dali/public-api/object/base-handle.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/input/input-event-type.h>
+
+namespace Dali
+{
+
+namespace Ui
+{
+
+namespace Internal
+{
+class InputEventImpl;
+}
+
+/**
+ * @brief
+ */
+class DALI_UI_API InputEvent : public BaseHandle
+{
+public:
+  /**
+   * @brief Creates an uninitialized InputEvent handle.
+   */
+  InputEvent() = default;
+
+  /**
+   * @brief Destructor.
+   */
+  ~InputEvent() = default;
+
+  /**
+   * @brief Copy constructor.
+   *
+   * @param[in] handle Handle to copy
+   */
+  InputEvent(const InputEvent& handle) = default;
+
+  /**
+   * @brief Move constructor.
+   *
+   * @param[in] rhs Handle to move
+   */
+  InputEvent(InputEvent&& rhs) noexcept = default;
+
+  /**
+   * @brief Copy assignment operator.
+   *
+   * @param[in] handle Object to assign this to
+   * @return Reference to this
+   */
+  InputEvent& operator=(const InputEvent& handle) = default;
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @param[in] rhs Object to assign this to
+   * @return Reference to this
+   */
+  InputEvent& operator=(InputEvent&& rhs) noexcept = default;
+
+  /**
+   * @brief Returns a shared InputEvent for programmatic changes.
+   *
+   * The returned event has InputEventType::NONE. Use this when emitting signals
+   * for changes that do not originate from a concrete user input event, such as
+   * explicit API calls or framework initiated state changes.
+   *
+   * @return A const reference to the shared programmatic InputEvent
+   */
+  static const InputEvent& Programmatic();
+
+  /**
+   * @brief Creates a new InputEvent from a touch event.
+   *
+   * @param[in] originEvent The originating touch event
+   * @return A handle to the new InputEvent
+   */
+  static InputEvent New(const TouchEvent& originEvent);
+
+  /**
+   * @brief Creates a new InputEvent from a key event.
+   *
+   * @param[in] originEvent The originating key event
+   * @return A handle to the new InputEvent
+   */
+  static InputEvent New(const KeyEvent& originEvent);
+
+  /**
+   * @brief Creates a new InputEvent from a tap gesture.
+   *
+   * @param[in] originEvent The originating tap gesture
+   * @return A handle to the new InputEvent
+   */
+  static InputEvent New(const TapGesture& originEvent);
+
+  /**
+   * @brief Creates a new InputEvent from a long-press gesture.
+   *
+   * @param[in] originEvent The originating long-press gesture
+   * @return A handle to the new InputEvent
+   */
+  static InputEvent New(const LongPressGesture& originEvent);
+
+  /**
+   * @brief Creates a new InputEvent from a wheel event.
+   *
+   * @param[in] originEvent The originating wheel event
+   * @return A handle to the new InputEvent
+   */
+  static InputEvent New(const WheelEvent& originEvent);
+
+  /**
+   * @brief Get the type of this event.
+   *
+   * @return The type of the input event
+   */
+  InputEventType GetInputEventType() const;
+
+  /**
+   * @brief Returns true if this event represents a programmatic change.
+   *
+   * Programmatic changes are not caused by a concrete input event. This can be
+   * true together with IsCancellation().
+   *
+   * @return true if this event represents a programmatic change
+   */
+  bool IsProgrammatic() const;
+
+  /**
+   * @brief Returns true if this event represents a cancellation.
+   *
+   * Cancellation changes include lifecycle or system resets without a concrete
+   * input event, and concrete input events whose sequence was interrupted. This
+   * can be true together with IsProgrammatic().
+   *
+   * @return true if this event represents a cancellation
+   */
+  bool IsCancellation() const;
+
+  /**
+   * @brief Returns a copy of this event marked as a cancellation.
+   *
+   * The input payload and existing origin flags are preserved.
+   *
+   * @return A copy of this event with the cancellation flag set
+   */
+  InputEvent WithCancellation() const;
+
+  /**
+   * @brief
+   */
+  const TouchEvent& GetTouchEvent() const;
+
+  /**
+   * @brief
+   */
+  const KeyEvent& GetKeyEvent() const;
+
+  /**
+   * @brief
+   */
+  const TapGesture& GetTapGesture() const;
+
+  /**
+   * @brief
+   */
+  const LongPressGesture& GetLongPressGesture() const;
+
+  /**
+   * @brief
+   */
+  const WheelEvent& GetWheelEvent() const;
+
+public: // Not intended for Application developers
+  /**
+   * @brief This constructor is used by InputEvent factory methods.
+   *
+   * @param[in] impl The implementation of the input event
+   */
+  explicit InputEvent(Internal::InputEventImpl* impl);
+};
+
+} // namespace Ui
+} // namespace Dali
+
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+#include <dali-ui-foundation/public-api/input/input-event.h>
+#include <dali-ui-foundation/public-api/input/key-click-policy.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+namespace Dali
+{
+
+namespace Ui
+{
+
+namespace Provider
+{
+class InteractiveViewImpl;
+}
+
+/**
+ * @brief InteractiveView is a View subclass with interactive behavior built in.
+ *
+ * InteractiveView guarantees that an InteractiveTrait is attached for the
+ * lifetime of the view. It exposes the InteractiveTrait API directly, so
+ * callers do not need to call AsInteractive().
+ *
+ * InteractiveView is intended as a base class for clickable UI components
+ * such as Button and Checkbox. It can also be instantiated directly when
+ * a plain interactive container is needed.
+ *
+ * @see InteractiveTrait
+ */
+class DALI_UI_API InteractiveView : public View
+{
+public: // Creation & Destruction
+  /**
+   * @brief Creates an uninitialized InteractiveView handle.
+   */
+  InteractiveView();
+
+  /**
+   * @brief Creates an initialized InteractiveView.
+   *
+   * @return A handle to a newly allocated InteractiveView
+   */
+  static InteractiveView New();
+
+  /**
+   * @brief Downcasts a handle to an InteractiveView handle.
+   *
+   * If the handle refers to an InteractiveView, the downcast produces a valid handle.
+   * Otherwise the returned handle is uninitialized.
+   *
+   * @param[in] handle Handle to an object
+   * @return A handle to an InteractiveView or an uninitialized handle
+   */
+  static InteractiveView DownCast(BaseHandle handle);
+
+  /**
+   * @brief Copy constructor.
+   *
+   * @param[in] view Handle to copy
+   */
+  InteractiveView(const InteractiveView& view);
+
+  /**
+   * @brief Move constructor.
+   *
+   * @param[in] rhs Handle to move
+   */
+  InteractiveView(InteractiveView&& rhs) noexcept;
+
+  /**
+   * @brief Destructor.
+   *
+   * This is non-virtual since derived Handle types must not contain data or virtual methods.
+   */
+  ~InteractiveView();
+
+public: // Operators
+  /**
+   * @brief Copy assignment operator.
+   *
+   * @param[in] handle Object to assign this to
+   * @return Reference to this
+   */
+  InteractiveView& operator=(const InteractiveView& handle) = default;
+
+  /**
+   * @brief Move assignment operator.
+   *
+   * @param[in] rhs Object to assign this to
+   * @return Reference to this
+   */
+  InteractiveView& operator=(InteractiveView&& rhs) noexcept = default;
+
+  DALI_UI_VIEW_WITH(InteractiveView)
+
+public: // Signals
+  /**
+   * @brief Emitted when the pressed state changes.
+   *
+   * @return The pressed changed signal
+   * @see InteractiveTrait::PressedChangedSignal
+   */
+  Signal<void(View, bool, InputEvent)>& PressedChangedSignal();
+
+  /**
+   * @brief Emitted when the pseudo disabled state changes.
+   *
+   * @return The pseudo disabled changed signal
+   * @see InteractiveTrait::PseudoDisabledChangedSignal
+   */
+  Signal<void(View, bool)>& PseudoDisabledChangedSignal();
+
+  /**
+   * @brief Emitted when the view is clicked.
+   *
+   * @return The clicked signal
+   * @see InteractiveTrait::ClickedSignal
+   */
+  Signal<void(View, InputEvent)>& ClickedSignal();
+
+  /**
+   * @brief Emitted when the view receives a long press gesture.
+   *
+   * @return The long pressed signal
+   * @see InteractiveTrait::LongPressedSignal
+   */
+  Signal<bool(View, InputEvent)>& LongPressedSignal();
+
+public: // API
+  /**
+   * @brief Returns whether the view is currently in the pressed state.
+   *
+   * @return True if pressed
+   * @see InteractiveTrait::IsPressed
+   */
+  bool IsPressed() const;
+
+  /**
+   * @brief Returns whether the view is in the pseudo disabled state.
+   *
+   * @return True if pseudo disabled
+   * @see InteractiveTrait::IsPseudoDisabled
+   */
+  bool IsPseudoDisabled() const;
+
+  /**
+   * @brief Sets the pseudo disabled state.
+   *
+   * @param[in] pseudoDisabled True to set pseudo disabled
+   * @see InteractiveTrait::SetPseudoDisabled
+   */
+  void SetPseudoDisabled(bool pseudoDisabled);
+
+  /**
+   * @brief Returns whether clicking is currently allowed.
+   *
+   * @return True if clicking is allowed
+   * @see InteractiveTrait::IsClickable
+   */
+  bool IsClickable() const;
+
+  /**
+   * @brief Sets whether clicking is allowed.
+   *
+   * @param[in] clickable True to allow clicking
+   * @see InteractiveTrait::SetClickable
+   */
+  void SetClickable(bool clickable);
+
+  /**
+   * @brief Returns the current key click policy.
+   *
+   * @return The active KeyClickPolicy
+   * @see InteractiveTrait::GetKeyClickPolicy
+   */
+  KeyClickPolicy GetKeyClickPolicy() const;
+
+  /**
+   * @brief Sets the key click policy.
+   *
+   * @param[in] policy The KeyClickPolicy to apply
+   * @see InteractiveTrait::SetKeyClickPolicy
+   */
+  void SetKeyClickPolicy(KeyClickPolicy policy);
+
+public: // Signal connection helpers
+  /**
+   * @brief Connects a handler to ClickedSignal.
+   *
+   * Multiple calls accumulate — each call adds an additional handler.
+   * If @p obj implements ConnectionTrackerInterface (e.g. inherits ConnectionTracker),
+   * the connection is automatically removed when @p obj is destroyed.
+   *
+   * Supports member functions and stateless lambdas:
+   * @code
+   * view.ConnectClickedSignal(this, &MyClass::OnButtonClicked);
+   * view.ConnectClickedSignal(this, [](View v, InputEvent e) { ... });
+   * @endcode
+   *
+   * @param[in] obj  The object to connect to (must implement ConnectionTrackerInterface for auto-disconnect)
+   * @param[in] func Member function pointer or functor with signature void(View, InputEvent)
+   */
+  template<typename T, typename Func>
+  void ConnectClickedSignal(T* obj, Func func)
+  {
+    ClickedSignal().Connect(obj, func);
+  }
+  /**
+   * @brief Connects a handler to PressedChangedSignal.
+   *
+   * Multiple calls accumulate — each call adds an additional handler.
+   * The handler is called with @c pressed=true on press-down and @c pressed=false on release.
+   * If @p obj implements ConnectionTrackerInterface, the connection is auto-removed on @p obj destruction.
+
+exec
+/bin/bash -lc "sed -n '1,230p' repos/dali-ui/dali-ui-foundation/public-api/views/state-event.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+#pragma once
+
+/*
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+// EXTERNAL INCLUDES
+#include <dali/public-api/object/base-handle.h>
+
+// INTERNAL INCLUDES
+#include <dali-ui-foundation/public-api/dali-ui-common.h>
+#include <dali-ui-foundation/public-api/input/input-event.h>
+#include <dali-ui-foundation/public-api/types/view-state.h>
+
+namespace Dali
+{
+
+namespace Ui
+{
+
+namespace Internal
+{
+class StateEventImpl;
+}
+
+/**
+ * @brief Describes a single View state transition, passed to StateChangedSignal handlers.
+ *
+ * Provides the previous and current ViewState together with ergonomic helpers for
+ * detecting specific transitions, and optional information about the input event
+ * that caused the state change.
+ *
+ * @code
+ * view.StateChangedSignal.Connect(this, [](View, const StateEvent& e) {
+ *   if(e.Added(ViewState::FOCUSED))   { ... } // gained focus
+ *   if(e.Removed(ViewState::PRESSED)) { ... } // released
+ * });
+ * @endcode
+ */
+class DALI_UI_API StateEvent : public BaseHandle
+{
+public:
+  /**
+   * @brief Creates an uninitialized StateEvent handle.
+   */
+  StateEvent() = default;
+
+  /**
+   * @brief Destructor.
+   */
+  ~StateEvent() = default;
+
+  StateEvent(const StateEvent&)            = default;
+  StateEvent& operator=(const StateEvent&) = default;
+  StateEvent(StateEvent&&)                 = default;
+  StateEvent& operator=(StateEvent&&)      = default;
+
+  /**
+   * @brief Returns the state before this transition.
+   */
+  const ViewState& GetPrev() const;
+
+  /**
+   * @brief Returns the state after this transition (the current state).
+   */
+  const ViewState& GetCurrent() const;
+
+  /**
+   * @brief Returns true if @a state was newly added in this transition.
+   *
+   * Equivalent to: !GetPrev().Contains(state) && GetCurrent().Contains(state)
+   */
+  bool Added(const ViewState& state) const
+  {
+    return !GetPrev().Contains(state) && GetCurrent().Contains(state);
+  }
+
+  /**
+   * @brief Returns true if @a state was removed in this transition.
+   *
+   * Equivalent to: GetPrev().Contains(state) && !GetCurrent().Contains(state)
+   */
+  bool Removed(const ViewState& state) const
+  {
+    return GetPrev().Contains(state) && !GetCurrent().Contains(state);
+  }
+
+  /**
+   * @brief Returns true if @a state was either added or removed in this transition.
+   */
+  bool Changed(const ViewState& state) const
+  {
+    return Added(state) || Removed(state);
+  }
+
+  /**
+   * @brief Returns the input event that caused this transition.
+   *
+   * Always returns a valid InputEvent. Causes without a concrete input event
+   * return an InputEvent with InputEventType::NONE. Use
+   * InputEvent::IsProgrammatic() and InputEvent::IsCancellation() to inspect
+   * the cause flags.
+   */
+  const InputEvent& GetCause() const;
+
+  /**
+   * @brief Returns the type of the input event that caused this transition.
+   *
+   * Convenience shortcut for GetCause().GetInputEventType().
+   * Returns InputEventType::NONE if the cause has no concrete input event payload.
+   */
+  InputEventType GetInputEventType() const;
+
+  /**
+   * @brief Returns the touch event that caused this transition.
+   *
+   * @pre GetInputEventType() == InputEventType::TOUCH_EVENT
+   */
+  const TouchEvent& GetTouchEvent() const;
+
+  /**
+   * @brief Returns the key event that caused this transition.
+   *
+   * @pre GetInputEventType() == InputEventType::KEY_EVENT
+   */
+  const KeyEvent& GetKeyEvent() const;
+
+  /**
+   * @brief Returns the tap gesture that caused this transition.
+   *
+   * @pre GetInputEventType() == InputEventType::TAP_GESTURE
+   */
+  const TapGesture& GetTapGesture() const;
+
+  /**
+   * @brief Returns the long-press gesture that caused this transition.
+   *
+   * @pre GetInputEventType() == InputEventType::LONG_PRESS_GESTURE
+   */
+  const LongPressGesture& GetLongPressGesture() const;
+
+  /**
+   * @brief Returns the wheel event that caused this transition.
+   *
+   * @pre GetInputEventType() == InputEventType::WHEEL_EVENT
+   */
+  const WheelEvent& GetWheelEvent() const;
+
+public: // Not intended for application developers
+  /**
+   * @brief Creates a handle using the Internal implementation.
+   *
+   * @param[in] implementation The implementation
+   */
+  explicit StateEvent(Internal::StateEventImpl* implementation);
+};
+
+} // namespace Ui
+
+} // namespace Dali
+
+exec
+/bin/bash -lc "sed -n '230,290p' repos/dali-ui/dali-ui-foundation/public-api/views/interactive-view.h" in /home/seungho/Shared/DALi_Doc_Generator/dali-ui-documentation-cli
+ succeeded in 0ms:
+   * If @p obj implements ConnectionTrackerInterface, the connection is auto-removed on @p obj destruction.
+   *
+   * @param[in] obj  The object to connect to
+   * @param[in] func Member function pointer or functor with signature void(View, bool, InputEvent)
+   */
+  template<typename T, typename Func>
+  void ConnectPressedChangedSignal(T* obj, Func func)
+  {
+    PressedChangedSignal().Connect(obj, func);
+  }
+  /**
+   * @brief Connects a handler to LongPressedSignal.
+   *
+   * Multiple calls accumulate — each call adds an additional handler.
+   * Long press fires once when the gesture is detected (on press-down after the time threshold).
+   * Press release is reported separately via PressedChangedSignal.
+   *
+   * The handler must return bool: return @c true to suppress the subsequent click event,
+   * or @c false to allow it.
+   *
+   * If @p obj implements ConnectionTrackerInterface, the connection is auto-removed on @p obj destruction.
+   *
+   * @param[in] obj  The object to connect to
+   * @param[in] func Member function pointer or functor with signature bool(View, InputEvent)
+   */
+  template<typename T, typename Func>
+  void ConnectLongPressedSignal(T* obj, Func func)
+  {
+    LongPressedSignal().Connect(obj, func);
+  }
+
+public: // Not intended for application developers
+  /// @cond internal
+  /**
+   * @brief Creates a handle using the Internal implementation.
+   *
+   * @param[in] implementation The InteractiveView implementation
+   */
+  explicit DALI_UI_API InteractiveView(Provider::InteractiveViewImpl& implementation);
+
+  /**
+   * @brief Allows the creation of this InteractiveView from an Internal::CustomActor pointer.
+   *
+   * @param[in] internal A pointer to the internal CustomActor
+   */
+  explicit DALI_UI_API InteractiveView(Dali::Internal::CustomActor* internal);
+  /// @endcond
+
+public:
+};
+
+} // namespace Ui
+
+} // namespace Dali
+
+codex
+---
+title: Input
+sidebar_label: Input
+category: input-interaction
+---
+
+# Input
+
+`Dali::Ui::InputEvent` describes the input cause behind dali-ui view interactions.
+
+## Table of Contents
+
+- [InputEvent in View Handlers](#inputevent-in-view-handlers)
+- [Programmatic and Cancellation Causes](#programmatic-and-cancellation-causes)
+- [Routing by Input Event Type](#routing-by-input-event-type)
+- [Wrapping a Wheel Origin Event](#wrapping-a-wheel-origin-event)
+
+## InputEvent in View Handlers
+
+In dali-ui application code, treat `Dali::Ui::View` as the object being interacted with and `Dali::Ui::InputEvent` as the event cause passed with that interaction. The event lets you distinguish concrete user input from programmatic state changes and cancellation cleanup.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+#include <dali-ui-foundation/public-api/views/view.h>
+
+struct ViewInputState
+{
+  Dali::Ui::View           view;
+  bool                     programmatic;
+  bool                     cancellation;
+  Dali::Ui::InputEventType inputType;
+};
+
+ViewInputState CaptureInputState(Dali::Ui::View view, const Dali::Ui::InputEvent& event)
+{
+  return ViewInputState{
+    view,
+    event.IsProgrammatic(),
+    event.IsCancellation(),
+    event.GetInputEventType()};
+}
+```
+
+Use `Dali::Ui::InputEvent::IsProgrammatic()` when the same handler can be reached from both user input and API-driven changes. Use `Dali::Ui::InputEvent::IsCancellation()` when a view state should be cleared without treating the transition as a normal completed interaction.
+
+```cpp
+bool ShouldCommitViewAction(const Dali::Ui::InputEvent& event)
+{
+  if(event.IsCancellation())
+  {
+    return false;
+  }
+
+  return !event.IsProgrammatic();
+}
+```
+
+## Programmatic and Cancellation Causes
+
+`Dali::Ui::InputEvent::Programmatic()` returns a shared event for changes that do not originate from a concrete input payload. Its input type is `Dali::Ui::InputEventType::NONE`.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+Dali::Ui::InputEvent MakeProgrammaticCause()
+{
+  return Dali::Ui::InputEvent::Programmatic();
+}
+
+bool IsApiDrivenChange(const Dali::Ui::InputEvent& event)
+{
+  return event.IsProgrammatic() &&
+         event.GetInputEventType() == Dali::Ui::InputEventType::NONE;
+}
+```
+
+Use `Dali::Ui::InputEvent::WithCancellation()` when the cause should preserve its origin but mark the transition as cancelled. The returned value is a new `Dali::Ui::InputEvent` handle, so it can be passed or stored like any other event handle.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+Dali::Ui::InputEvent MakeProgrammaticCancellationCause()
+{
+  return Dali::Ui::InputEvent::Programmatic().WithCancellation();
+}
+
+Dali::Ui::InputEvent CancelSameInputCause(const Dali::Ui::InputEvent& event)
+{
+  return event.WithCancellation();
+}
+```
+
+A cancellation can also be programmatic, so do not treat `Dali::Ui::InputEvent::IsProgrammatic()` and `Dali::Ui::InputEvent::IsCancellation()` as mutually exclusive.
+
+```cpp
+struct CauseFlags
+{
+  bool programmatic;
+  bool cancellation;
+};
+
+CauseFlags ReadCauseFlags(const Dali::Ui::InputEvent& event)
+{
+  return CauseFlags{
+    event.IsProgrammatic(),
+    event.IsCancellation()};
+}
+```
+
+## Routing by Input Event Type
+
+Call `Dali::Ui::InputEvent::GetInputEventType()` before reading a concrete payload. The typed payload getters are valid only for their matching event type.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+const Dali::TouchEvent* TryGetTouchEvent(const Dali::Ui::InputEvent& event)
+{
+  if(event.GetInputEventType() == Dali::Ui::InputEventType::TOUCH_EVENT)
+  {
+    return &event.GetTouchEvent();
+  }
+
+  return nullptr;
+}
+
+const Dali::KeyEvent* TryGetKeyEvent(const Dali::Ui::InputEvent& event)
+{
+  if(event.GetInputEventType() == Dali::Ui::InputEventType::KEY_EVENT)
+  {
+    return &event.GetKeyEvent();
+  }
+
+  return nullptr;
+}
+
+const Dali::TapGesture* TryGetTapGesture(const Dali::Ui::InputEvent& event)
+{
+  if(event.GetInputEventType() == Dali::Ui::InputEventType::TAP_GESTURE)
+  {
+    return &event.GetTapGesture();
+  }
+
+  return nullptr;
+}
+```
+
+Long-press and wheel input follow the same pattern with their typed getters.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+const Dali::LongPressGesture* TryGetLongPressGesture(const Dali::Ui::InputEvent& event)
+{
+  if(event.GetInputEventType() == Dali::Ui::InputEventType::LONG_PRESS_GESTURE)
+  {
+    return &event.GetLongPressGesture();
+  }
+
+  return nullptr;
+}
+
+const Dali::WheelEvent* TryGetWheelEvent(const Dali::Ui::InputEvent& event)
+{
+  if(event.GetInputEventType() == Dali::Ui::InputEventType::WHEEL_EVENT)
+  {
+    return &event.GetWheelEvent();
+  }
+
+  return nullptr;
+}
+```
+
+For generic routing, keep the route decision separate from payload access. This avoids calling a typed getter for `Dali::Ui::InputEventType::NONE` or `Dali::Ui::InputEventType::RESERVED`.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+enum class InputRoute
+{
+  NoPayload,
+  Touch,
+  Key,
+  Tap,
+  LongPress,
+  Wheel,
+  Reserved
+};
+
+InputRoute GetInputRoute(const Dali::Ui::InputEvent& event)
+{
+  switch(event.GetInputEventType())
+  {
+    case Dali::Ui::InputEventType::NONE:
+    {
+      return InputRoute::NoPayload;
+    }
+    case Dali::Ui::InputEventType::TOUCH_EVENT:
+    {
+      return InputRoute::Touch;
+    }
+    case Dali::Ui::InputEventType::KEY_EVENT:
+    {
+      return InputRoute::Key;
+    }
+    case Dali::Ui::InputEventType::TAP_GESTURE:
+    {
+      return InputRoute::Tap;
+    }
+    case Dali::Ui::InputEventType::LONG_PRESS_GESTURE:
+    {
+      return InputRoute::LongPress;
+    }
+    case Dali::Ui::InputEventType::WHEEL_EVENT:
+    {
+      return InputRoute::Wheel;
+    }
+    case Dali::Ui::InputEventType::RESERVED:
+    {
+      return InputRoute::Reserved;
+    }
+  }
+
+  return InputRoute::Reserved;
+}
+```
+
+## Wrapping a Wheel Origin Event
+
+When application integration code already receives a `Dali::WheelEvent`, wrap it as a dali-ui `Dali::Ui::InputEvent` with `Dali::Ui::InputEvent::New()`. The resulting event can then be passed through the same helpers used by view interaction handlers.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+Dali::Ui::InputEvent MakeWheelInputEvent(const Dali::WheelEvent& wheelEvent)
+{
+  return Dali::Ui::InputEvent::New(wheelEvent);
+}
+
+bool IsConcreteWheelInput(const Dali::Ui::InputEvent& event)
+{
+  return !event.IsProgrammatic() &&
+         event.GetInputEventType() == Dali::Ui::InputEventType::WHEEL_EVENT;
+}
+```
+
+If a wheel interaction is interrupted, preserve the wheel payload and add the cancellation flag with `Dali::Ui::InputEvent::WithCancellation()`.
+
+```cpp
+#include <dali-ui-foundation/public-api/input/input-event.h>
+
+Dali::Ui::InputEvent MakeCancelledWheelInputEvent(const Dali::WheelEvent& wheelEvent)
+{
+  Dali::Ui::InputEvent event = Dali::Ui::InputEvent::New(wheelEvent);
+  return event.WithCancellation();
+}
+```
+tokens used
+33,666
